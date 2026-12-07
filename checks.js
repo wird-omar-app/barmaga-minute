@@ -1,0 +1,104 @@
+/* Exercise checkers. Pure JS: (source, output, vars) -> {ok, msg} */
+(function (root) {
+  function normDigits(s) {
+    return String(s).replace(/[\u0660-\u0669]/g, function (d) {
+      return String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));
+    });
+  }
+  function lines(out) {
+    return normDigits(out || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+  function strip(s) { return String(s).replace(/^[\s"']+|[\s"']+$/g, ''); }
+
+  var CHECKS = {
+    1: {
+      check: function (src, out) {
+        if (!/print\s*\(/.test(src)) return { ok: false, msg: 'لسه مفيش print في الكود. print هو الأمر اللي بيطبع على الشاشة، ومن غيره مش هيطلع أي ناتج.' };
+        var L = lines(out);
+        if (!L.length) return { ok: false, msg: 'الكود شغال بس مفيش حاجة اتطبعت. شوف اللي بين القوسين جوّه print.' };
+        var t = strip(L[0]);
+        if (/[A-Za-z\u0600-\u06FF]/.test(t)) return { ok: true, msg: 'تمام! طبعت «' + t + '» على الشاشة.' };
+        return { ok: false, msg: 'اللي طبعته مش نص واضح. حط اسمك بين علامتين تنصيص جوّه print عشان بايثون يعرف إنه كلام.' };
+      }
+    },
+    2: {
+      check: function (src, out, vars) {
+        var num = null, name = null, strnum = null;
+        Object.keys(vars || {}).forEach(function (k) {
+          var v = vars[k];
+          if (typeof v === 'number' && v > 0 && v < 120) { num = v; name = k; }
+          else if (typeof v === 'string' && /^\d+$/.test(v) && +v > 0 && +v < 120) { strnum = v; name = k; }
+        });
+        if (num === null && strnum === null) {
+          return { ok: false, msg: 'مش لاقي متغير فيه عمرك. اكتب سطر زي age = 15 الأول، وبعده اطبعه.' };
+        }
+        if (num === null) {
+          return { ok: false, msg: 'خزّنت العمر كنص (بين تنصيص)، فبقى من نوع str مش رقم. شيل التنصيص عشان يبقى int، وبعدين اطبعه.' };
+        }
+        var re = new RegExp('(^|\\D)' + num + '(\\D|$)');
+        if (!re.test(normDigits(out))) {
+          return { ok: false, msg: 'المتغير ' + name + ' فيه ' + num + '، بس مش طبعته. ضيف سطر print(' + name + ') بعده.' };
+        }
+        return { ok: true, msg: 'تمام! خزّنت ' + num + ' في متغير اسمه ' + name + ' وطبعته.' };
+      }
+    },
+    3: {
+      check: function (src, out, vars) {
+        if (!/\d/.test(src)) return { ok: false, msg: 'مفيش أرقام في الكود. حدد السعر 25 والعدد 3 الأول.' };
+        var nums = (normDigits(out).match(/\d+(\.\d+)?/g) || []).map(Number);
+        if (nums.indexOf(75) !== -1) return { ok: true, msg: 'تمام! الإجمالي 75 ظهر في الناتج.' };
+        var computed = null;
+        Object.keys(vars || {}).forEach(function (k) {
+          var v = vars[k];
+          if (typeof v === 'number' && v > 25 && v < 300) computed = v;
+        });
+        if (computed !== null) return { ok: false, msg: 'حسبت ' + computed + ' بس مش طبعته. حط الناتج جوّه print.' };
+        if (!nums.length) return { ok: false, msg: 'الكود مش طبع أي رقم. اطبع الإجمالي بـ print.' };
+        return { ok: false, msg: 'الناتج فيه ' + nums.join(' و ') + ' مش 75. الإجمالي = السعر × العدد، جرّب تعمل الضرب في متغير أو جوّه print.' };
+      }
+    },
+    4: {
+      check: function (src, out) {
+        if (!/(^|[^\w])if([^\w]|$)/.test(src)) return { ok: false, msg: 'مفيش if في الكود. القرار محتاج if و else.' };
+        if (!/else/.test(src)) return { ok: false, msg: 'فيه if بس مفيش else. الحالة التانية (الدرجة أقل من 50) محتاجة else.' };
+        if (!/(>=|>|<=|<|==)/.test(src)) return { ok: false, msg: 'الشرط جوه if مفيهوش مقارنة. استخدم >= أو > عشان تقارن الدرجة بـ 50.' };
+        if (/ناجح/.test(out)) return { ok: false, msg: 'الدرجة 40، فالمفروض يطلع «راسب» مش «ناجح». راجع الشرط: 40 أكبر من أو تساوي 50؟ لأ.' };
+        if (/راسب/.test(out)) return { ok: true, msg: 'تمام! الشرط اشتغل، والدرجة 40 طلعت «راسب».' };
+        return { ok: false, msg: 'مفيش «راسب» في الناتج. اللي جوّه if و else هو اللي المفروض يطبع النتيجة.' };
+      }
+    },
+    5: {
+      check: function (src, out) {
+        if (!/for\s+\w+\s+in/.test(src)) return { ok: false, msg: 'مفيش for في الكود. الحلقة هي اللي بتكرر الطباعة بدل ما تكتبها خمس مرات.' };
+        var L = lines(out), want = ['1', '2', '3', '4', '5'];
+        if (L.length === 5 && L.every(function (v, i) { return v === want[i]; })) return { ok: true, msg: 'تمام! طبعت 1 لـ 5، كل رقم في سطر.' };
+        if (L.join('') === '12345') return { ok: false, msg: 'الأرقام طلعت ورا بعض في سطر واحد. حط print جوّه الحلقة عشان كل رقم ينزل سطر لوحده.' };
+        if (L.length && L[0] === '0') return { ok: false, msg: 'بدأت من 0. range(1, 6) بتبدأ من 1 وتقف عند 5، لأن الرقم الأخير مش داخل العد.' };
+        return { ok: false, msg: 'الناتج طلع: ' + (L.join(' | ') || 'فاضي') + '. المطلوب 1 لـ 5 كل رقم في سطر لوحده.' };
+      }
+    },
+    6: {
+      check: function (src, out, vars) {
+        var arr = null, name = null;
+        Object.keys(vars || {}).forEach(function (k) {
+          if (Array.isArray(vars[k]) && vars[k].length === 3) { arr = vars[k]; name = k; }
+        });
+        if (!arr) {
+          var anyArr = null;
+          Object.keys(vars || {}).forEach(function (k) { if (Array.isArray(vars[k])) anyArr = k; });
+          if (anyArr) return { ok: false, msg: 'القائمة ' + anyArr + ' فيها ' + vars[anyArr].length + ' عناصر، والمطلوب 3 فواكه بالظبط.' };
+          return { ok: false, msg: 'مش لاقي قائمة في الكود. اعملها بين قوسين مربعين [ ] وجوّاها 3 أسماء بين تنصيص.' };
+        }
+        var first = strip(arr[0]);
+        var hasFirst = normDigits(out).indexOf(first) !== -1;
+        var hasLen = /(^|\D)3(\D|$)/.test(normDigits(out));
+        if (hasFirst && hasLen) return { ok: true, msg: 'تمام! طبعت أول عنصر وعدد العناصر 3.' };
+        if (!hasFirst && !hasLen) return { ok: false, msg: 'القائمة تمام، بس مفيش طباعة لأول عنصر ولا للعدد. استخدم print(' + name + '[0]) و print(len(' + name + ')).' };
+        if (!hasFirst) return { ok: false, msg: 'عدد العناصر ظهر صح، بس أول عنصر مش في الناتج. أول عنصر رقمه 0 مش 1.' };
+        return { ok: false, msg: 'أول عنصر ظهر، بس عدد العناصر مش في الناتج. len(' + name + ') بيرجع العدد.' };
+      }
+    }
+  };
+  root.BM_CHECKS = CHECKS;
+  if (typeof module !== 'undefined' && module.exports) module.exports = CHECKS;
+})(typeof window !== 'undefined' ? window : globalThis);

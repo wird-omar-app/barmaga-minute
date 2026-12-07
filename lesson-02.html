@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برمج في دقيقة — الدرس ٢: المتغيرات وأنواع البيانات</title>
+<meta name="description" content="درس ٢ في بايثون بالمصري: المتغيرات وأنواع البيانات — شرح في دقيقة، فيديو، ومحرّر تجرّب فيه الكود بنفسك.">
+<meta name="theme-color" content="#080b12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="برمج في دقيقة — الدرس ٢: المتغيرات وأنواع البيانات">
+<meta property="og:description" content="درس ٢ في بايثون بالمصري: المتغيرات وأنواع البيانات — شرح في دقيقة، فيديو، ومحرّر تجرّب فيه الكود بنفسك.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمج في دقيقة">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="site">
+  <div class="bar">
+    <a class="seal" href="index.html" aria-label="برمج في دقيقة — الصفحة الأولى">
+      <img src="logo.jpg" alt="شعار برمج في دقيقة" width="42" height="42">
+      <span class="wm"><b>برمج <i>في</i> دقيقة</b><small>OMAR HANI</small></span>
+    </a>
+    <span class="spacer"></span>
+    <details class="menu">
+      <summary class="icon-btn" aria-label="الدروس">الدروس ▾</summary>
+      <nav class="menu-panel">
+        <a href="index.html"><span class="n">١</span><span>يعني إيه برمجة وأول برنامج</span></a>
+        <a href="lesson-02.html" class="on"><span class="n">٢</span><span>المتغيرات</span></a>
+        <a href="lesson-03.html"><span class="n">٣</span><span>الحساب والنصوص</span></a>
+        <a href="lesson-04.html"><span class="n">٤</span><span>الشروط if</span></a>
+        <a href="lesson-05.html"><span class="n">٥</span><span>الحلقات</span></a>
+        <a href="lesson-06.html"><span class="n">٦</span><span>القوائم</span></a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main>
+  <div class="crumb"><span class="pill">الدرس ٢ من ٦</span><span>بايثون من الصفر</span></div>
+  <h1>المتغيرات وأنواع البيانات</h1>
+  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/KTs4ylRautw?rel=0" title="المتغيرات وأنواع البيانات" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <div id="lesson-body">
+  <section class="read">
+    <p>المتغير صندوق ليه اسم، بتحط جواه قيمة، وتستخدمه بعدين بالاسم. السطر name = "عمر" معناه: خزّن النص «عمر» في صندوق اسمه name. علامة = هنا مش «يساوي»، دي «خزّن في».</p>
+    <p>القيم ليها أنواع، وبايثون بيعرف النوع لوحده: نص str (بين تنصيص)، رقم صحيح int زي 15، رقم عشري float زي 1.5، وصح/غلط bool (True أو False).</p>
+    <p>لما تطبع المتغير اكتب اسمه من غير تنصيص: print(name) بيطبع القيمة اللي جواه. لو حطيت تنصيص حوالين الاسم، هتطبع الكلمة نفسها مش القيمة.</p>
+  </section>
+  <h2 class="sec">الخطوات</h2>
+  <ol class="steps">
+    <li>اختار اسم للمتغير بحروف إنجليزي صغيرة</li>
+    <li>اكتب = وبعدها القيمة</li>
+    <li>لو القيمة نص، حطها بين تنصيص</li>
+    <li>اطبع المتغير بإنك تكتب اسمه جوّه print من غير تنصيص</li>
+  </ol>
+  <div class="mistake"><b>الغلطة الشائعة:</b> لو كتبت النص من غير تنصيص، بايثون هيدوّر على متغير بالاسم ده ولو مش موجود هيقولك NameError. ولو كتبت print("name") بالتنصيص، هتطبع كلمة name مش قيمتها.</div>
+  <section class="editor" data-lesson="2">
+    <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">name = "عمر"
+age = 15
+print(name)
+print(age)</textarea>
+    <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
+    <div class="status" aria-live="polite"></div>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr" aria-live="polite">عمر
+15</pre>
+  </section>
+  <section class="exercise" data-lesson="2">
+    <h2>تمرين</h2>
+    <p>خزّن عمرك في متغير، وبعدين اطبعه.</p>
+    <div class="row"><button class="btn submit primary" type="button">إرسال</button><button class="btn hints" type="button">تلميحات</button></div>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="hint" aria-live="polite"></div>
+  </section>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="index.html"><small>الدرس اللي فات</small>يعني إيه برمجة وأول برنامج</a>
+    <a class="next" href="lesson-03.html"><small>الدرس الجاي</small>الحساب والنصوص</a>
+  </nav>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في درس؟ ابعت على إيميل القناة، أو اكتب تعليق تحت الفيديو على يوتيوب.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+      <a href="https://www.youtube.com/@X-mixhorror5831" target="_blank" rel="noopener">▶️ القناة على يوتيوب</a>
+      <a href="https://www.youtube.com/playlist?list=PLA_ehYOKI0Yo" target="_blank" rel="noopener">🎬 الكورس كامل</a>
+    </div>
+  </section>
+</main>
+<footer>برمج في دقيقة — Omar Hani · تعلّم بايثون من الصفر بالمصري</footer>
+</div>
+<script src="hints.js"></script>
+<script src="checks.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

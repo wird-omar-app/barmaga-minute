@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برمج في دقيقة — الدرس ١: يعني إيه برمجة؟ وأول برنامج ليك</title>
+<meta name="description" content="درس ١ في بايثون بالمصري: يعني إيه برمجة؟ وأول برنامج ليك — شرح في دقيقة، فيديو، ومحرّر تجرّب فيه الكود بنفسك.">
+<meta name="theme-color" content="#080b12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="برمج في دقيقة — الدرس ١: يعني إيه برمجة؟ وأول برنامج ليك">
+<meta property="og:description" content="درس ١ في بايثون بالمصري: يعني إيه برمجة؟ وأول برنامج ليك — شرح في دقيقة، فيديو، ومحرّر تجرّب فيه الكود بنفسك.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمج في دقيقة">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="site">
+  <div class="bar">
+    <a class="seal" href="index.html" aria-label="برمج في دقيقة — الصفحة الأولى">
+      <img src="logo.jpg" alt="شعار برمج في دقيقة" width="42" height="42">
+      <span class="wm"><b>برمج <i>في</i> دقيقة</b><small>OMAR HANI</small></span>
+    </a>
+    <span class="spacer"></span>
+    <details class="menu">
+      <summary class="icon-btn" aria-label="الدروس">الدروس ▾</summary>
+      <nav class="menu-panel">
+        <a href="index.html" class="on"><span class="n">١</span><span>يعني إيه برمجة وأول برنامج</span></a>
+        <a href="lesson-02.html"><span class="n">٢</span><span>المتغيرات</span></a>
+        <a href="lesson-03.html"><span class="n">٣</span><span>الحساب والنصوص</span></a>
+        <a href="lesson-04.html"><span class="n">٤</span><span>الشروط if</span></a>
+        <a href="lesson-05.html"><span class="n">٥</span><span>الحلقات</span></a>
+        <a href="lesson-06.html"><span class="n">٦</span><span>القوائم</span></a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main>
+  <div class="crumb"><span class="pill">الدرس ١ من ٦</span><span>بايثون من الصفر</span></div>
+  <h1>يعني إيه برمجة؟ وأول برنامج ليك</h1>
+  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/9HrrxHPUgmc?rel=0" title="يعني إيه برمجة؟ وأول برنامج ليك" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <div id="lesson-body">
+  <section class="read">
+    <p>البرمجة يعني إنك تكتب أوامر للكمبيوتر بلغة يفهمها، وهو ينفّذها بالترتيب: أول سطر، وبعده اللي بعده. الكمبيوتر مش بيفهم كلامنا العادي، فإحنا بنكتب بلغة برمجة، وهنا بنستخدم بايثون.</p>
+    <p>بايثون لغة سهلة القراءة، قريبة من الإنجليزي، مجانية، وبتشتغل على ويندوز وماك ولينكس. أول أمر هتكتبه هو print، ومعناه «اطبع»: بياخد اللي بين القوسين ويوريه على الشاشة.</p>
+  </section>
+  <h2 class="sec">الخطوات</h2>
+  <ol class="steps">
+    <li>اكتب print</li>
+    <li>افتح قوس (</li>
+    <li>حط النص بين علامتين تنصيص " "</li>
+    <li>اقفل القوس )</li>
+    <li>شغّل الكود</li>
+  </ol>
+  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تنسى علامات التنصيص أو تقفل القوس. بايثون مش هيفهم السطر وهيقولك SyntaxError، ومعناها «فيه حاجة مكتوبة غلط»، وبيقولك السطر رقم كام.</div>
+  <section class="editor" data-lesson="1">
+    <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">print("أهلاً يا عمر")</textarea>
+    <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
+    <div class="status" aria-live="polite"></div>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr" aria-live="polite">أهلاً يا عمر</pre>
+  </section>
+  <section class="exercise" data-lesson="1">
+    <h2>تمرين</h2>
+    <p>اطبع اسمك على الشاشة بأمر print.</p>
+    <div class="row"><button class="btn submit primary" type="button">إرسال</button><button class="btn hints" type="button">تلميحات</button></div>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="hint" aria-live="polite"></div>
+  </section>
+  </div>
+  <nav class="pager">
+    <a class="next" href="lesson-02.html"><small>الدرس الجاي</small>المتغيرات</a>
+  </nav>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في درس؟ ابعت على إيميل القناة، أو اكتب تعليق تحت الفيديو على يوتيوب.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+      <a href="https://www.youtube.com/@X-mixhorror5831" target="_blank" rel="noopener">▶️ القناة على يوتيوب</a>
+      <a href="https://www.youtube.com/playlist?list=PLA_ehYOKI0Yo" target="_blank" rel="noopener">🎬 الكورس كامل</a>
+    </div>
+  </section>
+</main>
+<footer>برمج في دقيقة — Omar Hani · تعلّم بايثون من الصفر بالمصري</footer>
+</div>
+<script src="hints.js"></script>
+<script src="checks.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
