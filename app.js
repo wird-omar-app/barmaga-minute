@@ -64,6 +64,7 @@
     return loadSkulpt().then(function () {
       var buf = '';
       Sk.configure({ output: function (t) { buf += t; } });
+      try { Sk.globals = {}; } catch (e) {}
       var name = '<stdin-' + (++runSeq) + '>';
       return Sk.misceval.asyncToPromise(function () {
         return Sk.importMainWithBody(name, false, code, true);
