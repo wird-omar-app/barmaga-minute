@@ -77,7 +77,7 @@
     loadGsi().then(function () {
       var o = document.createElement('div');
       o.id = 'bmLoginOverlay';
-      o.innerHTML = '<div class="bm-lo-card"><button class="bm-lo-x" type="button" aria-label="قفل">×</button><p class="bm-lo-t">ادخل بجوجل عشان تقدمك ونقاطك يتحفظوا</p><div id="bmGbtn"></div><p class="bm-lo-s">مش بناخد غير اسمك وصورتك.</p></div>';
+      o.innerHTML = '<div class="bm-lo-card"><button class="bm-lo-x" type="button" aria-label="قفل">×</button><p class="bm-lo-t">ادخل بجوجل عشان تقدمك ونقاطك يتحفظوا</p><div id="bmGbtn"></div><p class="bm-lo-s">مش بناخد غير اسمك وإيميلك، وبيتحفظ تقدمك ونقاطك بس. <a href="privacy.html" style="color:#7fb2ff">سياسة الخصوصية</a></p></div>';
       document.body.appendChild(o);
       if (!document.getElementById('bmLoginStyle')) {
         var st = document.createElement('style');
