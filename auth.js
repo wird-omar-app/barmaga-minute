@@ -174,6 +174,22 @@
             var a = document.querySelector('.menu-panel a[data-lesson="' + r.lesson + '"]');
             if (a) a.classList.add('done');
           });
+          var rowsD = rows || [];
+          var total = document.querySelectorAll('.track li').length || 6;
+          function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d]; }); }
+          var prog = document.getElementById('trackProg');
+          if (prog) {
+            prog.hidden = false;
+            var pct = Math.round(rowsD.length / total * 100);
+            var fill = document.getElementById('progFill'); if (fill) fill.style.width = pct + '%';
+            var pt = document.getElementById('progTxt'); if (pt) pt.textContent = ar(rowsD.length) + ' من ' + ar(total) + ' دروس';
+            var pp = document.getElementById('progPct'); if (pp) pp.textContent = ar(pct) + '\u066a';
+          }
+          Array.prototype.forEach.call(document.querySelectorAll('.track a[data-lesson]'), function (a) {
+            var L = a.getAttribute('data-lesson');
+            var hit = rowsD.some(function (r) { return String(r.lesson) === L; });
+            if (hit) { a.classList.add('done'); var go = a.querySelector('.go'); if (go) go.textContent = '\u0631\u0627\u062c\u0639 \u0627\u0644\u062f\u0631\u0633'; }
+          });
           var pill = document.getElementById('donePill');
           if (pill && (rows || []).some(function (r) { return r.lesson === lesson; })) {
             pill.textContent = 'خلصته ✓';

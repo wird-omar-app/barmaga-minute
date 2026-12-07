@@ -42,6 +42,26 @@
   </div>
 </header>
 <main>
+  <section class="hero">
+    <p class="kick">كورس مجاني · بايثون من الصفر · ٦ دروس</p>
+    <h1>اتعلم بايثون في دقايق</h1>
+    <p class="lede">كل درس: فيديو دقيقة، وشرح مكتوب بالمصري، ومحرّر تجرّب فيه الكود بنفسك. مش محتاج أي خلفية برمجية، ومش محتاج تدفع حاجة.</p>
+    <div class="hero-cta"><a class="btn primary" href="#start">ابدأ الدرس الأول</a><a class="btn ghost" href="leaderboard.html">الأوائل</a></div>
+    <div class="prog" id="trackProg" hidden>
+      <div class="prog-top"><span id="progTxt">٠ من ٦ دروس</span><span class="prog-pct" id="progPct">٠٪</span></div>
+      <div class="pbar"><i id="progFill"></i></div>
+    </div>
+  </section>
+  <h2 class="sec" id="track">الدروس</h2>
+  <ol class="track">
+    <li><a href="index.html" data-lesson="1"><span class="tn">١</span><span class="tt"><b>يعني إيه برمجة وأول برنامج</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
+    <li><a href="lesson-02.html" data-lesson="2"><span class="tn">٢</span><span class="tt"><b>المتغيرات</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
+    <li><a href="lesson-03.html" data-lesson="3"><span class="tn">٣</span><span class="tt"><b>الحساب والنصوص</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
+    <li><a href="lesson-04.html" data-lesson="4"><span class="tn">٤</span><span class="tt"><b>الشروط if</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
+    <li><a href="lesson-05.html" data-lesson="5"><span class="tn">٥</span><span class="tt"><b>الحلقات</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
+    <li><a href="lesson-06.html" data-lesson="6"><span class="tn">٦</span><span class="tt"><b>القوائم</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
+  </ol>
+  <div class="start" id="start"></div>
   <div class="crumb"><span class="pill">الدرس ١ من ٦</span><span>بايثون من الصفر</span><span class="pill done" id="donePill" hidden></span></div>
   <h1>يعني إيه برمجة؟ وأول برنامج ليك</h1>
   <div id="gate" class="gate" hidden><p>الدرس ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
@@ -73,6 +93,14 @@
   <section class="exercise" data-lesson="1">
     <h2>تمرين</h2>
     <p>اطبع اسمك على الشاشة بأمر print.</p>
+    <section class="editor ex" data-lesson="1">
+      <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
+      <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
+      <div class="row"><button class="btn primary run" type="button">شغّل</button></div>
+      <div class="status" aria-live="polite"></div>
+      <div class="out-label">الناتج</div>
+      <pre class="out" dir="ltr" aria-live="polite"></pre>
+    </section>
     <div class="row"><button class="btn submit primary" type="button">إرسال</button><button class="btn hints" type="button">تلميحات</button></div>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>

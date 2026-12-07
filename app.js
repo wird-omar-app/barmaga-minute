@@ -113,9 +113,9 @@
     var hintsBtn = root.querySelector('.hints');
     var fb = root.querySelector('.feedback');
     var hintBox = root.querySelector('.hint');
-    var editor = document.querySelector('.editor');
-    var ta = editor ? editor.querySelector('textarea.code') : null;
-    var status = editor ? editor.querySelector('.status') : null;
+    var exEd = root.querySelector('.editor');
+    var ta = exEd ? exEd.querySelector('textarea.code') : null;
+    var status = exEd ? exEd.querySelector('.status') : null;
     var hints = (window.BM_HINTS && window.BM_HINTS[lessonN]) || [];
     var shown = 0;
 

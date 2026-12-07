@@ -126,3 +126,29 @@ table.board td.nm{word-break:break-word}
 
 .dl-note{font-size:.78rem;color:var(--muted);margin-top:6px}
 .dl .btn{background:#1b2434}
+
+/* ---------- landing: hero, course track, progress ---------- */
+.hero{padding:22px 0 6px}
+.hero .kick{color:var(--yellow);font-size:.82rem;margin:0 0 6px;letter-spacing:.2px}
+.hero h1{font-size:1.72rem;line-height:1.4;margin:0 0 8px}
+.hero .lede{color:var(--muted);font-size:1rem;margin:0 0 14px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.prog{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:4px 0 6px}
+.prog-top{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+.prog-top #progTxt{color:var(--text);font-weight:700}
+.pbar{height:8px;background:#1b2434;border-radius:999px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--yellow),#ffe98a);border-radius:999px;transition:width .4s ease}
+.track{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-direction:column;gap:8px}
+.track li a{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--text)}
+.track li a:hover{border-color:#33415a}
+.track .tn{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#1b2434;color:var(--yellow);font-weight:700;font-size:.95rem}
+.track .tt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.45}
+.track .tt b{font-size:.98rem;font-weight:700}
+.track .tt small{color:var(--muted);font-size:.76rem}
+.track .go{flex:0 0 auto;font-size:.8rem;color:var(--blue);border:1px solid rgba(99,179,237,.35);border-radius:999px;padding:6px 11px;white-space:nowrap}
+.track li a.done{border-color:rgba(63,185,80,.45)}
+.track li a.done .tn{background:rgba(63,185,80,.15);color:var(--ok)}
+.track li a.done .go{color:var(--ok);border-color:rgba(63,185,80,.35)}
+.start{scroll-margin-top:74px}
+.editor.ex .card-head span:first-child{color:var(--blue)}
+.gate-priv{display:inline-block;margin-inline-start:10px;font-size:.82rem;color:var(--muted)}
