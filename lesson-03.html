@@ -15,7 +15,8 @@
 <link rel="apple-touch-icon" href="logo.jpg">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-lesson="3">
+<script>try{if(1&&!localStorage.getItem("bm_session"))document.documentElement.className+=" locked";}catch(e){}</script>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="page">
 <header class="site">
@@ -25,22 +26,25 @@
       <span class="wm"><b>برمج <i>في</i> دقيقة</b><small>OMAR HANI</small></span>
     </a>
     <span class="spacer"></span>
+    <button class="icon-btn" id="authBtn" type="button">دخول بجوجل</button>
     <details class="menu">
       <summary class="icon-btn" aria-label="الدروس">الدروس ▾</summary>
       <nav class="menu-panel">
-        <a href="index.html"><span class="n">١</span><span>يعني إيه برمجة وأول برنامج</span></a>
-        <a href="lesson-02.html"><span class="n">٢</span><span>المتغيرات</span></a>
-        <a href="lesson-03.html" class="on"><span class="n">٣</span><span>الحساب والنصوص</span></a>
-        <a href="lesson-04.html"><span class="n">٤</span><span>الشروط if</span></a>
-        <a href="lesson-05.html"><span class="n">٥</span><span>الحلقات</span></a>
-        <a href="lesson-06.html"><span class="n">٦</span><span>القوائم</span></a>
+        <a href="index.html" data-lesson="1"><span class="n">١</span><span>يعني إيه برمجة وأول برنامج</span></a>
+        <a href="lesson-02.html" data-lesson="2"><span class="n">٢</span><span>المتغيرات</span></a>
+        <a href="lesson-03.html" class="on" data-lesson="3"><span class="n">٣</span><span>الحساب والنصوص</span></a>
+        <a href="lesson-04.html" data-lesson="4"><span class="n">٤</span><span>الشروط if</span></a>
+        <a href="lesson-05.html" data-lesson="5"><span class="n">٥</span><span>الحلقات</span></a>
+        <a href="lesson-06.html" data-lesson="6"><span class="n">٦</span><span>القوائم</span></a>
+        <a href="leaderboard.html"><span class="n">★</span><span>الأوائل</span></a>
       </nav>
     </details>
   </div>
 </header>
 <main>
-  <div class="crumb"><span class="pill">الدرس ٣ من ٦</span><span>بايثون من الصفر</span></div>
+  <div class="crumb"><span class="pill">الدرس ٣ من ٦</span><span>بايثون من الصفر</span><span class="pill done" id="donePill" hidden></span></div>
   <h1>العمليات الحسابية والنصوص</h1>
+  <div id="gate" class="gate" hidden><p>الدرس ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button></div>
   <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/c8sDIYfFHII?rel=0" title="العمليات الحسابية والنصوص" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
   <div id="lesson-body">
   <section class="read">
@@ -92,7 +96,9 @@ print("عمر" + " هاني")</textarea>
 </main>
 <footer>برمج في دقيقة — Omar Hani · تعلّم بايثون من الصفر بالمصري</footer>
 </div>
+<script src="config.js"></script>
 <script src="hints.js"></script>
+<script src="auth.js"></script>
 <script src="checks.js"></script>
 <script src="app.js"></script>
 </body>
