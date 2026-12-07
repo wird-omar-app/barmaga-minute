@@ -123,3 +123,6 @@ table.board td.nm{word-break:break-word}
   html{scroll-behavior:auto}
   #bg{display:none}
 }
+
+.dl-note{font-size:.78rem;color:var(--muted);margin-top:6px}
+.dl .btn{background:#1b2434}
