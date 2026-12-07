@@ -39,10 +39,67 @@
     var m = (u && u.user_metadata) || {};
     return (m.full_name || m.name || (u && u.email ? u.email.split('@')[0] : '') || 'متعلم').slice(0, 40);
   }
+  var gsiLoading = null;
+  function loadGsi() {
+    if (window.google && window.google.accounts && window.google.accounts.id) return Promise.resolve();
+    if (gsiLoading) return gsiLoading;
+    gsiLoading = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = 'https://accounts.google.com/gsi/client';
+      s.async = true; s.defer = true;
+      s.onload = function () { resolve(); };
+      s.onerror = function () { reject(new Error('gsi')); };
+      document.head.appendChild(s);
+    });
+    return gsiLoading;
+  }
+  function closeOverlay() {
+    var o = document.getElementById('bmLoginOverlay');
+    if (o && o.parentNode) o.parentNode.removeChild(o);
+  }
+  function exchangeIdToken(credential) {
+    return fetch(C.supabaseUrl + '/auth/v1/token?grant_type=id_token', {
+      method: 'POST',
+      headers: { 'apikey': C.supabaseKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ provider: 'google', id_token: credential })
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        if (!r.ok) throw new Error(t || ('HTTP ' + r.status));
+        return JSON.parse(t);
+      });
+    }).then(function (d) {
+      setSession({ access_token: d.access_token, refresh_token: d.refresh_token, expires_at: Date.now() + ((d.expires_in || 3600) * 1000) });
+      location.reload();
+    });
+  }
   function signIn() {
-    if (!C.googleReady) { alert('الدخول بجوجل لسه بيتظبط، جرّب تاني بعد شوية.'); return; }
-    var to = location.origin + location.pathname;
-    location.href = C.supabaseUrl + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(to);
+    if (!C.googleReady || !C.googleClientId) { toast('الدخول بجوجل لسه بيتظبط، جرّب تاني بعد شوية.'); return; }
+    loadGsi().then(function () {
+      var o = document.createElement('div');
+      o.id = 'bmLoginOverlay';
+      o.innerHTML = '<div class="bm-lo-card"><button class="bm-lo-x" type="button" aria-label="قفل">×</button><p class="bm-lo-t">ادخل بجوجل عشان تقدمك ونقاطك يتحفظوا</p><div id="bmGbtn"></div><p class="bm-lo-s">مش بناخد غير اسمك وصورتك.</p></div>';
+      document.body.appendChild(o);
+      if (!document.getElementById('bmLoginStyle')) {
+        var st = document.createElement('style');
+        st.id = 'bmLoginStyle';
+        st.textContent = '#bmLoginOverlay{position:fixed;inset:0;background:rgba(3,7,18,.74);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}' +
+          '#bmLoginOverlay .bm-lo-card{background:#0f172a;border:1px solid #24304a;border-radius:16px;padding:22px 18px;max-width:340px;width:100%;text-align:center;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.5)}' +
+          '#bmLoginOverlay .bm-lo-t{font-weight:700;margin:0 0 14px;color:#e7ecf5;font-size:15px}' +
+          '#bmLoginOverlay .bm-lo-s{font-size:12px;color:#8b98ad;margin:12px 0 0}' +
+          '#bmLoginOverlay .bm-lo-x{position:absolute;left:10px;top:4px;background:none;border:0;color:#8b98ad;font-size:22px;cursor:pointer}';
+        document.head.appendChild(st);
+      }
+      o.querySelector('.bm-lo-x').onclick = closeOverlay;
+      o.addEventListener('click', function (e) { if (e.target === o) closeOverlay(); });
+      window.google.accounts.id.initialize({
+        client_id: C.googleClientId,
+        callback: function (resp) {
+          if (!resp || !resp.credential) return;
+          exchangeIdToken(resp.credential).catch(function () { closeOverlay(); toast('مش عارفين ندخلك دلوقتي، جرّب تاني.'); });
+        }
+      });
+      window.google.accounts.id.renderButton(document.getElementById('bmGbtn'), { theme: 'filled_blue', size: 'large', text: 'signin_with', locale: 'ar', width: 260 });
+    }).catch(function () { toast('مش قادرين نحمّل دخول جوجل، جرّب تاني.'); });
   }
   function signOut() { clearSession(); location.reload(); }
   function ensureProfile(u) {
