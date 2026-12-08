@@ -281,6 +281,12 @@ DATA["6"] = {
 
 
 def main():
+    for mod in ("data_b", "data_c", "data_d"):
+        try:
+            m = __import__(mod)
+            DATA.update(m.DATA)
+        except ImportError:
+            pass
     out = "window.BM_EXTRA = " + json.dumps(DATA, ensure_ascii=False, indent=0) + ";\n"
     with open("course-data.js", "w", encoding="utf-8") as f:
         f.write(out)

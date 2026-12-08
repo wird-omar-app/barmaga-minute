@@ -365,3 +365,12 @@ table.trace th{background:#18202e;color:var(--yellow);font-weight:700}
 .hw-w{color:var(--muted);font-size:.88rem;margin-top:6px}
 .hw-sol{margin-top:14px}
 @media(max-width:560px){table.trace{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+
+/* ---- homework gate + hints ---- */
+.quiz.is-locked .q-list,.quiz.is-locked .quiz-submit,.quiz.is-locked .quiz-fb{opacity:.35;pointer-events:none}
+.quiz-lock{background:rgba(255,212,59,.09);border:1px solid rgba(255,212,59,.32);border-radius:10px;padding:11px 13px;margin:0 0 14px;font-size:.93rem;line-height:1.85}
+.quiz-lock b{color:var(--yellow);display:block;margin-bottom:4px}
+.quiz-lock .btn{margin-top:8px}
+.hw-hint{margin-top:10px;background:rgba(99,179,237,.09);border:1px solid rgba(99,179,237,.32);border-radius:10px;padding:11px 13px;font-size:.93rem;color:#cfe6ff;display:none}
+.hw-hint.show{display:block}
+.hw-hint b{color:var(--blue);display:block;font-size:.78rem;margin-bottom:3px}

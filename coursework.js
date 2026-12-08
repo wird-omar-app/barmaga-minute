@@ -1,7 +1,15 @@
-/* Method layer: plan, independent problems, debug, trace, homework with checking.
-   Data lives in course-data.js (BM_EXTRA) and homework in course-hw.js (BM_HW). */
+/* Method layer: plan, independent problems, debug, trace, homework (mandatory, checked).
+   Data lives in course-data.js (window.BM_EXTRA). */
 (function () {
   'use strict';
+
+  var HW_OK = 'bm_hw_ok_';
+  var GENERIC_HINTS = [
+    'شوف الاختبار اللي فشل: المتوقع كام، واللي طلع من كودك كام؟ الفرق بينهم هو اللي محتاج تصلّحه.',
+    'ارجع للشرح فوق وشوف الأمر اللي بيعمل الحاجة دي بالظبط، وطبّقه على الاختبار اللي فشل.',
+    'قسّم المطلوب لخطوات صغيرة: إيه اللي المفروض يحصل الأول وإيه اللي بعده؟ اكتب الخطوات في تعليق وبعدين نفّذها.',
+    'شوف الحل النموذجي تحت، افهمه، وبعدين شيله واكتبه من دماغك — مش تنقله.'
+  ];
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -14,9 +22,7 @@
     });
   }
   function normOut(s) {
-    return normDigits(s || '')
-      .replace(/\r/g, '')
-      .split('\n')
+    return normDigits(s || '').replace(/\r/g, '').split('\n')
       .map(function (l) { return l.trim(); })
       .filter(function (l) { return l !== ''; })
       .join('\n');
@@ -24,12 +30,25 @@
   function sameValue(a, b) {
     var x = String(a).trim(), y = String(b).trim();
     if (x === y) return true;
-    var fx = parseFloat(x), fy = parseFloat(y);
-    if (!isNaN(fx) && !isNaN(fy) && /^[-+]?\d*\.?\d+$/.test(x) && /^[-+]?\d*\.?\d+$/.test(y)) {
-      return Math.abs(fx - fy) < 1e-9;
+    if (/^[-+]?\d*\.?\d+$/.test(x) && /^[-+]?\d*\.?\d+$/.test(y)) {
+      var fx = parseFloat(x), fy = parseFloat(y);
+      if (!isNaN(fx) && !isNaN(fy) && Math.abs(fx - fy) < 1e-9) return true;
     }
     return false;
   }
+  function sameOut(got, want) {
+    if (got === want) return true;
+    var g = got.split('\n'), w = want.split('\n');
+    if (g.length !== w.length) return false;
+    for (var i = 0; i < w.length; i++) if (!sameValue(g[i], w[i])) return false;
+    return true;
+  }
+  function stripComments(src) {
+    return String(src).split('\n').map(function (l) { return l.replace(/#.*$/, '').trim(); })
+      .filter(Boolean).join('\n');
+  }
+  function hwPassed(n) { try { return localStorage.getItem(HW_OK + n) === '1'; } catch (e) { return false; } }
+  function markHwPassed(n) { try { localStorage.setItem(HW_OK + n, '1'); } catch (e) {} }
 
   /* ---------------- plan / problems / debug / trace ---------------- */
   function planHtml(p) {
@@ -42,7 +61,7 @@
   }
   function problemsHtml(list) {
     if (!list || !list.length) return '';
-    var items = list.map(function (p, i) {
+    var items = list.map(function (p) {
       return '<li><p class="m-pt">' + esc(p.t) + '</p>' +
         (p.hint ? '<details class="m-rev sm"><summary>تلميح (لو وقفت)</summary><p>' + esc(p.hint) + '</p></details>' : '') +
         '</li>';
@@ -88,7 +107,7 @@
   function hwHtml(h, n) {
     if (!h) return '';
     return '<h2 class="sec">واجب الدرس</h2>' +
-      '<p class="m-intro">واجب قصير بعد كل درس. اكتب الحل، اضغط «صحّح الواجب»، وشوف كل اختبار لوحده: صح ولا غلط وليه.</p>' +
+      '<p class="m-intro">الواجب إلزامي: الكويز ما بيفتحش غير لما الواجب يعدّي. اكتب حلّك، اضغط «صحّح الواجب»، وشوف كل اختبار لوحده صح ولا غلط وليه.</p>' +
       '<div class="m-prob"><b>المطلوب:</b> ' + esc(h.prompt) + '</div>' +
       '<section class="editor hw-ed" data-lesson="' + n + '">' +
       '<div class="card-head"><span>حلّك</span><span>بايثون</span></div>' +
@@ -100,45 +119,70 @@
       '</section>' +
       '<div class="feedback hw-fb" aria-live="polite"></div>' +
       '<ul class="hw-tests"></ul>' +
+      '<div class="hw-hint" aria-live="polite"></div>' +
       '<details class="hw-sol"><summary>شوف الحل النموذجي (بعد ما تحاول)</summary>' +
       '<pre class="snippet" dir="ltr"><code>' + esc(h.solution || '') + '</code></pre>' +
       (h.why ? '<p class="m-note">' + esc(h.why) + '</p>' : '') +
       '</details>';
   }
 
-  function runHw(sec, n, h) {
+  function runHw(sec, n, h, state) {
     var ta = sec.querySelector('.hw-code');
     var out = sec.querySelector('.hw-out');
     var status = sec.querySelector('.hw-status');
     var fb = sec.querySelector('.hw-fb');
     var list = sec.querySelector('.hw-tests');
+    var hintBox = sec.querySelector('.hw-hint');
     var btn = sec.querySelector('.hw-check');
-    var src = ta.value;
+    var src = ta.value || '';
     var tests = h.tests || [];
+
+    list.innerHTML = '';
+    fb.className = 'feedback hw-fb';
+    hintBox.className = 'hw-hint';
+    hintBox.innerHTML = '';
+
+    var bare = stripComments(src);
+    if (!bare) {
+      fb.className = 'feedback hw-fb show bad';
+      fb.textContent = 'الواجب فاضي: اكتب كود فعلي الأول. الكومنتات أو المسافات لوحدها مش حل ومش بتتحسب.';
+      return;
+    }
+    if (h.starter && src.trim() === String(h.starter).trim()) {
+      fb.className = 'feedback hw-fb show bad';
+      fb.textContent = 'لسه ما كتبتش حاجة: الكود لسه زي البداية. اكتب حلّك تحت البداية وجرّب.';
+      return;
+    }
+    if (!tests.length) {
+      fb.className = 'feedback hw-fb show bad';
+      fb.textContent = 'مفيش اختبارات متاحة للواجب ده دلوقتي.';
+      return;
+    }
+
     var withCalls = tests.some(function (t) { return t.call; });
     var program = src;
     if (withCalls) {
-      var extra = tests.map(function (t, i) {
+      program = src + '\n' + tests.map(function (t, i) {
         return 'print("##BM' + i + '##")' + (t.call ? '\n' + t.call : '');
       }).join('\n');
-      program = src + '\n' + extra;
     }
     btn.disabled = true;
     status.textContent = 'بيشغّل كودك ويختبره…';
     out.textContent = '';
-    list.innerHTML = '';
-    fb.className = 'feedback hw-fb';
+    out.classList.remove('err');
+
     window.BM_runCode(program).then(function (r) {
       btn.disabled = false;
       status.textContent = '';
       if (r.err) {
-        out.className = 'out err';
+        out.classList.add('err');
         out.textContent = (r.out ? r.out + '\n' : '') + r.err;
         fb.className = 'feedback hw-fb show bad';
         fb.textContent = 'كودك وقف على غلط قبل الاختبارات: ' + r.err + ' — اقرا آخر سطر في الرسالة وصلّح.';
+        state.attempts++;
+        showHint();
         return;
       }
-      out.className = 'out';
       var whole = normOut(r.out);
       var segments = {};
       if (withCalls) {
@@ -155,10 +199,9 @@
         if (t.pattern) {
           try { ok = new RegExp(t.pattern, 's').test(got); } catch (e) { ok = false; }
         } else if (t.expect != null) {
-          var want = normOut(t.expect);
-          ok = got === want || (got.split('\n').length === want.split('\n').length && got.split('\n').every(function (l, k) { return sameValue(l, want.split('\n')[k]); }));
+          ok = sameOut(got, normOut(t.expect));
         } else {
-          ok = true;
+          ok = false;
         }
         if (ok) pass++;
         var detail = ok ? '' :
@@ -168,12 +211,25 @@
           detail + (t.why ? '<div class="hw-w">' + esc(t.why) + '</div>' : '') + '</li>';
       }).join('');
       list.innerHTML = rowsHtml;
-      if (tests.length && pass === tests.length) {
+
+      if (pass === tests.length) {
+        markHwPassed(n);
+        unlockQuiz();
         fb.className = 'feedback hw-fb show ok';
-        fb.textContent = 'الواجب تمام: نجحت في ' + tests.length + ' من ' + tests.length + ' اختبار. لو عايز تتأكد إنك فهمت، شيل الحل واكتبه تاني من دماغك.';
+        fb.textContent = 'الواجب تمام: نجحت في ' + tests.length + ' من ' + tests.length + ' اختبار. الكويز اتفتح — كمّل الدرس. لو عايز تتأكد إنك فهمت، شيل الحل واكتبه تاني من دماغك.';
       } else {
+        state.attempts++;
         fb.className = 'feedback hw-fb show bad';
-        fb.textContent = 'نجحت في ' + pass + ' من ' + tests.length + '. اقرا سبب كل اختبار فشل تحت، وصلّح وجرّب تاني.';
+        fb.textContent = 'نجحت في ' + pass + ' من ' + tests.length + '. اقرا سبب كل اختبار فشل تحت، وصلّح وجرّب تاني. الكويز مقفول لحد ما الواجب يعدّي.';
+        showHint();
+      }
+
+      function showHint() {
+        var hints = (h.hints && h.hints.length) ? h.hints : GENERIC_HINTS;
+        var idx = Math.min(state.attempts - 1, hints.length - 1);
+        if (state.attempts < 1) return;
+        hintBox.className = 'hw-hint show';
+        hintBox.innerHTML = '<b>تلميح ' + (idx + 1) + ' من ' + hints.length + '</b>' + esc(hints[idx]);
       }
     }).catch(function () {
       btn.disabled = false;
@@ -183,42 +239,75 @@
     });
   }
 
+  /* ---------------- quiz gate ---------------- */
+  function quizOf() { return document.querySelector('.quiz'); }
+  function lockQuiz() {
+    var q = quizOf();
+    if (!q || q.getAttribute('data-lock') === '1') return;
+    q.setAttribute('data-lock', '1');
+    q.classList.add('is-locked');
+    Array.prototype.forEach.call(q.querySelectorAll('input,button'), function (el) { el.disabled = true; });
+    var p = document.createElement('div');
+    p.className = 'quiz-lock';
+    p.innerHTML = '<b>الكويز مقفول لحد ما تخلّص واجب الدرس.</b>الواجب اللي فوق هو اللي بيفتح الكويز، والكويز هو اللي بيفتح الدرس اللي بعده. ' +
+      '<button type="button" class="btn ghost quiz-lock-go">روح للواجب</button>';
+    var anchor = q.querySelector('.q-list');
+    q.insertBefore(p, anchor || q.firstChild);
+    p.querySelector('.quiz-lock-go').addEventListener('click', function () {
+      var hw = document.querySelector('.hw-ed');
+      if (hw) hw.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var t = document.querySelector('.hw-code');
+      if (t) t.focus({ preventScroll: true });
+    });
+  }
+  function unlockQuiz() {
+    var q = quizOf();
+    if (!q || q.getAttribute('data-lock') !== '1') return;
+    q.removeAttribute('data-lock');
+    q.classList.remove('is-locked');
+    Array.prototype.forEach.call(q.querySelectorAll('input,button'), function (el) { el.disabled = false; });
+    var p = q.querySelector('.quiz-lock');
+    if (p && p.parentNode) p.parentNode.removeChild(p);
+  }
+
+  /* ---------------- build ---------------- */
   function build(n) {
     var d = (window.BM_EXTRA || {})[n] || null;
-    var h = (d && d.hw) || (window.BM_HW || {})[n] || null;
-    if (!d && !h) return null;
+    if (!d) return null;
+    var h = d.hw || null;
     var sec = document.createElement('section');
     sec.className = 'method';
     sec.setAttribute('data-method', n);
-    sec.innerHTML = (d ? planHtml(d.plan) + problemsHtml(d.problems) + debugHtml(d.debug, n) + traceHtml(d.trace) : '') + hwHtml(h, n);
+    sec.innerHTML = planHtml(d.plan) + problemsHtml(d.problems) + debugHtml(d.debug, n) + traceHtml(d.trace) + hwHtml(h, n);
     return sec;
   }
 
   function boot() {
-    var body = document.body;
-    var n = parseInt(body.getAttribute('data-lesson') || '0', 10);
+    var n = parseInt(document.body.getAttribute('data-lesson') || '0', 10);
     if (!n) return;
-    var quiz = document.querySelector('.quiz');
+    var quiz = quizOf();
     if (!quiz) return;
     var sec = build(n);
     if (!sec) return;
     quiz.parentNode.insertBefore(sec, quiz);
-    /* homework wiring */
+    var d = (window.BM_EXTRA || {})[n];
     var hw = sec.querySelector('.hw-ed');
-    if (hw && window.BM_runCode) {
-      var h = (window.BM_EXTRA || {})[n].hw;
+    if (hw && d.hw && window.BM_runCode) {
+      var state = { attempts: 0 };
       var btn = hw.querySelector('.hw-check');
       var reset = hw.querySelector('.hw-reset');
       var ta = hw.querySelector('.hw-code');
       var original = ta.value;
-      btn.addEventListener('click', function () { runHw(sec, n, h); });
+      btn.addEventListener('click', function () { runHw(sec, n, d.hw, state); });
       reset.addEventListener('click', function () {
         ta.value = original;
         hw.querySelector('.hw-out').textContent = '';
         hw.querySelector('.hw-status').textContent = '';
         hw.querySelector('.hw-tests').innerHTML = '';
         hw.querySelector('.hw-fb').className = 'feedback hw-fb';
+        hw.querySelector('.hw-hint').className = 'hw-hint';
       });
+      if (hwPassed(n)) unlockQuiz(); else lockQuiz();
     }
   }
 
