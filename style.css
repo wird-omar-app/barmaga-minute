@@ -172,3 +172,16 @@ html.locked .video,html.locked .dl,html.locked .dl-note{display:none!important}
 .q-why{margin:10px 0 0;font-size:.86rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
 .q.ok .q-why{color:#9fe6a8}
 .q.bad .q-why{color:#ffb3ae}
+
+/* ---------- greeting + profile form ---------- */
+.greet{margin:8px 0 0;font-size:1.05rem;color:#ffd166;font-weight:800}
+.bm-pm{position:fixed;inset:0;background:rgba(3,7,18,.8);z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px}
+.bm-pm-card{background:#0f172a;border:1px solid #24304a;border-radius:16px;padding:20px 18px;max-width:360px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.bm-pm-t{font-weight:800;margin:0 0 6px;color:#e7ecf5;font-size:1.05rem}
+.bm-pm-s{font-size:.82rem;color:#8b98ad;margin:0 0 14px;line-height:1.75}
+.bm-pm-l{display:block;font-size:.82rem;color:#a9b6cb;margin:0 0 10px}
+.bm-pm-l input{display:block;width:100%;margin-top:6px;background:#0b1220;border:1px solid #24304a;border-radius:10px;padding:11px 12px;color:#e7ecf5;font-family:inherit;font-size:.95rem}
+.bm-pm-l input:focus{outline:none;border-color:#3b82f6}
+.bm-pm-err{color:#ffb3ae;font-size:.8rem;min-height:18px;margin:2px 0 8px}
+.bm-pm-row{display:flex;gap:10px}
+.bm-pm-row .btn{flex:1}

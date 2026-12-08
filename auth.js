@@ -216,6 +216,10 @@
     parseHash();
     authUser().then(function (u) {
       paintHeader(u);
+      if (u) loadProfile().then(function (p) {
+        paintGreet(p, u);
+        if (!p || !p.first_name) maybeProfileModal(u, p);
+      });
       var lesson = parseInt(document.body.getAttribute('data-lesson') || '0', 10);
       var gated = lesson >= (C.gateFromLesson || 99);
       if (gated && !u) { stripLocked(); return; }
@@ -250,5 +254,86 @@
       });
     });
   };
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function loadProfile() {
+    return rest('bm_profiles?select=id,display_name,first_name,last_name,phone&limit=1').then(function (rows) {
+      return (rows && rows[0]) || null;
+    }).catch(function () { return null; });
+  }
+  function firstNameOf(p, u) {
+    if (p && p.first_name) return String(p.first_name).slice(0, 30);
+    var m = (u && u.user_metadata) || {};
+    if (m.given_name) return String(m.given_name).slice(0, 30);
+    var dn = displayName(u);
+    return dn ? dn.split(' ')[0] : '';
+  }
+  function paintGreet(p, u) {
+    var nm = firstNameOf(p, u);
+    if (!nm) return;
+    var g = document.getElementById('greet');
+    if (g) { g.hidden = false; g.textContent = '\u0623\u0647\u0644\u0627\u064b \u064a\u0627 ' + nm + ' \ud83d\udc4b'; }
+    var b = document.getElementById('authBtn');
+    if (b && b.classList.contains('me')) b.textContent = nm;
+  }
+  var PROFILE_LATER = 'bm_prof_later';
+  function closeProfile() {
+    var o = document.getElementById('bmProfileModal');
+    if (o && o.parentNode) o.parentNode.removeChild(o);
+  }
+  function maybeProfileModal(u, p) {
+    var later = 0;
+    try { later = parseInt(localStorage.getItem(PROFILE_LATER) || '0', 10) || 0; } catch (e) {}
+    if (later && Date.now() - later < 3 * 24 * 3600 * 1000) return;
+    if (document.getElementById('bmProfileModal')) return;
+    var m = (u && u.user_metadata) || {};
+    var o = document.createElement('div');
+    o.id = 'bmProfileModal';
+    o.className = 'bm-pm';
+    o.innerHTML = '<div class="bm-pm-card">' +
+      '<p class="bm-pm-t">\u0623\u0648\u0644 \u062d\u0627\u062c\u0629: \u0627\u0633\u0645\u0643</p>' +
+      '<p class="bm-pm-s">\u0627\u0644\u0627\u0633\u0645 \u0628\u064a\u0638\u0647\u0631 \u0641\u064a \u0635\u0641\u062d\u0629 \u0627\u0644\u0623\u0648\u0627\u0626\u0644\u060c \u0648\u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644 \u0628\u0646\u0633\u062a\u062e\u062f\u0645\u0647 \u0639\u0634\u0627\u0646 \u0646\u062a\u0623\u0643\u062f \u0645\u0646 \u0627\u0644\u062d\u0633\u0627\u0628\u060c \u0648\u0645\u0634 \u0628\u0646\u0634\u0631\u0647.</p>' +
+      '<label class="bm-pm-l">\u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0623\u0648\u0644<input id="bmFn" type="text" autocomplete="given-name" value="' + esc(m.given_name || '') + '"></label>' +
+      '<label class="bm-pm-l">\u0627\u0633\u0645 \u0627\u0644\u0639\u064a\u0644\u0629<input id="bmLn" type="text" autocomplete="family-name" value="' + esc(m.family_name || '') + '"></label>' +
+      '<label class="bm-pm-l">\u0631\u0642\u0645 \u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644<input id="bmPh" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" value="' + esc((p && p.phone) || '') + '"></label>' +
+      '<div class="bm-pm-err" id="bmPmErr"></div>' +
+      '<div class="bm-pm-row"><button class="btn primary" type="button" id="bmPmSave">\u062d\u0641\u0638</button><button class="btn" type="button" id="bmPmSkip">\u0628\u0639\u062f\u064a\u0646</button></div>' +
+      '</div>';
+    document.body.appendChild(o);
+    o.querySelector('#bmPmSkip').onclick = function () {
+      try { localStorage.setItem(PROFILE_LATER, String(Date.now())); } catch (e) {}
+      closeProfile();
+    };
+    o.querySelector('#bmPmSave').onclick = function () {
+      var btn = o.querySelector('#bmPmSave');
+      var err = o.querySelector('#bmPmErr');
+      var fn = o.querySelector('#bmFn').value.trim();
+      var ln = o.querySelector('#bmLn').value.trim();
+      var ph = o.querySelector('#bmPh').value.trim();
+      var digits = ph.replace(/[^0-9]/g, '');
+      err.textContent = '';
+      if (fn.length < 2) { err.textContent = '\u0627\u0643\u062a\u0628 \u0627\u0633\u0645\u0643 \u0627\u0644\u0623\u0648\u0644.'; return; }
+      if (ph && digits.length < 8) { err.textContent = '\u0631\u0642\u0645 \u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644 \u0645\u0634 \u0645\u0638\u0628\u0648\u0637\u060c \u0627\u0643\u062a\u0628\u0647 \u0628\u0627\u0644\u0623\u0631\u0642\u0627\u0645.'; return; }
+      btn.disabled = true;
+      btn.textContent = '\u0628\u0646\u062d\u0641\u0638...';
+      rest('bm_profiles?on_conflict=id', {
+        method: 'POST',
+        headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+        body: JSON.stringify([{ id: u.id, display_name: (fn + ' ' + ln).trim().slice(0, 40), first_name: fn.slice(0, 30), last_name: ln.slice(0, 30) || null, phone: digits || null }])
+      }).then(function () {
+        try { localStorage.removeItem(PROFILE_LATER); } catch (e) {}
+        closeProfile();
+        paintGreet({ first_name: fn }, u);
+        toast('\u062a\u0645\u0627\u0645 \u064a\u0627 ' + fn + '\u060c \u0627\u062a\u0633\u062c\u0644\u062a.');
+      }).catch(function () {
+        btn.disabled = false;
+        btn.textContent = '\u062d\u0641\u0638';
+        err.textContent = '\u0645\u0634 \u0639\u0627\u0631\u0641\u064a\u0646 \u0646\u062d\u0641\u0638 \u062f\u0644\u0648\u0642\u062a\u064a\u060c \u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a.';
+      });
+    };
+  }
   window.BM_auth = { leaderboard: leaderboard, getSession: getSession, signIn: signIn, signOut: signOut, authUser: authUser };
 })();
