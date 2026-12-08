@@ -239,7 +239,10 @@
           var it = items[i];
           it.y -= it.v * 0.05;
           if (it.y < -24) items[i] = newItem(false);
-          ctx.fillStyle = 'rgba(120, 190, 255, ' + it.a + ')';
+          var guard = W < 520 ? 320 : 240;
+          var fade = Math.max(0, Math.min(1, (it.y - guard) / 60));
+          if (fade <= 0) continue;
+          ctx.fillStyle = 'rgba(120, 190, 255, ' + (it.a * fade) + ')';
           ctx.fillText(it.t, it.x, it.y);
         }
       }
