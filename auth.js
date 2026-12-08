@@ -165,6 +165,18 @@
       var lesson = parseInt(document.body.getAttribute('data-lesson') || '0', 10);
       if (lesson >= (C.gateFromLesson || 99) && !u) {
         document.documentElement.classList.add('locked');
+        Array.prototype.forEach.call(document.querySelectorAll('.video video'), function (v) {
+          try { v.pause(); } catch (e) {}
+          v.removeAttribute('src');
+          v.removeAttribute('poster');
+          try { v.load(); } catch (e) {}
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('.dl a'), function (a) {
+          a.removeAttribute('href');
+          a.removeAttribute('download');
+          a.textContent = 'الفيديو بيتفتح بعد الدخول';
+          a.classList.add('off');
+        });
         return;
       }
       unlock();

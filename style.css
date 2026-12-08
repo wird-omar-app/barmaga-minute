@@ -152,3 +152,8 @@ table.board td.nm{word-break:break-word}
 .start{scroll-margin-top:74px}
 .editor.ex .card-head span:first-child{color:var(--blue)}
 .gate-priv{display:inline-block;margin-inline-start:10px;font-size:.82rem;color:var(--muted)}
+
+/* ---------- locked lessons: nothing behind the gate is reachable ---------- */
+html.locked .video,html.locked .dl,html.locked .dl-note{display:none!important}
+html.locked .pager{display:none}
+.dl a.off{opacity:.55;cursor:not-allowed;pointer-events:none;text-decoration:none}
