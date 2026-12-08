@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحليل البيانات — المستوى ٩: SQL ١: SELECT و WHERE و GROUP BY على قاعدة مجانية</title>
+<meta name="description" content="مستوى ٩ في تحليل البيانات بالمصري: SQL — SELECT و WHERE و GROUP BY و HAVING و ORDER BY.">
+<meta name="theme-color" content="#080b12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تحليل البيانات — المستوى ٩: SQL ١: SELECT و WHERE و GROUP BY على قاعدة مجانية">
+<meta property="og:description" content="مستوى ٩ في تحليل البيانات بالمصري: SQL — SELECT و WHERE و GROUP BY و HAVING و ORDER BY.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=22">
+</head>
+<body data-course="data" data-lesson="109" data-total="9">
+<script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="lbar">
+  <div class="lbar-in">
+    <a class="lbar-back" href="data.html" aria-label="كل دروس الكورس">☰ الدروس</a>
+    <div class="lbar-mid">
+      <a class="lbar-course" href="data.html">تحليل البيانات من الصفر</a>
+      <span class="lbar-pos">المستوى ٩ من ٩</span>
+    </div>
+    <a class="lbar-courses" href="courses.html">الكورسات</a>
+    <button class="icon-btn lbar-auth" id="authBtn" type="button">دخول بجوجل</button>
+  </div>
+</header><main>
+  <div class="crumb"><span class="pill">المستوى ٩ من ٩</span><span>تحليل البيانات من الصفر</span><a class="pill to-side" href="#side">كل المستويات</a><span class="pill done" id="donePill" hidden></span></div>
+  <div class="lesson-wrap">
+  <div class="lesson-main">
+  <div id="gate" class="gate" hidden><p>المستوى ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الشرح والمحرّرين والواجب بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
+  <div class="m-note">المستوى ده شرح مكتوب ومحرّر كود، من غير فيديو لسه.</div>
+  <h1 class="lesson-h1">SQL ١: SELECT و WHERE و GROUP BY على قاعدة مجانية</h1>
+  <p class="lesson-lede">لما البيانات تكبر عن Excel، بتبقى في قاعدة بيانات. المستوى ده أول أربع أوامر بتعمل بيهم ٨٠٪ من الشغل.</p>
+  <div id="lesson-body">
+    <section class="read">
+      <p>SQL لغة بتسأل بيها قاعدة البيانات. مش محتاج تسطّب حاجة: نزّل DB Browser for SQLite (مجاني) أو افتح sqliteonline.com، واعمل جدول وجرّب. نفس الأوامر بتشتغل في MySQL وPostgres وSQL Server بتغييرات صغيرة.</p>
+
+      <h3 class="sub">الجدول اللي هنشتغل عليه</h3>
+      <p>جدول sales فيه: branch (الفرع)، item (الصنف)، price (السعر)، qty (الكمية). وده شكل الاستعلامات الأساسية:</p>
+<pre class="snippet" dir="ltr"><code>-- ١) كل الصفوف
+SELECT * FROM sales;
+
+-- ٢) فلترة
+SELECT * FROM sales WHERE branch = &#x27;المعادي&#x27;;
+
+-- ٣) تجميع وإجمالي لكل فرع
+SELECT branch, SUM(price * qty) AS total
+FROM sales
+GROUP BY branch
+ORDER BY total DESC;
+
+-- ٤) فلترة بعد التجميع
+SELECT branch, SUM(price * qty) AS total
+FROM sales
+GROUP BY branch
+HAVING SUM(price * qty) &gt; 50;</code></pre>
+      <h3 class="sub">ترتيب التنفيذ اللي بيلخبط الناس</h3>
+      <p>إنت بتكتب SELECT الأول، بس قاعدة البيانات بتنفّذ WHERE قبل GROUP BY، وGROUP BY قبل HAVING، وORDER BY آخر حاجة. عشان كده WHERE مبتشتغلش على نتايج التجميع، وHAVING هي اللي بتشتغل.</p>
+
+      <h3 class="sub">نفس المنطق بالكود</h3>
+      <p>لو فهمت الاستعلامات دي كخطوات (فلترة ← تجميع ← ترتيب ← فلترة تانية)، تقدر تعملها في بايثون على أي قايمة:</p>
+<pre class="snippet" dir="ltr"><code>rows = [
+    {&quot;branch&quot;: &quot;المعادي&quot;, &quot;item&quot;: &quot;قلم&quot;, &quot;price&quot;: 5, &quot;qty&quot;: 3},
+    {&quot;branch&quot;: &quot;المعادي&quot;, &quot;item&quot;: &quot;كراسة&quot;, &quot;price&quot;: 15, &quot;qty&quot;: 1},
+    {&quot;branch&quot;: &quot;مدينة نصر&quot;, &quot;item&quot;: &quot;قلم&quot;, &quot;price&quot;: 5, &quot;qty&quot;: 2},
+    {&quot;branch&quot;: &quot;المعادي&quot;, &quot;item&quot;: &quot;قلم&quot;, &quot;price&quot;: 5, &quot;qty&quot;: 4},
+]
+
+# GROUP BY branch + SUM(price * qty)
+totals = {}
+for r in rows:
+    b = r[&quot;branch&quot;]
+    totals[b] = totals.get(b, 0) + r[&quot;price&quot;] * r[&quot;qty&quot;]
+
+# ORDER BY total DESC
+ordered = sorted(totals.items(), key=lambda kv: -kv[1])
+for b, t in ordered:
+    print(b, t)
+
+# HAVING total &gt; 50
+print(&quot;أكبر من ٥٠:&quot;, [b for b, t in ordered if t &gt; 50])</code></pre>
+      <p class="m-note">الناتج: <code dir="ltr">المعادي 50 · مدينة نصر 10 · أكبر من ٥٠: []</code></p>
+      <h3 class="sub">حاجات تاخد بالك منها من أول يوم</h3>
+      <ul class="body-list">
+        <li>SELECT * في التحليل مش صح: اختار الأعمدة اللي تحتاجها بس.</li>
+        <li>الأسماء المتشابهة (المعادي / المعادى) بتعمل مجموعتين. نضّف قبل التجميع.</li>
+        <li>NULL مش صفر: SUM بتتجاهله، وCOUNT(*) بتحسبه. اختار اللي يناسب سؤالك.</li>
+        <li>دايمًا حط ORDER BY عشان النتيجة تبقى قابلة للمقارنة.</li>
+      </ul>
+    </section>
+  <h2 class="sec">الخطوات</h2>
+  <ol class="steps">
+    <li>اعمل الجدول وحدّد أنواع الأعمدة صح</li>
+    <li>SELECT الأعمدة اللي تحتاجها، مش *</li>
+    <li>WHERE للفلترة على الصفوف، قبل التجميع</li>
+    <li>GROUP BY للتجميع، وHAVING للفلترة بعد التجميع</li>
+    <li>ORDER BY في الآخر، وشوف النتيجة وقارنها بحسابك اليدوي</li>
+  </ol>
+  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تستخدم WHERE على نتيجة تجميع (WHERE SUM(...) &gt; 50) فبيطلع خطأ. الصح HAVING بعد GROUP BY.</div>
+  <section class="editor" data-lesson="109">
+    <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">rows = [
+    {"branch": "المعادي", "item": "قلم", "price": 5, "qty": 3},
+    {"branch": "المعادي", "item": "كراسة", "price": 15, "qty": 1},
+    {"branch": "مدينة نصر", "item": "قلم", "price": 5, "qty": 2},
+    {"branch": "المعادي", "item": "قلم", "price": 5, "qty": 4},
+]
+
+# GROUP BY branch + SUM(price * qty)
+totals = {}
+for r in rows:
+    b = r["branch"]
+    totals[b] = totals.get(b, 0) + r["price"] * r["qty"]
+
+# ORDER BY total DESC
+ordered = sorted(totals.items(), key=lambda kv: -kv[1])
+for b, t in ordered:
+    print(b, t)
+
+# HAVING total &gt; 20
+print("أكبر من ٢٠:", [b for b, t in ordered if t &gt; 20])</textarea>
+    <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
+    <div class="status" aria-live="polite"></div>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr" aria-live="polite">المعادي 50
+مدينة نصر 10
+أكبر من ٢٠: ['المعادي']</pre>
+  </section>
+  <section class="exercise" data-lesson="109">
+    <h2>تمرين</h2>
+    <p>عندك صفوف فيها الفرع والإجمالي: المعادي ٣٠، مدينة نصر ١٠، المعادي ٢٥. اجمع لكل فرع واطبعهم من الأكبر للأصغر (زي GROUP BY + ORDER BY).</p>
+    <section class="editor ex" data-lesson="109">
+      <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
+      <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
+      <div class="row"><button class="btn primary run" type="button">شغّل</button></div>
+      <div class="status" aria-live="polite"></div>
+      <div class="out-label">الناتج</div>
+      <pre class="out" dir="ltr" aria-live="polite"></pre>
+    </section>
+    <div class="row"><button class="btn submit primary" type="button">إرسال</button><button class="btn hints" type="button">تلميحات</button></div>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="hint" aria-live="polite"></div>
+  </section>
+  <section class="quiz" data-lesson="109">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <ol class="q-list">
+      <li class="q" data-a="1">
+        <p class="q-t">فلترة على نتيجة تجميع (مجموع الفرع أكبر من ٥٠) بتتعمل بـ؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q109-0" value="0"><span>WHERE</span></label>
+          <label><input type="radio" name="q109-0" value="1"><span>HAVING</span></label>
+          <label><input type="radio" name="q109-0" value="2"><span>ORDER BY</span></label>
+        </div>
+        <p class="q-why" hidden>WHERE بتشتغل قبل التجميع، وHAVING بعد GROUP BY على نتايج التجميع.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">NULL في عمود الكمية معناه إيه؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q109-1" value="0"><span>صفر</span></label>
+          <label><input type="radio" name="q109-1" value="1"><span>قيمة مش موجودة، وSUM بتتجاهلها</span></label>
+          <label><input type="radio" name="q109-1" value="2"><span>خطأ في القاعدة</span></label>
+        </div>
+        <p class="q-why" hidden>NULL مش صفر. SUM بتتجاهلها وCOUNT(*) بتحسبها، وده بيفرق في النتيجة.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">ليه مش بنكتب SELECT * في تقرير تحليلي؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q109-2" value="0"><span>لأنه أبطأ بس</span></label>
+          <label><input type="radio" name="q109-2" value="1"><span>لأننا محتاجين أعمدة محددة، والزيادة بتلخبط وبتخفي المهم</span></label>
+          <label><input type="radio" name="q109-2" value="2"><span>لأنه مش بيشتغل في SQLite</span></label>
+        </div>
+        <p class="q-why" hidden>التحليل بيبدأ بسؤال، والسؤال بيحدد الأعمدة. * بتجيب كل حاجة وبتضيّع التركيز.</p>
+      </li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="da-08.html"><small>المستوى اللي فات</small>Excel المتقدم</a>
+    <a class="next" href="data.html"><small>بعد الكورس</small>كل المستويات</a>
+  </nav>
+  </div>
+  <aside class="side" id="side">
+    <div class="side-card">
+      <div class="side-head"><b>تحليل البيانات من الصفر</b><small>٩ مستوى · شرح ومحرّر وواجب وكويز</small></div>
+      <div class="side-bar"><span id="sideFill"></span></div>
+      <div class="side-count" id="sideCount">المستوى ٩ من ٩</div>
+      <nav class="side-list">
+        <a href="da-01.html" data-lesson="101"><span class="sn">١</span><span class="st">السؤال قبل الملف</span></a>
+        <a href="da-02.html" data-lesson="102"><span class="sn">٢</span><span class="st">المتوسط والوسيط</span></a>
+        <a href="da-03.html" data-lesson="103"><span class="sn">٣</span><span class="st">التشتت</span></a>
+        <a href="da-04.html" data-lesson="104"><span class="sn">٤</span><span class="st">القيم المتطرفة</span></a>
+        <a href="da-05.html" data-lesson="105"><span class="sn">٥</span><span class="st">الارتباط</span></a>
+        <a href="da-06.html" data-lesson="106"><span class="sn">٦</span><span class="st">تنظيف البيانات ١</span></a>
+        <a href="da-07.html" data-lesson="107"><span class="sn">٧</span><span class="st">تنظيف البيانات ٢</span></a>
+        <a href="da-08.html" data-lesson="108"><span class="sn">٨</span><span class="st">Excel المتقدم</span></a>
+        <a href="da-09.html" class="on" data-lesson="109"><span class="sn">٩</span><span class="st">SQL ١</span></a>
+        <a class="side-exam" href="data.html"><span class="sn">☰</span><span class="st">كل المستويات</span></a>
+      </nav>
+    </div>
+  </aside>
+  </div>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في مستوى؟ ابعت إيميل، وهنرد عليك.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+    </div>
+  </section>
+</main>
+<footer>برمجة في دقيقة — Omar Hani · تعلّم بايثون من الصفر بالمصري · <a href="privacy.html">سياسة الخصوصية</a></footer>
+</div>
+<script src="config.js?v=3"></script>
+<script src="da-hints.js?v=1"></script>
+<script src="auth.js?v=13"></script>
+<script src="checks.js?v=5"></script>
+<script src="app.js?v=6"></script>
+<script src="da-data.js?v=1"></script>
+<script src="coursework.js?v=2"></script>
+</body>
+</html>

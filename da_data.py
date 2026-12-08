@@ -576,4 +576,320 @@ DA_LESSONS = [{'n': 101,
   'hints': ['strip الأول لكل اسم',
             'لو الاسم فاضي، عدّه في skipped و continue',
             'المفتاح: الاسم بعد strip — والتكرار بيتشال بمجموعة'],
-  'desc': 'مستوى ٦ في تحليل البيانات بالمصري: تنظيف البيانات — قيم مفقودة، تكرارات، وأنواع غلط.'}]
+  'desc': 'مستوى ٦ في تحليل البيانات بالمصري: تنظيف البيانات — قيم مفقودة، تكرارات، وأنواع غلط.'},
+ {'n': 107,
+  'slug': 'da-07',
+  'file': 'da-07.html',
+  'video': None,
+  'nofilm': True,
+  'title': 'بيانات وسخة ٢: تواريخ ونصوص مبعوجة، وقائمة تنظيف كاملة',
+  'short': 'تنظيف البيانات ٢',
+  'code': 'raw = ["2026-03-05", "2026-03-07", "05/03/2026", "2026-04-01", "2026-04-03"]\n'
+          '\n'
+          'def month_of(s):\n'
+          '    if "/" in s:\n'
+          '        d, m, y = s.split("/")\n'
+          '        return y + "-" + m\n'
+          '    return s[:7]\n'
+          '\n'
+          'counts = {}\n'
+          'for r in raw:\n'
+          '    key = month_of(r)\n'
+          '    counts[key] = counts.get(key, 0) + 1\n'
+          '\n'
+          'for k in sorted(counts):\n'
+          '    print(k, counts[k])',
+  'out': '2026-03 3\n2026-04 2',
+  'lede': 'التواريخ أكتر حاجة بتكسر التحليل، وبعدها الأرقام المتخزنة كنص. المستوى ده بيخليك '
+          'تنضّفهم بقواعد ثابتة مش بالتجربة والخطأ.',
+  'body_html': '    <section class="read">\n'
+               '      <p>ملف جاي من نظام تاني بيحط التواريخ بأشكال مختلفة، والأرقام أحيانًا كنص '
+               'فيه فواصل ورموز عملة. لو مشيت على كده، التجميع الشهري هيطلع غلط من غير ما تاخد '
+               'بالك.</p>\n'
+               '\n'
+               '      <h3 class="sub">التواريخ: وحّد الأول، بعدين جمّع</h3>\n'
+               '      <p>القاعدة: حوّل كل تاريخ لصيغة واحدة (سنة-شهر-يوم) قبل أي تجميع. لو الصيغة '
+               'يوم/شهر/سنة، افصل بـ split واعكس الترتيب. وبعد كده خد السنة والشهر بس لو المطلوب '
+               'تجميع شهري.</p>\n'
+               '<pre class="snippet" dir="ltr"><code>raw = [&quot;2026-03-05&quot;, '
+               '&quot;2026-03-07&quot;, &quot;05/03/2026&quot;, &quot;2026-04-01&quot;, '
+               '&quot;2026-04-03&quot;]\n'
+               '\n'
+               'def month_of(s):\n'
+               '    if &quot;/&quot; in s:\n'
+               '        d, m, y = s.split(&quot;/&quot;)\n'
+               '        return y + &quot;-&quot; + m\n'
+               '    return s[:7]\n'
+               '\n'
+               'counts = {}\n'
+               'for r in raw:\n'
+               '    key = month_of(r)\n'
+               '    counts[key] = counts.get(key, 0) + 1\n'
+               '\n'
+               'for k in sorted(counts):\n'
+               '    print(k, counts[k])</code></pre>\n'
+               '      <p class="m-note">الناتج: <code dir="ltr">2026-03 3 · 2026-04 2</code></p>\n'
+               '      <p>لاحظ إن «05/03/2026» اتجمّع مع مارس زي «2026-03-05» بالظبط. من غير '
+               'التوحيد ده كان هيقع في شهر لوحده أو يطلع غلط.</p>\n'
+               '\n'
+               '      <h3 class="sub">الأرقام المتخزنة كنص</h3>\n'
+               '      <p>«٤٥٠٠ ج.م» مش رقم. لازم تشيل رمز العملة، وتشيل الفواصل، وتحوّل الأرقام '
+               'العربية للاتينية، وبعدين تحوّل بـ try/except وتعدّ اللي فشل.</p>\n'
+               '<pre class="snippet" dir="ltr"><code>prices = [&quot;٤٥٠٠ ج.م&quot;, '
+               '&quot;1,200&quot;, &quot; 3,400 ج.م &quot;, &quot;غير متاح&quot;]\n'
+               'clean = []\n'
+               'failed = 0\n'
+               'for p in prices:\n'
+               '    s = p.strip().replace(&quot;ج.م&quot;, &quot;&quot;).replace(&quot;,&quot;, '
+               '&quot;&quot;).strip()\n'
+               '    s = s.translate(str.maketrans(&quot;٠١٢٣٤٥٦٧٨٩&quot;, '
+               '&quot;0123456789&quot;))\n'
+               '    try:\n'
+               '        clean.append(int(s))\n'
+               '    except ValueError:\n'
+               '        failed = failed + 1\n'
+               'print(clean)\n'
+               'print(&quot;فشل:&quot;, failed)</code></pre>\n'
+               '      <p class="m-note">الناتج: <code dir="ltr">[4500, 1200, 3400] · فشل: '
+               '1</code></p>\n'
+               '      <h3 class="sub">قائمة التنظيف اللي تعملها كل مرة</h3>\n'
+               '      <ul class="body-list">\n'
+               '        <li>strip لكل عمود نصي، وتوحيد الهمزات والتاء المربوطة لو الأسماء مكتوبة '
+               'بأشكال مختلفة.</li>\n'
+               '        <li>الأرقام: شيل العملة والفواصل، وحوّل الأرقام العربية، واستخدم '
+               'try/except.</li>\n'
+               '        <li>التواريخ: صيغة واحدة، ونوع date مش نص.</li>\n'
+               '        <li>الفاضي: قرار موثّق لكل عمود (شيل، عوّض، سيب).</li>\n'
+               '        <li>التكرار: مفتاح مركب، مش عمود واحد.</li>\n'
+               '        <li>الأعمدة الزيادة والمسافات في أسماء الأعمدة: نضّفها قبل ما تكتب أي '
+               'كود.</li>\n'
+               '      </ul>\n'
+               '      <p>ولو الملف بيتحدث كل شهر، متعملهاش يدوي كل مرة: اكتب نفس الخطوات في سكربت '
+               'أو في Power Query، وخليها تتكرر لوحدها.</p>\n'
+               '    </section>',
+  'steps': ['وحّد صيغة التاريخ قبل أي تجميع',
+            'شيل رموز العملة والفواصل، وحوّل الأرقام العربية',
+            'حوّل بـ try/except وعدّ الفشل',
+            'نضّف أسماء الأعمدة والمسافات',
+            'وثّق القواعد في سطر واحد يتكرر كل شهر'],
+  'mistake': 'أشهر غلطة: تفترض إن التاريخ يوم/شهر/سنة. «03/05/2026» ممكن تكون ٣ مايو أو ٥ مارس. '
+             'اسأل مصدر البيانات أو اشتغل على عمود فيه الوقت لو موجود.',
+  'ex': 'عندك تواريخ: 2026-01-10، 10/01/2026، 2026-02-02، 2026-01-20. جمّعهم بالشهر واطبع كل شهر '
+        'وعدده.',
+  'hints': ['لو فيه / افصل واعكس الترتيب',
+            'خد أول ٧ حروف من الصيغة القياسية',
+            'جمّع في قاموس بـ get(k, 0) + 1'],
+  'desc': 'مستوى ٧ في تحليل البيانات بالمصري: تنظيف التواريخ والنصوص والأرقام المتخزنة كنص، وقائمة '
+          'تنظيف كاملة.'},
+ {'n': 108,
+  'slug': 'da-08',
+  'file': 'da-08.html',
+  'video': None,
+  'nofilm': True,
+  'title': 'Excel المتقدم: Pivot و XLOOKUP و SUMIFS و Power Query',
+  'short': 'Excel المتقدم',
+  'code': 'sales = [\n'
+          '    ("المعادي", "قلم", 5, 3),\n'
+          '    ("المعادي", "كراسة", 15, 1),\n'
+          '    ("مدينة نصر", "قلم", 5, 2),\n'
+          '    ("المعادي", "قلم", 5, 4),\n'
+          ']\n'
+          '\n'
+          '# زي SUMIFS: إجمالي مبيعات المعادي\n'
+          'maadi = sum(p * q for b, item, p, q in sales if b == "المعادي")\n'
+          'print("المعادي:", maadi)\n'
+          '\n'
+          '# زي PivotTable: إجمالي كل صنف\n'
+          'tot = {}\n'
+          'for b, item, p, q in sales:\n'
+          '    tot[item] = tot.get(item, 0) + p * q\n'
+          'print(sorted(tot.items(), key=lambda kv: -kv[1]))\n'
+          '\n'
+          '# زي COUNTIFS: عدد صفوف القلم في المعادي\n'
+          'n = sum(1 for b, item, p, q in sales if b == "المعادي" and item == "قلم")\n'
+          'print("صفوف القلم في المعادي:", n)',
+  'out': "المعادي: 50\n[('قلم', 45), ('كراسة', 15)]\nصفوف القلم في المعادي: 2",
+  'lede': 'Excel مش بديل عن التحليل، هو الأداة اللي ٩٠٪ من الشغل بيتعمل فيها. المستوى ده عن '
+          'الأربعة اللي بيفرقوا فعلاً.',
+  'body_html': '    <section class="read">\n'
+               '      <p>أغلب الشركات بتشتغل على Excel. اللي بيفرق مش إنك تعرف تكتب معادلة، لكن '
+               'إنك تعرف تجمّع وتفلتر وتجيب بيانات من جدول تاني بسرعة، وتعيد نفس الشغل كل شهر من '
+               'غير ما تبدأ من الصفر.</p>\n'
+               '\n'
+               '      <h3 class="sub">PivotTable: التجميع في ثانية</h3>\n'
+               '      <p>حدّد الجدول، Insert ← PivotTable، وحط الفرع في Rows والصنف في Columns '
+               'والمبلغ في Values. ده نفس GROUP BY في SQL ونفس القاموس في بايثون. تقدر تعمل '
+               'PivotChart منه، وتفلتر بـ Slicer.</p>\n'
+               '\n'
+               '      <h3 class="sub">SUMIFS و COUNTIFS</h3>\n'
+               '      <p>SUMIFS بيجمع بشرط أو أكتر: <code dir="ltr">SUMIFS(المبلغ, الفرع, '
+               '"المعادي", الشهر, "مارس")</code>. وCOUNTIFS بيعدّ بنفس المنطق. الفكرة نفسها اللي '
+               'في الكود تحت: فلترة ثم جمع.</p>\n'
+               '\n'
+               '      <h3 class="sub">XLOOKUP بدل VLOOKUP</h3>\n'
+               '      <p>XLOOKUP بيجيب قيمة من جدول تاني بالاسم، وبيشتغل في الاتجاهين، وبيرجع '
+               'رسالة لو مش لاقي: <code dir="ltr">XLOOKUP(A2, أسعار!A:A, أسعار!B:B, "مش '
+               'موجود")</code>. أهم من المعادلة إنك تتأكد إن عمود الربط نضيف (مسافات وتكرار) قبل '
+               'ما تستخدمه.</p>\n'
+               '\n'
+               '      <h3 class="sub">Power Query: التنظيف اللي بيتكرر لوحده</h3>\n'
+               '      <p>Data ← Get Data، نضّف مرة واحدة (شيل أعمدة، غيّر أنواع، استبدل قيم)، '
+               'والخطوات بتتسجل. الشهر الجاي بتعمل Refresh وكل حاجة بتتنفذ تاني. ده اللي بيحوّل '
+               'التنظيف اليدوي لسكربت.</p>\n'
+               '\n'
+               '      <h3 class="sub">نفس الشغل بالكود</h3>\n'
+               '      <p>عشان تشوف إن اللي بتعمله في Excel له مقابل منطقي، ده نفس التجميع والجمع '
+               'الشرطي في بايثون:</p>\n'
+               '<pre class="snippet" dir="ltr"><code>sales = [\n'
+               '    (&quot;المعادي&quot;, &quot;قلم&quot;, 5, 3),\n'
+               '    (&quot;المعادي&quot;, &quot;كراسة&quot;, 15, 1),\n'
+               '    (&quot;مدينة نصر&quot;, &quot;قلم&quot;, 5, 2),\n'
+               '    (&quot;المعادي&quot;, &quot;قلم&quot;, 5, 4),\n'
+               ']\n'
+               '\n'
+               '# زي SUMIFS: إجمالي مبيعات المعادي\n'
+               'maadi = sum(p * q for b, item, p, q in sales if b == &quot;المعادي&quot;)\n'
+               'print(&quot;المعادي:&quot;, maadi)\n'
+               '\n'
+               '# زي PivotTable: إجمالي كل صنف\n'
+               'tot = {}\n'
+               'for b, item, p, q in sales:\n'
+               '    tot[item] = tot.get(item, 0) + p * q\n'
+               'print(sorted(tot.items(), key=lambda kv: -kv[1]))\n'
+               '\n'
+               '# زي COUNTIFS: عدد صفوف القلم في المعادي\n'
+               'n = sum(1 for b, item, p, q in sales if b == &quot;المعادي&quot; and item == '
+               '&quot;قلم&quot;)\n'
+               'print(&quot;صفوف القلم في المعادي:&quot;, n)</code></pre>\n'
+               '      <p class="m-note">الناتج: <code dir="ltr">المعادي: 50 · [(&#x27;قلم&#x27;, '
+               '45), (&#x27;كراسة&#x27;, 15)] · صفوف القلم في المعادي: 2</code></p>\n'
+               '      <p>لو فهمت الشكل ده، Pivot و SUMIFS بقوا مجرد أزرار لنفس الفكرة: تجميع حسب '
+               'مفتاح، وجمع بشرط.</p>\n'
+               '    </section>',
+  'steps': ['نضّف أسماء الأعمدة والأنواع قبل أي حاجة',
+            'PivotTable للتجميع السريع، وSlicer للفلترة',
+            'SUMIFS/COUNTIFS للجمع والعدّ بشرط',
+            'XLOOKUP للربط بين جدولين بعمود مفتاح نضيف',
+            'Power Query للتنظيف المتكرر بدل اليدوي'],
+  'mistake': 'أشهر غلطة: VLOOKUP على عمود فيه مسافات أو تكرار، فترجع قيمة غلط في صمت. نضّف عمود '
+             'المفتاح وتأكد إنه فريد قبل الربط.',
+  'ex': 'عندك صفوف (فرع، سعر، كمية): (المعادي، ٥، ٣)، (المعادي، ١٥، ١)، (مدينة نصر، ٥، ٢). اطبع '
+        'إجمالي المعادي بس، زي ما SUMIFS هيعمل.',
+  'hints': ['اجمع price*qty للصفوف اللي فرعها المعادي',
+            'استخدم sum مع comprehension وشرط',
+            'الناتج ٣٠'],
+  'desc': 'مستوى ٨ في تحليل البيانات بالمصري: Excel المتقدم — PivotTable و SUMIFS و XLOOKUP و '
+          'Power Query.'},
+ {'n': 109,
+  'slug': 'da-09',
+  'file': 'da-09.html',
+  'video': None,
+  'nofilm': True,
+  'title': 'SQL ١: SELECT و WHERE و GROUP BY على قاعدة مجانية',
+  'short': 'SQL ١',
+  'code': 'rows = [\n'
+          '    {"branch": "المعادي", "item": "قلم", "price": 5, "qty": 3},\n'
+          '    {"branch": "المعادي", "item": "كراسة", "price": 15, "qty": 1},\n'
+          '    {"branch": "مدينة نصر", "item": "قلم", "price": 5, "qty": 2},\n'
+          '    {"branch": "المعادي", "item": "قلم", "price": 5, "qty": 4},\n'
+          ']\n'
+          '\n'
+          '# GROUP BY branch + SUM(price * qty)\n'
+          'totals = {}\n'
+          'for r in rows:\n'
+          '    b = r["branch"]\n'
+          '    totals[b] = totals.get(b, 0) + r["price"] * r["qty"]\n'
+          '\n'
+          '# ORDER BY total DESC\n'
+          'ordered = sorted(totals.items(), key=lambda kv: -kv[1])\n'
+          'for b, t in ordered:\n'
+          '    print(b, t)\n'
+          '\n'
+          '# HAVING total > 20\n'
+          'print("أكبر من ٢٠:", [b for b, t in ordered if t > 20])',
+  'out': "المعادي 50\nمدينة نصر 10\nأكبر من ٢٠: ['المعادي']",
+  'lede': 'لما البيانات تكبر عن Excel، بتبقى في قاعدة بيانات. المستوى ده أول أربع أوامر بتعمل بيهم '
+          '٨٠٪ من الشغل.',
+  'body_html': '    <section class="read">\n'
+               '      <p>SQL لغة بتسأل بيها قاعدة البيانات. مش محتاج تسطّب حاجة: نزّل DB Browser '
+               'for SQLite (مجاني) أو افتح sqliteonline.com، واعمل جدول وجرّب. نفس الأوامر بتشتغل '
+               'في MySQL وPostgres وSQL Server بتغييرات صغيرة.</p>\n'
+               '\n'
+               '      <h3 class="sub">الجدول اللي هنشتغل عليه</h3>\n'
+               '      <p>جدول sales فيه: branch (الفرع)، item (الصنف)، price (السعر)، qty '
+               '(الكمية). وده شكل الاستعلامات الأساسية:</p>\n'
+               '<pre class="snippet" dir="ltr"><code>-- ١) كل الصفوف\n'
+               'SELECT * FROM sales;\n'
+               '\n'
+               '-- ٢) فلترة\n'
+               'SELECT * FROM sales WHERE branch = &#x27;المعادي&#x27;;\n'
+               '\n'
+               '-- ٣) تجميع وإجمالي لكل فرع\n'
+               'SELECT branch, SUM(price * qty) AS total\n'
+               'FROM sales\n'
+               'GROUP BY branch\n'
+               'ORDER BY total DESC;\n'
+               '\n'
+               '-- ٤) فلترة بعد التجميع\n'
+               'SELECT branch, SUM(price * qty) AS total\n'
+               'FROM sales\n'
+               'GROUP BY branch\n'
+               'HAVING SUM(price * qty) &gt; 50;</code></pre>\n'
+               '      <h3 class="sub">ترتيب التنفيذ اللي بيلخبط الناس</h3>\n'
+               '      <p>إنت بتكتب SELECT الأول، بس قاعدة البيانات بتنفّذ WHERE قبل GROUP BY، '
+               'وGROUP BY قبل HAVING، وORDER BY آخر حاجة. عشان كده WHERE مبتشتغلش على نتايج '
+               'التجميع، وHAVING هي اللي بتشتغل.</p>\n'
+               '\n'
+               '      <h3 class="sub">نفس المنطق بالكود</h3>\n'
+               '      <p>لو فهمت الاستعلامات دي كخطوات (فلترة ← تجميع ← ترتيب ← فلترة تانية)، تقدر '
+               'تعملها في بايثون على أي قايمة:</p>\n'
+               '<pre class="snippet" dir="ltr"><code>rows = [\n'
+               '    {&quot;branch&quot;: &quot;المعادي&quot;, &quot;item&quot;: &quot;قلم&quot;, '
+               '&quot;price&quot;: 5, &quot;qty&quot;: 3},\n'
+               '    {&quot;branch&quot;: &quot;المعادي&quot;, &quot;item&quot;: &quot;كراسة&quot;, '
+               '&quot;price&quot;: 15, &quot;qty&quot;: 1},\n'
+               '    {&quot;branch&quot;: &quot;مدينة نصر&quot;, &quot;item&quot;: &quot;قلم&quot;, '
+               '&quot;price&quot;: 5, &quot;qty&quot;: 2},\n'
+               '    {&quot;branch&quot;: &quot;المعادي&quot;, &quot;item&quot;: &quot;قلم&quot;, '
+               '&quot;price&quot;: 5, &quot;qty&quot;: 4},\n'
+               ']\n'
+               '\n'
+               '# GROUP BY branch + SUM(price * qty)\n'
+               'totals = {}\n'
+               'for r in rows:\n'
+               '    b = r[&quot;branch&quot;]\n'
+               '    totals[b] = totals.get(b, 0) + r[&quot;price&quot;] * r[&quot;qty&quot;]\n'
+               '\n'
+               '# ORDER BY total DESC\n'
+               'ordered = sorted(totals.items(), key=lambda kv: -kv[1])\n'
+               'for b, t in ordered:\n'
+               '    print(b, t)\n'
+               '\n'
+               '# HAVING total &gt; 50\n'
+               'print(&quot;أكبر من ٥٠:&quot;, [b for b, t in ordered if t &gt; 50])</code></pre>\n'
+               '      <p class="m-note">الناتج: <code dir="ltr">المعادي 50 · مدينة نصر 10 · أكبر '
+               'من ٥٠: []</code></p>\n'
+               '      <h3 class="sub">حاجات تاخد بالك منها من أول يوم</h3>\n'
+               '      <ul class="body-list">\n'
+               '        <li>SELECT * في التحليل مش صح: اختار الأعمدة اللي تحتاجها بس.</li>\n'
+               '        <li>الأسماء المتشابهة (المعادي / المعادى) بتعمل مجموعتين. نضّف قبل '
+               'التجميع.</li>\n'
+               '        <li>NULL مش صفر: SUM بتتجاهله، وCOUNT(*) بتحسبه. اختار اللي يناسب '
+               'سؤالك.</li>\n'
+               '        <li>دايمًا حط ORDER BY عشان النتيجة تبقى قابلة للمقارنة.</li>\n'
+               '      </ul>\n'
+               '    </section>',
+  'steps': ['اعمل الجدول وحدّد أنواع الأعمدة صح',
+            'SELECT الأعمدة اللي تحتاجها، مش *',
+            'WHERE للفلترة على الصفوف، قبل التجميع',
+            'GROUP BY للتجميع، وHAVING للفلترة بعد التجميع',
+            'ORDER BY في الآخر، وشوف النتيجة وقارنها بحسابك اليدوي'],
+  'mistake': 'أشهر غلطة: تستخدم WHERE على نتيجة تجميع (WHERE SUM(...) > 50) فبيطلع خطأ. الصح '
+             'HAVING بعد GROUP BY.',
+  'ex': 'عندك صفوف فيها الفرع والإجمالي: المعادي ٣٠، مدينة نصر ١٠، المعادي ٢٥. اجمع لكل فرع '
+        'واطبعهم من الأكبر للأصغر (زي GROUP BY + ORDER BY).',
+  'hints': ['اجمع في قاموس بمفتاح الفرع',
+            'sorted مع key=lambda kv: -kv[1]',
+            'المعادي ٥٥، ومدينة نصر ١٠'],
+  'desc': 'مستوى ٩ في تحليل البيانات بالمصري: SQL — SELECT و WHERE و GROUP BY و HAVING و ORDER '
+          'BY.'}]

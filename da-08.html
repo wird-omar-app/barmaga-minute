@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحليل البيانات — المستوى ٨: Excel المتقدم: Pivot و XLOOKUP و SUMIFS و Power Query</title>
+<meta name="description" content="مستوى ٨ في تحليل البيانات بالمصري: Excel المتقدم — PivotTable و SUMIFS و XLOOKUP و Power Query.">
+<meta name="theme-color" content="#080b12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تحليل البيانات — المستوى ٨: Excel المتقدم: Pivot و XLOOKUP و SUMIFS و Power Query">
+<meta property="og:description" content="مستوى ٨ في تحليل البيانات بالمصري: Excel المتقدم — PivotTable و SUMIFS و XLOOKUP و Power Query.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=22">
+</head>
+<body data-course="data" data-lesson="108" data-total="9">
+<script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="lbar">
+  <div class="lbar-in">
+    <a class="lbar-back" href="data.html" aria-label="كل دروس الكورس">☰ الدروس</a>
+    <div class="lbar-mid">
+      <a class="lbar-course" href="data.html">تحليل البيانات من الصفر</a>
+      <span class="lbar-pos">المستوى ٨ من ٩</span>
+    </div>
+    <a class="lbar-courses" href="courses.html">الكورسات</a>
+    <button class="icon-btn lbar-auth" id="authBtn" type="button">دخول بجوجل</button>
+  </div>
+</header><main>
+  <div class="crumb"><span class="pill">المستوى ٨ من ٩</span><span>تحليل البيانات من الصفر</span><a class="pill to-side" href="#side">كل المستويات</a><span class="pill done" id="donePill" hidden></span></div>
+  <div class="lesson-wrap">
+  <div class="lesson-main">
+  <div id="gate" class="gate" hidden><p>المستوى ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الشرح والمحرّرين والواجب بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
+  <div class="m-note">المستوى ده شرح مكتوب ومحرّر كود، من غير فيديو لسه.</div>
+  <h1 class="lesson-h1">Excel المتقدم: Pivot و XLOOKUP و SUMIFS و Power Query</h1>
+  <p class="lesson-lede">Excel مش بديل عن التحليل، هو الأداة اللي ٩٠٪ من الشغل بيتعمل فيها. المستوى ده عن الأربعة اللي بيفرقوا فعلاً.</p>
+  <div id="lesson-body">
+    <section class="read">
+      <p>أغلب الشركات بتشتغل على Excel. اللي بيفرق مش إنك تعرف تكتب معادلة، لكن إنك تعرف تجمّع وتفلتر وتجيب بيانات من جدول تاني بسرعة، وتعيد نفس الشغل كل شهر من غير ما تبدأ من الصفر.</p>
+
+      <h3 class="sub">PivotTable: التجميع في ثانية</h3>
+      <p>حدّد الجدول، Insert ← PivotTable، وحط الفرع في Rows والصنف في Columns والمبلغ في Values. ده نفس GROUP BY في SQL ونفس القاموس في بايثون. تقدر تعمل PivotChart منه، وتفلتر بـ Slicer.</p>
+
+      <h3 class="sub">SUMIFS و COUNTIFS</h3>
+      <p>SUMIFS بيجمع بشرط أو أكتر: <code dir="ltr">SUMIFS(المبلغ, الفرع, "المعادي", الشهر, "مارس")</code>. وCOUNTIFS بيعدّ بنفس المنطق. الفكرة نفسها اللي في الكود تحت: فلترة ثم جمع.</p>
+
+      <h3 class="sub">XLOOKUP بدل VLOOKUP</h3>
+      <p>XLOOKUP بيجيب قيمة من جدول تاني بالاسم، وبيشتغل في الاتجاهين، وبيرجع رسالة لو مش لاقي: <code dir="ltr">XLOOKUP(A2, أسعار!A:A, أسعار!B:B, "مش موجود")</code>. أهم من المعادلة إنك تتأكد إن عمود الربط نضيف (مسافات وتكرار) قبل ما تستخدمه.</p>
+
+      <h3 class="sub">Power Query: التنظيف اللي بيتكرر لوحده</h3>
+      <p>Data ← Get Data، نضّف مرة واحدة (شيل أعمدة، غيّر أنواع، استبدل قيم)، والخطوات بتتسجل. الشهر الجاي بتعمل Refresh وكل حاجة بتتنفذ تاني. ده اللي بيحوّل التنظيف اليدوي لسكربت.</p>
+
+      <h3 class="sub">نفس الشغل بالكود</h3>
+      <p>عشان تشوف إن اللي بتعمله في Excel له مقابل منطقي، ده نفس التجميع والجمع الشرطي في بايثون:</p>
+<pre class="snippet" dir="ltr"><code>sales = [
+    (&quot;المعادي&quot;, &quot;قلم&quot;, 5, 3),
+    (&quot;المعادي&quot;, &quot;كراسة&quot;, 15, 1),
+    (&quot;مدينة نصر&quot;, &quot;قلم&quot;, 5, 2),
+    (&quot;المعادي&quot;, &quot;قلم&quot;, 5, 4),
+]
+
+# زي SUMIFS: إجمالي مبيعات المعادي
+maadi = sum(p * q for b, item, p, q in sales if b == &quot;المعادي&quot;)
+print(&quot;المعادي:&quot;, maadi)
+
+# زي PivotTable: إجمالي كل صنف
+tot = {}
+for b, item, p, q in sales:
+    tot[item] = tot.get(item, 0) + p * q
+print(sorted(tot.items(), key=lambda kv: -kv[1]))
+
+# زي COUNTIFS: عدد صفوف القلم في المعادي
+n = sum(1 for b, item, p, q in sales if b == &quot;المعادي&quot; and item == &quot;قلم&quot;)
+print(&quot;صفوف القلم في المعادي:&quot;, n)</code></pre>
+      <p class="m-note">الناتج: <code dir="ltr">المعادي: 50 · [(&#x27;قلم&#x27;, 45), (&#x27;كراسة&#x27;, 15)] · صفوف القلم في المعادي: 2</code></p>
+      <p>لو فهمت الشكل ده، Pivot و SUMIFS بقوا مجرد أزرار لنفس الفكرة: تجميع حسب مفتاح، وجمع بشرط.</p>
+    </section>
+  <h2 class="sec">الخطوات</h2>
+  <ol class="steps">
+    <li>نضّف أسماء الأعمدة والأنواع قبل أي حاجة</li>
+    <li>PivotTable للتجميع السريع، وSlicer للفلترة</li>
+    <li>SUMIFS/COUNTIFS للجمع والعدّ بشرط</li>
+    <li>XLOOKUP للربط بين جدولين بعمود مفتاح نضيف</li>
+    <li>Power Query للتنظيف المتكرر بدل اليدوي</li>
+  </ol>
+  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: VLOOKUP على عمود فيه مسافات أو تكرار، فترجع قيمة غلط في صمت. نضّف عمود المفتاح وتأكد إنه فريد قبل الربط.</div>
+  <section class="editor" data-lesson="108">
+    <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">sales = [
+    ("المعادي", "قلم", 5, 3),
+    ("المعادي", "كراسة", 15, 1),
+    ("مدينة نصر", "قلم", 5, 2),
+    ("المعادي", "قلم", 5, 4),
+]
+
+# زي SUMIFS: إجمالي مبيعات المعادي
+maadi = sum(p * q for b, item, p, q in sales if b == "المعادي")
+print("المعادي:", maadi)
+
+# زي PivotTable: إجمالي كل صنف
+tot = {}
+for b, item, p, q in sales:
+    tot[item] = tot.get(item, 0) + p * q
+print(sorted(tot.items(), key=lambda kv: -kv[1]))
+
+# زي COUNTIFS: عدد صفوف القلم في المعادي
+n = sum(1 for b, item, p, q in sales if b == "المعادي" and item == "قلم")
+print("صفوف القلم في المعادي:", n)</textarea>
+    <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
+    <div class="status" aria-live="polite"></div>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr" aria-live="polite">المعادي: 50
+[('قلم', 45), ('كراسة', 15)]
+صفوف القلم في المعادي: 2</pre>
+  </section>
+  <section class="exercise" data-lesson="108">
+    <h2>تمرين</h2>
+    <p>عندك صفوف (فرع، سعر، كمية): (المعادي، ٥، ٣)، (المعادي، ١٥، ١)، (مدينة نصر، ٥، ٢). اطبع إجمالي المعادي بس، زي ما SUMIFS هيعمل.</p>
+    <section class="editor ex" data-lesson="108">
+      <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
+      <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
+      <div class="row"><button class="btn primary run" type="button">شغّل</button></div>
+      <div class="status" aria-live="polite"></div>
+      <div class="out-label">الناتج</div>
+      <pre class="out" dir="ltr" aria-live="polite"></pre>
+    </section>
+    <div class="row"><button class="btn submit primary" type="button">إرسال</button><button class="btn hints" type="button">تلميحات</button></div>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="hint" aria-live="polite"></div>
+  </section>
+  <section class="quiz" data-lesson="108">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <ol class="q-list">
+      <li class="q" data-a="1">
+        <p class="q-t">PivotTable بيعمل نفس إيه في بايثون؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q108-0" value="0"><span>نفس len()</span></label>
+          <label><input type="radio" name="q108-0" value="1"><span>نفس تجميع قاموس بمفتاح (GROUP BY)</span></label>
+          <label><input type="radio" name="q108-0" value="2"><span>نفس print</span></label>
+        </div>
+        <p class="q-why" hidden>الاتنين بيجمّعوا حسب مفتاح ويحسبوا مجموع أو عدد لكل مجموعة.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">XLOOKUP بيرجع إيه لو المفتاح مش موجود؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q108-1" value="0"><span>خطأ دايمًا</span></label>
+          <label><input type="radio" name="q108-1" value="1"><span>القيمة اللي تحددها (زي «مش موجود»)</span></label>
+          <label><input type="radio" name="q108-1" value="2"><span>أول صف في الجدول</span></label>
+        </div>
+        <p class="q-why" hidden>تقدر تحدد القيمة البديلة، فالتقرير يبقى واضح بدل ما يطلع #N/A.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">إيه أخطر حاجة قبل استخدام XLOOKUP/VLOOKUP؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q108-2" value="0"><span>شكل الجدول</span></label>
+          <label><input type="radio" name="q108-2" value="1"><span>إن عمود المفتاح نضيف وفريد من غير مسافات وتكرار</span></label>
+          <label><input type="radio" name="q108-2" value="2"><span>لون الخلفية</span></label>
+        </div>
+        <p class="q-why" hidden>مفتاح وسخ بيرجع قيم غلط في صمت، وأنت مش هتاخد بالك.</p>
+      </li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="da-07.html"><small>المستوى اللي فات</small>تنظيف البيانات ٢</a>
+    <a class="next" href="da-09.html"><small>المستوى الجاي</small>SQL ١</a>
+  </nav>
+  </div>
+  <aside class="side" id="side">
+    <div class="side-card">
+      <div class="side-head"><b>تحليل البيانات من الصفر</b><small>٩ مستوى · شرح ومحرّر وواجب وكويز</small></div>
+      <div class="side-bar"><span id="sideFill"></span></div>
+      <div class="side-count" id="sideCount">المستوى ٨ من ٩</div>
+      <nav class="side-list">
+        <a href="da-01.html" data-lesson="101"><span class="sn">١</span><span class="st">السؤال قبل الملف</span></a>
+        <a href="da-02.html" data-lesson="102"><span class="sn">٢</span><span class="st">المتوسط والوسيط</span></a>
+        <a href="da-03.html" data-lesson="103"><span class="sn">٣</span><span class="st">التشتت</span></a>
+        <a href="da-04.html" data-lesson="104"><span class="sn">٤</span><span class="st">القيم المتطرفة</span></a>
+        <a href="da-05.html" data-lesson="105"><span class="sn">٥</span><span class="st">الارتباط</span></a>
+        <a href="da-06.html" data-lesson="106"><span class="sn">٦</span><span class="st">تنظيف البيانات ١</span></a>
+        <a href="da-07.html" data-lesson="107"><span class="sn">٧</span><span class="st">تنظيف البيانات ٢</span></a>
+        <a href="da-08.html" class="on" data-lesson="108"><span class="sn">٨</span><span class="st">Excel المتقدم</span></a>
+        <a href="da-09.html" data-lesson="109"><span class="sn">٩</span><span class="st">SQL ١</span></a>
+        <a class="side-exam" href="data.html"><span class="sn">☰</span><span class="st">كل المستويات</span></a>
+      </nav>
+    </div>
+  </aside>
+  </div>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في مستوى؟ ابعت إيميل، وهنرد عليك.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+    </div>
+  </section>
+</main>
+<footer>برمجة في دقيقة — Omar Hani · تعلّم بايثون من الصفر بالمصري · <a href="privacy.html">سياسة الخصوصية</a></footer>
+</div>
+<script src="config.js?v=3"></script>
+<script src="da-hints.js?v=1"></script>
+<script src="auth.js?v=13"></script>
+<script src="checks.js?v=5"></script>
+<script src="app.js?v=6"></script>
+<script src="da-data.js?v=1"></script>
+<script src="coursework.js?v=2"></script>
+</body>
+</html>

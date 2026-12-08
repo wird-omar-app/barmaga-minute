@@ -158,6 +158,34 @@
         if (!hasName) return { ok: false, msg: 'الأسماء النضيفة مش ظاهرة. اعمل strip لكل اسم، وشيل الفاضي والمكرر، وبعدين اطبع القايمة.' };
         return { ok: false, msg: 'العدد مش صح. بعد التنظيف المفروض يبقوا ٣: قلم، كراسة، مسطرة.' };
       }
+    },
+    107: {
+      check: function (src, out) {
+        var o = normDigits(out);
+        if (!o.trim()) return { ok: false, msg: 'مفيش ناتج. اطبع كل شهر وعدده.' };
+        var hasJan = o.indexOf('2026-01') !== -1;
+        var hasFeb = o.indexOf('2026-02') !== -1;
+        if (hasJan && hasFeb) return { ok: true, msg: 'تمام! يناير ٣ وفبراير ١ بعد توحيد الصيغة. من غير التوحيد كان 10/01/2026 هيتحسب لوحده.' };
+        return { ok: false, msg: 'الشهور مش ظاهرة صح. وحّد الصيغة الأول: لو فيه / افصل يوم/شهر/سنة واعكس، وبعدها خد سنة-شهر.' };
+      }
+    },
+    108: {
+      check: function (src, out) {
+        var o = normDigits(out);
+        if (!o.trim()) return { ok: false, msg: 'مفيش ناتج. اطبع إجمالي المعادي.' };
+        if (/(^|\D)30(\D|$)/.test(o)) return { ok: true, msg: 'تمام! ٥×٣ + ١٥×١ = ٣٠، وصف مدينة نصر مستبعد بالشرط — نفس SUMIFS.' };
+        return { ok: false, msg: 'الإجمالي مش ٣٠. اجمع price*qty للصفوف اللي فرعها المعادي بس.' };
+      }
+    },
+    109: {
+      check: function (src, out) {
+        var o = normDigits(out);
+        if (!o.trim()) return { ok: false, msg: 'مفيش ناتج. اطبع القايمة بعد التجميع والترتيب.' };
+        var ok55 = /(^|\D)55(\D|$)/.test(o);
+        var ok10 = /(^|\D)10(\D|$)/.test(o);
+        if (ok55 && ok10) return { ok: true, msg: 'تمام! المعادي ٥٥ ومدينة نصر ١٠، والترتيب تنازلي — نفس GROUP BY مع ORDER BY DESC.' };
+        return { ok: false, msg: 'الأرقام مش صح. اجمع كل فرع بـ get(b, 0) + total، وبعدها sorted بالقيمة بالسالب.' };
+      }
     }
   };
   root.BM_CHECKS = CHECKS;
