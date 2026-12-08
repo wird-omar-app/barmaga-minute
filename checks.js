@@ -127,6 +127,37 @@
         if (sd1 && sd2) return { ok: true, msg: 'تمام! المجموعتين متوسطهم ١٠٠، وانحرافهم ١.٦٣ و ٤٨.٩٩ — يعني التانية أعلى مخاطرة بكتير.' };
         return { ok: false, msg: 'الانحرافين مش ظاهرين صح. المجموعة الأولى: مربعات الفروق ٤+٠+٤، فالتشتت صغير (≈١.٦٣). التانية: ٣٦٠٠+٠+٣٦٠٠، فالتشتت كبير (≈٤٨.٩٩).' };
       }
+    },
+    104: {
+      check: function (src, out) {
+        var o = normDigits(out);
+        if (!o.trim()) return { ok: false, msg: 'مفيش ناتج. اطبع IQR والحد الأعلى والقيمة الشاذة.' };
+        var hasIqr = /(^|\D)2(\D|$)/.test(o);
+        var hasHigh = /(^|\D)7(\D|$)/.test(o);
+        var hasOut = o.indexOf('30') !== -1;
+        if (hasIqr && hasHigh && hasOut) return { ok: true, msg: 'تمام! IQR = ٢، والحد الأعلى ٧، فـ٣٠ شاذة. وأول حاجة تعملها: تشوف الطلب ده قبل ما تشيله.' };
+        if (!hasOut) return { ok: false, msg: 'القيمة الشاذة مش ظاهرة في الناتج. الحد الأعلى = Q3 + ١.٥×IQR، وقارن بيه كل قيمة.' };
+        return { ok: false, msg: 'راجع الحساب: Q1 = ٢ و Q3 = ٤، فـIQR = ٢ والحد الأعلى = ٤ + ٣ = ٧.' };
+      }
+    },
+    105: {
+      check: function (src, out) {
+        var o = normDigits(out);
+        if (!o.trim()) return { ok: false, msg: 'مفيش ناتج. اطبع معامل الارتباط.' };
+        if (/0\.9|1\.0|1(\.0)?(\D|$)/.test(o)) return { ok: true, msg: 'تمام، الارتباط عالي. وافتكر: ده مش دليل سببية — محتاج ترتيب زمني أو تجربة.' };
+        return { ok: false, msg: 'الارتباط مش ظاهر أو غلط. استخدم فروق كل قيمة عن متوسطها: (x-mx)*(y-my)، مش x*y.' };
+      }
+    },
+    106: {
+      check: function (src, out) {
+        var o = normDigits(out);
+        if (!o.trim()) return { ok: false, msg: 'مفيش ناتج. اطبع عدد الأسماء المختلفة، وبعده الأسماء بعد التنظيف.' };
+        var hasCount = /(^|\D)3(\D|$)/.test(o);
+        var hasName = o.indexOf('مسطرة') !== -1;
+        if (hasCount && hasName) return { ok: true, msg: 'تمام! ٣ أسماء بعد strip وإزالة التكرار، والفاضي اتخطى.' };
+        if (!hasName) return { ok: false, msg: 'الأسماء النضيفة مش ظاهرة. اعمل strip لكل اسم، وشيل الفاضي والمكرر، وبعدين اطبع القايمة.' };
+        return { ok: false, msg: 'العدد مش صح. بعد التنظيف المفروض يبقوا ٣: قلم، كراسة، مسطرة.' };
+      }
     }
   };
   root.BM_CHECKS = CHECKS;

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحليل البيانات — المستوى ٤: القيم المتطرفة: IQR والصندوق، وقرار واعي</title>
+<meta name="description" content="مستوى ٤ في تحليل البيانات بالمصري: القيم المتطرفة — IQR، الحدود، والقرار الصح بعد اكتشافها.">
+<meta name="theme-color" content="#080b12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تحليل البيانات — المستوى ٤: القيم المتطرفة: IQR والصندوق، وقرار واعي">
+<meta property="og:description" content="مستوى ٤ في تحليل البيانات بالمصري: القيم المتطرفة — IQR، الحدود، والقرار الصح بعد اكتشافها.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=22">
+</head>
+<body data-course="data" data-lesson="104" data-total="6">
+<script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="lbar">
+  <div class="lbar-in">
+    <a class="lbar-back" href="data.html" aria-label="كل دروس الكورس">☰ الدروس</a>
+    <div class="lbar-mid">
+      <a class="lbar-course" href="data.html">تحليل البيانات من الصفر</a>
+      <span class="lbar-pos">المستوى ٤ من ٦</span>
+    </div>
+    <a class="lbar-courses" href="courses.html">الكورسات</a>
+    <button class="icon-btn lbar-auth" id="authBtn" type="button">دخول بجوجل</button>
+  </div>
+</header><main>
+  <div class="crumb"><span class="pill">المستوى ٤ من ٦</span><span>تحليل البيانات من الصفر</span><a class="pill to-side" href="#side">كل المستويات</a><span class="pill done" id="donePill" hidden></span></div>
+  <div class="lesson-wrap">
+  <div class="lesson-main">
+  <div id="gate" class="gate" hidden><p>المستوى ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الشرح والمحرّرين والواجب بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
+  <div class="m-note">المستوى ده شرح مكتوب ومحرّر كود، من غير فيديو لسه.</div>
+  <h1 class="lesson-h1">القيم المتطرفة: IQR والصندوق، وقرار واعي</h1>
+  <p class="lesson-lede">قيمة واحدة غريبة ممكن تخرب متوسطك وتوصيتك. المستوى ده بيعلّمك تلاقيها بطريقة مش بصرية، وبعدين تقرر: تشيلها ولا تفسّرها؟</p>
+  <div id="lesson-body">
+    <section class="read">
+      <p>القيمة المتطرفة مش «رقم كبير». هي رقم بعيد عن باقي البيانات بمسافة تخلي وجوده مش طبيعي. والمشكلة إنها بتسحب المتوسط والانحراف، فالتوصية كلها تطلع غلط.</p>
+
+      <h3 class="sub">ليه مش بنستخدم «أكبر من كذا»</h3>
+      <p>لأن كل بيان ليه مقاسه. ٩٥ في عدد القطع المباعة ممكن تكون طبيعية في مصنع، ومستحيلة في كشك. الطريقة الصح إنك تقيس البُعد نسبة لباقي البيانات، مش بقيمة ثابتة.</p>
+
+      <h3 class="sub">IQR: المسافة اللي فيها نص البيانات</h3>
+      <p>رتّب البيانات، وخد الربع الأول (Q1، عند ٢٥٪) والربع التالت (Q3، عند ٧٥٪). الفرق بينهم هو IQR، وهو المسافة اللي فيها نص البيانات في النص. أي قيمة أبعد من Q1 - ١.٥×IQR أو Q3 + ١.٥×IQR بتتعلّم كشاذة.</p>
+<pre class="snippet" dir="ltr"><code>xs = [12, 14, 15, 15, 16, 17, 18, 19, 20, 21, 95]
+s = sorted(xs)
+
+def q(p):
+    i = (len(s) - 1) * p
+    lo = int(i)
+    hi = min(lo + 1, len(s) - 1)
+    return s[lo] + (s[hi] - s[lo]) * (i - lo)
+
+q1, q3 = q(0.25), q(0.75)
+iqr = q3 - q1
+low, high = q1 - 1.5 * iqr, q3 + 1.5 * iqr
+
+print(&quot;Q1 و Q3:&quot;, q1, q3)
+print(&quot;IQR:&quot;, iqr)
+print(&quot;الحدود:&quot;, low, high)
+print(&quot;شواذ:&quot;, [x for x in s if x &lt; low or x &gt; high])</code></pre>
+      <p class="m-note">الناتج: <code dir="ltr">Q1 و Q3: 15.0 19.5 · IQR: 4.5 · الحدود: 8.25 26.25 · شواذ: [95]</code></p>
+      <p>القيمة ٩٥ بعيدة جدًا عن ٢١، فاتعلّمت. لاحظ إننا محتاجين نرجع للبيانات نفسها عشان نفهم: هل ٩٥ غلطة إدخال (٩٥ بدل ٩.٥)، ولا عميل كبير حقيقي؟</p>
+
+      <h3 class="sub">القرار: تلات احتمالات مش واحد</h3>
+      <ul class="body-list">
+        <li>غلطة إدخال أو وحدة غلط: تتصلّح أو تتشال، وتكتب في التقرير إن فيه صف اتصلّح.</li>
+        <li>قيمة حقيقية نادرة (عميل كبير، يوم عيد): تفضل، وتتحلل لوحدها، وتتذكر في التقرير.</li>
+        <li>مش عارف: تسيبها وتحسب النتيجة مرة بيها ومرة من غيرها، وتقول الفرق. ده أصدق من إنك تقرر لوحدك.</li>
+      </ul>
+
+      <h3 class="sub">إيه اللي مينفعش تعمله</h3>
+      <p>تشيل الشواذ كلها بشكل أوتوماتيك عشان «الأرقام تبقى حلوة». الشاذة الحقيقية هي أغلى معلومة في الملف: بتقولك إن فيه عميل مختلف، أو مشكلة في فرع، أو غلط في النظام.</p>
+    </section>
+  <h2 class="sec">الخطوات</h2>
+  <ol class="steps">
+    <li>رتّب البيانات واحسب Q1 و Q3 و IQR</li>
+    <li>حدّد الحدود: Q1 - ١.٥×IQR و Q3 + ١.٥×IQR</li>
+    <li>طلّع القيم اللي بره الحدود</li>
+    <li>ارجع للصف نفسه: غلطة إدخال ولا حالة حقيقية؟</li>
+    <li>اكتب قرارك في التقرير، واحسب النتيجة بالقيم وبمن غيرها لو مش متأكد</li>
+  </ol>
+  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تشيل الشواذ قبل ما تفهمها. كمان متنساش إن IQR بيتحسب من بيانات مرتبة، وإن طريقة حساب Q1 بتختلف شوية بين الأدوات — المهم تكون ثابت على طريقة واحدة.</div>
+  <section class="editor" data-lesson="104">
+    <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">xs = [12, 14, 15, 15, 16, 17, 18, 19, 20, 21, 95]
+s = sorted(xs)
+
+def q(p):
+    i = (len(s) - 1) * p
+    lo = int(i)
+    hi = min(lo + 1, len(s) - 1)
+    return s[lo] + (s[hi] - s[lo]) * (i - lo)
+
+q1, q3 = q(0.25), q(0.75)
+iqr = q3 - q1
+low, high = q1 - 1.5 * iqr, q3 + 1.5 * iqr
+
+print("Q1 و Q3:", q1, q3)
+print("IQR:", iqr)
+print("الحدود:", low, high)
+print("شواذ:", [x for x in s if x &lt; low or x &gt; high])</textarea>
+    <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
+    <div class="status" aria-live="polite"></div>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr" aria-live="polite">Q1 و Q3: 15.0 19.5
+IQR: 4.5
+الحدود: 8.25 26.25
+شواذ: [95]</pre>
+  </section>
+  <section class="exercise" data-lesson="104">
+    <h2>تمرين</h2>
+    <p>قايمة أوقات تسليم بالأيام: ١، ٢، ٢، ٣، ٣، ٤، ٥، ٣٠. احسب IQR والحد الأعلى، وقول القيمة ٣٠ شاذة ولا لأ، وإيه أول حاجة تعملها قبل ما تشيلها.</p>
+    <section class="editor ex" data-lesson="104">
+      <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
+      <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
+      <div class="row"><button class="btn primary run" type="button">شغّل</button></div>
+      <div class="status" aria-live="polite"></div>
+      <div class="out-label">الناتج</div>
+      <pre class="out" dir="ltr" aria-live="polite"></pre>
+    </section>
+    <div class="row"><button class="btn submit primary" type="button">إرسال</button><button class="btn hints" type="button">تلميحات</button></div>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="hint" aria-live="polite"></div>
+  </section>
+  <section class="quiz" data-lesson="104">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <ol class="q-list">
+      <li class="q" data-a="0">
+        <p class="q-t">إيه الحد الأعلى للشواذ بطريقة IQR؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q104-0" value="0"><span>Q3 + 1.5 × IQR</span></label>
+          <label><input type="radio" name="q104-0" value="1"><span>المتوسط + الانحراف</span></label>
+          <label><input type="radio" name="q104-0" value="2"><span>أكبر قيمة في البيانات</span></label>
+        </div>
+        <p class="q-why" hidden>الحد الأعلى = Q3 + ١.٥ × IQR، والحد الأدنى = Q1 - ١.٥ × IQR. الطريقة بتقيس البُعد نسبة للبيانات نفسها.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">لقيت قيمة متطرفة كبيرة في مبيعات فرع. أول حاجة تعملها؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q104-1" value="0"><span>تشيلها فورًا عشان المتوسط يبقى منطقي</span></label>
+          <label><input type="radio" name="q104-1" value="1"><span>ترجع للصف نفسه تفهم: غلطة إدخال ولا عميل كبير حقيقي</span></label>
+          <label><input type="radio" name="q104-1" value="2"><span>تستبدلها بالمتوسط</span></label>
+        </div>
+        <p class="q-why" hidden>القيمة الشاذة ممكن تكون أغلى معلومة في الملف. الفهم قبل القرار.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">ليه بنحسب النتيجة بالقيم وبمن غيرها لما مش متأكدين؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q104-2" value="0"><span>عشان نطول التقرير</span></label>
+          <label><input type="radio" name="q104-2" value="1"><span>عشان نبين تأثير القيمة على النتيجة ونسيب القرار واضح لصاحب القرار</span></label>
+          <label><input type="radio" name="q104-2" value="2"><span>عشان نلاقي غلط حسابي</span></label>
+        </div>
+        <p class="q-why" hidden>الشفافية: تقرير بيقول «بالقيمة النتيجة كذا، ومن غيرها كذا» أصدق من قرار مخفي.</p>
+      </li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="da-03.html"><small>المستوى اللي فات</small>التشتت</a>
+    <a class="next" href="da-05.html"><small>المستوى الجاي</small>الارتباط</a>
+  </nav>
+  </div>
+  <aside class="side" id="side">
+    <div class="side-card">
+      <div class="side-head"><b>تحليل البيانات من الصفر</b><small>٦ مستوى · شرح ومحرّر وواجب وكويز</small></div>
+      <div class="side-bar"><span id="sideFill"></span></div>
+      <div class="side-count" id="sideCount">المستوى ٤ من ٦</div>
+      <nav class="side-list">
+        <a href="da-01.html" data-lesson="101"><span class="sn">١</span><span class="st">السؤال قبل الملف</span></a>
+        <a href="da-02.html" data-lesson="102"><span class="sn">٢</span><span class="st">المتوسط والوسيط</span></a>
+        <a href="da-03.html" data-lesson="103"><span class="sn">٣</span><span class="st">التشتت</span></a>
+        <a href="da-04.html" class="on" data-lesson="104"><span class="sn">٤</span><span class="st">القيم المتطرفة</span></a>
+        <a href="da-05.html" data-lesson="105"><span class="sn">٥</span><span class="st">الارتباط</span></a>
+        <a href="da-06.html" data-lesson="106"><span class="sn">٦</span><span class="st">تنظيف البيانات ١</span></a>
+        <a class="side-exam" href="data.html"><span class="sn">☰</span><span class="st">كل المستويات</span></a>
+      </nav>
+    </div>
+  </aside>
+  </div>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في مستوى؟ ابعت إيميل، وهنرد عليك.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+    </div>
+  </section>
+</main>
+<footer>برمجة في دقيقة — Omar Hani · تعلّم بايثون من الصفر بالمصري · <a href="privacy.html">سياسة الخصوصية</a></footer>
+</div>
+<script src="config.js?v=3"></script>
+<script src="da-hints.js?v=1"></script>
+<script src="auth.js?v=13"></script>
+<script src="checks.js?v=5"></script>
+<script src="app.js?v=6"></script>
+<script src="da-data.js?v=1"></script>
+<script src="coursework.js?v=2"></script>
+</body>
+</html>

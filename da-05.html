@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحليل البيانات — المستوى ٥: الارتباط: الرقم اللي بيوصف العلاقة، والفرق بينه وبين السببية</title>
+<meta name="description" content="مستوى ٥ في تحليل البيانات بالمصري: الارتباط — بيرسون، قراءة الرقم، والفرق بين الارتباط والسببية.">
+<meta name="theme-color" content="#080b12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تحليل البيانات — المستوى ٥: الارتباط: الرقم اللي بيوصف العلاقة، والفرق بينه وبين السببية">
+<meta property="og:description" content="مستوى ٥ في تحليل البيانات بالمصري: الارتباط — بيرسون، قراءة الرقم، والفرق بين الارتباط والسببية.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=22">
+</head>
+<body data-course="data" data-lesson="105" data-total="6">
+<script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="lbar">
+  <div class="lbar-in">
+    <a class="lbar-back" href="data.html" aria-label="كل دروس الكورس">☰ الدروس</a>
+    <div class="lbar-mid">
+      <a class="lbar-course" href="data.html">تحليل البيانات من الصفر</a>
+      <span class="lbar-pos">المستوى ٥ من ٦</span>
+    </div>
+    <a class="lbar-courses" href="courses.html">الكورسات</a>
+    <button class="icon-btn lbar-auth" id="authBtn" type="button">دخول بجوجل</button>
+  </div>
+</header><main>
+  <div class="crumb"><span class="pill">المستوى ٥ من ٦</span><span>تحليل البيانات من الصفر</span><a class="pill to-side" href="#side">كل المستويات</a><span class="pill done" id="donePill" hidden></span></div>
+  <div class="lesson-wrap">
+  <div class="lesson-main">
+  <div id="gate" class="gate" hidden><p>المستوى ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الشرح والمحرّرين والواجب بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
+  <div class="m-note">المستوى ده شرح مكتوب ومحرّر كود، من غير فيديو لسه.</div>
+  <h1 class="lesson-h1">الارتباط: الرقم اللي بيوصف العلاقة، والفرق بينه وبين السببية</h1>
+  <p class="lesson-lede">متغيرين بيتحركوا مع بعض — ده ارتباط. إن واحد يبقى سبب التاني — دي حكاية تانية خالص. المستوى ده عن الفرق اللي بيوقع محللين كتير.</p>
+  <div id="lesson-body">
+    <section class="read">
+      <p>الارتباط بيقيس حاجة واحدة: لما متغير يزيد، التاني بيعمل إيه؟ بيتراوح من -١ لـ +١. لكنه مش بيقول «ليه»، ومش بيقول مين السبب.</p>
+
+      <h3 class="sub">قراءة الرقم</h3>
+      <ul class="body-list">
+        <li>قريب من +١: علاقة طردية قوية — الاتنين بيزيدوا مع بعض.</li>
+        <li>قريب من -١: علاقة عكسية قوية — واحد بيزيد والتاني بيقل.</li>
+        <li>قريب من صفر: مفيش علاقة خطية واضحة (وممكن تكون فيه علاقة غير خطية، فالرسم مهم).</li>
+      </ul>
+
+      <h3 class="sub">معامل بيرسون خطوة بخطوة</h3>
+      <p>بيتقاس بقسمة التغاير المشترك على حاصل ضرب الانحرافين المعياريين. عمليًا: شوف كل نقطة بعيدة قد إيه عن متوسط المتغيرين، واضربهم، وخد المتوسط، واقسم على الانحرافين.</p>
+<pre class="snippet" dir="ltr"><code>hours = [2, 3, 5, 6, 8, 9]
+score = [50, 55, 62, 70, 78, 88]
+
+n = len(hours)
+mx = sum(hours) / n
+my = sum(score) / n
+cov = sum((x - mx) * (y - my) for x, y in zip(hours, score)) / n
+sx = (sum((x - mx) ** 2 for x in hours) / n) ** 0.5
+sy = (sum((y - my) ** 2 for y in score) / n) ** 0.5
+r = cov / (sx * sy)
+
+print(&quot;الارتباط:&quot;, round(r, 2))
+print(&quot;المتوسطين:&quot;, round(mx, 1), round(my, 1))</code></pre>
+      <p class="m-note">الناتج: <code dir="ltr">الارتباط: 0.99 · المتوسطين: 5.5 67.2</code></p>
+      <h3 class="sub">ليه الارتباط مش سببية</h3>
+      <p>مبيعات المثلجات وعدد حالات الغرق بيزيدوا مع بعض في الصيف. المثلجات مش بتغرق حد: الشمس هي السبب المشترك (متغير خارجي). وده أشهر مثال، وبيتكرر في الشغل كل يوم: مبيعات العرض الترويجي بترتفع، بس السبب الموسم مش العرض.</p>
+      <p>وخد بالك من حاجة تانية: الارتباط ممكن يختفي أو ينعكس لما تجمّع البيانات. لو كل فرع لوحده العلاقة موجبة، ومجمعين مع بعض بتبان سالبة — ده اسمه مفارقة سيمبسون، وسببه إن الفروع مختلفة في الحجم.</p>
+
+      <h3 class="sub">إزاي تتأكد إن فيه سبب حقيقي</h3>
+      <ul class="body-list">
+        <li>ترتيب زمني: السبب لازم يكون قبل النتيجة.</li>
+        <li>تجربة: مجموعة أخدت التغيير ومجموعة لأ، والفرق بينهم هو الأثر.</li>
+        <li>استبعاد سبب تالت محتمل: الموسم، السعر، الفرع، شريحة العملاء.</li>
+      </ul>
+      <p>ولو مفيش واحدة من دول، اكتب في التقرير «فيه ارتباط» مش «ده السبب». الجملة دي هي الفرق بين محلل محترم ومحلل بيضحك عليه.</p>
+    </section>
+  <h2 class="sec">الخطوات</h2>
+  <ol class="steps">
+    <li>ارسم النقطتين (scatter) الأول — الرقم لوحده مش كفاية</li>
+    <li>احسب بيرسون بالقانون: التغاير ÷ (انحراف × انحراف)</li>
+    <li>اقرأ الإشارة والقوة، وخد بالك من الشواذ (بتحرف المعامل)</li>
+    <li>دور على سبب تالت محتمل قبل أي تفسير سببي</li>
+    <li>اكتب «ارتباط» أو «سبب» على حسب الدليل اللي معاك</li>
+  </ol>
+  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تقول «الارتباط ٠.٨ يبقى X هو سبب Y». وغلطة تانية: تحسب بيرسون على بيانات فيها شاذة واحدة قوية، فالمعامل كله يبقى مضلل.</div>
+  <section class="editor" data-lesson="105">
+    <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">hours = [2, 3, 5, 6, 8, 9]
+score = [50, 55, 62, 70, 78, 88]
+
+n = len(hours)
+mx = sum(hours) / n
+my = sum(score) / n
+cov = sum((x - mx) * (y - my) for x, y in zip(hours, score)) / n
+sx = (sum((x - mx) ** 2 for x in hours) / n) ** 0.5
+sy = (sum((y - my) ** 2 for y in score) / n) ** 0.5
+r = cov / (sx * sy)
+
+print("الارتباط:", round(r, 2))
+print("المتوسطين:", round(mx, 1), round(my, 1))</textarea>
+    <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
+    <div class="status" aria-live="polite"></div>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr" aria-live="polite">الارتباط: 0.99
+المتوسطين: 5.5 67.2</pre>
+  </section>
+  <section class="exercise" data-lesson="105">
+    <h2>تمرين</h2>
+    <p>عندك ساعات مراجعة ودرجة امتحان. احسب الارتباط، وقل: هل ممكن نقول إن المراجعة سبب الدرجة العالية؟ وإيه اللي ناقص عشان نثبت كده؟</p>
+    <section class="editor ex" data-lesson="105">
+      <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
+      <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
+      <div class="row"><button class="btn primary run" type="button">شغّل</button></div>
+      <div class="status" aria-live="polite"></div>
+      <div class="out-label">الناتج</div>
+      <pre class="out" dir="ltr" aria-live="polite"></pre>
+    </section>
+    <div class="row"><button class="btn submit primary" type="button">إرسال</button><button class="btn hints" type="button">تلميحات</button></div>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="hint" aria-live="polite"></div>
+  </section>
+  <section class="quiz" data-lesson="105">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <ol class="q-list">
+      <li class="q" data-a="1">
+        <p class="q-t">الارتباط بين سعر المنتج وعدد المبيعات = -٠.٧. إيه القراءة الصح؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q105-0" value="0"><span>السعر مش مؤثر</span></label>
+          <label><input type="radio" name="q105-0" value="1"><span>علاقة عكسية قوية: لما السعر يزيد المبيعات تقل</span></label>
+          <label><input type="radio" name="q105-0" value="2"><span>السعر سبب المبيعات بشكل مؤكد</span></label>
+        </div>
+        <p class="q-why" hidden>الإشارة السالبة معناها علاقة عكسية، والقيمة ٠.٧ قوية نسبيًا. لكن السببية محتاجة دليل إضافي.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">ليه مبيعات المثلجات وعدد حالات الغرق مش سبب لبعض؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q105-1" value="0"><span>لأن الأرقام صغيرة</span></label>
+          <label><input type="radio" name="q105-1" value="1"><span>لأن فيه سبب تالت مشترك: الجو الحار</span></label>
+          <label><input type="radio" name="q105-1" value="2"><span>لأن الارتباط بينهم ضعيف</span></label>
+        </div>
+        <p class="q-why" hidden>المتغير الخارجي (الحرارة) بيحرك الاتنين، فبيبان ارتباط من غير سببية مباشرة.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">إيه اللي يقوّي ادعاء السببية؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q105-2" value="0"><span>ارتباط أقوى من ٠.٩</span></label>
+          <label><input type="radio" name="q105-2" value="1"><span>ترتيب زمني + تجربة أو استبعاد سبب تالت</span></label>
+          <label><input type="radio" name="q105-2" value="2"><span>رسم بياني أوضح</span></label>
+        </div>
+        <p class="q-why" hidden>السبب لازم يسبق النتيجة، والتجربة أو استبعاد البدائل هي اللي تحوّل الارتباط لسبب.</p>
+      </li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="da-04.html"><small>المستوى اللي فات</small>القيم المتطرفة</a>
+    <a class="next" href="da-06.html"><small>المستوى الجاي</small>تنظيف البيانات ١</a>
+  </nav>
+  </div>
+  <aside class="side" id="side">
+    <div class="side-card">
+      <div class="side-head"><b>تحليل البيانات من الصفر</b><small>٦ مستوى · شرح ومحرّر وواجب وكويز</small></div>
+      <div class="side-bar"><span id="sideFill"></span></div>
+      <div class="side-count" id="sideCount">المستوى ٥ من ٦</div>
+      <nav class="side-list">
+        <a href="da-01.html" data-lesson="101"><span class="sn">١</span><span class="st">السؤال قبل الملف</span></a>
+        <a href="da-02.html" data-lesson="102"><span class="sn">٢</span><span class="st">المتوسط والوسيط</span></a>
+        <a href="da-03.html" data-lesson="103"><span class="sn">٣</span><span class="st">التشتت</span></a>
+        <a href="da-04.html" data-lesson="104"><span class="sn">٤</span><span class="st">القيم المتطرفة</span></a>
+        <a href="da-05.html" class="on" data-lesson="105"><span class="sn">٥</span><span class="st">الارتباط</span></a>
+        <a href="da-06.html" data-lesson="106"><span class="sn">٦</span><span class="st">تنظيف البيانات ١</span></a>
+        <a class="side-exam" href="data.html"><span class="sn">☰</span><span class="st">كل المستويات</span></a>
+      </nav>
+    </div>
+  </aside>
+  </div>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في مستوى؟ ابعت إيميل، وهنرد عليك.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+    </div>
+  </section>
+</main>
+<footer>برمجة في دقيقة — Omar Hani · تعلّم بايثون من الصفر بالمصري · <a href="privacy.html">سياسة الخصوصية</a></footer>
+</div>
+<script src="config.js?v=3"></script>
+<script src="da-hints.js?v=1"></script>
+<script src="auth.js?v=13"></script>
+<script src="checks.js?v=5"></script>
+<script src="app.js?v=6"></script>
+<script src="da-data.js?v=1"></script>
+<script src="coursework.js?v=2"></script>
+</body>
+</html>

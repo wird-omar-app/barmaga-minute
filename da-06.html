@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحليل البيانات — المستوى ٦: بيانات وسخة ١: قيم مفقودة وتكرارات وأنواع غلط</title>
+<meta name="description" content="مستوى ٦ في تحليل البيانات بالمصري: تنظيف البيانات — قيم مفقودة، تكرارات، وأنواع غلط.">
+<meta name="theme-color" content="#080b12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تحليل البيانات — المستوى ٦: بيانات وسخة ١: قيم مفقودة وتكرارات وأنواع غلط">
+<meta property="og:description" content="مستوى ٦ في تحليل البيانات بالمصري: تنظيف البيانات — قيم مفقودة، تكرارات، وأنواع غلط.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=22">
+</head>
+<body data-course="data" data-lesson="106" data-total="6">
+<script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="lbar">
+  <div class="lbar-in">
+    <a class="lbar-back" href="data.html" aria-label="كل دروس الكورس">☰ الدروس</a>
+    <div class="lbar-mid">
+      <a class="lbar-course" href="data.html">تحليل البيانات من الصفر</a>
+      <span class="lbar-pos">المستوى ٦ من ٦</span>
+    </div>
+    <a class="lbar-courses" href="courses.html">الكورسات</a>
+    <button class="icon-btn lbar-auth" id="authBtn" type="button">دخول بجوجل</button>
+  </div>
+</header><main>
+  <div class="crumb"><span class="pill">المستوى ٦ من ٦</span><span>تحليل البيانات من الصفر</span><a class="pill to-side" href="#side">كل المستويات</a><span class="pill done" id="donePill" hidden></span></div>
+  <div class="lesson-wrap">
+  <div class="lesson-main">
+  <div id="gate" class="gate" hidden><p>المستوى ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الشرح والمحرّرين والواجب بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
+  <div class="m-note">المستوى ده شرح مكتوب ومحرّر كود، من غير فيديو لسه.</div>
+  <h1 class="lesson-h1">بيانات وسخة ١: قيم مفقودة وتكرارات وأنواع غلط</h1>
+  <p class="lesson-lede">الملفات الحقيقية مش مرتبة. فيها خلايا فاضية، وصفوف مكررة، وأرقام متخزنة كنص. المستوى ده أول نص الشغل: التنظيف.</p>
+  <div id="lesson-body">
+    <section class="read">
+      <p>أي حد بيقولك «البيانات جاهزة» غالبًا قصده إنها اتصدّرت. الشغل الحقيقي إنك تعرف إيه اللي ناقص فيها، وتوثّق كل صف شيلته وليه.</p>
+
+      <h3 class="sub">القيم المفقودة</h3>
+      <p>الفاضي ممكن يعني حاجات مختلفة: صفر حقيقي، أو «مش موجود»، أو «مش معروف»، أو غلطة في التصدير. القرار بيفرق:</p>
+      <ul class="body-list">
+        <li>شيل الصف لو العمود المفقود أساسي للسؤال (زي الكمية في حساب الإجمالي).</li>
+        <li>عوّض بقيمة منطقية لو المفقود نادر ومش مؤثر، واذكر ده في التقرير.</li>
+        <li>سيبها فاضية وحسب المتوسط على الموجود بس، وقل إن ده اللي عملته.</li>
+      </ul>
+
+      <h3 class="sub">التكرارات</h3>
+      <p>فيه تكرار حرفي (نفس الصف بالظبط) وتكرار منطقي (نفس العميل باسم مكتوب بشكل مختلف). التاني أخطر لأنه مش بيبان. الحل: مفتاح مركب (اسم + تاريخ + مبلغ) بدل الاعتماد على عمود واحد.</p>
+
+      <h3 class="sub">الأنواع الغلط</h3>
+      <p>أرقام متخزنة كنص («١٢٣» أو «1,200»)، تواريخ كنص، مسافات زيادة، وحروف عربية بأشكال مختلفة. الحل: strip لكل نص، وتحويل بـ try/except بدل int() على الطاير، وإحصاء اللي فشل تحويله بدل ما البرنامج يقع.</p>
+<pre class="snippet" dir="ltr"><code>rows = [
+    {&quot;name&quot;: &quot; قلم &quot;, &quot;price&quot;: &quot;5&quot;, &quot;qty&quot;: &quot;3&quot;},
+    {&quot;name&quot;: &quot;كراسة&quot;, &quot;price&quot;: &quot;15&quot;, &quot;qty&quot;: &quot;&quot;},
+    {&quot;name&quot;: &quot;قلم&quot;, &quot;price&quot;: &quot;5&quot;, &quot;qty&quot;: &quot;3&quot;},
+    {&quot;name&quot;: &quot;&quot;, &quot;price&quot;: &quot;9&quot;, &quot;qty&quot;: &quot;2&quot;},
+]
+
+clean = []
+seen = set()
+skipped = 0
+for r in rows:
+    name = r[&quot;name&quot;].strip()
+    if not name:
+        skipped = skipped + 1
+        continue
+    key = (name, r[&quot;price&quot;], r[&quot;qty&quot;])
+    if key in seen:
+        skipped = skipped + 1
+        continue
+    seen.add(key)
+    try:
+        qty = int(r[&quot;qty&quot;])
+    except ValueError:
+        skipped = skipped + 1
+        continue
+    clean.append({&quot;name&quot;: name, &quot;price&quot;: int(r[&quot;price&quot;]), &quot;qty&quot;: qty})
+
+print(&quot;نضيف:&quot;, len(clean))
+print(&quot;اتخطى:&quot;, skipped)
+print(clean)</code></pre>
+      <p class="m-note">الناتج: <code dir="ltr">نضيف: 1 · اتخطى: 3 · [{&#x27;name&#x27;: &#x27;قلم&#x27;, &#x27;price&#x27;: 5, &#x27;qty&#x27;: 3}]</code></p>
+      <p>لاحظ إن الكود بيعدّ اللي اتخطى، مش بيسيبه في السكوت. الرقم ده هو اللي هيكتبه في التقرير، وهو اللي بيخلي التحليل صادق.</p>
+
+      <h3 class="sub">قاعدة التوثيق</h3>
+      <p>قبل أي تحليل، اكتب في أول التقرير: عدد الصفوف الأصلي، وعدد اللي اتشال، وليه. لو محدش يقدر يعيد نفس الخطوات من ملفك، التحليل مش قابل للتحقق.</p>
+    </section>
+  <h2 class="sec">الخطوات</h2>
+  <ol class="steps">
+    <li>شوف الفاضي في كل عمود وقرر: شيل ولا عوّض ولا سيب</li>
+    <li>strip لكل نص، وشيل الصفوف اللي مالهاش مفتاح</li>
+    <li>اعمل مفتاح مركب وشيل التكرار المنطقي</li>
+    <li>حوّل الأنواع بـ try/except وعدّ اللي فشل</li>
+    <li>اكتب في التقرير: الأصل كام، اتشال كام، وليه</li>
+  </ol>
+  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: int(cell) على طول، فالبرنامج يقع على أول خلية فاضية. وغلطة تانية: تشيل التكرار بـ set على الصف كله، فتضيع صفوف مختلفة فعلاً بس متشابهة في الأعمدة اللي بصّيت عليها.</div>
+  <section class="editor" data-lesson="106">
+    <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">rows = [
+    {"name": " قلم ", "price": "5", "qty": "3"},
+    {"name": "كراسة", "price": "15", "qty": "1"},
+    {"name": "قلم", "price": "5", "qty": "3"},
+    {"name": "", "price": "9", "qty": "2"},
+    {"name": "مسطرة", "price": "7", "qty": ""},
+]
+
+clean = []
+seen = set()
+skipped = 0
+
+for r in rows:
+    name = r["name"].strip()
+    if not name:
+        skipped = skipped + 1
+        continue
+    if name in seen:
+        skipped = skipped + 1
+        continue
+    seen.add(name)
+    try:
+        qty = int(r["qty"])
+    except ValueError:
+        skipped = skipped + 1
+        continue
+    clean.append((name, qty))
+
+for name, qty in clean:
+    print(name, qty)
+print("اتخطى:", skipped)</textarea>
+    <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
+    <div class="status" aria-live="polite"></div>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr" aria-live="polite">قلم 3
+كراسة 1
+اتخطى: 3</pre>
+  </section>
+  <section class="exercise" data-lesson="106">
+    <h2>تمرين</h2>
+    <p>قايمة فيها أسماء مكررة ومسافات واسم فاضي. نضّفها واطبع عدد الأسماء المختلفة والعدد اللي اتخطى.</p>
+    <section class="editor ex" data-lesson="106">
+      <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
+      <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
+      <div class="row"><button class="btn primary run" type="button">شغّل</button></div>
+      <div class="status" aria-live="polite"></div>
+      <div class="out-label">الناتج</div>
+      <pre class="out" dir="ltr" aria-live="polite"></pre>
+    </section>
+    <div class="row"><button class="btn submit primary" type="button">إرسال</button><button class="btn hints" type="button">تلميحات</button></div>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="hint" aria-live="polite"></div>
+  </section>
+  <section class="quiz" data-lesson="106">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <ol class="q-list">
+      <li class="q" data-a="0">
+        <p class="q-t">خلية فاضية في عمود الكمية. إيه أسوأ تصرف؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q106-0" value="0"><span>تحولها لصفر وتكمل كأنها صفر حقيقي</span></label>
+          <label><input type="radio" name="q106-0" value="1"><span>تشيل الصف لو الكمية أساسية للسؤال وتوثّق ده</span></label>
+          <label><input type="radio" name="q106-0" value="2"><span>تسيبها وتذكر إن فيه قيم ناقصة</span></label>
+        </div>
+        <p class="q-why" hidden>الصفر قيمة حقيقية؛ تحويل الفاضي لصفر بيغيّر الإجماليات ويكذب على القارئ.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">ليه بنستخدم مفتاح مركب لإزالة التكرار؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q106-1" value="0"><span>لأن set بيشتغل على عمود واحد بس</span></label>
+          <label><input type="radio" name="q106-1" value="1"><span>لأن نفس العميل ممكن يتكرر باسم مكتوب بشكل مختلف، والمفتاح المركب بيمسك الحالة الأدق</span></label>
+          <label><input type="radio" name="q106-1" value="2"><span>لأن المفتاح المركب أسرع</span></label>
+        </div>
+        <p class="q-why" hidden>التكرار المنطقي مش دايمًا حرفي، والمفتاح المركب (اسم + تاريخ + مبلغ) بيمسكه أفضل.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">إيه أول حاجة تكتبها في تقرير بعد التنظيف؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q106-2" value="0"><span>الرسوم البيانية</span></label>
+          <label><input type="radio" name="q106-2" value="1"><span>عدد الصفوف الأصلية، واللي اتشال، وليه</span></label>
+          <label><input type="radio" name="q106-2" value="2"><span>توصيتك النهائية</span></label>
+        </div>
+        <p class="q-why" hidden>من غير توثيق التنظيف، محدش يقدر يعيد التحليل ولا يثق في الأرقام.</p>
+      </li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="da-05.html"><small>المستوى اللي فات</small>الارتباط</a>
+    <a class="next" href="data.html"><small>بعد الكورس</small>كل المستويات</a>
+  </nav>
+  </div>
+  <aside class="side" id="side">
+    <div class="side-card">
+      <div class="side-head"><b>تحليل البيانات من الصفر</b><small>٦ مستوى · شرح ومحرّر وواجب وكويز</small></div>
+      <div class="side-bar"><span id="sideFill"></span></div>
+      <div class="side-count" id="sideCount">المستوى ٦ من ٦</div>
+      <nav class="side-list">
+        <a href="da-01.html" data-lesson="101"><span class="sn">١</span><span class="st">السؤال قبل الملف</span></a>
+        <a href="da-02.html" data-lesson="102"><span class="sn">٢</span><span class="st">المتوسط والوسيط</span></a>
+        <a href="da-03.html" data-lesson="103"><span class="sn">٣</span><span class="st">التشتت</span></a>
+        <a href="da-04.html" data-lesson="104"><span class="sn">٤</span><span class="st">القيم المتطرفة</span></a>
+        <a href="da-05.html" data-lesson="105"><span class="sn">٥</span><span class="st">الارتباط</span></a>
+        <a href="da-06.html" class="on" data-lesson="106"><span class="sn">٦</span><span class="st">تنظيف البيانات ١</span></a>
+        <a class="side-exam" href="data.html"><span class="sn">☰</span><span class="st">كل المستويات</span></a>
+      </nav>
+    </div>
+  </aside>
+  </div>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في مستوى؟ ابعت إيميل، وهنرد عليك.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+    </div>
+  </section>
+</main>
+<footer>برمجة في دقيقة — Omar Hani · تعلّم بايثون من الصفر بالمصري · <a href="privacy.html">سياسة الخصوصية</a></footer>
+</div>
+<script src="config.js?v=3"></script>
+<script src="da-hints.js?v=1"></script>
+<script src="auth.js?v=13"></script>
+<script src="checks.js?v=5"></script>
+<script src="app.js?v=6"></script>
+<script src="da-data.js?v=1"></script>
+<script src="coursework.js?v=2"></script>
+</body>
+</html>
