@@ -2,7 +2,7 @@
 
 Two generators. Run both after any content change.
 
-1. `python3 build.py` — builds every page from the data: all 34 lesson pages, `index.html`,
+1. `python3 build.py` — builds every page from the data: all 35 lesson pages, `index.html`,
    `lessons.html`, `courses.html`, `exam.html`, `privacy.html`, `leaderboard.html`, `hints.js`.
    Content comes from `data.py` (lesson text, editor output, hints) and `quiz_data.py` (quiz questions).
    Lesson count, page headers ("الدرس ٣١ من ٣٤"), side lists, prev/next links, menus and the exam gate
@@ -11,7 +11,7 @@ Two generators. Run both after any content change.
    your checkout before running it elsewhere.
 
 2. `python3 build_course.py` — merges `data_b.py` (levels 7-14), `data_c.py` (15-22), `data_d.py` (23-30)
-   and `data_e.py` (31-34) into `course-data.js` (`window.BM_EXTRA`). This is the method layer: plan,
+   and `data_e.py` (31-35) into `course-data.js` (`window.BM_EXTRA`). This is the method layer: plan,
    independent problems, debugging, code tracing and the checked homework. `coursework.js` renders it
    into every lesson page at load time and enforces the homework gate on the quiz. It is data, not pages,
    which is why `build.py` does not produce it.
@@ -22,6 +22,9 @@ Notes
 - Bump the `?v=` on `course-data.js` / `coursework.js` / `style.css` when you change them, or browsers
   keep the old file.
 - `build.py` writes `hints.js`, so edit hints in `data.py`, never in `hints.js`.
+- Level 35 (the four types + list comprehension) was added after the big port: its content is appended at
+  the end of `data.py` (`LESSONS.append`), `quiz_data.py` (`QUIZ[35]`) and `data_e.py` (`DATA["35"]`), so a
+  rewrite of those literals would drop it. Move it inside the literals if you ever restructure them.
 - The in-page Python runner is Skulpt, so it has no file system and no `json` module. Levels 31-33 teach
   real file I/O and CSV/JSON in the written lesson, while the editor and homework practise the same logic
   on lines and rows held in lists.
