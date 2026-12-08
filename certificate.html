@@ -115,11 +115,6 @@
     };
     art.src = 'cert.jpg?v=3';
   }
-  var demo = /[?&]demo=1/.test(location.search);
-  if (demo) {
-    show('عبد الرحمن محمد السيد إبراهيم عبد الله الحسيني', NAMES.python, '٨ / ١٢ / ٢٠٢٦', 'BM-PY-8K3QX2');
-    return;
-  }
   window.BM_auth.authUser().then(function (u) {
     if (!u) {
       say('الشهادة بتتفتح بعد ما تخلص الكورس وتسجل دخولك بجوجل.<br><button class="btn primary" id="certIn" type="button">دخول بجوجل</button>');
