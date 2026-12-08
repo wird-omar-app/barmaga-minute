@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برمجة في دقيقة — الدرس ١١: enumerate و zip وقوائم الفهم</title>
+<meta name="description" content="درس ١١ في بايثون بالمصري: enumerate و zip وقوائم الفهم — شرح في دقيقة، فيديو، ومحرّر تجرّب فيه الكود بنفسك.">
+<meta name="theme-color" content="#080b12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="برمجة في دقيقة — الدرس ١١: enumerate و zip وقوائم الفهم">
+<meta property="og:description" content="درس ١١ في بايثون بالمصري: enumerate و zip وقوائم الفهم — شرح في دقيقة، فيديو، ومحرّر تجرّب فيه الكود بنفسك.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=14">
+</head>
+<body data-lesson="11">
+<script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="site">
+  <div class="bar">
+    <a class="seal" href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى">
+      <img src="logo.jpg" alt="شعار برمجة في دقيقة" width="42" height="42">
+      <span class="wm"><b>برمجة <i>في</i> دقيقة</b><small>OMAR HANI</small></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="icon-btn" href="courses.html">الكورسات</a>
+    <button class="icon-btn" id="authBtn" type="button">دخول بجوجل</button>
+    <details class="menu">
+      <summary class="icon-btn" aria-label="الدروس">الدروس ▾</summary>
+      <nav class="menu-panel">
+        <a href="index.html" data-lesson="1"><span class="n">١</span><span>يعني إيه برمجة وأول برنامج</span></a>
+        <a href="lesson-02.html" data-lesson="2"><span class="n">٢</span><span>المتغيرات</span></a>
+        <a href="lesson-03.html" data-lesson="3"><span class="n">٣</span><span>الحساب والنصوص</span></a>
+        <a href="lesson-04.html" data-lesson="4"><span class="n">٤</span><span>الشروط if</span></a>
+        <a href="lesson-05.html" data-lesson="5"><span class="n">٥</span><span>الحلقات</span></a>
+        <a href="lesson-06.html" data-lesson="6"><span class="n">٦</span><span>القوائم</span></a>
+        <a href="lesson-07.html" data-lesson="7"><span class="n">٧</span><span>الدوال</span></a>
+        <a href="lesson-08.html" data-lesson="8"><span class="n">٨</span><span>القواميس</span></a>
+        <a href="lesson-09.html" data-lesson="9"><span class="n">٩</span><span>النصوص</span></a>
+        <a href="lesson-10.html" data-lesson="10"><span class="n">١٠</span><span>التوبل والمجموعات</span></a>
+        <a href="lesson-11.html" class="on" data-lesson="11"><span class="n">١١</span><span>enumerate و zip</span></a>
+        <a href="leaderboard.html"><span class="n">★</span><span>الأوائل</span></a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main>
+  <div class="crumb"><span class="pill">الدرس ١١ من ١١</span><span>بايثون من الصفر</span><span class="pill done" id="donePill" hidden></span></div>
+  <h1>enumerate و zip وقوائم الفهم</h1>
+  <div id="gate" class="gate" hidden><p>الدرس ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الفيديو والشرح والمحرّرين والتحميل بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
+  <div class="video-note">فيديو المستوى ده لسه بيتصوّر. الشرح المكتوب والأمثلة والمحرّر والكويز شغالين دلوقتي.</div>
+  <div id="lesson-body">
+  <section class="read">
+    <p>الحلقة for بتشتغل، لكن فيها سطرين بيتكرروا كتير: عدّاد تزوّده بنفسك، وحلقتين عشان تمشي على قائمتين. بايثون فيها أدوات جاهزة للحالتين، وفيها طريقة تكتب بيها قائمة كاملة في سطر واحد.</p>
+    <h3 class="sub">enumerate: الترقيم مع العنصر</h3>
+    <p>enumerate بترجعلك في كل لفة رقم العنصر والعنصر نفسه. ولو عايز الترقيم يبدأ من ١ بدل ٠، اكتب start=1.</p>
+    <pre class="snippet" dir="ltr"><code>fruits = ["تفاح", "موز"]
+for i, f in enumerate(fruits, start=1):
+    print(i, f)</code></pre>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr">1 تفاح
+2 موز</pre>
+    <p>قبل enumerate كنت هتكتب متغير i تساوي صفر، وتزوّده في آخر كل لفة. دلوقتي سطر واحد، ومفيش مجال تنسى التزويد.</p>
+    <h3 class="sub">zip: قائمتين في لفة واحدة</h3>
+    <p>zip بتاخد قائمتين وتمشي عليهم بالتوازي: أول عنصر من دي مع أول عنصر من دي، وهكذا. لو القوائم مش بنفس الطول، بتقف عند الأقصر.</p>
+    <pre class="snippet" dir="ltr"><code>names = ["عمر", "سارة"]
+scores = [75, 90]
+for n, s in zip(names, scores):
+    print(n, s)</code></pre>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr">عمر 75
+سارة 90</pre>
+    <h3 class="sub">قوائم الفهم: قائمة في سطر</h3>
+    <p>قوائم الفهم بتكتب الحلقة والتعبير في سطر واحد بين قوسين مربعين. الترتيب: التعبير الأول، وبعده for، وبعدها القائمة. ولو عايز تصفّي، ضيف شرط if في الآخر.</p>
+    <pre class="snippet" dir="ltr"><code>squares = [x * x for x in range(1, 6)]
+print(squares)</code></pre>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr">[1, 4, 9, 16, 25]</pre>
+    <pre class="snippet" dir="ltr"><code>evens = [x for x in range(1, 11) if x % 2 == 0]
+print(evens)
+print(len(evens))</code></pre>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr">[2, 4, 6, 8, 10]
+5</pre>
+    <p>نفس النتيجة كانت هتحتاج أربع سطور بحلقة عادية ومتغير وقائمة وappend. المكسب مش السطور بس، ده إن الشكل بقى بيوصف اللي عايزه مش إزاي تعمله.</p>
+    <h3 class="sub">إمتى تتجنب قوائم الفهم؟</h3>
+    <ul class="body-list">
+      <li>لو التعبير فيه أكتر من شرط أو منطق طويل، الحلقة العادية أوضح.</li>
+      <li>لو مش محتاج قائمة جديدة، وبتعمل تأثير جانبي بس (زي الطباعة)، استخدم حلقة عادية.</li>
+      <li>لو محتاج تبني قاموس، فيه قاموس فهم {k: v for ...} بنفس الفكرة.</li>
+      <li>لو الكود بقى مش مقروء، ده مش «شطارة» — اكتبه عادي.</li>
+    </ul>
+    <h3 class="sub">أخطاء شائعة</h3>
+    <ul class="body-list">
+      <li>تنسى إن enumerate بتبدأ من ٠ لو مكتبتش start=1.</li>
+      <li>تتوقع من zip إنها تكمّل القوائم لو واحدة أقصر — هي بتقف عند الأقصر.</li>
+      <li>تكتب for قبل التعبير في قائمة الفهم، والصح العكس.</li>
+    </ul>
+  </section>
+  <h2 class="sec">الخطوات</h2>
+  <ol class="steps">
+    <li>لو محتاج الترقيم، استخدم enumerate مع start لو لازم.</li>
+    <li>لو بتلف على قائمتين، استخدم zip.</li>
+    <li>لو بتعمل قائمة جديدة، جرّب قائمة فهم في سطر.</li>
+    <li>ضيف if في آخر السطر للتصفية.</li>
+    <li>لو السطر بقى طويل أو غامض، ارجع للحلقة العادية.</li>
+  </ol>
+  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تنسى إن enumerate بتبدأ من صفر، أو تتوقع من zip إنها تكمّل لو القوائم مختلفة الطول.</div>
+  <section class="editor" data-lesson="11">
+    <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">squares = [x * x for x in range(1, 6)]
+print(squares)</textarea>
+    <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
+    <div class="status" aria-live="polite"></div>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr" aria-live="polite">[1, 4, 9, 16, 25]</pre>
+  </section>
+  <section class="exercise" data-lesson="11">
+    <h2>تمرين</h2>
+    <p>عندك قائمة أسماء وقائمة درجات. اطبع كل اسم جنبه درجته برقم، وبعدين اعمل قائمة بالدرجات اللي فوق ٨٠ بس.</p>
+    <section class="editor ex" data-lesson="11">
+      <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
+      <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
+      <div class="row"><button class="btn primary run" type="button">شغّل</button></div>
+      <div class="status" aria-live="polite"></div>
+      <div class="out-label">الناتج</div>
+      <pre class="out" dir="ltr" aria-live="polite"></pre>
+    </section>
+    <div class="row"><button class="btn submit primary" type="button">إرسال</button><button class="btn hints" type="button">تلميحات</button></div>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="hint" aria-live="polite"></div>
+  </section>
+  <section class="quiz" data-lesson="11">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <ol class="q-list">
+      <li class="q" data-a="1">
+        <p class="q-t">إيه اللي هيطبعه الكود ده؟  for i, c in enumerate(["a", "b"]): print(i, c)</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q11-0" value="0"><span>1 a و 2 b</span></label>
+          <label><input type="radio" name="q11-0" value="1"><span>0 a و 1 b</span></label>
+          <label><input type="radio" name="q11-0" value="2"><span>a 0 و b 1</span></label>
+        </div>
+        <p class="q-why" hidden>enumerate بتبدأ من صفر لو مكتبتش start=1.</p>
+      </li>
+      <li class="q" data-a="0">
+        <p class="q-t">إيه ناتج [x * 2 for x in range(3)]؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q11-1" value="0"><span>[0, 2, 4]</span></label>
+          <label><input type="radio" name="q11-1" value="1"><span>[2, 4, 6]</span></label>
+          <label><input type="radio" name="q11-1" value="2"><span>[0, 1, 2]</span></label>
+        </div>
+        <p class="q-why" hidden>range(3) بتديك 0 و1 و2، وكل واحد مضروب في 2.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">عندك قائمتين بطول مختلف. zip هتعمل إيه؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q11-2" value="0"><span>هتكمّل الأقصر بقيم فاضية</span></label>
+          <label><input type="radio" name="q11-2" value="1"><span>هتقف عند أقصر قائمة</span></label>
+          <label><input type="radio" name="q11-2" value="2"><span>هترجع خطأ</span></label>
+        </div>
+        <p class="q-why" hidden>zip بتقف عند أقصر قائمة، من غير أي خطأ.</p>
+      </li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="lesson-10.html"><small>الدرس اللي فات</small>التوبل والمجموعات</a>
+  </nav>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في درس؟ ابعت إيميل، وهنرد عليك.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+    </div>
+  </section>
+</main>
+<footer>برمجة في دقيقة — Omar Hani · تعلّم بايثون من الصفر بالمصري · <a href="privacy.html">سياسة الخصوصية</a></footer>
+</div>
+<script src="config.js?v=3"></script>
+<script src="hints.js?v=4"></script>
+<script src="auth.js?v=7"></script>
+<script src="checks.js?v=4"></script>
+<script src="app.js?v=6"></script>
+</body>
+</html>
