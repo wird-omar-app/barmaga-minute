@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برمجة في دقيقة — الدرس ٣٥: الأنواع الأربعة وlist comprehension: جسر لتحليل البيانات</title>
+<meta name="description" content="درس ٣٥ في بايثون بالمصري: الأنواع الأربعة وlist comprehension — شرح مكتوب، تدريبات، وتتبّع أخطاء.">
+<meta name="theme-color" content="#080b12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="برمجة في دقيقة — الدرس ٣٥: الأنواع الأربعة وlist comprehension: جسر لتحليل البيانات">
+<meta property="og:description" content="درس ٣٥ في بايثون بالمصري: الأنواع الأربعة وlist comprehension — شرح مكتوب، تدريبات، وتتبّع أخطاء.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=22">
+</head>
+<body data-lesson="35" data-total="35">
+<script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="lbar">
+  <div class="lbar-in">
+    <a class="lbar-back" href="lessons.html" aria-label="كل دروس الكورس">☰ الدروس</a>
+    <div class="lbar-mid">
+      <a class="lbar-course" href="lessons.html">بايثون من الصفر</a>
+      <span class="lbar-pos">الدرس ٣٥ من ٣٥</span>
+    </div>
+    <a class="lbar-courses" href="courses.html">الكورسات</a>
+    <button class="icon-btn lbar-auth" id="authBtn" type="button">دخول بجوجل</button>
+  </div>
+</header><main>
+  <div class="crumb"><span class="pill">الدرس ٣٥ من ٣٥</span><span>بايثون من الصفر</span><a class="pill to-side" href="#side">كل الدروس</a><span class="pill done" id="donePill" hidden></span></div>
+  <div class="lesson-wrap">
+  <div class="lesson-main">
+  <div id="gate" class="gate" hidden><p>الدرس ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الفيديو والشرح والمحرّرين والتحميل بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
+  <div class="m-note">المستوى ده شرح مكتوب ومحرّر كود، من غير فيديو لسه.</div>
+  <h1 class="lesson-h1">الأنواع الأربعة وlist comprehension: جسر لتحليل البيانات</h1>
+  <p class="lesson-lede">الدرس ده بيقفل بايثون الأساسي: تختار النوع الصح للبيانات، وتكتب حلقة كاملة في سطر. وده بالظبط اللي هتحتاجه أول ما تبدأ تحلل بيانات.</p>
+  <div id="lesson-body">
+    <section class="read">
+      <p>لحد هنا برامجك بتشتغل. الدرس ده عن حاجة بتفرق أكتر: تختار النوع الصح للبيانات. النوع مش تفصيلة — هو اللي بيقول للكود إيه المسموح، وبيوفر عليك حلقات كاملة.</p>
+
+      <h3 class="sub">list: مرتبة وبتتغير</h3>
+      <p>القائمة بتحافظ على الترتيب، وبتضيف وتمسح وتعدّل بالفهرس. دي اختيارك الافتراضي لما العناصر ليها نفس المعنى: درجات، أسعار، أسماء.</p>
+<pre class="snippet" dir="ltr"><code>grades = [70, 85, 90]
+grades.append(60)
+grades[0] = 75
+print(grades)
+print(len(grades), sum(grades) / len(grades))</code></pre>
+      <p>الناتج: <code dir="ltr">[75, 85, 90, 60] | 4 77.5</code></p>
+
+      <h3 class="sub">tuple: سجل ثابت</h3>
+      <p>التابل بتتقرا زي القائمة بس مش بتتغير. بتستخدمها لما القيم تمثّل سجل واحد: إحداثيات، تاريخ، أو دالة بترجع أكتر من قيمة. لو حاولت تعدّل فيها بايثون بيرمي TypeError، وده مش عيب — ده الحماية اللي انت عايزها.</p>
+<pre class="snippet" dir="ltr"><code>def min_max(nums):
+    return min(nums), max(nums)
+
+low, high = min_max([4, 9, 2])
+print(low, high)
+
+point = (3, 5)
+x, y = point
+print(x, y)</code></pre>
+      <h3 class="sub">set: من غير تكرار</h3>
+      <p>المجموعة بتشيل التكرار من الأصل، والسؤال «العنصر ده موجود؟» فيها سريع. وعندها عمليات جاهزة بتقارن قائمتين: التقاطع (&amp;) للحاجات المشتركة، والفرق (-) للحاجات اللي في واحدة بس.</p>
+<pre class="snippet" dir="ltr"><code>week1 = {&quot;قلم&quot;, &quot;كراسة&quot;, &quot;مسطرة&quot;}
+week2 = {&quot;كراسة&quot;, &quot;حاسبة&quot;, &quot;قلم&quot;}
+print(sorted(week1 &amp; week2))
+print(sorted(week1 - week2))
+print(&quot;حاسبة&quot; in week2)</code></pre>
+      <p>الناتج: <code dir="ltr">[&#x27;قلم&#x27;, &#x27;كراسة&#x27;] | [&#x27;مسطرة&#x27;] | True</code></p>
+
+      <h3 class="sub">dict: مفتاح ← قيمة</h3>
+      <p>القاموس بيربط اسم بقيمة، وده اللي بتجمّع بيه حسب مفتاح من غير ما تكون عارف المفاتيح مقدّمًا. العدّاد بـ get(key, 0) + 1 هو أشهر استخدام، وهو أساس أي تجميع (group by) هتشوفه في تحليل البيانات.</p>
+<pre class="snippet" dir="ltr"><code>words = [&quot;قلم&quot;, &quot;كراسة&quot;, &quot;قلم&quot;, &quot;مسطرة&quot;, &quot;قلم&quot;]
+count = {}
+for w in words:
+    count[w] = count.get(w, 0) + 1
+print(count[&quot;قلم&quot;], len(count))
+print(sorted(count.items(), key=lambda kv: -kv[1]))</code></pre>
+      <p>الناتج: <code dir="ltr">3 3 | [(&#x27;قلم&#x27;, 3), (&#x27;كراسة&#x27;, 1), (&#x27;مسطرة&#x27;, 1)]</code></p>
+
+      <h3 class="sub">list comprehension: حلقة كاملة في سطر</h3>
+      <p>لما الحلقة كلها بتعمل حاجة واحدة (تحوّل العناصر أو تفلترها)، اكتبها في سطر واحد. الصيغة: <code dir="ltr">[التعبير for العنصر in القائمة if شرط]</code> — والشرط اختياري.</p>
+<pre class="snippet" dir="ltr"><code>nums = [4, 7, 2, 9, 2]
+doubled = [n * 2 for n in nums]
+big = [n for n in nums if n &gt; 4]
+pairs = [(n, n * n) for n in nums if n % 2 == 0]
+print(doubled)
+print(big)
+print(pairs)</code></pre>
+      <p>الناتج: <code dir="ltr">[8, 14, 4, 18, 4] | [7, 9] | [(4, 16), (2, 4), (2, 4)]</code></p>
+
+      <h3 class="sub">إزاي تختار النوع</h3>
+      <ul class="body-list">
+        <li>عايز ترتيب وتعديل؟ list.</li>
+        <li>سجل ثابت مش المفروض يتغير؟ tuple.</li>
+        <li>عايز تشيل التكرار أو تسأل «موجود ولا لأ» بسرعة؟ set.</li>
+        <li>عايز توصل لقيمة باسمها وتجمّع حسب مفتاح؟ dict.</li>
+        <li>عايز تحوّل قائمة لقائمة تانية في سطر؟ list comprehension.</li>
+      </ul>
+      <p>ومهم للتحليل: set مش بيضمن ترتيب، فلو محتاج ترتيب ثابت استخدم sorted(set(...)). والقاعدة اللي هتخدمك بعد كده: اختار النوع اللي يمنع الغلط من الأصل بدل ما تصلّحه بعدين.</p>
+    </section>
+  <h2 class="sec">الخطوات</h2>
+  <ol class="steps">
+    <li>اختار النوع على حسب الاستخدام: ترتيب؟ تعديل؟ أسماء؟ وجود؟</li>
+    <li>لو عايز تشيل التكرار: sorted(set(items))</li>
+    <li>لو بتجمّع حسب مفتاح: totals[k] = totals.get(k, 0) + v</li>
+    <li>حوّل الحلقة البسيطة لcomprehension: [f(x) for x in xs if شرط]</li>
+    <li>اتأكد إن set مش بيتقرا بالفهرس: مفيش s[0]</li>
+  </ol>
+  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تحاول تقرا set بالفهرس (s[0]) أو تفتكر إنه محافظ على الترتيب. الاتنين مش مضمونين — لو محتاج ترتيب حوّله لقائمة بـ sorted.</div>
+  <section class="editor" data-lesson="35">
+    <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">nums = [4, 7, 2, 9, 2]
+
+print(sorted(set(nums)))
+print(nums[0], nums[-1])
+
+prices = {"قلم": 5, "كراسة": 15}
+prices["مسطرة"] = 7
+print(prices["كراسة"], len(prices))
+
+doubled = [n * 2 for n in nums if n &gt; 2]
+print(doubled)</textarea>
+    <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
+    <div class="status" aria-live="polite"></div>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr" aria-live="polite">[2, 4, 7, 9]
+4 2
+15 3
+[8, 14, 18]</pre>
+  </section>
+  <section class="exercise" data-lesson="35">
+    <h2>تمرين</h2>
+    <p>عندك قائمتين بأسماء طلبة في مجموعتين. اطبع الأسماء المشتركة، والأسماء اللي في الأولى بس، والأسماء اللي اتكررت في القائمة الأولى (بـ comprehension).</p>
+    <section class="editor ex" data-lesson="35">
+      <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
+      <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
+      <div class="row"><button class="btn primary run" type="button">شغّل</button></div>
+      <div class="status" aria-live="polite"></div>
+      <div class="out-label">الناتج</div>
+      <pre class="out" dir="ltr" aria-live="polite"></pre>
+    </section>
+    <div class="row"><button class="btn submit primary" type="button">إرسال</button><button class="btn hints" type="button">تلميحات</button></div>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="hint" aria-live="polite"></div>
+  </section>
+  <section class="quiz" data-lesson="35">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <ol class="q-list">
+      <li class="q" data-a="1">
+        <p class="q-t">إمتى تختار set بدل list؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q35-0" value="0"><span>لما تحتاج ترتيب العناصر وتعديلها بالفهرس</span></label>
+          <label><input type="radio" name="q35-0" value="1"><span>لما يهمك إن مفيش تكرار وإن سؤال «العنصر ده موجود؟» يبقى سريع</span></label>
+          <label><input type="radio" name="q35-0" value="2"><span>لما تحتاج تخزّن اسم وقيمة مع بعض</span></label>
+        </div>
+        <p class="q-why" hidden>set بيشيل التكرار من الأصل وبيسأل عن الوجود بسرعة، بس مش بيحافظ على الترتيب ومش بيتقرا بالفهرس.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">[n * 2 for n in nums if n &gt; 0] معناها إيه؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q35-1" value="0"><span>تضرب كل العناصر في 2 وتفلتر اللي أكبر من صفر</span></label>
+          <label><input type="radio" name="q35-1" value="1"><span>تضرب العناصر الموجبة بس في 2 وتطلع قائمة جديدة</span></label>
+          <label><input type="radio" name="q35-1" value="2"><span>تعدّل nums نفسها</span></label>
+        </div>
+        <p class="q-why" hidden>الشرط بيتنفذ الأول، فالتعبير بيتطبّق على العناصر الموجبة بس، والنتيجة قائمة جديدة مش تعديل للأصل.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">ليه tuple أحسن من list لما دالة ترجع (min, max)؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q35-2" value="0"><span>لأنها أسرع في الطباعة بس</span></label>
+          <label><input type="radio" name="q35-2" value="1"><span>لأنها بتوضّح إن دي سجل ثابت وتمنع تعديله بالغلط</span></label>
+          <label><input type="radio" name="q35-2" value="2"><span>لأن list مش بتقبل رقمين</span></label>
+        </div>
+        <p class="q-why" hidden>tuple بتقول للقارئ وللكود إن القيم دي مش المفروض تتغير، وأي محاولة تعديل بترمي TypeError.</p>
+      </li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="lesson-34.html"><small>الدرس اللي فات</small>المشروع المتوسط: خط معالجة بيانات</a>
+    <a class="next" href="exam.html"><small>بعد الكورس</small>الامتحان النهائي</a>
+  </nav>
+  </div>
+  <aside class="side" id="side">
+    <div class="side-card">
+      <div class="side-head"><b>بايثون من الصفر</b><small>٣٥ مستوى · فيديو وشرح وكويز</small></div>
+      <div class="side-bar"><span id="sideFill"></span></div>
+      <div class="side-count" id="sideCount">الدرس ٣٥ من ٣٥</div>
+      <nav class="side-list">
+        <a href="lesson-01.html" data-lesson="1"><span class="sn">١</span><span class="st">يعني إيه برمجة وأول برنامج</span></a>
+        <a href="lesson-02.html" data-lesson="2"><span class="sn">٢</span><span class="st">المتغيرات</span></a>
+        <a href="lesson-03.html" data-lesson="3"><span class="sn">٣</span><span class="st">الحساب والنصوص</span></a>
+        <a href="lesson-04.html" data-lesson="4"><span class="sn">٤</span><span class="st">الشروط if</span></a>
+        <a href="lesson-05.html" data-lesson="5"><span class="sn">٥</span><span class="st">الحلقات</span></a>
+        <a href="lesson-06.html" data-lesson="6"><span class="sn">٦</span><span class="st">القوائم</span></a>
+        <a href="lesson-07.html" data-lesson="7"><span class="sn">٧</span><span class="st">الدوال</span></a>
+        <a href="lesson-08.html" data-lesson="8"><span class="sn">٨</span><span class="st">القواميس</span></a>
+        <a href="lesson-09.html" data-lesson="9"><span class="sn">٩</span><span class="st">النصوص</span></a>
+        <a href="lesson-10.html" data-lesson="10"><span class="sn">١٠</span><span class="st">التوبل والمجموعات</span></a>
+        <a href="lesson-11.html" data-lesson="11"><span class="sn">١١</span><span class="st">enumerate و zip</span></a>
+        <a href="lesson-12.html" data-lesson="12"><span class="sn">١٢</span><span class="st">معالجة الأخطاء</span></a>
+        <a href="lesson-13.html" data-lesson="13"><span class="sn">١٣</span><span class="st">args و kwargs</span></a>
+        <a href="lesson-14.html" data-lesson="14"><span class="sn">١٤</span><span class="st">المكتبات</span></a>
+        <a href="lesson-15.html" data-lesson="15"><span class="sn">١٥</span><span class="st">الكلاسات</span></a>
+        <a href="lesson-16.html" data-lesson="16"><span class="sn">١٦</span><span class="st">الوراثة</span></a>
+        <a href="lesson-17.html" data-lesson="17"><span class="sn">١٧</span><span class="st">الترتيب والبحث</span></a>
+        <a href="lesson-18.html" data-lesson="18"><span class="sn">١٨</span><span class="st">أدوات النصوص</span></a>
+        <a href="lesson-19.html" data-lesson="19"><span class="sn">١٩</span><span class="st">الحلقات المتداخلة</span></a>
+        <a href="lesson-20.html" data-lesson="20"><span class="sn">٢٠</span><span class="st">مشروع صغير: فاتورة</span></a>
+        <a href="lesson-21.html" data-lesson="21"><span class="sn">٢١</span><span class="st">مشروع تاني: لعبة تخمين الرقم</span></a>
+        <a href="lesson-22.html" data-lesson="22"><span class="sn">٢٢</span><span class="st">ازاي تحل مسألة: مثال أجرة تاكسي</span></a>
+        <a href="lesson-23.html" data-lesson="23"><span class="sn">٢٣</span><span class="st">مشروع تالت: إدارة مهام</span></a>
+        <a href="lesson-24.html" data-lesson="24"><span class="sn">٢٤</span><span class="st">النصوص المتقدمة: split و join و strip</span></a>
+        <a href="lesson-25.html" data-lesson="25"><span class="sn">٢٥</span><span class="st">العودية: دالة بتنادي نفسها</span></a>
+        <a href="lesson-26.html" data-lesson="26"><span class="sn">٢٦</span><span class="st">الترتيب المتقدم: key و lambda</span></a>
+        <a href="lesson-27.html" data-lesson="27"><span class="sn">٢٧</span><span class="st">كلاس عملي: حساب بنكي</span></a>
+        <a href="lesson-28.html" data-lesson="28"><span class="sn">٢٨</span><span class="st">مشروع رابع: تقرير درجات</span></a>
+        <a href="lesson-29.html" data-lesson="29"><span class="sn">٢٩</span><span class="st">كود نضيف: عادات بتفرق</span></a>
+        <a href="lesson-30.html" data-lesson="30"><span class="sn">٣٠</span><span class="st">المشروع الأخير: نظام مخزون + خطواتك الجاية</span></a>
+        <a href="lesson-31.html" data-lesson="31"><span class="sn">٣١</span><span class="st">الملفات: قراءة وكتابة</span></a>
+        <a href="lesson-32.html" data-lesson="32"><span class="sn">٣٢</span><span class="st">CSV و JSON: بيانات حقيقية</span></a>
+        <a href="lesson-33.html" data-lesson="33"><span class="sn">٣٣</span><span class="st">تنظيم المشروع: ملفات و pip و venv</span></a>
+        <a href="lesson-34.html" data-lesson="34"><span class="sn">٣٤</span><span class="st">المشروع المتوسط: خط معالجة بيانات</span></a>
+        <a href="lesson-35.html" class="on" data-lesson="35"><span class="sn">٣٥</span><span class="st">الأنواع الأربعة وlist comprehension</span></a>
+        <a class="side-exam" href="exam.html"><span class="sn">🏁</span><span class="st">الامتحان النهائي</span></a>
+      </nav>
+    </div>
+  </aside>
+  </div>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في درس؟ ابعت إيميل، وهنرد عليك.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+    </div>
+  </section>
+</main>
+<footer>برمجة في دقيقة — Omar Hani · تعلّم بايثون من الصفر بالمصري · <a href="privacy.html">سياسة الخصوصية</a></footer>
+</div>
+<script src="config.js?v=3"></script>
+<script src="hints.js?v=4"></script>
+<script src="auth.js?v=12"></script>
+<script src="checks.js?v=4"></script>
+<script src="app.js?v=6"></script>
+<script src="course-data.js?v=4"></script>
+<script src="coursework.js?v=2"></script>
+</body>
+</html>
