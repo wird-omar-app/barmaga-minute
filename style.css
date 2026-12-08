@@ -220,12 +220,14 @@ h2.sec::before{content:"";position:absolute;right:0;top:.28em;width:4px;height:1
 
 /* ---------- mobile header polish ---------- */
 @media(max-width:430px){
-  .bar{gap:6px}
-  .bar .icon-btn{font-size:.76rem;padding:8px 9px;white-space:nowrap}
-  #authBtn{font-size:.76rem;white-space:nowrap}
+  .bar{gap:5px;flex-wrap:nowrap}
+  .seal{flex-shrink:0;gap:6px}
+  .seal img{width:30px;height:30px}
+  .wm{flex-shrink:0}
   .wm small{display:none}
-  .wm b{font-size:.95rem;white-space:nowrap}
-  .seal img{width:34px;height:34px}
+  .wm b{font-size:.82rem;white-space:nowrap;letter-spacing:0}
+  .spacer{min-width:4px}
+  .bar .icon-btn{font-size:.7rem;padding:7px 7px;white-space:nowrap;flex-shrink:0}
 }
 .bm-pm-mail{font-size:.78rem;color:#9aa8bd;margin:0 0 12px;line-height:1.7}
 .bm-pm-mail b{color:#9fe6a8}
