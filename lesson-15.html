@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برمجة في دقيقة — الدرس ١٥: الكلاسات Classes: أول خطوة في الكائنات</title>
+<meta name="description" content="درس ١٥ في بايثون بالمصري: الكلاسات Classes: أول خطوة في الكائنات — شرح في دقيقة، فيديو، ومحرّر تجرّب فيه الكود بنفسك.">
+<meta name="theme-color" content="#080b12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="برمجة في دقيقة — الدرس ١٥: الكلاسات Classes: أول خطوة في الكائنات">
+<meta property="og:description" content="درس ١٥ في بايثون بالمصري: الكلاسات Classes: أول خطوة في الكائنات — شرح في دقيقة، فيديو، ومحرّر تجرّب فيه الكود بنفسك.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=14">
+</head>
+<body data-lesson="15">
+<script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="site">
+  <div class="bar">
+    <a class="seal" href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى">
+      <img src="logo.jpg" alt="شعار برمجة في دقيقة" width="42" height="42">
+      <span class="wm"><b>برمجة <i>في</i> دقيقة</b><small>OMAR HANI</small></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="icon-btn" href="courses.html">الكورسات</a>
+    <button class="icon-btn" id="authBtn" type="button">دخول بجوجل</button>
+    <details class="menu">
+      <summary class="icon-btn" aria-label="الدروس">الدروس ▾</summary>
+      <nav class="menu-panel">
+        <a href="index.html" data-lesson="1"><span class="n">١</span><span>يعني إيه برمجة وأول برنامج</span></a>
+        <a href="lesson-02.html" data-lesson="2"><span class="n">٢</span><span>المتغيرات</span></a>
+        <a href="lesson-03.html" data-lesson="3"><span class="n">٣</span><span>الحساب والنصوص</span></a>
+        <a href="lesson-04.html" data-lesson="4"><span class="n">٤</span><span>الشروط if</span></a>
+        <a href="lesson-05.html" data-lesson="5"><span class="n">٥</span><span>الحلقات</span></a>
+        <a href="lesson-06.html" data-lesson="6"><span class="n">٦</span><span>القوائم</span></a>
+        <a href="lesson-07.html" data-lesson="7"><span class="n">٧</span><span>الدوال</span></a>
+        <a href="lesson-08.html" data-lesson="8"><span class="n">٨</span><span>القواميس</span></a>
+        <a href="lesson-09.html" data-lesson="9"><span class="n">٩</span><span>النصوص</span></a>
+        <a href="lesson-10.html" data-lesson="10"><span class="n">١٠</span><span>التوبل والمجموعات</span></a>
+        <a href="lesson-11.html" data-lesson="11"><span class="n">١١</span><span>enumerate و zip</span></a>
+        <a href="lesson-12.html" data-lesson="12"><span class="n">١٢</span><span>معالجة الأخطاء</span></a>
+        <a href="lesson-13.html" data-lesson="13"><span class="n">١٣</span><span>args و kwargs</span></a>
+        <a href="lesson-14.html" data-lesson="14"><span class="n">١٤</span><span>المكتبات</span></a>
+        <a href="lesson-15.html" class="on" data-lesson="15"><span class="n">١٥</span><span>الكلاسات</span></a>
+        <a href="leaderboard.html"><span class="n">★</span><span>الأوائل</span></a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main>
+  <div class="crumb"><span class="pill">الدرس ١٥ من ١٥</span><span>بايثون من الصفر</span><span class="pill done" id="donePill" hidden></span></div>
+  <h1>الكلاسات Classes: أول خطوة في الكائنات</h1>
+  <div id="gate" class="gate" hidden><p>الدرس ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الفيديو والشرح والمحرّرين والتحميل بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
+  <div class="video-note">فيديو المستوى ده لسه بيتصوّر. الشرح المكتوب والأمثلة والمحرّر والكويز شغالين دلوقتي.</div>
+  <div id="lesson-body">
+  <section class="read">
+    <p>لما البيانات والدوال اللي بتشتغل عليها بيبقوا منفصلين، الكود بيتشتت: قائمة أسماء، وقائمة درجات، ودالة بتاخد الاتنين. الكلاس بيلمّهم في حاجة واحدة: الطالب عنده اسمه ودرجته، وعنده دالة بتقولك ناجح ولا لأ. ده أول خطوة في البرمجة الكائنية.</p>
+    <h3 class="sub">تعريف كلاس</h3>
+    <p>بتبدأ بـ class والاسم، وبعدها دالة __init__ اللي بتشتغل أوتوماتيك أول ما تعمل نسخة. جوّاها بتحفظ القيم على self، و self معناه «النسخة دي بالتحديد».</p>
+    <pre class="snippet" dir="ltr"><code>class Student:
+    def __init__(self, name, score):
+        self.name = name
+        self.score = score
+
+    def passed(self):
+        return self.score &gt;= 50
+
+s = Student("عمر", 75)
+print(s.name, s.score)
+print(s.passed())</code></pre>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr">عمر 75
+True</pre>
+    <p>النسخة s شايلة القيم جواها، فتقدر توصل للاسم بـ s.name، وتنادي الدالة بـ s.passed(). لاحظ إن الدالة بتاخد self في التعريف، لكن عند النداء مش بتبعتلها حاجة — بايثون بيعملها لوحده.</p>
+    <h3 class="sub">أكتر من نسخة</h3>
+    <p>أهم فكرة في الكلاسات إن كل نسخة ليها بياناتها. لو عملت طالب تاني بدرجة مختلفة، النسختين مش بيتأثروا ببعض.</p>
+    <pre class="snippet" dir="ltr"><code>class Student:
+    def __init__(self, name, score):
+        self.name = name
+        self.score = score
+
+    def passed(self):
+        return self.score &gt;= 50
+
+a = Student("عمر", 75)
+b = Student("سارة", 40)
+print(a.passed(), b.passed())</code></pre>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr">True False</pre>
+    <h3 class="sub">str: إزاي النسخة تتطبع</h3>
+    <p>لو طبعت النسخة على طول، بايثون بيطبع عنوان في الذاكرة مش مفيد. دوال __str__ بترجع نص مقروء، وهو اللي بيتطبع.</p>
+    <pre class="snippet" dir="ltr"><code>class Student:
+    def __init__(self, name):
+        self.name = name
+
+    def __str__(self):
+        return "طالب اسمه " + self.name
+
+print(Student("سارة"))</code></pre>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr">طالب اسمه سارة</pre>
+    <h3 class="sub">قواعد مهمة</h3>
+    <ul class="body-list">
+      <li>أي دالة جوّه الكلاس لازم تاخد self كأول باراميتر.</li>
+      <li>self مش كلمة محجوزة، لكن كل بايثوني بيستخدمها، فخلّيك زي الناس.</li>
+      <li>النسخة بتتعمل بنداء الكلاس زي دالة: Student("عمر", 75).</li>
+      <li>سمّي الكلاس بحرف كبير (Student)، والمتغيرات بحرف صغير (student).</li>
+    </ul>
+    <h3 class="sub">أخطاء شائعة</h3>
+    <ul class="body-list">
+      <li>تنسى self في تعريف الدالة، فيطلعلك TypeError عن عدد الباراميترز.</li>
+      <li>تنسى self. قبل اسم المتغير جوّه __init__، فالقيمة تضيع.</li>
+      <li>تحاول تطبع النسخة وتتوقع الاسم، وتنسى __str__.</li>
+    </ul>
+  </section>
+  <h2 class="sec">الخطوات</h2>
+  <ol class="steps">
+    <li>اكتب class واسم بحرف كبير.</li>
+    <li>أضف __init__ واحفظ القيم على self.</li>
+    <li>أضف الدوال اللي بتحتاجها، وكل واحدة تاخد self.</li>
+    <li>اعمل نسخة بنداء الكلاس وقيمها.</li>
+    <li>جرّب نسختين بقيم مختلفة.</li>
+  </ol>
+  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تنسى self في تعريف الدالة أو في حفظ القيم، فيطلع TypeError أو القيمة تضيع من النسخة.</div>
+  <section class="editor" data-lesson="15">
+    <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">class Student:
+    def __init__(self, name, score):
+        self.name = name
+        self.score = score
+
+    def passed(self):
+        return self.score &gt;= 50
+
+s = Student("عمر", 75)
+print(s.name, s.score)
+print(s.passed())</textarea>
+    <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
+    <div class="status" aria-live="polite"></div>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr" aria-live="polite">عمر 75
+True</pre>
+  </section>
+  <section class="exercise" data-lesson="15">
+    <h2>تمرين</h2>
+    <p>اعمل كلاس Book فيه العنوان والمؤلف وسنة النشر، ودالة info بترجع سطر واحد فيهم، واطبعه لكتاب واحد.</p>
+    <section class="editor ex" data-lesson="15">
+      <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
+      <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
+      <div class="row"><button class="btn primary run" type="button">شغّل</button></div>
+      <div class="status" aria-live="polite"></div>
+      <div class="out-label">الناتج</div>
+      <pre class="out" dir="ltr" aria-live="polite"></pre>
+    </section>
+    <div class="row"><button class="btn submit primary" type="button">إرسال</button><button class="btn hints" type="button">تلميحات</button></div>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="hint" aria-live="polite"></div>
+  </section>
+  <section class="quiz" data-lesson="15">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <ol class="q-list">
+      <li class="q" data-a="1">
+        <p class="q-t">إمتى بتشتغل دالة __init__؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q15-0" value="0"><span>لما تناديها بالاسم</span></label>
+          <label><input type="radio" name="q15-0" value="1"><span>أوتوماتيك لما تعمل نسخة من الكلاس</span></label>
+          <label><input type="radio" name="q15-0" value="2"><span>لما تطبع النسخة</span></label>
+        </div>
+        <p class="q-why" hidden>__init__ بتشتغل تلقائي عند إنشاء النسخة، وهي مكان حفظ القيم الأولية.</p>
+      </li>
+      <li class="q" data-a="0">
+        <p class="q-t">ليه كل دالة جوّه الكلاس بتاخد self؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q15-1" value="0"><span>عشان تعرف تشتغل على النسخة نفسها</span></label>
+          <label><input type="radio" name="q15-1" value="1"><span>عشان بايثون بيطلب كده وبس</span></label>
+          <label><input type="radio" name="q15-1" value="2"><span>عشان تطبع القيم</span></label>
+        </div>
+        <p class="q-why" hidden>self هو مرجع النسخة، ومن غيره الدالة مش عارفة تشتغل على أنهي نسخة.</p>
+      </li>
+      <li class="q" data-a="2">
+        <p class="q-t">لو طبعت النسخة من غير __str__، هيطلع إيه؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q15-2" value="0"><span>كل القيم جوّاها</span></label>
+          <label><input type="radio" name="q15-2" value="1"><span>نص فاضي</span></label>
+          <label><input type="radio" name="q15-2" value="2"><span>عنوان الكائن في الذاكرة</span></label>
+        </div>
+        <p class="q-why" hidden>بايثون بيطبع تمثيل افتراضي زي &lt;__main__.Student object at 0x...&gt;، و__str__ بتغيّره.</p>
+      </li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="lesson-14.html"><small>الدرس اللي فات</small>المكتبات</a>
+  </nav>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في درس؟ ابعت إيميل، وهنرد عليك.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+    </div>
+  </section>
+</main>
+<footer>برمجة في دقيقة — Omar Hani · تعلّم بايثون من الصفر بالمصري · <a href="privacy.html">سياسة الخصوصية</a></footer>
+</div>
+<script src="config.js?v=3"></script>
+<script src="hints.js?v=4"></script>
+<script src="auth.js?v=7"></script>
+<script src="checks.js?v=4"></script>
+<script src="app.js?v=6"></script>
+</body>
+</html>
