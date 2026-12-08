@@ -153,62 +153,83 @@
     var g = document.getElementById('gateSignIn');
     if (g) g.onclick = signIn;
   }
+  function arNum(n) { return String(n).replace(/[0-9]/g, function (d) { return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d]; }); }
+  function stripLocked() {
+    document.documentElement.classList.add('locked');
+    Array.prototype.forEach.call(document.querySelectorAll('.video video'), function (v) {
+      try { v.pause(); } catch (e) {}
+      v.removeAttribute('src');
+      v.removeAttribute('poster');
+      try { v.load(); } catch (e) {}
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.dl a'), function (a) {
+      a.removeAttribute('href');
+      a.removeAttribute('download');
+      a.textContent = '\u0627\u0644\u0641\u064a\u062f\u064a\u0648 \u0628\u064a\u062a\u0641\u062a\u062d \u0628\u0639\u062f \u0627\u0644\u062f\u062e\u0648\u0644';
+      a.classList.add('off');
+    });
+  }
+  function lockForOrder(prev) {
+    stripLocked();
+    var g = document.getElementById('gate');
+    if (g) {
+      var link = document.querySelector('.menu-panel a[data-lesson="' + prev + '"]');
+      var href = link ? link.getAttribute('href') : 'index.html';
+      g.innerHTML = '<p>\u0627\u0644\u062f\u0631\u0633 \u062f\u0647 \u0628\u064a\u0641\u062a\u062d \u0628\u0639\u062f \u0645\u0627 \u062a\u062e\u0644\u0651\u0635 \u0627\u0644\u062f\u0631\u0633 ' + arNum(prev) + ' \u0627\u0644\u0623\u0648\u0644. \u0627\u0644\u0643\u0648\u0631\u0633 \u0628\u0627\u0644\u062a\u0631\u062a\u064a\u0628\u060c \u062f\u0631\u0633 \u0648\u0631\u0627 \u062f\u0631\u0633.</p><a class="btn g" href="' + href + '">\u0631\u0648\u062d \u0644\u0644\u062f\u0631\u0633 ' + arNum(prev) + '</a>';
+      g.hidden = false;
+    }
+  }
   function unlock() {
     document.documentElement.classList.remove('locked');
     var g = document.getElementById('gate');
     if (g) g.hidden = true;
+  }
+  function markProgress(rows, lesson) {
+    var rowsD = rows || [];
+    rowsD.forEach(function (r) {
+      var a = document.querySelector('.menu-panel a[data-lesson="' + r.lesson + '"]');
+      if (a) a.classList.add('done');
+    });
+    var total = document.querySelectorAll('.track li').length || 6;
+    var prog = document.getElementById('trackProg');
+    if (prog) {
+      prog.hidden = false;
+      var pct = Math.round(rowsD.length / total * 100);
+      var fill = document.getElementById('progFill'); if (fill) fill.style.width = pct + '%';
+      var pt = document.getElementById('progTxt'); if (pt) pt.textContent = arNum(rowsD.length) + ' \u0645\u0646 ' + arNum(total) + ' \u062f\u0631\u0648\u0633';
+      var pp = document.getElementById('progPct'); if (pp) pp.textContent = arNum(pct) + '\u066a';
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.track a[data-lesson]'), function (a) {
+      var L = a.getAttribute('data-lesson');
+      if (rowsD.some(function (r) { return String(r.lesson) === L; })) {
+        a.classList.add('done');
+        var go = a.querySelector('.go'); if (go) go.textContent = '\u0631\u0627\u062c\u0639 \u0627\u0644\u062f\u0631\u0633';
+      }
+    });
+    var pill = document.getElementById('donePill');
+    if (pill && rowsD.some(function (r) { return r.lesson === lesson; })) {
+      pill.textContent = '\u062e\u0644\u0635\u062a\u0647 \u2713';
+      pill.className = 'pill done';
+    }
   }
   window.BM_initAuth = function () {
     parseHash();
     authUser().then(function (u) {
       paintHeader(u);
       var lesson = parseInt(document.body.getAttribute('data-lesson') || '0', 10);
-      if (lesson >= (C.gateFromLesson || 99) && !u) {
-        document.documentElement.classList.add('locked');
-        Array.prototype.forEach.call(document.querySelectorAll('.video video'), function (v) {
-          try { v.pause(); } catch (e) {}
-          v.removeAttribute('src');
-          v.removeAttribute('poster');
-          try { v.load(); } catch (e) {}
-        });
-        Array.prototype.forEach.call(document.querySelectorAll('.dl a'), function (a) {
-          a.removeAttribute('href');
-          a.removeAttribute('download');
-          a.textContent = 'الفيديو بيتفتح بعد الدخول';
-          a.classList.add('off');
+      var gated = lesson >= (C.gateFromLesson || 99);
+      if (gated && !u) { stripLocked(); return; }
+      if (gated && u) {
+        loadProgress().then(function (rows) {
+          var done = (rows || []).map(function (r) { return r.lesson; });
+          if (done.indexOf(lesson - 1) === -1) { lockForOrder(lesson - 1); return; }
+          unlock();
+          markProgress(rows, lesson);
         });
         return;
       }
       unlock();
-      if (u) {
-        loadProgress().then(function (rows) {
-          (rows || []).forEach(function (r) {
-            var a = document.querySelector('.menu-panel a[data-lesson="' + r.lesson + '"]');
-            if (a) a.classList.add('done');
-          });
-          var rowsD = rows || [];
-          var total = document.querySelectorAll('.track li').length || 6;
-          function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d]; }); }
-          var prog = document.getElementById('trackProg');
-          if (prog) {
-            prog.hidden = false;
-            var pct = Math.round(rowsD.length / total * 100);
-            var fill = document.getElementById('progFill'); if (fill) fill.style.width = pct + '%';
-            var pt = document.getElementById('progTxt'); if (pt) pt.textContent = ar(rowsD.length) + ' من ' + ar(total) + ' دروس';
-            var pp = document.getElementById('progPct'); if (pp) pp.textContent = ar(pct) + '\u066a';
-          }
-          Array.prototype.forEach.call(document.querySelectorAll('.track a[data-lesson]'), function (a) {
-            var L = a.getAttribute('data-lesson');
-            var hit = rowsD.some(function (r) { return String(r.lesson) === L; });
-            if (hit) { a.classList.add('done'); var go = a.querySelector('.go'); if (go) go.textContent = '\u0631\u0627\u062c\u0639 \u0627\u0644\u062f\u0631\u0633'; }
-          });
-          var pill = document.getElementById('donePill');
-          if (pill && (rows || []).some(function (r) { return r.lesson === lesson; })) {
-            pill.textContent = 'خلصته ✓';
-            pill.className = 'pill done';
-          }
-        });
-      }
+      if (u) loadProgress().then(function (rows) { markProgress(rows, lesson); });
     });
   };
   window.BM_onSolved = function (lesson) {
@@ -217,6 +238,15 @@
       saveProgress(lesson).then(function (r) {
         if (r && r.saved && !r.duplicate) toast('+ ' + r.points + ' نقطة، اتسجلت في حسابك.');
         else if (r && r.duplicate) toast('الدرس ده متسجل عندك قبل كده.');
+      });
+    });
+  };
+  window.BM_onQuizPassed = function (lesson) {
+    authUser().then(function (u) {
+      if (!u) { toast('\u062a\u0645\u0627\u0645! \u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644\u0643 \u0639\u0634\u0627\u0646 \u0627\u0644\u062f\u0631\u0633 \u064a\u062a\u0633\u062c\u0644 \u0648\u0627\u0644\u0644\u064a \u0628\u0639\u062f\u0647 \u064a\u0641\u062a\u062d.'); return; }
+      saveProgress(lesson).then(function (r) {
+        if (r && r.saved && !r.duplicate) toast('+ ' + r.points + ' \u0646\u0642\u0637\u0629\u060c \u0648\u0627\u0644\u062f\u0631\u0633 \u0627\u0644\u0644\u064a \u0628\u0639\u062f\u0647 \u0627\u062a\u0641\u062a\u062d.');
+        else if (r && r.duplicate) toast('\u0627\u0644\u062f\u0631\u0633 \u062f\u0647 \u0645\u062a\u0633\u062c\u0644 \u0639\u0646\u062f\u0643 \u0642\u0628\u0644 \u0643\u062f\u0647\u060c \u0648\u0627\u0644\u0644\u064a \u0628\u0639\u062f\u0647 \u0645\u0641\u062a\u0648\u062d.');
       });
     });
   };

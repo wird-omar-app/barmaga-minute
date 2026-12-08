@@ -13,10 +13,10 @@
 <meta property="og:site_name" content="برمج في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body data-lesson="1">
-<script>try{if(0&&!localStorage.getItem("bm_session"))document.documentElement.className+=" locked";}catch(e){}</script>
+<script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="page">
 <header class="site">
@@ -105,17 +105,50 @@
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
+  <section class="quiz" data-lesson="1">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <ol class="q-list">
+      <li class="q" data-a="0">
+        <p class="q-t">إيه اللي السطر ده هيطبعه؟  print("أهلاً")</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q1-0" value="0"><span>أهلاً</span></label>
+          <label><input type="radio" name="q1-0" value="1"><span>كلمة print</span></label>
+          <label><input type="radio" name="q1-0" value="2"><span>مفيش حاجة، الكود ناقص</span></label>
+        </div>
+        <p class="q-why" hidden>print بياخد اللي بين القوسين ويطبعه. النص بين تنصيص، فبيطلع أهلاً من غير علامات التنصيص.</p>
+      </li>
+      <li class="q" data-a="0">
+        <p class="q-t">لو كتبت print(أهلاً) من غير علامات تنصيص، إيه اللي يحصل؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q1-1" value="0"><span>بايثون هيعتبره اسم متغير مش موجود وهيدي غلط</span></label>
+          <label><input type="radio" name="q1-1" value="1"><span>هيطبع أهلاً عادي</span></label>
+          <label><input type="radio" name="q1-1" value="2"><span>هيطبع علامات تنصيص حوالين الكلمة</span></label>
+        </div>
+        <p class="q-why" hidden>من غير تنصيص، بايثون بيدوّر على حاجة اسمها أهلاً. مش هيلاقيها، فهيدي NameError.</p>
+      </li>
+      <li class="q" data-a="0">
+        <p class="q-t">إيه وظيفة علامات التنصيص في print("عمر")؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q1-2" value="0"><span>بتقول لبايثون إن اللي جوّاها نص، مش كود</span></label>
+          <label><input type="radio" name="q1-2" value="1"><span>بتزود مسافة قبل الكلمة</span></label>
+          <label><input type="radio" name="q1-2" value="2"><span>بتخلي الكود يشتغل أسرع</span></label>
+        </div>
+        <p class="q-why" hidden>التنصيص هو اللي بيفرّق بين نص وبين اسم متغير أو أمر. من غيره بايثون بيحاول ينفّذ الكلمة.</p>
+      </li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
   </div>
   <nav class="pager">
     <a class="next" href="lesson-02.html"><small>الدرس الجاي</small>المتغيرات</a>
   </nav>
   <section class="contact">
     <h2>تواصل معنا</h2>
-    <p>سؤال في درس؟ ابعت على إيميل القناة، أو اكتب تعليق تحت الفيديو على يوتيوب.</p>
+    <p>سؤال في درس؟ ابعت إيميل، وهنرد عليك.</p>
     <div class="links">
       <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
-      <a href="https://www.youtube.com/@X-mixhorror5831" target="_blank" rel="noopener">▶️ القناة على يوتيوب</a>
-      <a href="https://www.youtube.com/playlist?list=PLA_ehYOKI0Yo" target="_blank" rel="noopener">🎬 الكورس كامل</a>
     </div>
   </section>
 </main>
@@ -123,8 +156,8 @@
 </div>
 <script src="config.js?v=3"></script>
 <script src="hints.js?v=4"></script>
-<script src="auth.js?v=4"></script>
+<script src="auth.js?v=5"></script>
 <script src="checks.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

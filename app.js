@@ -160,6 +160,42 @@
     });
   }
 
+  /* ---------- multiple-choice quiz ---------- */
+  function initQuiz(root) {
+    var btn = root.querySelector('.quiz-submit');
+    var fb = root.querySelector('.quiz-fb');
+    if (!btn || !fb) return;
+    var lessonN = +root.getAttribute('data-lesson');
+    btn.addEventListener('click', function () {
+      var qs = root.querySelectorAll('.q');
+      var right = 0, answered = 0;
+      Array.prototype.forEach.call(qs, function (q) {
+        var a = +q.getAttribute('data-a');
+        var picked = q.querySelector('input[type=radio]:checked');
+        var why = q.querySelector('.q-why');
+        q.classList.remove('ok', 'bad');
+        if (why) why.hidden = false;
+        if (!picked) { q.classList.add('bad'); return; }
+        answered++;
+        if (+picked.value === a) { right++; q.classList.add('ok'); }
+        else q.classList.add('bad');
+      });
+      if (answered < qs.length) {
+        fb.className = 'feedback quiz-fb show bad';
+        fb.textContent = 'جاوب على كل الأسئلة الأول (' + answered + ' من ' + qs.length + ').';
+        return;
+      }
+      if (right === qs.length) {
+        fb.className = 'feedback quiz-fb show ok';
+        fb.textContent = 'تمام! كل الإجابات صح. الدرس خلص واللي بعده اتفتح.';
+        if (window.BM_onQuizPassed) window.BM_onQuizPassed(lessonN);
+      } else {
+        fb.className = 'feedback quiz-fb show bad';
+        fb.textContent = 'عندك ' + right + ' صح من ' + qs.length + '. اقرأ التفسير تحت كل سؤال وجرّب تاني.';
+      }
+    });
+  }
+
   /* ---------- animated background ---------- */
   function initBackground() {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -221,6 +257,9 @@
     Array.prototype.forEach.call(document.querySelectorAll('.editor'), initEditor);
     Array.prototype.forEach.call(document.querySelectorAll('.exercise'), function (el) {
       initExercise(el, +el.getAttribute('data-lesson'));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.quiz'), function (el) {
+      initQuiz(el);
     });
     if (window.BM_initAuth) window.BM_initAuth();
   }

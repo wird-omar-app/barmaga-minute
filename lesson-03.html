@@ -13,10 +13,10 @@
 <meta property="og:site_name" content="برمج في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body data-lesson="3">
-<script>try{if(1&&!localStorage.getItem("bm_session"))document.documentElement.className+=" locked";}catch(e){}</script>
+<script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="page">
 <header class="site">
@@ -89,6 +89,41 @@ print("عمر" + " هاني")</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
+  <section class="quiz" data-lesson="3">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <ol class="q-list">
+      <li class="q" data-a="0">
+        <p class="q-t">إيه ناتج 25 * 3؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q3-0" value="0"><span>75</span></label>
+          <label><input type="radio" name="q3-0" value="1"><span>28</span></label>
+          <label><input type="radio" name="q3-0" value="2"><span>253</span></label>
+        </div>
+        <p class="q-why" hidden>النجمة * معناها ضرب في بايثون، و25 × 3 = 75.</p>
+      </li>
+      <li class="q" data-a="0">
+        <p class="q-t">إيه ناتج "برمج" + " في دقيقة"؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q3-1" value="0"><span>برمج في دقيقة</span></label>
+          <label><input type="radio" name="q3-1" value="1"><span>خطأ لأن مفيش جمع نصوص</span></label>
+          <label><input type="radio" name="q3-1" value="2"><span>0</span></label>
+        </div>
+        <p class="q-why" hidden>علامة + بين نصين بتلزقهم في بعض (concatenation)، مش بتجمع أرقام.</p>
+      </li>
+      <li class="q" data-a="0">
+        <p class="q-t">إيه ناتج 7 / 2 في بايثون؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q3-2" value="0"><span>3.5</span></label>
+          <label><input type="radio" name="q3-2" value="1"><span>3</span></label>
+          <label><input type="radio" name="q3-2" value="2"><span>4</span></label>
+        </div>
+        <p class="q-why" hidden>القسمة العادية / بترجع رقم عشري. لو عايز الجزء الصحيح بس تستخدم //.</p>
+      </li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
   </div>
   <nav class="pager">
     <a class="prev" href="lesson-02.html"><small>الدرس اللي فات</small>المتغيرات</a>
@@ -96,11 +131,9 @@ print("عمر" + " هاني")</textarea>
   </nav>
   <section class="contact">
     <h2>تواصل معنا</h2>
-    <p>سؤال في درس؟ ابعت على إيميل القناة، أو اكتب تعليق تحت الفيديو على يوتيوب.</p>
+    <p>سؤال في درس؟ ابعت إيميل، وهنرد عليك.</p>
     <div class="links">
       <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
-      <a href="https://www.youtube.com/@X-mixhorror5831" target="_blank" rel="noopener">▶️ القناة على يوتيوب</a>
-      <a href="https://www.youtube.com/playlist?list=PLA_ehYOKI0Yo" target="_blank" rel="noopener">🎬 الكورس كامل</a>
     </div>
   </section>
 </main>
@@ -108,8 +141,8 @@ print("عمر" + " هاني")</textarea>
 </div>
 <script src="config.js?v=3"></script>
 <script src="hints.js?v=4"></script>
-<script src="auth.js?v=4"></script>
+<script src="auth.js?v=5"></script>
 <script src="checks.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
