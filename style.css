@@ -202,3 +202,18 @@ html.locked .video,html.locked .dl,html.locked .dl-note{display:none!important}
 .c-go{display:inline-block;margin-top:10px;font-weight:800;color:#ffd166;font-size:.9rem}
 .course.soon{opacity:.85}
 @media(min-width:640px){.courses{grid-template-columns:1fr 1fr}}
+
+/* ---------- front door ---------- */
+.hero{padding:26px 0 10px}
+.hero .kick{display:inline-block;background:rgba(255,209,102,.12);border:1px solid rgba(255,209,102,.3);color:#ffd166;border-radius:999px;padding:6px 12px;font-size:.76rem;font-weight:800;letter-spacing:0}
+.hero h1{font-size:clamp(1.85rem,8vw,3.1rem);line-height:1.25;font-weight:900;margin:14px 0 0;letter-spacing:-.5px}
+.hero h1 .hl{color:#ffd166}
+.hero .lede{font-size:1rem;line-height:2;color:#c3cddd;margin:12px 0 0;max-width:52ch}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}
+.stats span{flex:1 1 30%;min-width:104px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.72rem;color:var(--muted);line-height:1.6}
+.stats b{display:block;font-size:1.25rem;color:#e7ecf5;font-weight:900}
+h2.sec{position:relative;padding-right:12px;margin:30px 0 14px;font-size:1.15rem;font-weight:900}
+h2.sec::before{content:"";position:absolute;right:0;top:.28em;width:4px;height:1em;border-radius:3px;background:#ffd166}
+.course b{font-size:1.02rem;line-height:1.5}
+@media(min-width:760px){.courses{grid-template-columns:repeat(3,1fr)}}
