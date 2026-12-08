@@ -69,8 +69,8 @@
   function font(size, weight) { return (weight || 700) + ' ' + size + 'px ' + F; }
   var P = { nameX: 627, nameY: 505, nameMax: 660, nameSize: 44,
             sentY: 604, sentSize: 46, sentMax: 980, sentX: 788,
-            dateX: 1103, dateY: 821, dateSize: 24,
-            numX: 1103, numY: 881, numSize: 21 };
+            dateX: 1105, dateY: 831, dateSize: 26,
+            numX: 1105, numY: 890, numSize: 21 };
   function draw(art, name, courseName, dateStr, number) {
     var ctx = cv.getContext('2d');
     ctx.drawImage(art, 0, 0, cv.width, cv.height);
@@ -113,7 +113,7 @@
         document.getElementById('certDl').href = cv.toDataURL('image/png');
       }, function () { draw(art, name, courseName, dateStr, number); msg.hidden = true; cv.hidden = false; actions.hidden = false; });
     };
-    art.src = 'cert.jpg?v=2';
+    art.src = 'cert.jpg?v=3';
   }
   var demo = /[?&]demo=1/.test(location.search);
   if (demo) {
