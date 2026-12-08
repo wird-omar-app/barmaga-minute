@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحليل البيانات — المستوى ١٠: SQL ٢: JOIN ومؤشرات (نسب ومتوسطات لكل مجموعة)</title>
+<meta name="description" content="مستوى ١٠ في تحليل البيانات بالمصري: SQL ٢ — JOIN وأنواعه، ومؤشرات النسبة والمتوسط لكل مجموعة.">
+<meta name="theme-color" content="#080b12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تحليل البيانات — المستوى ١٠: SQL ٢: JOIN ومؤشرات (نسب ومتوسطات لكل مجموعة)">
+<meta property="og:description" content="مستوى ١٠ في تحليل البيانات بالمصري: SQL ٢ — JOIN وأنواعه، ومؤشرات النسبة والمتوسط لكل مجموعة.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=22">
+</head>
+<body data-course="data" data-lesson="110" data-total="12">
+<script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="lbar">
+  <div class="lbar-in">
+    <a class="lbar-back" href="data.html" aria-label="كل دروس الكورس">☰ الدروس</a>
+    <div class="lbar-mid">
+      <a class="lbar-course" href="data.html">تحليل البيانات من الصفر</a>
+      <span class="lbar-pos">المستوى ١٠ من ١٢</span>
+    </div>
+    <a class="lbar-courses" href="courses.html">الكورسات</a>
+    <button class="icon-btn lbar-auth" id="authBtn" type="button">دخول بجوجل</button>
+  </div>
+</header><main>
+  <div class="crumb"><span class="pill">المستوى ١٠ من ١٢</span><span>تحليل البيانات من الصفر</span><a class="pill to-side" href="#side">كل المستويات</a><span class="pill done" id="donePill" hidden></span></div>
+  <div class="lesson-wrap">
+  <div class="lesson-main">
+  <div id="gate" class="gate" hidden><p>المستوى ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الشرح والمحرّرين والواجب بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
+  <div class="m-note">المستوى ده شرح مكتوب ومحرّر كود، من غير فيديو لسه.</div>
+  <h1 class="lesson-h1">SQL ٢: JOIN ومؤشرات (نسب ومتوسطات لكل مجموعة)</h1>
+  <p class="lesson-lede">البيانات الحقيقية متقسمة على جداول. المستوى ده بيوصلك بينهم، ويطلع مؤشرات بتتقال لصاحب القرار: نسبة كل عميل من الإجمالي.</p>
+  <div id="lesson-body">
+    <section class="read">
+      <p>JOIN هو اللي بيحوّل جداول متفرقة لصورة كاملة: الطلبات في جدول، العملاء في جدول تاني، والمفتاح اللي بينهم هو رقم العميل.</p>
+
+      <h3 class="sub">أنواع JOIN</h3>
+      <ul class="body-list">
+        <li>INNER JOIN: الصفوف اللي ليها مقابل في الجدولين بس.</li>
+        <li>LEFT JOIN: كل صفوف الجدول الأول، واللي ملهوش مقابل بيظهر بـ NULL — وده اللي بتلاقي بيه العملاء اللي مالهمش طلبات.</li>
+        <li>RIGHT JOIN: العكس، ونادرًا ما تحتاجه لو كتبت الاستعلام بالترتيب الصح.</li>
+      </ul>
+<pre class="snippet" dir="ltr"><code>-- JOIN: كل طلب مع اسم عميله
+SELECT c.name, o.amount
+FROM orders o
+JOIN customers c ON c.id = o.customer_id;
+
+-- مؤشر لكل عميل: الإجمالي ونسبته من الكل
+SELECT c.name,
+       SUM(o.amount) AS total,
+       ROUND(100.0 * SUM(o.amount) / (SELECT SUM(amount) FROM orders), 1) AS share
+FROM orders o
+JOIN customers c ON c.id = o.customer_id
+GROUP BY c.name
+ORDER BY total DESC;
+
+-- LEFT JOIN: العملاء اللي مالهمش طلبات
+SELECT c.name
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+WHERE o.id IS NULL;</code></pre>
+      <h3 class="sub">المؤشرات اللي بتفرق</h3>
+      <p>الإجمالي لوحده مش تقرير. المؤشرات اللي بتتقال: النسبة من الكل، المتوسط لكل صف، والعدد لكل مجموعة. وكل واحد فيهم بيجاوب سؤال مختلف:</p>
+      <ul class="body-list">
+        <li>الإجمالي: مين أكبر عميل؟</li>
+        <li>المتوسط: مين أعلى قيمة فاتورة في المتوسط (مش الأكبر في المجموع)؟</li>
+        <li>النسبة: لو خسرت العميل ده، هتخسر قد إيه من الشغل؟</li>
+      </ul>
+
+      <h3 class="sub">نفس الشغل بالكود</h3>
+<pre class="snippet" dir="ltr"><code>orders = [
+    {&quot;customer&quot;: 1, &quot;amount&quot;: 300},
+    {&quot;customer&quot;: 2, &quot;amount&quot;: 120},
+    {&quot;customer&quot;: 1, &quot;amount&quot;: 80},
+]
+customers = {1: &quot;سارة&quot;, 2: &quot;أحمد&quot;}
+
+joined = []
+for o in orders:
+    name = customers.get(o[&quot;customer&quot;], &quot;غير معروف&quot;)
+    joined.append((name, o[&quot;amount&quot;]))
+
+totals = {}
+for name, amount in joined:
+    totals[name] = totals.get(name, 0) + amount
+
+grand = sum(totals.values())
+for name, t in sorted(totals.items(), key=lambda kv: -kv[1]):
+    print(name, t, round(t / grand * 100, 1))</code></pre>
+      <p class="m-note">الناتج: <code dir="ltr">سارة 380 76.0 · أحمد 120 24.0</code></p>
+      <p>سارة لوحدها ٧٦٪ من الشغل. دي جملة تستاهل تروح لصاحب القرار النهاردة، مش رقم في جدول.</p>
+    </section>
+  <h2 class="sec">الخطوات</h2>
+  <ol class="steps">
+    <li>حدّد مفتاح الربط في الجدولين وتأكد إنه نضيف</li>
+    <li>INNER JOIN للصفوف المشتركة، LEFT JOIN لللي مالها مقابل</li>
+    <li>GROUP BY للمجموعة اللي بتتكلم عنها</li>
+    <li>احسب المؤشر: إجمالي، متوسط، عدد، أو نسبة</li>
+    <li>اكتب المؤشر كجملة، مش كعمود في جدول</li>
+  </ol>
+  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: JOIN بيرجّع صفوف أكتر من الأصل (تكرار في جدول العملاء)، فتضاعف الإجمالي. اتأكد إن المفتاح فريد قبل الجمع.</div>
+  <section class="editor" data-lesson="110">
+    <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">orders = [
+    {"customer": 1, "amount": 300},
+    {"customer": 2, "amount": 120},
+    {"customer": 1, "amount": 80},
+]
+customers = {1: "سارة", 2: "أحمد"}
+
+joined = []
+for o in orders:
+    name = customers.get(o["customer"], "غير معروف")
+    joined.append((name, o["amount"]))
+
+totals = {}
+for name, amount in joined:
+    totals[name] = totals.get(name, 0) + amount
+
+grand = sum(totals.values())
+for name, t in sorted(totals.items(), key=lambda kv: -kv[1]):
+    print(name, t, round(t / grand * 100, 1))</textarea>
+    <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
+    <div class="status" aria-live="polite"></div>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr" aria-live="polite">سارة 380 76.0
+أحمد 120 24.0</pre>
+  </section>
+  <section class="exercise" data-lesson="110">
+    <h2>تمرين</h2>
+    <p>طلبات: عميل ١ بمبلغ ٢٠٠، عميل ٢ بمبلغ ٥٠. أسماء العملاء: ١ = سارة، ٢ = أحمد. اطبع لكل عميل الإجمالي ونسبته من الكل.</p>
+    <section class="editor ex" data-lesson="110">
+      <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
+      <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
+      <div class="row"><button class="btn primary run" type="button">شغّل</button></div>
+      <div class="status" aria-live="polite"></div>
+      <div class="out-label">الناتج</div>
+      <pre class="out" dir="ltr" aria-live="polite"></pre>
+    </section>
+    <div class="row"><button class="btn submit primary" type="button">إرسال</button><button class="btn hints" type="button">تلميحات</button></div>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="hint" aria-live="polite"></div>
+  </section>
+  <section class="quiz" data-lesson="110">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <ol class="q-list">
+      <li class="q" data-a="1">
+        <p class="q-t">إمتى تستخدم LEFT JOIN؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q110-0" value="0"><span>لما عايز الصفوف المشتركة بس</span></label>
+          <label><input type="radio" name="q110-0" value="1"><span>لما عايز كل صفوف الجدول الأول حتى اللي ملهاش مقابل</span></label>
+          <label><input type="radio" name="q110-0" value="2"><span>لما عايز تدمج جدولين بنفس الأعمدة</span></label>
+        </div>
+        <p class="q-why" hidden>LEFT JOIN بيسيب كل صفوف الجدول الأول، واللي ملهوش مقابل بيظهر NULL — وبكده تلاقي العملاء اللي مالهمش طلبات.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">JOIN ضاعف الإجمالي بعد ما عملت GROUP BY. السبب الأكثر احتمالًا؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q110-1" value="0"><span>الاستعلام غلط في الترتيب</span></label>
+          <label><input type="radio" name="q110-1" value="1"><span>الجدول اللي عملت معه JOIN فيه تكرار في المفتاح</span></label>
+          <label><input type="radio" name="q110-1" value="2"><span>SUM مش بتشتغل مع JOIN</span></label>
+        </div>
+        <p class="q-why" hidden>مفتاح مكرر بيعمل صفوف زيادة، فالجمع بيتضاعف. المفتاح لازم يكون فريد.</p>
+      </li>
+      <li class="q" data-a="2">
+        <p class="q-t">إيه المؤشر اللي بيقول «لو خسرت العميل ده تخسر قد إيه»؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q110-2" value="0"><span>المتوسط</span></label>
+          <label><input type="radio" name="q110-2" value="1"><span>العدد</span></label>
+          <label><input type="radio" name="q110-2" value="2"><span>نسبة إجمالي العميل من الإجمالي الكلي</span></label>
+        </div>
+        <p class="q-why" hidden>النسبة بتحوّل الرقم لمخاطرة مفهومة لصاحب القرار.</p>
+      </li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="da-09.html"><small>المستوى اللي فات</small>SQL ١</a>
+    <a class="next" href="da-11.html"><small>المستوى الجاي</small>pandas</a>
+  </nav>
+  </div>
+  <aside class="side" id="side">
+    <div class="side-card">
+      <div class="side-head"><b>تحليل البيانات من الصفر</b><small>١٢ مستوى · شرح ومحرّر وواجب وكويز</small></div>
+      <div class="side-bar"><span id="sideFill"></span></div>
+      <div class="side-count" id="sideCount">المستوى ١٠ من ١٢</div>
+      <nav class="side-list">
+        <a href="da-01.html" data-lesson="101"><span class="sn">١</span><span class="st">السؤال قبل الملف</span></a>
+        <a href="da-02.html" data-lesson="102"><span class="sn">٢</span><span class="st">المتوسط والوسيط</span></a>
+        <a href="da-03.html" data-lesson="103"><span class="sn">٣</span><span class="st">التشتت</span></a>
+        <a href="da-04.html" data-lesson="104"><span class="sn">٤</span><span class="st">القيم المتطرفة</span></a>
+        <a href="da-05.html" data-lesson="105"><span class="sn">٥</span><span class="st">الارتباط</span></a>
+        <a href="da-06.html" data-lesson="106"><span class="sn">٦</span><span class="st">تنظيف البيانات ١</span></a>
+        <a href="da-07.html" data-lesson="107"><span class="sn">٧</span><span class="st">تنظيف البيانات ٢</span></a>
+        <a href="da-08.html" data-lesson="108"><span class="sn">٨</span><span class="st">Excel المتقدم</span></a>
+        <a href="da-09.html" data-lesson="109"><span class="sn">٩</span><span class="st">SQL ١</span></a>
+        <a href="da-10.html" class="on" data-lesson="110"><span class="sn">١٠</span><span class="st">SQL ٢</span></a>
+        <a href="da-11.html" data-lesson="111"><span class="sn">١١</span><span class="st">pandas</span></a>
+        <a href="da-12.html" data-lesson="112"><span class="sn">١٢</span><span class="st">اختيار الرسم</span></a>
+        <a class="side-exam" href="data.html"><span class="sn">☰</span><span class="st">كل المستويات</span></a>
+      </nav>
+    </div>
+  </aside>
+  </div>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في مستوى؟ ابعت إيميل، وهنرد عليك.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+    </div>
+  </section>
+</main>
+<footer>برمجة في دقيقة — Omar Hani · تعلّم بايثون من الصفر بالمصري · <a href="privacy.html">سياسة الخصوصية</a></footer>
+</div>
+<script src="config.js?v=3"></script>
+<script src="da-hints.js?v=af2ffc8a"></script>
+<script src="auth.js?v=13"></script>
+<script src="checks.js?v=5"></script>
+<script src="app.js?v=6"></script>
+<script src="da-data.js?v=072cb2cb"></script>
+<script src="coursework.js?v=2"></script>
+</body>
+</html>

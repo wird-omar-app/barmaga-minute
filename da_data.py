@@ -893,3 +893,326 @@ DA_LESSONS = [{'n': 101,
             'المعادي ٥٥، ومدينة نصر ١٠'],
   'desc': 'مستوى ٩ في تحليل البيانات بالمصري: SQL — SELECT و WHERE و GROUP BY و HAVING و ORDER '
           'BY.'}]
+
+DA_LESSONS.append({'n': 110,
+ 'slug': 'da-10',
+ 'file': 'da-10.html',
+ 'video': None,
+ 'nofilm': True,
+ 'title': 'SQL ٢: JOIN ومؤشرات (نسب ومتوسطات لكل مجموعة)',
+ 'short': 'SQL ٢',
+ 'code': 'orders = [\n'
+         '    {"customer": 1, "amount": 300},\n'
+         '    {"customer": 2, "amount": 120},\n'
+         '    {"customer": 1, "amount": 80},\n'
+         ']\n'
+         'customers = {1: "سارة", 2: "أحمد"}\n'
+         '\n'
+         'joined = []\n'
+         'for o in orders:\n'
+         '    name = customers.get(o["customer"], "غير معروف")\n'
+         '    joined.append((name, o["amount"]))\n'
+         '\n'
+         'totals = {}\n'
+         'for name, amount in joined:\n'
+         '    totals[name] = totals.get(name, 0) + amount\n'
+         '\n'
+         'grand = sum(totals.values())\n'
+         'for name, t in sorted(totals.items(), key=lambda kv: -kv[1]):\n'
+         '    print(name, t, round(t / grand * 100, 1))',
+ 'out': 'سارة 380 76.0\nأحمد 120 24.0',
+ 'lede': 'البيانات الحقيقية متقسمة على جداول. المستوى ده بيوصلك بينهم، ويطلع مؤشرات بتتقال لصاحب '
+         'القرار: نسبة كل عميل من الإجمالي.',
+ 'body_html': '    <section class="read">\n'
+              '      <p>JOIN هو اللي بيحوّل جداول متفرقة لصورة كاملة: الطلبات في جدول، العملاء في '
+              'جدول تاني، والمفتاح اللي بينهم هو رقم العميل.</p>\n'
+              '\n'
+              '      <h3 class="sub">أنواع JOIN</h3>\n'
+              '      <ul class="body-list">\n'
+              '        <li>INNER JOIN: الصفوف اللي ليها مقابل في الجدولين بس.</li>\n'
+              '        <li>LEFT JOIN: كل صفوف الجدول الأول، واللي ملهوش مقابل بيظهر بـ NULL — وده '
+              'اللي بتلاقي بيه العملاء اللي مالهمش طلبات.</li>\n'
+              '        <li>RIGHT JOIN: العكس، ونادرًا ما تحتاجه لو كتبت الاستعلام بالترتيب '
+              'الصح.</li>\n'
+              '      </ul>\n'
+              '<pre class="snippet" dir="ltr"><code>-- JOIN: كل طلب مع اسم عميله\n'
+              'SELECT c.name, o.amount\n'
+              'FROM orders o\n'
+              'JOIN customers c ON c.id = o.customer_id;\n'
+              '\n'
+              '-- مؤشر لكل عميل: الإجمالي ونسبته من الكل\n'
+              'SELECT c.name,\n'
+              '       SUM(o.amount) AS total,\n'
+              '       ROUND(100.0 * SUM(o.amount) / (SELECT SUM(amount) FROM orders), 1) AS share\n'
+              'FROM orders o\n'
+              'JOIN customers c ON c.id = o.customer_id\n'
+              'GROUP BY c.name\n'
+              'ORDER BY total DESC;\n'
+              '\n'
+              '-- LEFT JOIN: العملاء اللي مالهمش طلبات\n'
+              'SELECT c.name\n'
+              'FROM customers c\n'
+              'LEFT JOIN orders o ON o.customer_id = c.id\n'
+              'WHERE o.id IS NULL;</code></pre>\n'
+              '      <h3 class="sub">المؤشرات اللي بتفرق</h3>\n'
+              '      <p>الإجمالي لوحده مش تقرير. المؤشرات اللي بتتقال: النسبة من الكل، المتوسط لكل '
+              'صف، والعدد لكل مجموعة. وكل واحد فيهم بيجاوب سؤال مختلف:</p>\n'
+              '      <ul class="body-list">\n'
+              '        <li>الإجمالي: مين أكبر عميل؟</li>\n'
+              '        <li>المتوسط: مين أعلى قيمة فاتورة في المتوسط (مش الأكبر في المجموع)؟</li>\n'
+              '        <li>النسبة: لو خسرت العميل ده، هتخسر قد إيه من الشغل؟</li>\n'
+              '      </ul>\n'
+              '\n'
+              '      <h3 class="sub">نفس الشغل بالكود</h3>\n'
+              '<pre class="snippet" dir="ltr"><code>orders = [\n'
+              '    {&quot;customer&quot;: 1, &quot;amount&quot;: 300},\n'
+              '    {&quot;customer&quot;: 2, &quot;amount&quot;: 120},\n'
+              '    {&quot;customer&quot;: 1, &quot;amount&quot;: 80},\n'
+              ']\n'
+              'customers = {1: &quot;سارة&quot;, 2: &quot;أحمد&quot;}\n'
+              '\n'
+              'joined = []\n'
+              'for o in orders:\n'
+              '    name = customers.get(o[&quot;customer&quot;], &quot;غير معروف&quot;)\n'
+              '    joined.append((name, o[&quot;amount&quot;]))\n'
+              '\n'
+              'totals = {}\n'
+              'for name, amount in joined:\n'
+              '    totals[name] = totals.get(name, 0) + amount\n'
+              '\n'
+              'grand = sum(totals.values())\n'
+              'for name, t in sorted(totals.items(), key=lambda kv: -kv[1]):\n'
+              '    print(name, t, round(t / grand * 100, 1))</code></pre>\n'
+              '      <p class="m-note">الناتج: <code dir="ltr">سارة 380 76.0 · أحمد 120 '
+              '24.0</code></p>\n'
+              '      <p>سارة لوحدها ٧٦٪ من الشغل. دي جملة تستاهل تروح لصاحب القرار النهاردة، مش '
+              'رقم في جدول.</p>\n'
+              '    </section>',
+ 'steps': ['حدّد مفتاح الربط في الجدولين وتأكد إنه نضيف',
+           'INNER JOIN للصفوف المشتركة، LEFT JOIN لللي مالها مقابل',
+           'GROUP BY للمجموعة اللي بتتكلم عنها',
+           'احسب المؤشر: إجمالي، متوسط، عدد، أو نسبة',
+           'اكتب المؤشر كجملة، مش كعمود في جدول'],
+ 'mistake': 'أشهر غلطة: JOIN بيرجّع صفوف أكتر من الأصل (تكرار في جدول العملاء)، فتضاعف الإجمالي. '
+            'اتأكد إن المفتاح فريد قبل الجمع.',
+ 'ex': 'طلبات: عميل ١ بمبلغ ٢٠٠، عميل ٢ بمبلغ ٥٠. أسماء العملاء: ١ = سارة، ٢ = أحمد. اطبع لكل عميل '
+       'الإجمالي ونسبته من الكل.',
+ 'hints': ['اربط برقم العميل ثم اجمع في قاموس',
+           'النسبة = الإجمالي ÷ مجموع الكل × ١٠٠',
+           'round للنسبة برقم عشري واحد'],
+ 'desc': 'مستوى ١٠ في تحليل البيانات بالمصري: SQL ٢ — JOIN وأنواعه، ومؤشرات النسبة والمتوسط لكل '
+         'مجموعة.'})
+
+DA_LESSONS.append({'n': 111,
+ 'slug': 'da-11',
+ 'file': 'da-11.html',
+ 'video': None,
+ 'nofilm': True,
+ 'title': 'بايثون للتحليل: pandas — ونفس العملية ببايثون عادي',
+ 'short': 'pandas',
+ 'code': 'sales = [\n'
+         '    {"branch": "المعادي", "price": 5, "qty": 3},\n'
+         '    {"branch": "مدينة نصر", "price": 5, "qty": 2},\n'
+         '    {"branch": "المعادي", "price": 15, "qty": 1},\n'
+         ']\n'
+         '\n'
+         '# نفس groupby("branch")["price"].sum()\n'
+         'totals = {}\n'
+         'for r in sales:\n'
+         '    b = r["branch"]\n'
+         '    totals[b] = totals.get(b, 0) + r["price"] * r["qty"]\n'
+         '\n'
+         'total = sum(totals.values())\n'
+         'for b in sorted(totals, key=lambda k: -totals[k]):\n'
+         '    print(b, totals[b], round(totals[b] / total * 100, 1))',
+ 'out': 'المعادي 30 75.0\nمدينة نصر 10 25.0',
+ 'lede': 'pandas هي أداة بايثون لتحليل البيانات. المستوى ده بيوريك أهم خمس دوال، وبيقارنها بالكود '
+         'العادي عشان تفهم إنها مش سحر.',
+ 'body_html': '    <section class="read">\n'
+              '      <p>pandas بتشتغل على جدول اسمه DataFrame: صفوف وأعمدة بأسماء، وعليها دوال '
+              'جاهزة للتنظيف والتجميع والربط. المحرّر هنا مش بيشغّل pandas، فالشرح بيعرض الكود، '
+              'والتمرين بيعمل نفس العملية ببايثون عادي عشان تشوف المنطق.</p>\n'
+              '\n'
+              '      <h3 class="sub">أهم خمس دوال</h3>\n'
+              '      <ul class="body-list">\n'
+              '        <li>read_csv: يقرا الملف لجدول.</li>\n'
+              '        <li>head و shape و dtypes: أول حاجة تشوفها في أي ملف.</li>\n'
+              '        <li>groupby: نفس GROUP BY في SQL.</li>\n'
+              '        <li>merge: نفس JOIN.</li>\n'
+              '        <li>to_numeric و dropna و drop_duplicates: التنظيف الأساسي.</li>\n'
+              '      </ul>\n'
+              '<pre class="snippet" dir="ltr"><code>import pandas as pd\n'
+              '\n'
+              'df = pd.read_csv(&quot;sales.csv&quot;)\n'
+              '\n'
+              '# أول حاجة: شكل البيانات\n'
+              'print(df.shape)\n'
+              'print(df.head())\n'
+              'print(df.dtypes)\n'
+              '\n'
+              '# تنظيف سريع\n'
+              'df[&quot;branch&quot;] = df[&quot;branch&quot;].str.strip()\n'
+              'df[&quot;price&quot;] = pd.to_numeric(df[&quot;price&quot;], '
+              'errors=&quot;coerce&quot;)\n'
+              'df = df.dropna(subset=[&quot;price&quot;])\n'
+              'df = df.drop_duplicates()\n'
+              '\n'
+              '# نفس GROUP BY\n'
+              'totals = '
+              'df.groupby(&quot;branch&quot;)[&quot;price&quot;].sum().sort_values(ascending=False)\n'
+              'print(totals)\n'
+              '\n'
+              '# مؤشر: نسبة كل فرع\n'
+              'share = (totals / totals.sum() * 100).round(1)\n'
+              'print(share)\n'
+              '\n'
+              '# JOIN\n'
+              'customers = pd.read_csv(&quot;customers.csv&quot;)\n'
+              'merged = df.merge(customers, on=&quot;customer_id&quot;, '
+              'how=&quot;left&quot;)</code></pre>\n'
+              '      <h3 class="sub">نفس العملية بدون pandas</h3>\n'
+              '      <p>لو فهمت الشكل ده، pandas بقت اختصار مش لغز:</p>\n'
+              '<pre class="snippet" dir="ltr"><code>sales = [\n'
+              '    {&quot;branch&quot;: &quot;المعادي&quot;, &quot;price&quot;: 5, '
+              '&quot;qty&quot;: 3},\n'
+              '    {&quot;branch&quot;: &quot;مدينة نصر&quot;, &quot;price&quot;: 5, '
+              '&quot;qty&quot;: 2},\n'
+              '    {&quot;branch&quot;: &quot;المعادي&quot;, &quot;price&quot;: 15, '
+              '&quot;qty&quot;: 1},\n'
+              ']\n'
+              '\n'
+              '# نفس groupby(&quot;branch&quot;)[&quot;price&quot;].sum()\n'
+              'totals = {}\n'
+              'for r in sales:\n'
+              '    b = r[&quot;branch&quot;]\n'
+              '    totals[b] = totals.get(b, 0) + r[&quot;price&quot;] * r[&quot;qty&quot;]\n'
+              '\n'
+              'total = sum(totals.values())\n'
+              'for b in sorted(totals, key=lambda k: -totals[k]):\n'
+              '    print(b, totals[b], round(totals[b] / total * 100, 1))</code></pre>\n'
+              '      <p class="m-note">الناتج: <code dir="ltr">المعادي 30 75.0 · مدينة نصر 10 '
+              '25.0</code></p>\n'
+              '      <h3 class="sub">نصايح من أول يوم</h3>\n'
+              '      <ul class="body-list">\n'
+              '        <li>شغّل head و dtypes قبل أي تحليل. أغلب الأخطاء أنواع غلط أو مسافات في '
+              'الأسماء.</li>\n'
+              '        <li>errors="coerce" في to_numeric بيحوّل الغلط لـ NaN بدل ما يرمي استثناء — '
+              'وبعدها dropna بقرار واعٍ.</li>\n'
+              '        <li>groupby بيرجع Series؛ لو عايز جدول استخدم reset_index.</li>\n'
+              '        <li>اتأكد من التكرار في المفتاح قبل merge، وإلا الصفوف هتتضاعف.</li>\n'
+              '      </ul>\n'
+              '    </section>',
+ 'steps': ['read_csv ثم head و shape و dtypes',
+           'نضّف: strip، to_numeric، dropna، drop_duplicates',
+           'groupby للتجميع و sort_values للترتيب',
+           'احسب النسبة بقسمة على sum',
+           'merge للربط بعد التأكد من المفتاح'],
+ 'mistake': 'أشهر غلطة: تحسب على عمود نص لأنه اتقرا كـ object. dtypes الأول، وبعدها to_numeric، '
+            'وبعدها أي حساب.',
+ 'ex': 'مبيعات: (المعادي، ٣٠)، (مدينة نصر، ١٠)، (المعادي، ٢٠). اطبع لكل فرع نسبته من الإجمالي، '
+       'مرتب من الأكبر للأصغر.',
+ 'hints': ['اجمع في قاموس ثم احسب المجموع الكلي',
+           'النسبة = قيمة الفرع ÷ الكلي × ١٠٠',
+           'المعادي ٨٣.٣٪ ومدينة نصر ١٦.٧٪'],
+ 'desc': 'مستوى ١١ في تحليل البيانات بالمصري: pandas — read_csv و groupby و merge، ومقارنتها '
+         'ببايثون عادي.'})
+
+DA_LESSONS.append({'n': 112,
+ 'slug': 'da-12',
+ 'file': 'da-12.html',
+ 'video': None,
+ 'nofilm': True,
+ 'title': 'اختيار الرسم الصح: كل رسم بيجاوب سؤال',
+ 'short': 'اختيار الرسم',
+ 'code': 'month = ["يناير", "فبراير", "مارس", "أبريل"]\n'
+         'sales = [120, 150, 90, 170]\n'
+         '\n'
+         'print("خط زمني (line):")\n'
+         'for m, s in zip(month, sales):\n'
+         '    print(m, s)\n'
+         '\n'
+         'print("مقارنة فئات (bar) — مرتبة:")\n'
+         'for m, s in sorted(zip(month, sales), key=lambda p: -p[1]):\n'
+         '    print(m, s)\n'
+         '\n'
+         'print("الفرق عن الشهر اللي قبله:")\n'
+         'for i in range(1, len(sales)):\n'
+         '    diff = sales[i] - sales[i - 1]\n'
+         '    print(month[i], diff)',
+ 'out': 'خط زمني (line):\n'
+        'يناير 120\n'
+        'فبراير 150\n'
+        'مارس 90\n'
+        'أبريل 170\n'
+        'مقارنة فئات (bar) — مرتبة:\n'
+        'أبريل 170\n'
+        'فبراير 150\n'
+        'يناير 120\n'
+        'مارس 90\n'
+        'الفرق عن الشهر اللي قبله:\n'
+        'فبراير 30\n'
+        'مارس -60\n'
+        'أبريل 80',
+ 'lede': 'الرسم مش ديكور. كل نوع بيجاوب سؤال مختلف، واختيار الغلط بيخلي القارئ يوصل لاستنتاج غلط. '
+         'المستوى ده عن الاختيار قبل الرسم.',
+ 'body_html': '    <section class="read">\n'
+              '      <p>قبل ما ترسم، اسأل: السؤال إيه؟ التغير مع الوقت؟ المقارنة بين فئات؟ '
+              'التوزيع؟ العلاقة بين متغيرين؟ كل واحد ليه رسم.</p>\n'
+              '\n'
+              '      <h3 class="sub">الأنواع الأربعة الأساسية</h3>\n'
+              '      <ul class="body-list">\n'
+              '        <li>خط (line): التغير مع الوقت. المحور الأفقي زمن بترتيب.</li>\n'
+              '        <li>أعمدة (bar): مقارنة فئات. رتّبهم تنازلي عشان القارئ يشوف الفرق '
+              'فورًا.</li>\n'
+              '        <li>هيستوجرام (histogram): توزيع قيمة واحدة — بيبان فيه الشكل والتشتت '
+              'والشواذ.</li>\n'
+              '        <li>نقاط (scatter): العلاقة بين متغيرين — وبيبان فيه الشواذ والعلاقة غير '
+              'الخطية.</li>\n'
+              '      </ul>\n'
+              '\n'
+              '      <h3 class="sub">قبل الرسم: جهّز الأرقام</h3>\n'
+              '      <p>الرسم بيعرض أرقام، فلازم تجهزها الأول. الكود ده بيطلع بالظبط الأرقام اللي '
+              'محتاجها رسم الخط والأعمدة، وكمان الفرق عن الشهر اللي قبله — وده اللي بيكشف التغير '
+              'الحقيقي:</p>\n'
+              '<pre class="snippet" dir="ltr"><code>month = [&quot;يناير&quot;, '
+              '&quot;فبراير&quot;, &quot;مارس&quot;, &quot;أبريل&quot;]\n'
+              'sales = [120, 150, 90, 170]\n'
+              '\n'
+              'print(&quot;خط زمني (line):&quot;)\n'
+              'for m, s in zip(month, sales):\n'
+              '    print(m, s)\n'
+              '\n'
+              'print(&quot;مقارنة فئات (bar) — مرتبة:&quot;)\n'
+              'for m, s in sorted(zip(month, sales), key=lambda p: -p[1]):\n'
+              '    print(m, s)\n'
+              '\n'
+              'print(&quot;الفرق عن الشهر اللي قبله:&quot;)\n'
+              'for i in range(1, len(sales)):\n'
+              '    diff = sales[i] - sales[i - 1]\n'
+              '    print(month[i], diff)</code></pre>\n'
+              '      <p class="m-note">الناتج: <code dir="ltr">خط زمني (line): · يناير 120 · '
+              'فبراير 150 · مارس 90 · أبريل 170 · مقارنة فئات (bar) — مرتبة: · أبريل 170 · فبراير '
+              '150 · يناير 120 · مارس 90 · الفرق عن الشهر اللي قبله: · فبراير 30 · مارس -60 · '
+              'أبريل 80</code></p>\n'
+              '      <h3 class="sub">أخطاء بتخلي الرسم يكذب</h3>\n'
+              '      <ul class="body-list">\n'
+              '        <li>محور رأسي مش بيبدأ من صفر في رسم الأعمدة — بيكبّر الفروق.</li>\n'
+              '        <li>خط زمني بأشهر مش مرتبة أو فيها فجوة مخفية.</li>\n'
+              '        <li>أعمدة كتير في رسمة واحدة (أكتر من ٧ فئات) — العين مش بتقارن.</li>\n'
+              '        <li>ألوان كتير بلا معنى، أو محورين رأسيين بمقاسات مختلفة في رسمة '
+              'واحدة.</li>\n'
+              '        <li>رسم دايرة (pie) بأكتر من ٣ أو ٤ شرائح — استخدم أعمدة بدلها.</li>\n'
+              '      </ul>\n'
+              '    </section>',
+ 'steps': ['حدّد السؤال: تغير؟ مقارنة؟ توزيع؟ علاقة؟',
+           'اختار الرسم المناسب للسؤال',
+           'جهّز الأرقام (تجميع، ترتيب، فروق)',
+           'رتّب الفئات تنازلي، وخلي المحور من صفر',
+           'شيل كل حاجة مش بتخدم السؤال'],
+ 'mistake': 'أشهر غلطة: تختار الرسم عشان شكله حلو. الرسم اللي مش بيجاوب السؤال بيبقى ديكور، وأسوأ '
+            'من مفيش رسم لأنه بيوهم بتحليل.',
+ 'ex': 'مبيعات ٤ شهور: ١٢٠، ١٥٠، ٩٠، ١٧٠. اطبع الفرق بين كل شهر واللي قبله — وده الرقم اللي هيبان '
+       'في رسم الخط.',
+ 'hints': ['ابدأ من العنصر التاني', 'الفرق = الحالي - اللي قبله', 'الفروق: ٣٠، -٦٠، ٨٠'],
+ 'desc': 'مستوى ١٢ في تحليل البيانات بالمصري: اختيار الرسم الصح — خط وأعمدة وهيستوجرام ونقاط، '
+         'وأخطاء بتخلي الرسم يكذب.'})

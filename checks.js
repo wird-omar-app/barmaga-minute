@@ -186,6 +186,30 @@
         if (ok55 && ok10) return { ok: true, msg: 'تمام! المعادي ٥٥ ومدينة نصر ١٠، والترتيب تنازلي — نفس GROUP BY مع ORDER BY DESC.' };
         return { ok: false, msg: 'الأرقام مش صح. اجمع كل فرع بـ get(b, 0) + total، وبعدها sorted بالقيمة بالسالب.' };
       }
+    },
+    110: {
+      check: function (src, out) {
+        var o = normDigits(out);
+        if (!o.trim()) return { ok: false, msg: 'مفيش ناتج. اطبع الاسم والإجمالي والنسبة.' };
+        if (o.indexOf('80') !== -1 && o.indexOf('20') !== -1 && o.indexOf('سارة') !== -1) return { ok: true, msg: 'تمام! سارة ٨٠٪ وأحمد ٢٠٪ — المؤشر بقى جملة مفهومة.' };
+        return { ok: false, msg: 'النتيجة مش صح. الإجمالي ٢٥٠، سارة ٢٠٠ (٨٠٪)، أحمد ٥٠ (٢٠٪).' };
+      }
+    },
+    111: {
+      check: function (src, out) {
+        var o = normDigits(out);
+        if (!o.trim()) return { ok: false, msg: 'مفيش ناتج. اطبع النسبة لكل فرع.' };
+        if (o.indexOf('83.3') !== -1 && o.indexOf('16.7') !== -1) return { ok: true, msg: 'تمام! المعادي ٨٣.٣٪ ومدينة نصر ١٦.٧٪ — نفس نتيجة groupby مع النسبة.' };
+        return { ok: false, msg: 'النسب مش صح. المعادي ٥٠ من ٦٠، ومدينة نصر ١٠ من ٦٠.' };
+      }
+    },
+    112: {
+      check: function (src, out) {
+        var o = normDigits(out);
+        if (!o.trim()) return { ok: false, msg: 'مفيش ناتج. اطبع الفرق بين كل شهر واللي قبله.' };
+        if (o.indexOf('30') !== -1 && o.indexOf('-60') !== -1 && o.indexOf('80') !== -1) return { ok: true, msg: 'تمام! ٣٠ ثم -٦٠ ثم ٨٠ — ودي الفروق اللي هتبان في رسم الخط.' };
+        return { ok: false, msg: 'الفروق مش صح. ابدأ من العنصر التاني: range(1, len(sales)).' };
+      }
     }
   };
   root.BM_CHECKS = CHECKS;

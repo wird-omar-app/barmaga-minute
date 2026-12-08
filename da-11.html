@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحليل البيانات — المستوى ١١: بايثون للتحليل: pandas — ونفس العملية ببايثون عادي</title>
+<meta name="description" content="مستوى ١١ في تحليل البيانات بالمصري: pandas — read_csv و groupby و merge، ومقارنتها ببايثون عادي.">
+<meta name="theme-color" content="#080b12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تحليل البيانات — المستوى ١١: بايثون للتحليل: pandas — ونفس العملية ببايثون عادي">
+<meta property="og:description" content="مستوى ١١ في تحليل البيانات بالمصري: pandas — read_csv و groupby و merge، ومقارنتها ببايثون عادي.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=22">
+</head>
+<body data-course="data" data-lesson="111" data-total="12">
+<script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="lbar">
+  <div class="lbar-in">
+    <a class="lbar-back" href="data.html" aria-label="كل دروس الكورس">☰ الدروس</a>
+    <div class="lbar-mid">
+      <a class="lbar-course" href="data.html">تحليل البيانات من الصفر</a>
+      <span class="lbar-pos">المستوى ١١ من ١٢</span>
+    </div>
+    <a class="lbar-courses" href="courses.html">الكورسات</a>
+    <button class="icon-btn lbar-auth" id="authBtn" type="button">دخول بجوجل</button>
+  </div>
+</header><main>
+  <div class="crumb"><span class="pill">المستوى ١١ من ١٢</span><span>تحليل البيانات من الصفر</span><a class="pill to-side" href="#side">كل المستويات</a><span class="pill done" id="donePill" hidden></span></div>
+  <div class="lesson-wrap">
+  <div class="lesson-main">
+  <div id="gate" class="gate" hidden><p>المستوى ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الشرح والمحرّرين والواجب بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
+  <div class="m-note">المستوى ده شرح مكتوب ومحرّر كود، من غير فيديو لسه.</div>
+  <h1 class="lesson-h1">بايثون للتحليل: pandas — ونفس العملية ببايثون عادي</h1>
+  <p class="lesson-lede">pandas هي أداة بايثون لتحليل البيانات. المستوى ده بيوريك أهم خمس دوال، وبيقارنها بالكود العادي عشان تفهم إنها مش سحر.</p>
+  <div id="lesson-body">
+    <section class="read">
+      <p>pandas بتشتغل على جدول اسمه DataFrame: صفوف وأعمدة بأسماء، وعليها دوال جاهزة للتنظيف والتجميع والربط. المحرّر هنا مش بيشغّل pandas، فالشرح بيعرض الكود، والتمرين بيعمل نفس العملية ببايثون عادي عشان تشوف المنطق.</p>
+
+      <h3 class="sub">أهم خمس دوال</h3>
+      <ul class="body-list">
+        <li>read_csv: يقرا الملف لجدول.</li>
+        <li>head و shape و dtypes: أول حاجة تشوفها في أي ملف.</li>
+        <li>groupby: نفس GROUP BY في SQL.</li>
+        <li>merge: نفس JOIN.</li>
+        <li>to_numeric و dropna و drop_duplicates: التنظيف الأساسي.</li>
+      </ul>
+<pre class="snippet" dir="ltr"><code>import pandas as pd
+
+df = pd.read_csv(&quot;sales.csv&quot;)
+
+# أول حاجة: شكل البيانات
+print(df.shape)
+print(df.head())
+print(df.dtypes)
+
+# تنظيف سريع
+df[&quot;branch&quot;] = df[&quot;branch&quot;].str.strip()
+df[&quot;price&quot;] = pd.to_numeric(df[&quot;price&quot;], errors=&quot;coerce&quot;)
+df = df.dropna(subset=[&quot;price&quot;])
+df = df.drop_duplicates()
+
+# نفس GROUP BY
+totals = df.groupby(&quot;branch&quot;)[&quot;price&quot;].sum().sort_values(ascending=False)
+print(totals)
+
+# مؤشر: نسبة كل فرع
+share = (totals / totals.sum() * 100).round(1)
+print(share)
+
+# JOIN
+customers = pd.read_csv(&quot;customers.csv&quot;)
+merged = df.merge(customers, on=&quot;customer_id&quot;, how=&quot;left&quot;)</code></pre>
+      <h3 class="sub">نفس العملية بدون pandas</h3>
+      <p>لو فهمت الشكل ده، pandas بقت اختصار مش لغز:</p>
+<pre class="snippet" dir="ltr"><code>sales = [
+    {&quot;branch&quot;: &quot;المعادي&quot;, &quot;price&quot;: 5, &quot;qty&quot;: 3},
+    {&quot;branch&quot;: &quot;مدينة نصر&quot;, &quot;price&quot;: 5, &quot;qty&quot;: 2},
+    {&quot;branch&quot;: &quot;المعادي&quot;, &quot;price&quot;: 15, &quot;qty&quot;: 1},
+]
+
+# نفس groupby(&quot;branch&quot;)[&quot;price&quot;].sum()
+totals = {}
+for r in sales:
+    b = r[&quot;branch&quot;]
+    totals[b] = totals.get(b, 0) + r[&quot;price&quot;] * r[&quot;qty&quot;]
+
+total = sum(totals.values())
+for b in sorted(totals, key=lambda k: -totals[k]):
+    print(b, totals[b], round(totals[b] / total * 100, 1))</code></pre>
+      <p class="m-note">الناتج: <code dir="ltr">المعادي 30 75.0 · مدينة نصر 10 25.0</code></p>
+      <h3 class="sub">نصايح من أول يوم</h3>
+      <ul class="body-list">
+        <li>شغّل head و dtypes قبل أي تحليل. أغلب الأخطاء أنواع غلط أو مسافات في الأسماء.</li>
+        <li>errors="coerce" في to_numeric بيحوّل الغلط لـ NaN بدل ما يرمي استثناء — وبعدها dropna بقرار واعٍ.</li>
+        <li>groupby بيرجع Series؛ لو عايز جدول استخدم reset_index.</li>
+        <li>اتأكد من التكرار في المفتاح قبل merge، وإلا الصفوف هتتضاعف.</li>
+      </ul>
+    </section>
+  <h2 class="sec">الخطوات</h2>
+  <ol class="steps">
+    <li>read_csv ثم head و shape و dtypes</li>
+    <li>نضّف: strip، to_numeric، dropna، drop_duplicates</li>
+    <li>groupby للتجميع و sort_values للترتيب</li>
+    <li>احسب النسبة بقسمة على sum</li>
+    <li>merge للربط بعد التأكد من المفتاح</li>
+  </ol>
+  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تحسب على عمود نص لأنه اتقرا كـ object. dtypes الأول، وبعدها to_numeric، وبعدها أي حساب.</div>
+  <section class="editor" data-lesson="111">
+    <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">sales = [
+    {"branch": "المعادي", "price": 5, "qty": 3},
+    {"branch": "مدينة نصر", "price": 5, "qty": 2},
+    {"branch": "المعادي", "price": 15, "qty": 1},
+]
+
+# نفس groupby("branch")["price"].sum()
+totals = {}
+for r in sales:
+    b = r["branch"]
+    totals[b] = totals.get(b, 0) + r["price"] * r["qty"]
+
+total = sum(totals.values())
+for b in sorted(totals, key=lambda k: -totals[k]):
+    print(b, totals[b], round(totals[b] / total * 100, 1))</textarea>
+    <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
+    <div class="status" aria-live="polite"></div>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr" aria-live="polite">المعادي 30 75.0
+مدينة نصر 10 25.0</pre>
+  </section>
+  <section class="exercise" data-lesson="111">
+    <h2>تمرين</h2>
+    <p>مبيعات: (المعادي، ٣٠)، (مدينة نصر، ١٠)، (المعادي، ٢٠). اطبع لكل فرع نسبته من الإجمالي، مرتب من الأكبر للأصغر.</p>
+    <section class="editor ex" data-lesson="111">
+      <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
+      <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
+      <div class="row"><button class="btn primary run" type="button">شغّل</button></div>
+      <div class="status" aria-live="polite"></div>
+      <div class="out-label">الناتج</div>
+      <pre class="out" dir="ltr" aria-live="polite"></pre>
+    </section>
+    <div class="row"><button class="btn submit primary" type="button">إرسال</button><button class="btn hints" type="button">تلميحات</button></div>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="hint" aria-live="polite"></div>
+  </section>
+  <section class="quiz" data-lesson="111">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <ol class="q-list">
+      <li class="q" data-a="1">
+        <p class="q-t">أول حاجة تعملها بعد read_csv؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q111-0" value="0"><span>groupby على طول</span></label>
+          <label><input type="radio" name="q111-0" value="1"><span>head و shape و dtypes</span></label>
+          <label><input type="radio" name="q111-0" value="2"><span>رسم بياني</span></label>
+        </div>
+        <p class="q-why" hidden>لازم تشوف الشكل والأنواع قبل أي حساب، لأن أغلب الأخطاء أنواع غلط أو أعمدة زيادة.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">groupby في pandas بيعمل نفس إيه في SQL؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q111-1" value="0"><span>ORDER BY</span></label>
+          <label><input type="radio" name="q111-1" value="1"><span>GROUP BY</span></label>
+          <label><input type="radio" name="q111-1" value="2"><span>WHERE</span></label>
+        </div>
+        <p class="q-why" hidden>الاتنين بيجمّعوا حسب مفتاح ويحسبوا مجموع أو متوسط لكل مجموعة.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">إيه فايدة errors="coerce" في to_numeric؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q111-2" value="0"><span>بيسرّع التحويل</span></label>
+          <label><input type="radio" name="q111-2" value="1"><span>بيحوّل القيم اللي مش رقم لـ NaN بدل ما يرمي استثناء</span></label>
+          <label><input type="radio" name="q111-2" value="2"><span>بيشيل الأعمدة الفاضية</span></label>
+        </div>
+        <p class="q-why" hidden>بيسيبك تكمّل وتقرر إنت تعمل إيه في القيم الغلط، بدل ما البرنامج يقف.</p>
+      </li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="da-10.html"><small>المستوى اللي فات</small>SQL ٢</a>
+    <a class="next" href="da-12.html"><small>المستوى الجاي</small>اختيار الرسم</a>
+  </nav>
+  </div>
+  <aside class="side" id="side">
+    <div class="side-card">
+      <div class="side-head"><b>تحليل البيانات من الصفر</b><small>١٢ مستوى · شرح ومحرّر وواجب وكويز</small></div>
+      <div class="side-bar"><span id="sideFill"></span></div>
+      <div class="side-count" id="sideCount">المستوى ١١ من ١٢</div>
+      <nav class="side-list">
+        <a href="da-01.html" data-lesson="101"><span class="sn">١</span><span class="st">السؤال قبل الملف</span></a>
+        <a href="da-02.html" data-lesson="102"><span class="sn">٢</span><span class="st">المتوسط والوسيط</span></a>
+        <a href="da-03.html" data-lesson="103"><span class="sn">٣</span><span class="st">التشتت</span></a>
+        <a href="da-04.html" data-lesson="104"><span class="sn">٤</span><span class="st">القيم المتطرفة</span></a>
+        <a href="da-05.html" data-lesson="105"><span class="sn">٥</span><span class="st">الارتباط</span></a>
+        <a href="da-06.html" data-lesson="106"><span class="sn">٦</span><span class="st">تنظيف البيانات ١</span></a>
+        <a href="da-07.html" data-lesson="107"><span class="sn">٧</span><span class="st">تنظيف البيانات ٢</span></a>
+        <a href="da-08.html" data-lesson="108"><span class="sn">٨</span><span class="st">Excel المتقدم</span></a>
+        <a href="da-09.html" data-lesson="109"><span class="sn">٩</span><span class="st">SQL ١</span></a>
+        <a href="da-10.html" data-lesson="110"><span class="sn">١٠</span><span class="st">SQL ٢</span></a>
+        <a href="da-11.html" class="on" data-lesson="111"><span class="sn">١١</span><span class="st">pandas</span></a>
+        <a href="da-12.html" data-lesson="112"><span class="sn">١٢</span><span class="st">اختيار الرسم</span></a>
+        <a class="side-exam" href="data.html"><span class="sn">☰</span><span class="st">كل المستويات</span></a>
+      </nav>
+    </div>
+  </aside>
+  </div>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في مستوى؟ ابعت إيميل، وهنرد عليك.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+    </div>
+  </section>
+</main>
+<footer>برمجة في دقيقة — Omar Hani · تعلّم بايثون من الصفر بالمصري · <a href="privacy.html">سياسة الخصوصية</a></footer>
+</div>
+<script src="config.js?v=3"></script>
+<script src="da-hints.js?v=af2ffc8a"></script>
+<script src="auth.js?v=13"></script>
+<script src="checks.js?v=5"></script>
+<script src="app.js?v=6"></script>
+<script src="da-data.js?v=072cb2cb"></script>
+<script src="coursework.js?v=2"></script>
+</body>
+</html>
