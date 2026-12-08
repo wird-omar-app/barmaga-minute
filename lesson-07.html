@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برمجة في دقيقة — الدرس ٧: الدوال Functions</title>
+<meta name="description" content="درس ٧ في بايثون بالمصري: الدوال Functions — شرح في دقيقة، فيديو، ومحرّر تجرّب فيه الكود بنفسك.">
+<meta name="theme-color" content="#080b12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="برمجة في دقيقة — الدرس ٧: الدوال Functions">
+<meta property="og:description" content="درس ٧ في بايثون بالمصري: الدوال Functions — شرح في دقيقة، فيديو، ومحرّر تجرّب فيه الكود بنفسك.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=14">
+</head>
+<body data-lesson="7">
+<script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="site">
+  <div class="bar">
+    <a class="seal" href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى">
+      <img src="logo.jpg" alt="شعار برمجة في دقيقة" width="42" height="42">
+      <span class="wm"><b>برمجة <i>في</i> دقيقة</b><small>OMAR HANI</small></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="icon-btn" href="courses.html">الكورسات</a>
+    <button class="icon-btn" id="authBtn" type="button">دخول بجوجل</button>
+    <details class="menu">
+      <summary class="icon-btn" aria-label="الدروس">الدروس ▾</summary>
+      <nav class="menu-panel">
+        <a href="index.html" data-lesson="1"><span class="n">١</span><span>يعني إيه برمجة وأول برنامج</span></a>
+        <a href="lesson-02.html" data-lesson="2"><span class="n">٢</span><span>المتغيرات</span></a>
+        <a href="lesson-03.html" data-lesson="3"><span class="n">٣</span><span>الحساب والنصوص</span></a>
+        <a href="lesson-04.html" data-lesson="4"><span class="n">٤</span><span>الشروط if</span></a>
+        <a href="lesson-05.html" data-lesson="5"><span class="n">٥</span><span>الحلقات</span></a>
+        <a href="lesson-06.html" data-lesson="6"><span class="n">٦</span><span>القوائم</span></a>
+        <a href="lesson-07.html" class="on" data-lesson="7"><span class="n">٧</span><span>الدوال</span></a>
+        <a href="lesson-08.html" data-lesson="8"><span class="n">٨</span><span>القواميس</span></a>
+        <a href="leaderboard.html"><span class="n">★</span><span>الأوائل</span></a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main>
+  <div class="crumb"><span class="pill">الدرس ٧ من ٨</span><span>بايثون من الصفر</span><span class="pill done" id="donePill" hidden></span></div>
+  <h1>الدوال Functions</h1>
+  <div id="gate" class="gate" hidden><p>الدرس ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الفيديو والشرح والمحرّرين والتحميل بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
+  <div class="video-note">فيديو المستوى ده لسه بيتصوّر. الشرح المكتوب والأمثلة والمحرّر والكويز شغالين دلوقتي.</div>
+  <div id="lesson-body">
+  <section class="read">
+    <p>لما تلاقي نفسك بتكتب نفس الكود أكتر من مرة، ده مش شغل ذكي. الدالة قطعة كود ليها اسم، بتكتبها مرة، وتستدعيها كل مرة تحتاجها. زي ما تعمل وصفة مرة وتحطها في الدرج، وكل مرة تجيبها وتنفّذها من غير ما تفكر فيها من الأول.</p>
+    <h3 class="sub">أول دالة في حياتك</h3>
+    <p>الدالة بتبدأ بكلمة def، وبعدها اسم الدالة، وبعدها قوسين، وبعدها نقطتين. اللي جوه الدالة بيتزوّح، وهو اللي بيتنفّذ لما تستدعيها. والاستدعاء سطر لوحده فيه اسم الدالة والقوسين.</p>
+    <pre class="snippet" dir="ltr"><code>def greet():
+    print("أهلاً بيك")
+
+greet()
+greet()</code></pre>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr">أهلاً بيك
+أهلاً بيك</pre>
+    <p>لو كتبت اسم الدالة من غير قوسين، بايثون مش هينفّذها، هيقولك دي دالة كذا وكذا. القوسين هما الفرق بين «الدالة نفسها» و«نفّذ الدالة».</p>
+    <h3 class="sub">الباراميترز: تدّي الدالة مدخلات</h3>
+    <p>القوسين مش للزينة، تقدر تحط فيهم أسماء بتستقبل قيم من بره. دي اسمها باراميترز. كل مرة تستدعي الدالة، بتبعت لها القيمة اللي انت عايزها.</p>
+    <pre class="snippet" dir="ltr"><code>def greet(name):
+    print("أهلاً", name)
+
+greet("عمر")
+greet("سارة")</code></pre>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr">أهلاً عمر
+أهلاً سارة</pre>
+    <p>نفس الكود اشتغل مرتين بقيمتين مختلفين. ده جوهر الدوال: كود واحد، استخدامات كتير. ولو حبيت تغيّر شكل الرسالة، تغيّرها في مكان واحد بس.</p>
+    <h3 class="sub">return: الدالة ترجّعلك قيمة</h3>
+    <p>لحد دلوقتي الدالة بتطبع وخلاص. لكن أقوى استخدام إنها ترجّعلك نتيجة تستخدمها بعد كده في حسابات أو تخزنها. الكلمة هي return، ولما الدالة توصلها بتقف فورًا وبترجّع القيمة.</p>
+    <pre class="snippet" dir="ltr"><code>def add(a, b):
+    return a + b
+
+print(add(3, 4))
+print(add(3, 4) * 2)</code></pre>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr">7
+14</pre>
+    <p>لاحظ السطر التاني: النتيجة ٧ اتضربت في ٢. ده لأن add رجّعت رقم فعلًا، مش نص مطبوع. لو كانت print جوه الدالة، كان زمانك مش قادر تعمل الحساب ده.</p>
+    <h3 class="sub">print جوه الدالة ولا return؟</h3>
+    <p>ده الفرق اللي بيوقف ناس كتير. print بتوريك النتيجة على الشاشة وخلاص، والدالة بترجع None. return بتدّيك القيمة نفسها تتصرف فيها زي ما انت عايز. القاعدة: لو محتاج تستخدم النتيجة، استخدم return؛ لو محتاج تشوفها بس، print كفاية.</p>
+    <pre class="snippet" dir="ltr"><code>def add_print(a, b):
+    print(a + b)
+
+def add_return(a, b):
+    return a + b
+
+x = add_print(2, 3)
+y = add_return(2, 3)
+print(x, y)</code></pre>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr">5
+None 5</pre>
+    <h3 class="sub">قيم افتراضية</h3>
+    <p>تقدر تحط قيمة افتراضية لباراميتر، وبتستخدم لو مبعوتش قيمة. ده بيخلّي الدالة تصلح لحالتين من غير ما تكتبها مرتين.</p>
+    <pre class="snippet" dir="ltr"><code>def with_tax(price, rate=0.14):
+    return round(price * (1 + rate), 2)
+
+print(with_tax(250))
+print(with_tax(250, 0.05))</code></pre>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr">285.0
+262.5</pre>
+    <h3 class="sub">أخطاء شائعة</h3>
+    <ul class="body-list">
+      <li>تنسى القوسين عند الاستدعاء: greet بدل greet().</li>
+      <li>تنسى نقطتين بعد القوسين في سطر def، فبيطلع SyntaxError.</li>
+      <li>تكتب return بره الدالة، أو تنسى التزوّح فتبقى خارجها.</li>
+      <li>تستدعي الدالة قبل ما تعرّفها في نفس الملف (الترتيب مهم).</li>
+      <li>تستخدم return من غير قيمة، فترجع None من غير ما تحس.</li>
+    </ul>
+  </section>
+  <h2 class="sec">الخطوات</h2>
+  <ol class="steps">
+    <li>اكتب def واسم واضح للدالة وقوسين ونقطتين.</li>
+    <li>زوّح جسم الدالة ٤ مسافات.</li>
+    <li>استقبل المدخلات كباراميترز بين القوسين.</li>
+    <li>استخدم return لو محتاج النتيجة بره الدالة.</li>
+    <li>استدعي الدالة بالاسم والقوسين وجرّب قيم مختلفة.</li>
+  </ol>
+  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تنسى القوسين عند الاستدعاء، أو تتوقع إن الدالة اللي بتطبع بترجع قيمة. الدالة من غير return بترجع None.</div>
+  <section class="editor" data-lesson="7">
+    <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">def greet(name):
+    print("أهلاً", name)
+
+greet("عمر")
+greet("سارة")</textarea>
+    <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
+    <div class="status" aria-live="polite"></div>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr" aria-live="polite">أهلاً عمر
+أهلاً سارة</pre>
+  </section>
+  <section class="exercise" data-lesson="7">
+    <h2>تمرين</h2>
+    <p>اكتب دالة اسمها area بتاخد الطول والعرض وترجع المساحة، واطبع الناتج لطاولة ٣ × ٤.</p>
+    <section class="editor ex" data-lesson="7">
+      <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
+      <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
+      <div class="row"><button class="btn primary run" type="button">شغّل</button></div>
+      <div class="status" aria-live="polite"></div>
+      <div class="out-label">الناتج</div>
+      <pre class="out" dir="ltr" aria-live="polite"></pre>
+    </section>
+    <div class="row"><button class="btn submit primary" type="button">إرسال</button><button class="btn hints" type="button">تلميحات</button></div>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="hint" aria-live="polite"></div>
+  </section>
+  <section class="quiz" data-lesson="7">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <ol class="q-list">
+      <li class="q" data-a="1">
+        <p class="q-t">إيه الفرق بين print و return جوّه الدالة؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q7-0" value="0"><span>مفيش فرق، الاتنين بيطبعوا</span></label>
+          <label><input type="radio" name="q7-0" value="1"><span>print بتوري النتيجة وخلاص، و return بترجّع القيمة تستخدمها</span></label>
+          <label><input type="radio" name="q7-0" value="2"><span>return بتطبع بس على الشاشة</span></label>
+        </div>
+        <p class="q-why" hidden>print بتعرض القيمة وخلاص والدالة بترجع None. return بتدّيك القيمة نفسها تستخدمها في حسابات أو تخزنها.</p>
+      </li>
+      <li class="q" data-a="0">
+        <p class="q-t">الكود ده هيطبع إيه؟
+
+def add(a, b):
+    return a + b
+
+print(add(2, 3) * 2)</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q7-1" value="0"><span>10</span></label>
+          <label><input type="radio" name="q7-1" value="1"><span>5</span></label>
+          <label><input type="radio" name="q7-1" value="2"><span>25</span></label>
+        </div>
+        <p class="q-why" hidden>add(2, 3) بترجع 5، وبعدين 5 * 2 = 10، لأن return رجّعت رقم مش نص مطبوع.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">نسيت القوسين وكتبت greet بدل greet(). هيحصل إيه؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q7-2" value="0"><span>الدالة هتشتغل عادي</span></label>
+          <label><input type="radio" name="q7-2" value="1"><span>بايثون هيقولك إن ده اسم دالة ومش هينفّذها</span></label>
+          <label><input type="radio" name="q7-2" value="2"><span>هيرجع خطأ في السطر اللي فوق</span></label>
+        </div>
+        <p class="q-why" hidden>القوسين هما اللي بيعملوا الاستدعاء. من غيرهم بايثون بيشوف الدالة كقيمة وبيطبع وصفها بدل ما ينفّذها.</p>
+      </li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="lesson-06.html"><small>الدرس اللي فات</small>القوائم</a>
+    <a class="next" href="lesson-08.html"><small>الدرس الجاي</small>القواميس</a>
+  </nav>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في درس؟ ابعت إيميل، وهنرد عليك.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+    </div>
+  </section>
+</main>
+<footer>برمجة في دقيقة — Omar Hani · تعلّم بايثون من الصفر بالمصري · <a href="privacy.html">سياسة الخصوصية</a></footer>
+</div>
+<script src="config.js?v=3"></script>
+<script src="hints.js?v=4"></script>
+<script src="auth.js?v=7"></script>
+<script src="checks.js?v=4"></script>
+<script src="app.js?v=6"></script>
+</body>
+</html>

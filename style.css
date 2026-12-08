@@ -241,3 +241,4 @@ h2.sec::before{content:"";position:absolute;right:0;top:.28em;width:4px;height:1
 .read pre.snippet.bad{border-color:#5a2430;background:#170c12;color:#ffd9df}
 .read ul.body-list{margin:8px 0 14px;padding-inline-start:20px;line-height:1.95}
 .read ul.body-list li{margin:5px 0}
+.video-note{border:1px dashed #2a3550;border-radius:12px;padding:14px 16px;color:#9fb0cc;margin:14px 0}
