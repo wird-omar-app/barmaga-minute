@@ -113,7 +113,7 @@ DA_LESSONS = [{'n': 101,
   'video': None,
   'nofilm': True,
   'title': 'الإحصاء ١: المتوسط والوسيط والمنوال — ومتى كل واحد يخدعك',
-  'short': 'المتوسط والوسيط والمنوال',
+  'short': 'المتوسط والوسيط',
   'code': 'salaries = [6000, 6500, 7000, 7200, 45000]\n'
           '\n'
           'mean = sum(salaries) / len(salaries)\n'
@@ -204,7 +204,7 @@ DA_LESSONS = [{'n': 101,
   'video': None,
   'nofilm': True,
   'title': 'الإحصاء ٢: التشتت والتوزيع — الرقم اللي بيقولك الأرقام متفرقة قد إيه',
-  'short': 'التشتت والتوزيع',
+  'short': 'التشتت',
   'code': 'def spread(xs):\n'
           '    m = sum(xs) / len(xs)\n'
           '    var = sum((x - m) ** 2 for x in xs) / len(xs)\n'

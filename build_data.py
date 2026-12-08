@@ -150,8 +150,8 @@ def hub_page():
     p.append('  <div class="m-note">كل مستوى: شرح مكتوب، محرّر تجرّب فيه، تمارين، كود فيه غلط تصلّحه، تتبّع كود، وواجب بيتصحّح قبل الكويز.</div>\n')
     p.append('  <ul class="lessons-list">\n')
     for L in DA_LESSONS:
-        p.append('    <li><a href="%s" data-lesson="%d"><span class="tn">%s</span><span class="tt"><b>%s</b><small>%s</small></span><span class="go">ابدأ المستوى</span></a></li>\n'
-                 % (L['file'], L['n'], disp(L['n']), esc(L['short']), esc(L['title'])))
+        p.append('    <li><a href="%s" data-lesson="%d"><span class="tn">%s</span><span class="tt"><b>%s</b><small>مستوى %s · %s</small></span><span class="go">ابدأ المستوى</span></a></li>\n'
+                 % (L['file'], L['n'], disp(L['n']), esc(L['short']), disp(L['n']), COURSE))
     p.append('  </ul>\n')
     p.append('  <p class="dl-note">المستويات اللي بعده بتتبني: القيم المتطرفة، الارتباط، تنظيف البيانات الوسخة، Excel المتقدم، SQL، pandas، اختيار الرسم، التوصية، ولوحة Power BI، ومشروع كامل في الآخر.</p>\n')
     p.append('  </div>\n')
