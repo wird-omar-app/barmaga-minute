@@ -58,8 +58,8 @@ TAIL_T = """</main>
 def TAIL(extra=''):
     return TAIL_T.replace('{extra}', extra)
 
-LESSON_SCRIPTS = ('<script src="course-data.js?v=1"></script>\n'
-                  '<script src="coursework.js?v=1"></script>\n')
+LESSON_SCRIPTS = ('<script src="course-data.js?v=2"></script>\n'
+                  '<script src="coursework.js?v=2"></script>\n')
 
 SITE_HEADER = """<header class="site">
   <div class="bar">
