@@ -53,6 +53,7 @@ def da_menu(cur):
         out.append('        <a href="%s"%s data-lesson="%d"><span class="n">%s</span><span>%s</span></a>'
                    % (L['file'], cls, L['n'], disp(L['n']), esc(L['short'])))
     out.append('        <a href="data.html"><span class="n">☰</span><span>كل المستويات</span></a>')
+    out.append('        <a href="da-exam.html"><span class="n">🏁</span><span>الامتحان النهائي</span></a>')
     return '\n'.join(out)
 
 def da_site_header(cur):
@@ -68,7 +69,7 @@ def da_side(n):
         cls = ' class="on"' if L['n'] == n else ''
         out.append('        <a href="%s"%s data-lesson="%d"><span class="sn">%s</span><span class="st">%s</span></a>\n'
                    % (L['file'], cls, L['n'], disp(L['n']), esc(L['short'])))
-    out.append('        <a class="side-exam" href="data.html"><span class="sn">☰</span><span class="st">كل المستويات</span></a>\n')
+    out.append('        <a class="side-exam" href="da-exam.html"><span class="sn">\U0001F3C1</span><span class="st">الامتحان النهائي</span></a>\n')
     out.append('      </nav>\n    </div>\n  </aside>\n')
     return ''.join(out)
 
@@ -130,7 +131,7 @@ def da_page(L):
     if nxt:
         pg.append('    <a class="next" href="%s"><small>المستوى الجاي</small>%s</a>' % (nxt['file'], esc(nxt['short'])))
     else:
-        pg.append('    <a class="next" href="data.html"><small>بعد الكورس</small>كل المستويات</a>')
+        pg.append('    <a class="next" href="da-exam.html"><small>بعد الكورس</small>الامتحان النهائي</a>')
     p.append('  <nav class="pager">\n%s\n  </nav>\n' % '\n'.join(pg))
     p.append('  </div>\n')
     p.append(da_side(n))
@@ -161,6 +162,12 @@ def hub_page():
         p.append('    <li><a href="%s" data-lesson="%d"><span class="ln">%s</span><span class="lt"><b>%s</b><small>مستوى %s · %s</small></span><span class="lgo">ابدأ المستوى</span></a></li>\n'
                  % (L['file'], L['n'], disp(L['n']), esc(L['short']), disp(L['n']), COURSE))
     p.append('  </ul>\n')
+    p.append('''  <div class="exam-cta">
+    <h2 class="sec">بعد الـ%s مستوى</h2>
+    <p class="lede">امتحان نهائي ٢٠ سؤال على الكورس كله. النجاح ١٥ من ٢٠، وبعدها شهادة باسمك.</p>
+    <a class="btn primary" href="da-exam.html">الامتحان النهائي</a>
+  </div>
+''' % num(TOTAL))
     p.append('  <p class="dl-note">المستويات اللي بعده بتتبني: القيم المتطرفة، الارتباط، تنظيف البيانات الوسخة، Excel المتقدم، SQL، pandas، اختيار الرسم، التوصية، ولوحة Power BI، ومشروع كامل في الآخر.</p>\n')
     p.append('  </div>\n')
     p.append(da_side(0))
@@ -177,5 +184,46 @@ open(OUT + 'data.html', 'w', encoding='utf-8').write(hub_page())
 print('data.html ok')
 open(OUT + 'da-data.js', 'w', encoding='utf-8').write(DATA_JS)
 print('da-data.js ok')
+def da_exam_page():
+    title = 'الامتحان النهائي — تحليل البيانات من الصفر'
+    desc = 'امتحان كورس تحليل البيانات: ٢٠ سؤال، النجاح ١٥ من ٢٠. بعد النجاح بتفتح شهادتك.'
+    p = []
+    p.append(HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/',
+                         header=da_site_header(0), lesson=0, total=TOTAL, need=0))
+    p.append('  <div class="crumb"><span class="pill">%s</span><span>الامتحان النهائي</span><a class="pill to-side" href="#side">كل المستويات</a></div>\n' % COURSE)
+    p.append('  <h1>الامتحان النهائي</h1>\n')
+    p.append('  <p class="lede">٢٠ سؤال على الكورس كله: الإحصاء، التنظيف، Excel، SQL، pandas، الرسوم، والتوصية. النجاح ١٥ من ٢٠. مفيش وقت، والمحاولات مفتوحة، والأسئلة بتتغير كل محاولة. بعد النجاح بتفتح شهادتك.</p>\n')
+    p.append('  <div id="gate" class="gate" hidden></div>\n')
+    p.append('  <p class="dl-note" id="examNote" hidden></p>\n')
+    p.append('  <div id="exam-body"><p class="dl-note">بيحمّل الامتحان…</p></div>\n')
+    p.append('  <p class="dl-note" id="examCert" hidden><a class="btn primary" href="da-certificate.html">افتح شهادتك 🎓</a></p>\n')
+    p.append(da_tail('<script src="da-exam.js?v=1"></script>\n'))
+    return ''.join(p)
+
+open(OUT + 'da-exam.html', 'w', encoding='utf-8').write(da_exam_page())
+print('da-exam.html ok')
+
+CERT = open(os.path.join(SRC, 'certificate.html'), encoding='utf-8').read()
+cert = CERT
+cert = cert.replace('<title>شهادة إتمام الكورس — برمجة في دقيقة</title>',
+                    '<title>شهادة إتمام كورس تحليل البيانات — برمجة في دقيقة</title>')
+cert = cert.replace('content="شهادة إتمام كورس بايثون من الصفر — برمجة في دقيقة"',
+                    'content="شهادة إتمام كورس تحليل البيانات من الصفر — برمجة في دقيقة"')
+cert = cert.replace('<body data-lesson="0">', '<body data-course="data" data-lesson="0">')
+cert = cert.replace("var COURSE = { id: 'python', name: 'بايثون', levels: 30, examLesson: 99 };",
+                    "var COURSE = { id: 'data', name: 'تحليل البيانات', levels: %d, examLesson: 199, first: %d };" % (TOTAL, FIRST))
+cert = cert.replace("for (var i = 1; i <= COURSE.levels; i++) if (!done[i]) missing.push(i);",
+                    "for (var i = COURSE.first; i < COURSE.first + COURSE.levels; i++) if (!done[i]) missing.push(i);")
+cert = cert.replace("return 'BM-PY-' + s;", "return 'BM-DA-' + s;")
+cert = cert.replace('href="index.html#track"', 'href="data.html"')
+cert = cert.replace('<a class="btn ghost" href="index.html">رجوع للدروس</a>',
+                    '<a class="btn ghost" href="data.html">رجوع للمستويات</a>')
+cert = cert.replace("say('خلّصت كل المستويات، فاضل امتحان الكورس (٢٠ سؤال). الشهادة بتطلع بعد ما تنجح فيه.');",
+                    "say('خلّصت الـ%s مستوى كلهم، فاضل الامتحان النهائي (٢٠ سؤال). الشهادة بتطلع بعد ما تنجح فيه.<br><a class=\"btn primary\" href=\"da-exam.html\" style=\"margin-top:10px\">ابدأ الامتحان</a>');" % num(TOTAL))
+cert = cert.replace('<a class="seal" href="index.html"', '<a class="seal" href="data.html"')
+cert = cert.replace('auth.js?v=7', 'auth.js?v=13')
+open(OUT + 'da-certificate.html', 'w', encoding='utf-8').write(cert)
+print('da-certificate.html ok')
+
 open(OUT + 'da-hints.js', 'w', encoding='utf-8').write(HINTS_JS)
 print('da-hints.js ok')
