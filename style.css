@@ -235,3 +235,9 @@ h2.sec::before{content:"";position:absolute;right:0;top:.28em;width:4px;height:1
 
 .hero{position:relative;z-index:1}
 .hero::before{content:"";position:absolute;inset:-24px -18px 0 -18px;background:linear-gradient(180deg,rgba(8,11,18,.92) 0%,rgba(8,11,18,.86) 70%,rgba(8,11,18,0) 100%);z-index:-1;pointer-events:none}
+
+.read h3.sub{font-size:1.06rem;font-weight:900;margin:24px 0 8px;color:#e9eeff}
+.read pre.snippet{background:#0b1020;border:1px solid #1d2740;border-radius:12px;padding:12px 14px;overflow-x:auto;font:13px/1.75 ui-monospace,Menlo,Consolas,monospace;color:#dbe6ff;direction:ltr;text-align:left;margin:10px 0}
+.read pre.snippet.bad{border-color:#5a2430;background:#170c12;color:#ffd9df}
+.read ul.body-list{margin:8px 0 14px;padding-inline-start:20px;line-height:1.95}
+.read ul.body-list li{margin:5px 0}
