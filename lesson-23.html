@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برمجة في دقيقة — الدرس ٢٣: مشروع تالت: إدارة مهام</title>
+<meta name="description" content="درس ٢٣ في بايثون بالمصري: مشروع تالت: إدارة مهام — شرح في دقيقة، فيديو، ومحرّر تجرّب فيه الكود بنفسك.">
+<meta name="theme-color" content="#080b12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="برمجة في دقيقة — الدرس ٢٣: مشروع تالت: إدارة مهام">
+<meta property="og:description" content="درس ٢٣ في بايثون بالمصري: مشروع تالت: إدارة مهام — شرح في دقيقة، فيديو، ومحرّر تجرّب فيه الكود بنفسك.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=14">
+</head>
+<body data-lesson="23">
+<script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="site">
+  <div class="bar">
+    <a class="seal" href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى">
+      <img src="logo.jpg" alt="شعار برمجة في دقيقة" width="42" height="42">
+      <span class="wm"><b>برمجة <i>في</i> دقيقة</b><small>OMAR HANI</small></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="icon-btn" href="courses.html">الكورسات</a>
+    <button class="icon-btn" id="authBtn" type="button">دخول بجوجل</button>
+    <details class="menu">
+      <summary class="icon-btn" aria-label="الدروس">الدروس ▾</summary>
+      <nav class="menu-panel">
+        <a href="index.html" data-lesson="1"><span class="n">١</span><span>يعني إيه برمجة وأول برنامج</span></a>
+        <a href="lesson-02.html" data-lesson="2"><span class="n">٢</span><span>المتغيرات</span></a>
+        <a href="lesson-03.html" data-lesson="3"><span class="n">٣</span><span>الحساب والنصوص</span></a>
+        <a href="lesson-04.html" data-lesson="4"><span class="n">٤</span><span>الشروط if</span></a>
+        <a href="lesson-05.html" data-lesson="5"><span class="n">٥</span><span>الحلقات</span></a>
+        <a href="lesson-06.html" data-lesson="6"><span class="n">٦</span><span>القوائم</span></a>
+        <a href="lesson-07.html" data-lesson="7"><span class="n">٧</span><span>الدوال</span></a>
+        <a href="lesson-08.html" data-lesson="8"><span class="n">٨</span><span>القواميس</span></a>
+        <a href="lesson-09.html" data-lesson="9"><span class="n">٩</span><span>النصوص</span></a>
+        <a href="lesson-10.html" data-lesson="10"><span class="n">١٠</span><span>التوبل والمجموعات</span></a>
+        <a href="lesson-11.html" data-lesson="11"><span class="n">١١</span><span>enumerate و zip</span></a>
+        <a href="lesson-12.html" data-lesson="12"><span class="n">١٢</span><span>معالجة الأخطاء</span></a>
+        <a href="lesson-13.html" data-lesson="13"><span class="n">١٣</span><span>args و kwargs</span></a>
+        <a href="lesson-14.html" data-lesson="14"><span class="n">١٤</span><span>المكتبات</span></a>
+        <a href="lesson-15.html" data-lesson="15"><span class="n">١٥</span><span>الكلاسات</span></a>
+        <a href="lesson-16.html" data-lesson="16"><span class="n">١٦</span><span>الوراثة</span></a>
+        <a href="lesson-17.html" data-lesson="17"><span class="n">١٧</span><span>الترتيب والبحث</span></a>
+        <a href="lesson-18.html" data-lesson="18"><span class="n">١٨</span><span>أدوات النصوص</span></a>
+        <a href="lesson-19.html" data-lesson="19"><span class="n">١٩</span><span>الحلقات المتداخلة</span></a>
+        <a href="lesson-20.html" data-lesson="20"><span class="n">٢٠</span><span>مشروع صغير: فاتورة</span></a>
+        <a href="lesson-21.html" data-lesson="21"><span class="n">٢١</span><span>مشروع تاني: لعبة تخمين الرقم</span></a>
+        <a href="lesson-22.html" data-lesson="22"><span class="n">٢٢</span><span>ازاي تحل مسألة: مثال أجرة تاكسي</span></a>
+        <a href="lesson-23.html" class="on" data-lesson="23"><span class="n">٢٣</span><span>مشروع تالت: إدارة مهام</span></a>
+        <a href="lesson-24.html" data-lesson="24"><span class="n">٢٤</span><span>النصوص المتقدمة: split و join و strip</span></a>
+        <a href="leaderboard.html"><span class="n">★</span><span>الأوائل</span></a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main>
+  <div class="crumb"><span class="pill">الدرس ٢٣ من ٢٤</span><span>بايثون من الصفر</span><span class="pill done" id="donePill" hidden></span></div>
+  <h1>مشروع تالت: إدارة مهام</h1>
+  <div id="gate" class="gate" hidden><p>الدرس ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الفيديو والشرح والمحرّرين والتحميل بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
+  <div class="video-note">فيديو المستوى ده لسه بيتصوّر. الشرح المكتوب والأمثلة والمحرّر والكويز شغالين دلوقتي.</div>
+  <div id="lesson-body">
+  <section class="read">
+    <p>المشروع التالت: برنامج إدارة مهام صغير. بيضيف مهمة، بيعلّم مهمة إنها خلصت، بيطبع القائمة، وبيعد اللي خلص. كل ده بقائمة قواميس ودوال قصيرة، من غير أي مكتبة.</p>
+    <h3 class="sub">الترسيمة: قائمة قواميس</h3>
+    <p>كل مهمة قاموس فيه عنوان وحالة. والقائمة هي البرنامج كله: أي عملية بتقرأ منها أو بتكتب فيها. الدوال بتاخد القائمة كمدخل، عشان تشتغل على أي قائمة، مش على واحدة ثابتة.</p>
+    <pre class="snippet" dir="ltr"><code>tasks = [
+    {"title": "مراجعة الدرس", "done": True},
+    {"title": "حل التمرين", "done": False},
+    {"title": "كتابة كود الفاتورة", "done": False},
+]
+
+def add_task(tasks, title):
+    tasks.append({"title": title, "done": False})
+
+def finish(tasks, title):
+    for t in tasks:
+        if t["title"] == title:
+            t["done"] = True
+            return True
+    return False
+
+add_task(tasks, "قراءة درس القواميس")
+finish(tasks, "حل التمرين")
+
+for t in tasks:
+    mark = "✓" if t["done"] else "•"
+    print(mark, t["title"])
+
+done = 0
+for t in tasks:
+    if t["done"]:
+        done = done + 1
+print(f"خلصت {done} من {len(tasks)}")</code></pre>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr">✓ مراجعة الدرس
+✓ حل التمرين
+• كتابة كود الفاتورة
+• قراءة درس القواميس
+خلصت 2 من 4</pre>
+    <p>خد بالك من finish: أول ما تلاقي المهمة بتغيّر حالتها وبترجع True، و return بتوقف الدالة فورًا. لو ما لقتهاش، بتوصل لآخر سطر وبترجع False. ده الفرق بين "عملت الحاجة" و"الحاجة موجودة أصلًا".</p>
+    <h3 class="sub">فلترة اللي لسه ما خلصش</h3>
+    <p>قائمة الفهم بتعمل في سطر واحد اللي كنا بنعمله بحلقة و append: نلف على المهام، وناخد اللي حالته False بس.</p>
+    <pre class="snippet" dir="ltr"><code>tasks = [
+    {"title": "مراجعة الدرس", "done": True},
+    {"title": "حل التمرين", "done": False},
+    {"title": "كتابة كود الفاتورة", "done": False},
+]
+
+pending = [t["title"] for t in tasks if not t["done"]]
+print(pending)
+print(len(pending))</code></pre>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr">['حل التمرين', 'كتابة كود الفاتورة']
+2</pre>
+    <h3 class="sub">قيم افتراضية بـ get</h3>
+    <p>لو دوّرت على مفتاح مش موجود بـ [] هيطلع KeyError. get بترجع None أو القيمة اللي تحددها، فالكود ما يقفش لو المفتاح ناقص.</p>
+    <pre class="snippet" dir="ltr"><code>task = {"title": "مراجعة الدرس", "done": False}
+print(task.get("note", "مفيش ملاحظة"))
+print(task.get("done"))</code></pre>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr">مفيش ملاحظة
+False</pre>
+    <h3 class="sub">إيه اللي اتعلمناه</h3>
+    <ul class="body-list">
+      <li>القائمة بتمثل البيانات، والدوال بتمثل العمليات — الفصل ده هو أساس أي برنامج.</li>
+      <li>الدالة بتاخد القائمة كمدخل، فتقدر تجربها على قائمة فاضية أو قائمة كبيرة.</li>
+      <li>return True / False بتخلي الدالة تقول لك إذا كان الشغل حصل ولا لأ.</li>
+      <li>قائمة الفهم أسرع في الكتابة من حلقة + append، وأسهل في القراءة.</li>
+    </ul>
+    <h3 class="sub">أخطاء شائعة</h3>
+    <ul class="body-list">
+      <li>تنسى return False في آخر finish، فترجع None وتلخبط أي شرط بعدها.</li>
+      <li>تعدّل المهمة وأنت بتلف على القائمة وتضيف عناصر جوّا الحلقة، فالنتيجة تبقى غريبة.</li>
+      <li>تستخدم task["note"] على مفتاح مش موجود بدل get.</li>
+      <li>تنسى إن القواميس في القائمة بتتعدّل بالمرجع، فالتغيير بيظهر في القائمة الأصلية.</li>
+    </ul>
+    <h3 class="sub">طوّرها بنفسك</h3>
+    <ul class="body-list">
+      <li>اعمل دالة delete_task بتحذف مهمة بالعنوان.</li>
+      <li>اطبع المهام مرتبة: اللي ما خلصش الأول.</li>
+      <li>احسب نسبة الإنجاز: خلص كام في المية.</li>
+      <li>خزّن تاريخ الإضافة لكل مهمة واطبع الأقدم الأول.</li>
+    </ul>
+  </section>
+  <h2 class="sec">الخطوات</h2>
+  <ol class="steps">
+    <li>مثّل كل مهمة كقاموس فيه title و done.</li>
+    <li>حط المهام في قائمة واحدة.</li>
+    <li>اكتب دالة تضيف مهمة جديدة.</li>
+    <li>اكتب دالة تخلّص مهمة بالعنوان، وبترجع True أو False.</li>
+    <li>اطبع القائمة، وبعدين اعمل فلترة للي لسه ما خلصش.</li>
+  </ol>
+  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تنسى return False في آخر دالة البحث، فترجع None وتلخبط الشرط اللي بعدها.</div>
+  <section class="editor" data-lesson="23">
+    <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">tasks = [
+    {"title": "مراجعة الدرس", "done": True},
+    {"title": "حل التمرين", "done": False},
+    {"title": "كتابة كود الفاتورة", "done": False},
+]
+
+def add_task(tasks, title):
+    tasks.append({"title": title, "done": False})
+
+def finish(tasks, title):
+    for t in tasks:
+        if t["title"] == title:
+            t["done"] = True
+            return True
+    return False
+
+add_task(tasks, "قراءة درس القواميس")
+finish(tasks, "حل التمرين")
+
+for t in tasks:
+    mark = "✓" if t["done"] else "•"
+    print(mark, t["title"])
+
+done = 0
+for t in tasks:
+    if t["done"]:
+        done = done + 1
+print(f"خلصت {done} من {len(tasks)}")</textarea>
+    <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
+    <div class="status" aria-live="polite"></div>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr" aria-live="polite">✓ مراجعة الدرس
+✓ حل التمرين
+• كتابة كود الفاتورة
+• قراءة درس القواميس
+خلصت 2 من 4</pre>
+  </section>
+  <section class="exercise" data-lesson="23">
+    <h2>تمرين</h2>
+    <p>اعمل قائمة مهام فيها ٣ مهام، ضيف مهمة رابعة، خلّص واحدة منهم، واطبع القائمة وعدد اللي خلص.</p>
+    <section class="editor ex" data-lesson="23">
+      <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
+      <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
+      <div class="row"><button class="btn primary run" type="button">شغّل</button></div>
+      <div class="status" aria-live="polite"></div>
+      <div class="out-label">الناتج</div>
+      <pre class="out" dir="ltr" aria-live="polite"></pre>
+    </section>
+    <div class="row"><button class="btn submit primary" type="button">إرسال</button><button class="btn hints" type="button">تلميحات</button></div>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="hint" aria-live="polite"></div>
+  </section>
+  <section class="quiz" data-lesson="23">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <ol class="q-list">
+      <li class="q" data-a="1">
+        <p class="q-t">دالة finish بترجع True أو False. إيه فايدة القيمة دي؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q23-0" value="0"><span>مفيش فايدة</span></label>
+          <label><input type="radio" name="q23-0" value="1"><span>بتخلي اللي بينادي الدالة يعرف إذا كانت المهمة اتلقت ولا لأ</span></label>
+          <label><input type="radio" name="q23-0" value="2"><span>بتخلي الدالة أسرع</span></label>
+        </div>
+        <p class="q-why" hidden>القيمة الراجعة بتخلي الدالة تقول نتيجة الشغل، فتقدر تبني عليها قرار بعد كده.</p>
+      </li>
+      <li class="q" data-a="0">
+        <p class="q-t">إيه اللي بيعمله return جوه finish أول ما تلاقي المهمة؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q23-1" value="0"><span>بتوقف الدالة وترجع القيمة فورًا</span></label>
+          <label><input type="radio" name="q23-1" value="1"><span>بتكمّل الحلقة على الباقي</span></label>
+          <label><input type="radio" name="q23-1" value="2"><span>بتحذف المهمة</span></label>
+        </div>
+        <p class="q-why" hidden>return بتخرج من الدالة على طول، فمش بتكمّل على باقي العناصر — وده اللي بيمنع تعديل مهام تانية بنفس الاسم.</p>
+      </li>
+      <li class="q" data-a="2">
+        <p class="q-t">task.get("note", "مفيش") بترجع إيه لو المفتاح مش موجود؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q23-2" value="0"><span>KeyError</span></label>
+          <label><input type="radio" name="q23-2" value="1"><span>None</span></label>
+          <label><input type="radio" name="q23-2" value="2"><span>مفيش</span></label>
+        </div>
+        <p class="q-why" hidden>get بترجع القيمة الافتراضية اللي انت حددتها بدل ما ترفع خطأ.</p>
+      </li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="lesson-22.html"><small>الدرس اللي فات</small>ازاي تحل مسألة: مثال أجرة تاكسي</a>
+    <a class="next" href="lesson-24.html"><small>الدرس الجاي</small>النصوص المتقدمة: split و join و strip</a>
+  </nav>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في درس؟ ابعت إيميل، وهنرد عليك.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+    </div>
+  </section>
+</main>
+<footer>برمجة في دقيقة — Omar Hani · تعلّم بايثون من الصفر بالمصري · <a href="privacy.html">سياسة الخصوصية</a></footer>
+</div>
+<script src="config.js?v=3"></script>
+<script src="hints.js?v=4"></script>
+<script src="auth.js?v=7"></script>
+<script src="checks.js?v=4"></script>
+<script src="app.js?v=6"></script>
+</body>
+</html>
