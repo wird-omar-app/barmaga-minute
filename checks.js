@@ -210,6 +210,22 @@
         if (o.indexOf('30') !== -1 && o.indexOf('-60') !== -1 && o.indexOf('80') !== -1) return { ok: true, msg: 'تمام! ٣٠ ثم -٦٠ ثم ٨٠ — ودي الفروق اللي هتبان في رسم الخط.' };
         return { ok: false, msg: 'الفروق مش صح. ابدأ من العنصر التاني: range(1, len(sales)).' };
       }
+    },
+    113: {
+      check: function (src, out) {
+        var o = normDigits(out);
+        if (!o.trim()) return { ok: false, msg: 'مفيش ناتج. اطبع رقم أضعف شهر وقيمته ونسبته.' };
+        if (o.indexOf('80') !== -1 && o.indexOf('26.7') !== -1) return { ok: true, msg: 'تمام! أضعف شهر هو التاني، قيمته ٨٠، ونسبته ٢٦.٧٪ — جملة التوصية جاهزة.' };
+        return { ok: false, msg: 'الأرقام مش صح. أضعف شهر هو التاني (٨٠)، والإجمالي ٣٠٠، فالنسبة ٢٦.٧٪.' };
+      }
+    },
+    114: {
+      check: function (src, out) {
+        var o = normDigits(out);
+        if (!o.trim()) return { ok: false, msg: 'مفيش ناتج. اطبع عدد الصفوف النضيفة والمتخطية، وبعدهم إجمالي كل فرع.' };
+        if (o.indexOf('المعادي') !== -1 && o.indexOf('50') !== -1) return { ok: true, msg: 'تمام! صفين نضيفين وواحد اتخطى، والمعادي ١٠٠ ومدينة نصر ٥٠ — المشروع كامل.' };
+        return { ok: false, msg: 'الناتج ناقص. لازم try/except على التحويل، وعدّ المتخطى، وتجميع كل فرع.' };
+      }
     }
   };
   root.BM_CHECKS = CHECKS;

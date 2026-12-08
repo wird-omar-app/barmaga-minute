@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحليل البيانات — المستوى ١٤: لوحة Power BI والمشروع الكامل: من ملف وسخ لتقرير توصية</title>
+<meta name="description" content="مستوى ١٤ في تحليل البيانات بالمصري: لوحة Power BI والمشروع الكامل من ملف وسخ لتوصية.">
+<meta name="theme-color" content="#080b12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تحليل البيانات — المستوى ١٤: لوحة Power BI والمشروع الكامل: من ملف وسخ لتقرير توصية">
+<meta property="og:description" content="مستوى ١٤ في تحليل البيانات بالمصري: لوحة Power BI والمشروع الكامل من ملف وسخ لتوصية.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=22">
+</head>
+<body data-course="data" data-lesson="114" data-total="14">
+<script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="lbar">
+  <div class="lbar-in">
+    <a class="lbar-back" href="data.html" aria-label="كل دروس الكورس">☰ الدروس</a>
+    <div class="lbar-mid">
+      <a class="lbar-course" href="data.html">تحليل البيانات من الصفر</a>
+      <span class="lbar-pos">المستوى ١٤ من ١٤</span>
+    </div>
+    <a class="lbar-courses" href="courses.html">الكورسات</a>
+    <button class="icon-btn lbar-auth" id="authBtn" type="button">دخول بجوجل</button>
+  </div>
+</header><main>
+  <div class="crumb"><span class="pill">المستوى ١٤ من ١٤</span><span>تحليل البيانات من الصفر</span><a class="pill to-side" href="#side">كل المستويات</a><span class="pill done" id="donePill" hidden></span></div>
+  <div class="lesson-wrap">
+  <div class="lesson-main">
+  <div id="gate" class="gate" hidden><p>المستوى ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الشرح والمحرّرين والواجب بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
+  <div class="m-note">المستوى ده شرح مكتوب ومحرّر كود، من غير فيديو لسه.</div>
+  <h1 class="lesson-h1">لوحة Power BI والمشروع الكامل: من ملف وسخ لتقرير توصية</h1>
+  <p class="lesson-lede">آخر مستوى: خط كامل من بيانات وسخة لتوصية، ولوحة تفاعلية بتخلي صاحب القرار يفلتر بنفسه.</p>
+  <div id="lesson-body">
+    <section class="read">
+      <p>المشروع ده بيجمع الكورس كله: تنظيف، تجميع، مؤشر، وتوصية. وبيضيف آخر أداة: لوحة تفاعلية.</p>
+
+      <h3 class="sub">Power BI مجاني: الخطوات</h3>
+      <ul class="body-list">
+        <li>نزّل Power BI Desktop (مجاني على ويندوز). Tableau Public مجاني كمان لو عندك ماك.</li>
+        <li>Get Data ← ملف CSV، وبعدها Power Query للتنظيف (نفس خطوات مستوى ٨).</li>
+        <li>اعمل مقياس (Measure) للإجمالي والنسبة، وحدّد أنواع الأعمدة.</li>
+        <li>حط رسم: أعمدة للفروع، وخط للشهور، وكارت للرقم الكبير.</li>
+        <li>أضف Slicer للفرع والشهر — وده اللي بيخلي اللوحة أداة مش صورة.</li>
+        <li>احفظ، وصدّر PDF للتقرير، أو انشر على Power BI Service لو عندك حساب.</li>
+      </ul>
+
+      <h3 class="sub">المشروع: الخط الكامل بالكود</h3>
+      <p>نفس المشروع اللي هتعمله في Power BI، مكتوب هنا ببايثون عشان تشوف كل خطوة ونتيجتها:</p>
+<pre class="snippet" dir="ltr"><code>raw = [
+    {&quot;branch&quot;: &quot;المعادي&quot;, &quot;amount&quot;: &quot;300&quot;, &quot;month&quot;: &quot;2026-03&quot;},
+    {&quot;branch&quot;: &quot;المعادي&quot;, &quot;amount&quot;: &quot;&quot;, &quot;month&quot;: &quot;2026-03&quot;},
+    {&quot;branch&quot;: &quot;المعادي&quot;, &quot;amount&quot;: &quot;300&quot;, &quot;month&quot;: &quot;2026-03&quot;},
+    {&quot;branch&quot;: &quot;مدينة نصر&quot;, &quot;amount&quot;: &quot;150&quot;, &quot;month&quot;: &quot;2026-03&quot;},
+    {&quot;branch&quot;: &quot;المعادي&quot;, &quot;amount&quot;: &quot;200&quot;, &quot;month&quot;: &quot;2026-04&quot;},
+    {&quot;branch&quot;: &quot;مدينة نصر&quot;, &quot;amount&quot;: &quot;50&quot;, &quot;month&quot;: &quot;2026-04&quot;},
+]
+
+clean = []
+seen = set()
+skipped = 0
+for r in raw:
+    b = r[&quot;branch&quot;].strip()
+    try:
+        amount = int(r[&quot;amount&quot;])
+    except ValueError:
+        skipped = skipped + 1
+        continue
+    key = (b, amount, r[&quot;month&quot;])
+    if key in seen:
+        skipped = skipped + 1
+        continue
+    seen.add(key)
+    clean.append({&quot;branch&quot;: b, &quot;amount&quot;: amount, &quot;month&quot;: r[&quot;month&quot;]})
+
+totals = {}
+for r in clean:
+    totals[r[&quot;branch&quot;]] = totals.get(r[&quot;branch&quot;], 0) + r[&quot;amount&quot;]
+
+grand = sum(totals.values())
+print(&quot;صفوف نضيفة:&quot;, len(clean), &quot;| اتخطى:&quot;, skipped)
+for b in sorted(totals, key=lambda k: -totals[k]):
+    print(b, totals[b], str(round(totals[b] / grand * 100, 1)) + &quot;%&quot;)
+
+top = max(totals, key=lambda k: totals[k])
+print()
+print(&quot;التوصية: &quot; + top + &quot; بياخد &quot; + str(round(totals[top] / grand * 100)) + &quot;% من الإجمالي. &quot;
+      + &quot;التركيز على فرع واحد مخاطرة: نفتح خطة نمو لفرع مدينة نصر الشهر الجاي، &quot;
+      + &quot;ونقيس التغير في نسبة الشهر اللي بعده.&quot;)</code></pre>
+      <p class="m-note">الناتج: <code dir="ltr">صفوف نضيفة: 4 | اتخطى: 2 · المعادي 500 71.4% · مدينة نصر 200 28.6% ·  · التوصية: المعادي بياخد 71% من الإجمالي. التركيز على فرع واحد مخاطرة: نفتح خطة نمو لفرع مدينة نصر الشهر الجاي، ونقيس التغير في نسبة الشهر اللي بعده.</code></p>
+      <h3 class="sub">إيه اللي بيخلي المشروع مقبول</h3>
+      <ul class="body-list">
+        <li>البيانات الوسخة اتعاملت معاها، وعدد اللي اتخطى مذكور.</li>
+        <li>الأرقام متحقق منها بمثال صغير تحسبه في دماغك.</li>
+        <li>المؤشرات بتجاوب سؤال، مش أعمدة في جدول.</li>
+        <li>فيه توصية فيها فعل ومسؤول ومقياس وميعاد.</li>
+        <li>اللوحة فيها فلاتر، والقارئ يقدر يشوف التفاصيل بنفسه.</li>
+      </ul>
+      <p>ولو قدرت تعمل المشروع ده على بياناتك الحقيقية — مش بيانات الكورس — يبقى خلصت الكورس فعلًا. بعد كده الامتحان النهائي والشهادة.</p>
+    </section>
+  <h2 class="sec">الخطوات</h2>
+  <ol class="steps">
+    <li>نضّف البيانات ووثّق اللي اتشال</li>
+    <li>جمّع واحسب المؤشرات (إجمالي، نسبة)</li>
+    <li>اختار الرسومات على حسب السؤال</li>
+    <li>ابني لوحة فيها فلاتر ورقم كبير</li>
+    <li>اختم بتوصية فيها فعل ومسؤول ومقياس</li>
+  </ol>
+  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: لوحة فيها ١٢ رسمة ومفيش جملة واحدة. اللوحة مش تقرير؛ التقرير فيه توصية، واللوحة دليل تفاعلي عليها.</div>
+  <section class="editor" data-lesson="114">
+    <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">raw = [
+    {"branch": "المعادي", "amount": "300", "month": "2026-03"},
+    {"branch": "المعادي", "amount": "", "month": "2026-03"},
+    {"branch": "المعادي", "amount": "300", "month": "2026-03"},
+    {"branch": "مدينة نصر", "amount": "150", "month": "2026-03"},
+    {"branch": "المعادي", "amount": "200", "month": "2026-04"},
+    {"branch": "مدينة نصر", "amount": "50", "month": "2026-04"},
+]
+
+clean = []
+seen = set()
+skipped = 0
+for r in raw:
+    b = r["branch"].strip()
+    try:
+        amount = int(r["amount"])
+    except ValueError:
+        skipped = skipped + 1
+        continue
+    key = (b, amount, r["month"])
+    if key in seen:
+        skipped = skipped + 1
+        continue
+    seen.add(key)
+    clean.append({"branch": b, "amount": amount, "month": r["month"]})
+
+totals = {}
+for r in clean:
+    totals[r["branch"]] = totals.get(r["branch"], 0) + r["amount"]
+
+grand = sum(totals.values())
+print("صفوف نضيفة:", len(clean), "| اتخطى:", skipped)
+for b in sorted(totals, key=lambda k: -totals[k]):
+    print(b, totals[b], str(round(totals[b] / grand * 100, 1)) + "%")
+
+top = max(totals, key=lambda k: totals[k])
+print()
+print("التوصية: " + top + " بياخد " + str(round(totals[top] / grand * 100)) + "% من الإجمالي. "
+      + "التركيز على فرع واحد مخاطرة: نفتح خطة نمو لفرع مدينة نصر الشهر الجاي، "
+      + "ونقيس التغير في نسبة الشهر اللي بعده.")</textarea>
+    <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
+    <div class="status" aria-live="polite"></div>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr" aria-live="polite">صفوف نضيفة: 4 | اتخطى: 2
+المعادي 500 71.4%
+مدينة نصر 200 28.6%
+
+التوصية: المعادي بياخد 71% من الإجمالي. التركيز على فرع واحد مخاطرة: نفتح خطة نمو لفرع مدينة نصر الشهر الجاي، ونقيس التغير في نسبة الشهر اللي بعده.</pre>
+  </section>
+  <section class="exercise" data-lesson="114">
+    <h2>تمرين</h2>
+    <p>صفوف: (المعادي، ١٠٠)، (المعادي، فاضي)، (مدينة نصر، ٥٠). نضّف، واطبع عدد الصفوف النضيفة وعدد اللي اتخطى، وبعده الإجمالي لكل فرع مرتب من الأكبر.</p>
+    <section class="editor ex" data-lesson="114">
+      <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
+      <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
+      <div class="row"><button class="btn primary run" type="button">شغّل</button></div>
+      <div class="status" aria-live="polite"></div>
+      <div class="out-label">الناتج</div>
+      <pre class="out" dir="ltr" aria-live="polite"></pre>
+    </section>
+    <div class="row"><button class="btn submit primary" type="button">إرسال</button><button class="btn hints" type="button">تلميحات</button></div>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="hint" aria-live="polite"></div>
+  </section>
+  <section class="quiz" data-lesson="114">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <ol class="q-list">
+      <li class="q" data-a="1">
+        <p class="q-t">إيه اللي بيخلي اللوحة أداة مش صورة؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q114-0" value="0"><span>الألوان</span></label>
+          <label><input type="radio" name="q114-0" value="1"><span>الفلاتر (Slicers) اللي بتخلي القارئ يغيّر العرض بنفسه</span></label>
+          <label><input type="radio" name="q114-0" value="2"><span>عدد الرسومات</span></label>
+        </div>
+        <p class="q-why" hidden>الفلترة التفاعلية بتخلي صاحب القرار يسأل ويشوف بنفسه بدل ما يطلب منك نسخة تانية.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">أول خطوة في أي مشروع تحليل؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q114-1" value="0"><span>بناء اللوحة</span></label>
+          <label><input type="radio" name="q114-1" value="1"><span>تنظيف البيانات وتوثيق اللي اتشال</span></label>
+          <label><input type="radio" name="q114-1" value="2"><span>كتابة التوصية</span></label>
+        </div>
+        <p class="q-why" hidden>أي لوحة مبنية على بيانات وسخة هتكون مضللة، حتى لو شكلها حلو.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">إيه علامة إن المشروع خلص فعلًا؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q114-2" value="0"><span>إن اللوحة فيها رسومات كتير</span></label>
+          <label><input type="radio" name="q114-2" value="1"><span>إن فيه توصية فيها فعل ومسؤول ومقياس، والأرقام متحقق منها</span></label>
+          <label><input type="radio" name="q114-2" value="2"><span>إن الملف حجمه كبير</span></label>
+        </div>
+        <p class="q-why" hidden>المشروع بيخلص بقرار قابل للتنفيذ، مش بملف كبير.</p>
+      </li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="da-13.html"><small>المستوى اللي فات</small>من الرسم للتوصية</a>
+    <a class="next" href="data.html"><small>بعد الكورس</small>كل المستويات</a>
+  </nav>
+  </div>
+  <aside class="side" id="side">
+    <div class="side-card">
+      <div class="side-head"><b>تحليل البيانات من الصفر</b><small>١٤ مستوى · شرح ومحرّر وواجب وكويز</small></div>
+      <div class="side-bar"><span id="sideFill"></span></div>
+      <div class="side-count" id="sideCount">المستوى ١٤ من ١٤</div>
+      <nav class="side-list">
+        <a href="da-01.html" data-lesson="101"><span class="sn">١</span><span class="st">السؤال قبل الملف</span></a>
+        <a href="da-02.html" data-lesson="102"><span class="sn">٢</span><span class="st">المتوسط والوسيط</span></a>
+        <a href="da-03.html" data-lesson="103"><span class="sn">٣</span><span class="st">التشتت</span></a>
+        <a href="da-04.html" data-lesson="104"><span class="sn">٤</span><span class="st">القيم المتطرفة</span></a>
+        <a href="da-05.html" data-lesson="105"><span class="sn">٥</span><span class="st">الارتباط</span></a>
+        <a href="da-06.html" data-lesson="106"><span class="sn">٦</span><span class="st">تنظيف البيانات ١</span></a>
+        <a href="da-07.html" data-lesson="107"><span class="sn">٧</span><span class="st">تنظيف البيانات ٢</span></a>
+        <a href="da-08.html" data-lesson="108"><span class="sn">٨</span><span class="st">Excel المتقدم</span></a>
+        <a href="da-09.html" data-lesson="109"><span class="sn">٩</span><span class="st">SQL ١</span></a>
+        <a href="da-10.html" data-lesson="110"><span class="sn">١٠</span><span class="st">SQL ٢</span></a>
+        <a href="da-11.html" data-lesson="111"><span class="sn">١١</span><span class="st">pandas</span></a>
+        <a href="da-12.html" data-lesson="112"><span class="sn">١٢</span><span class="st">اختيار الرسم</span></a>
+        <a href="da-13.html" data-lesson="113"><span class="sn">١٣</span><span class="st">من الرسم للتوصية</span></a>
+        <a href="da-14.html" class="on" data-lesson="114"><span class="sn">١٤</span><span class="st">المشروع الكامل</span></a>
+        <a class="side-exam" href="data.html"><span class="sn">☰</span><span class="st">كل المستويات</span></a>
+      </nav>
+    </div>
+  </aside>
+  </div>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في مستوى؟ ابعت إيميل، وهنرد عليك.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+    </div>
+  </section>
+</main>
+<footer>برمجة في دقيقة — Omar Hani · تعلّم بايثون من الصفر بالمصري · <a href="privacy.html">سياسة الخصوصية</a></footer>
+</div>
+<script src="config.js?v=3"></script>
+<script src="da-hints.js?v=6979b88c"></script>
+<script src="auth.js?v=13"></script>
+<script src="checks.js?v=5"></script>
+<script src="app.js?v=6"></script>
+<script src="da-data.js?v=585f3708"></script>
+<script src="coursework.js?v=2"></script>
+</body>
+</html>

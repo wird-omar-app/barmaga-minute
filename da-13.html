@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحليل البيانات — المستوى ١٣: من الرسم للتوصية: عنوان بيقول النتيجة، وتوصية صاحبها مسؤول</title>
+<meta name="description" content="مستوى ١٣ في تحليل البيانات بالمصري: من الرسم للتوصية — عنوان بيقول النتيجة، وتوصية فيها فعل ومسؤول ومقياس.">
+<meta name="theme-color" content="#080b12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تحليل البيانات — المستوى ١٣: من الرسم للتوصية: عنوان بيقول النتيجة، وتوصية صاحبها مسؤول">
+<meta property="og:description" content="مستوى ١٣ في تحليل البيانات بالمصري: من الرسم للتوصية — عنوان بيقول النتيجة، وتوصية فيها فعل ومسؤول ومقياس.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=22">
+</head>
+<body data-course="data" data-lesson="113" data-total="14">
+<script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="lbar">
+  <div class="lbar-in">
+    <a class="lbar-back" href="data.html" aria-label="كل دروس الكورس">☰ الدروس</a>
+    <div class="lbar-mid">
+      <a class="lbar-course" href="data.html">تحليل البيانات من الصفر</a>
+      <span class="lbar-pos">المستوى ١٣ من ١٤</span>
+    </div>
+    <a class="lbar-courses" href="courses.html">الكورسات</a>
+    <button class="icon-btn lbar-auth" id="authBtn" type="button">دخول بجوجل</button>
+  </div>
+</header><main>
+  <div class="crumb"><span class="pill">المستوى ١٣ من ١٤</span><span>تحليل البيانات من الصفر</span><a class="pill to-side" href="#side">كل المستويات</a><span class="pill done" id="donePill" hidden></span></div>
+  <div class="lesson-wrap">
+  <div class="lesson-main">
+  <div id="gate" class="gate" hidden><p>المستوى ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الشرح والمحرّرين والواجب بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
+  <div class="m-note">المستوى ده شرح مكتوب ومحرّر كود، من غير فيديو لسه.</div>
+  <h1 class="lesson-h1">من الرسم للتوصية: عنوان بيقول النتيجة، وتوصية صاحبها مسؤول</h1>
+  <p class="lesson-lede">التحليل مابيخلصش برقم. بيخلص بجملة تقول لمين يعمل إيه، وبتوقع إيه. المستوى ده عن الجزء اللي بيتنسي: التوصية.</p>
+  <div id="lesson-body">
+    <section class="read">
+      <p>تقرير كله رسومات ومفيش فيه جملة واحدة قابلة للتنفيذ = شغل ضايع. صاحب القرار مش هيفسّر الرسومات؛ إنت اللي تفسّرها له.</p>
+
+      <h3 class="sub">العنوان بيقول النتيجة مش الموضوع</h3>
+      <ul class="body-list">
+        <li>ضعيف: «مبيعات الشهور».</li>
+        <li>قوي: «مارس أقل شهر بنسبة ٢٢٪ من المتوسط، والفجوة كلها من فرع واحد».</li>
+      </ul>
+      <p>القاعدة: القارئ يفهم النتيجة من العنوان لوحده، والرسم يبقى الدليل.</p>
+
+      <h3 class="sub">بنية التوصية في ٣ سطور</h3>
+      <ul class="body-list">
+        <li>النتيجة: الرقم والفرق (مقارنة بماذا؟).</li>
+        <li>السبب المرجّح: الجزء اللي فكّكته (عدد، قيمة، فرع، شهر).</li>
+        <li>الفعل: مين يعمل إيه، وإمتى نقيس النتيجة.</li>
+      </ul>
+
+      <h3 class="sub">جهّز الأرقام والتوصية بالكود</h3>
+<pre class="snippet" dir="ltr"><code>month = [&quot;يناير&quot;, &quot;فبراير&quot;, &quot;مارس&quot;, &quot;أبريل&quot;]
+sales = [120, 150, 90, 170]
+
+total = sum(sales)
+best = max(range(len(sales)), key=lambda i: sales[i])
+worst = min(range(len(sales)), key=lambda i: sales[i])
+
+print(&quot;الإجمالي:&quot;, total)
+print(&quot;أعلى شهر:&quot;, month[best], sales[best])
+print(&quot;أقل شهر:&quot;, month[worst], sales[worst])
+print(&quot;نسبة أقل شهر من الإجمالي:&quot;, round(sales[worst] / total * 100, 1))
+print(&quot;الفرق بين أعلى وأقل:&quot;, sales[best] - sales[worst])
+
+print()
+print(&quot;التوصية: &quot; + month[worst] + &quot; هو أضعف شهر (&quot; + str(sales[worst]) + &quot;). &quot;
+      + &quot;نراجع عروض الشهر ده مع فريق التسويق، ونتوقع رجوعه لمتوسط الشهور التانية (&quot;
+      + str(round(total / len(sales))) + &quot;).&quot;)</code></pre>
+      <p class="m-note">الناتج: <code dir="ltr">الإجمالي: 530 · أعلى شهر: أبريل 170 · أقل شهر: مارس 90 · نسبة أقل شهر من الإجمالي: 17.0 · الفرق بين أعلى وأقل: 80 ·  · التوصية: مارس هو أضعف شهر (90). نراجع عروض الشهر ده مع فريق التسويق، ونتوقع رجوعه لمتوسط الشهور التانية (132).</code></p>
+      <h3 class="sub">أخطاء بتخلي التوصية بلا قيمة</h3>
+      <ul class="body-list">
+        <li>«لازم نحسّن الأداء» — مش فعل ولا مسؤول ولا مقياس.</li>
+        <li>رقم من غير مقارنة: «المبيعات ٩٠» — مقارنة بإيه؟ الشهر اللي فات؟ الخطة؟</li>
+        <li>توصية مبنية على ارتباط من غير سبب (راجع مستوى الارتباط).</li>
+        <li>توصية مالهاش مقياس: إزاي نعرف بعد شهر إنها نجحت؟</li>
+      </ul>
+    </section>
+  <h2 class="sec">الخطوات</h2>
+  <ol class="steps">
+    <li>اكتب النتيجة في عنوان التقرير</li>
+    <li>حدّد المقارنة: بمتوسط؟ بالشهر اللي فات؟ بالخطة؟</li>
+    <li>فكّك السبب لعوامل (عدد، قيمة، فرع، وقت)</li>
+    <li>اكتب الفعل: مين، إيه، إمتى</li>
+    <li>حدّد مقياس النجاح وميعاد قياسه</li>
+  </ol>
+  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: توصية عامة في آخر التقرير. لو مقدرتش تحدد مين المسؤول وإيه الفعل، التحليل لسه مش جاهز.</div>
+  <section class="editor" data-lesson="113">
+    <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">month = ["يناير", "فبراير", "مارس", "أبريل"]
+sales = [120, 150, 90, 170]
+
+total = sum(sales)
+best = max(range(len(sales)), key=lambda i: sales[i])
+worst = min(range(len(sales)), key=lambda i: sales[i])
+
+print("الإجمالي:", total)
+print("أعلى شهر:", month[best], sales[best])
+print("أقل شهر:", month[worst], sales[worst])
+print("نسبة أقل شهر من الإجمالي:", round(sales[worst] / total * 100, 1))
+print("الفرق بين أعلى وأقل:", sales[best] - sales[worst])
+
+print()
+print("التوصية: " + month[worst] + " هو أضعف شهر (" + str(sales[worst]) + "). "
+      + "نراجع عروض الشهر ده مع فريق التسويق، ونتوقع رجوعه لمتوسط الشهور التانية ("
+      + str(round(total / len(sales))) + ").")</textarea>
+    <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
+    <div class="status" aria-live="polite"></div>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr" aria-live="polite">الإجمالي: 530
+أعلى شهر: أبريل 170
+أقل شهر: مارس 90
+نسبة أقل شهر من الإجمالي: 17.0
+الفرق بين أعلى وأقل: 80
+
+التوصية: مارس هو أضعف شهر (90). نراجع عروض الشهر ده مع فريق التسويق، ونتوقع رجوعه لمتوسط الشهور التانية (132).</pre>
+  </section>
+  <section class="exercise" data-lesson="113">
+    <h2>تمرين</h2>
+    <p>مبيعات: ١٠٠، ٨٠، ١٢٠. اطبع رقم أضعف شهر (من ١ لـ ٣)، وقيمته، ونسبته من الإجمالي.</p>
+    <section class="editor ex" data-lesson="113">
+      <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
+      <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
+      <div class="row"><button class="btn primary run" type="button">شغّل</button></div>
+      <div class="status" aria-live="polite"></div>
+      <div class="out-label">الناتج</div>
+      <pre class="out" dir="ltr" aria-live="polite"></pre>
+    </section>
+    <div class="row"><button class="btn submit primary" type="button">إرسال</button><button class="btn hints" type="button">تلميحات</button></div>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="hint" aria-live="polite"></div>
+  </section>
+  <section class="quiz" data-lesson="113">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <ol class="q-list">
+      <li class="q" data-a="1">
+        <p class="q-t">إيه العنوان الصح لتقرير عن مارس؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q113-0" value="0"><span>«مبيعات الشهور»</span></label>
+          <label><input type="radio" name="q113-0" value="1"><span>«مارس أقل شهر بنسبة ٢٢٪ من المتوسط، والفجوة من فرع واحد»</span></label>
+          <label><input type="radio" name="q113-0" value="2"><span>«تحليل المبيعات»</span></label>
+        </div>
+        <p class="q-why" hidden>العنوان القوي بيقول النتيجة والفرق والمصدر، فالقارئ يفهم من غير ما يفسّر الرسم.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">التوصية الكويسة فيها إيه؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q113-1" value="0"><span>«لازم نحسّن الأداء»</span></label>
+          <label><input type="radio" name="q113-1" value="1"><span>فعل + مسؤول + مقياس نجاح وميعاد</span></label>
+          <label><input type="radio" name="q113-1" value="2"><span>أكبر عدد من الأرقام</span></label>
+        </div>
+        <p class="q-why" hidden>من غير مسؤول ومقياس، التوصية بتبقى أمنية.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">ليه المقارنة أساسية في أي رقم؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q113-2" value="0"><span>عشان الرقم يبان أكبر</span></label>
+          <label><input type="radio" name="q113-2" value="1"><span>عشان الرقم لوحده مالوش معنى من غير مرجع (متوسط، شهر سابق، خطة)</span></label>
+          <label><input type="radio" name="q113-2" value="2"><span>عشان الرسم يبقى أحلى</span></label>
+        </div>
+        <p class="q-why" hidden>٩٠ مبيعات رقم محايد؛ مقارنته بالمتوسط أو بالشهر اللي فات هي اللي بتديه معنى.</p>
+      </li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="da-12.html"><small>المستوى اللي فات</small>اختيار الرسم</a>
+    <a class="next" href="da-14.html"><small>المستوى الجاي</small>المشروع الكامل</a>
+  </nav>
+  </div>
+  <aside class="side" id="side">
+    <div class="side-card">
+      <div class="side-head"><b>تحليل البيانات من الصفر</b><small>١٤ مستوى · شرح ومحرّر وواجب وكويز</small></div>
+      <div class="side-bar"><span id="sideFill"></span></div>
+      <div class="side-count" id="sideCount">المستوى ١٣ من ١٤</div>
+      <nav class="side-list">
+        <a href="da-01.html" data-lesson="101"><span class="sn">١</span><span class="st">السؤال قبل الملف</span></a>
+        <a href="da-02.html" data-lesson="102"><span class="sn">٢</span><span class="st">المتوسط والوسيط</span></a>
+        <a href="da-03.html" data-lesson="103"><span class="sn">٣</span><span class="st">التشتت</span></a>
+        <a href="da-04.html" data-lesson="104"><span class="sn">٤</span><span class="st">القيم المتطرفة</span></a>
+        <a href="da-05.html" data-lesson="105"><span class="sn">٥</span><span class="st">الارتباط</span></a>
+        <a href="da-06.html" data-lesson="106"><span class="sn">٦</span><span class="st">تنظيف البيانات ١</span></a>
+        <a href="da-07.html" data-lesson="107"><span class="sn">٧</span><span class="st">تنظيف البيانات ٢</span></a>
+        <a href="da-08.html" data-lesson="108"><span class="sn">٨</span><span class="st">Excel المتقدم</span></a>
+        <a href="da-09.html" data-lesson="109"><span class="sn">٩</span><span class="st">SQL ١</span></a>
+        <a href="da-10.html" data-lesson="110"><span class="sn">١٠</span><span class="st">SQL ٢</span></a>
+        <a href="da-11.html" data-lesson="111"><span class="sn">١١</span><span class="st">pandas</span></a>
+        <a href="da-12.html" data-lesson="112"><span class="sn">١٢</span><span class="st">اختيار الرسم</span></a>
+        <a href="da-13.html" class="on" data-lesson="113"><span class="sn">١٣</span><span class="st">من الرسم للتوصية</span></a>
+        <a href="da-14.html" data-lesson="114"><span class="sn">١٤</span><span class="st">المشروع الكامل</span></a>
+        <a class="side-exam" href="data.html"><span class="sn">☰</span><span class="st">كل المستويات</span></a>
+      </nav>
+    </div>
+  </aside>
+  </div>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في مستوى؟ ابعت إيميل، وهنرد عليك.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+    </div>
+  </section>
+</main>
+<footer>برمجة في دقيقة — Omar Hani · تعلّم بايثون من الصفر بالمصري · <a href="privacy.html">سياسة الخصوصية</a></footer>
+</div>
+<script src="config.js?v=3"></script>
+<script src="da-hints.js?v=6979b88c"></script>
+<script src="auth.js?v=13"></script>
+<script src="checks.js?v=5"></script>
+<script src="app.js?v=6"></script>
+<script src="da-data.js?v=585f3708"></script>
+<script src="coursework.js?v=2"></script>
+</body>
+</html>
