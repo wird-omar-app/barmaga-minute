@@ -269,8 +269,8 @@ body[data-lesson]:not([data-lesson="0"]) main{max-width:1120px}
 .side-exam{margin-top:8px;border-top:1px solid var(--line)!important;border-radius:0 0 10px 10px;padding-top:11px!important}
 @media(min-width:1000px){
   .lesson-wrap{grid-template-columns:312px minmax(0,1fr)}
-  .side{grid-column:1;position:sticky;top:74px}
-  .lesson-main{grid-column:2}
+  .side{grid-column:1;grid-row:1;position:sticky;top:74px}
+  .lesson-main{grid-column:2;grid-row:1}
 }
 @media(max-width:999px){
   .side{order:3}
