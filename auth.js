@@ -299,7 +299,9 @@
       '<label class="bm-pm-l">\u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0623\u0648\u0644<input id="bmFn" type="text" autocomplete="given-name" value="' + esc(m.given_name || '') + '"></label>' +
       '<label class="bm-pm-l">\u0627\u0633\u0645 \u0627\u0644\u0639\u064a\u0644\u0629<input id="bmLn" type="text" autocomplete="family-name" value="' + esc(m.family_name || '') + '"></label>' +
       '<label class="bm-pm-l">\u0631\u0642\u0645 \u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644<input id="bmPh" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" value="' + esc((p && p.phone) || '') + '"></label>' +
+      '<p class="bm-pm-mail">\u0627\u0644\u0625\u064a\u0645\u064a\u0644: ' + esc((u && u.email) || '') + ' <b>\u0645\u062a\u0623\u0643\u062f \u2713</b></p>' +
       '<div class="bm-pm-err" id="bmPmErr"></div>' +
+      '<p class="bm-pm-note">\u0631\u0642\u0645 \u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644 \u0645\u0634 \u0645\u062a\u0623\u0643\u062f \u062f\u0644\u0648\u0642\u062a\u064a\u060c \u0648\u0647\u0646\u0623\u0643\u062f\u0647 \u0628\u0639\u062f\u064a\u0646.</p>' +
       '<div class="bm-pm-row"><button class="btn primary" type="button" id="bmPmSave">\u062d\u0641\u0638</button><button class="btn" type="button" id="bmPmSkip">\u0628\u0639\u062f\u064a\u0646</button></div>' +
       '</div>';
     document.body.appendChild(o);
