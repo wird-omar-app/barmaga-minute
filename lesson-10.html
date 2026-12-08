@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برمجة في دقيقة — الدرس ١٠: التوبل والمجموعات Tuple و Set</title>
+<meta name="description" content="درس ١٠ في بايثون بالمصري: التوبل والمجموعات Tuple و Set — شرح في دقيقة، فيديو، ومحرّر تجرّب فيه الكود بنفسك.">
+<meta name="theme-color" content="#080b12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="برمجة في دقيقة — الدرس ١٠: التوبل والمجموعات Tuple و Set">
+<meta property="og:description" content="درس ١٠ في بايثون بالمصري: التوبل والمجموعات Tuple و Set — شرح في دقيقة، فيديو، ومحرّر تجرّب فيه الكود بنفسك.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=14">
+</head>
+<body data-lesson="10">
+<script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="site">
+  <div class="bar">
+    <a class="seal" href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى">
+      <img src="logo.jpg" alt="شعار برمجة في دقيقة" width="42" height="42">
+      <span class="wm"><b>برمجة <i>في</i> دقيقة</b><small>OMAR HANI</small></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="icon-btn" href="courses.html">الكورسات</a>
+    <button class="icon-btn" id="authBtn" type="button">دخول بجوجل</button>
+    <details class="menu">
+      <summary class="icon-btn" aria-label="الدروس">الدروس ▾</summary>
+      <nav class="menu-panel">
+        <a href="index.html" data-lesson="1"><span class="n">١</span><span>يعني إيه برمجة وأول برنامج</span></a>
+        <a href="lesson-02.html" data-lesson="2"><span class="n">٢</span><span>المتغيرات</span></a>
+        <a href="lesson-03.html" data-lesson="3"><span class="n">٣</span><span>الحساب والنصوص</span></a>
+        <a href="lesson-04.html" data-lesson="4"><span class="n">٤</span><span>الشروط if</span></a>
+        <a href="lesson-05.html" data-lesson="5"><span class="n">٥</span><span>الحلقات</span></a>
+        <a href="lesson-06.html" data-lesson="6"><span class="n">٦</span><span>القوائم</span></a>
+        <a href="lesson-07.html" data-lesson="7"><span class="n">٧</span><span>الدوال</span></a>
+        <a href="lesson-08.html" data-lesson="8"><span class="n">٨</span><span>القواميس</span></a>
+        <a href="lesson-09.html" data-lesson="9"><span class="n">٩</span><span>النصوص</span></a>
+        <a href="lesson-10.html" class="on" data-lesson="10"><span class="n">١٠</span><span>التوبل والمجموعات</span></a>
+        <a href="leaderboard.html"><span class="n">★</span><span>الأوائل</span></a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main>
+  <div class="crumb"><span class="pill">الدرس ١٠ من ١٠</span><span>بايثون من الصفر</span><span class="pill done" id="donePill" hidden></span></div>
+  <h1>التوبل والمجموعات Tuple و Set</h1>
+  <div id="gate" class="gate" hidden><p>الدرس ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الفيديو والشرح والمحرّرين والتحميل بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
+  <div class="video-note">فيديو المستوى ده لسه بيتصوّر. الشرح المكتوب والأمثلة والمحرّر والكويز شغالين دلوقتي.</div>
+  <div id="lesson-body">
+  <section class="read">
+    <p>بعد القوائم والقواميس، فاضل نوعين هتشوفهم كتير: التوبل، وهو قائمة مش بتتغيّر، والمجموعة (set)، وهي مجموعة من غير ترتيب ومن غير تكرار. الاتنين مش تفاصيل نظرية، دول أدوات بتوفر عليك كود وحماية من أخطاء.</p>
+    <h3 class="sub">التوبل: قائمة مقفولة</h3>
+    <p>التوبل بيتكتب بين قوسين عاديين ( )، وبعد ما تعمله مفيش تعديل ولا إضافة. وده مفيد لما البيانات المفروض تفضل ثابتة، زي إحداثيات نقطة أو أبعاد شاشة. وأحلى حاجة فيه: التفكيك، إنك تسحب قيمه لمتغيرات في سطر واحد.</p>
+    <pre class="snippet" dir="ltr"><code>point = (3, 4)
+x, y = point
+print(x, y)
+print(point[0])</code></pre>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr">3 4
+3</pre>
+    <p>لو حاولت تغيّر عنصر جوّه التوبل، بايثون هيرفض ويقولك TypeError. ده مش عيب، ده الحماية اللي انت عايزها في بيانات المفروض متتغيّرش.</p>
+    <h3 class="sub">المجموعة Set: من غير تكرار</h3>
+    <p>الـ set بيتكتب بين قوسين مجعّدين زي القاموس، لكن من غير مفاتيح. أهم ميزة فيه إنه بيرمي التكرار أوتوماتيك، فأي قائمة فيها مكرر تتحوّل ليه في لحظة.</p>
+    <pre class="snippet" dir="ltr"><code>nums = {1, 2, 2, 3, 3}
+print(nums)
+print(3 in nums)</code></pre>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr">{1, 2, 3}
+True</pre>
+    <h3 class="sub">عمليات المجموعات</h3>
+    <p>علامة &amp; بتديك العناصر المشتركة بين مجموعتين، وعلامة | بتديك كل العناصر من غير تكرار. دي بتوفر عليك حلقات كاملة لما تقارن قائمتين.</p>
+    <pre class="snippet" dir="ltr"><code>a = {1, 2, 3}
+b = {3, 4}
+print(a &amp; b)
+print(a | b)</code></pre>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr">{3}
+{1, 2, 3, 4}</pre>
+    <h3 class="sub">إمتى تستخدم أنهي واحد؟</h3>
+    <ul class="body-list">
+      <li>قائمة: لما تحتاج ترتيب وتعديل وإضافة.</li>
+      <li>توبل: لما البيانات ثابتة ومش المفروض تتغيّر، أو عايز ترجّع أكتر من قيمة من دالة.</li>
+      <li>set: لما يهمك تشيل التكرار أو تعمل مقارنة سريعة بين مجموعتين.</li>
+      <li>قاموس: لما كل قيمة ليها اسم/مفتاح.</li>
+    </ul>
+    <h3 class="sub">أخطاء شائعة</h3>
+    <ul class="body-list">
+      <li>تنسى الفاصلة في توبل من عنصر واحد: (5) ده رقم، و (5,) ده توبل.</li>
+      <li>تحاول تعدّل توبل أو تضيف فيه عنصر.</li>
+      <li>تتوقع ترتيب ثابت من الـ set — مفيش ترتيب أصلًا.</li>
+      <li>تحوّل set لقائمة وتنسى إن الترتيب ممكن يختلف.</li>
+    </ul>
+  </section>
+  <h2 class="sec">الخطوات</h2>
+  <ol class="steps">
+    <li>استخدم ( ) للتوبل و { } للمجموعة.</li>
+    <li>فكّك التوبل في متغيرات لو محتاج قيمه.</li>
+    <li>شيل التكرار بتحويل القائمة لـ set.</li>
+    <li>استخدم &amp; للتقاطع و | للاتحاد.</li>
+    <li>لو محتاج ترتيب، حوّل النتيجة لقائمة أو استخدم sorted.</li>
+  </ol>
+  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: توبل من عنصر واحد من غير فاصلة — (5) رقم مش توبل، الصح (5,). وكمان توقّع ترتيب من الـ set.</div>
+  <section class="editor" data-lesson="10">
+    <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">point = (3, 4)
+x, y = point
+print(x, y)
+print(point[0])</textarea>
+    <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
+    <div class="status" aria-live="polite"></div>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr" aria-live="polite">3 4
+3</pre>
+  </section>
+  <section class="exercise" data-lesson="10">
+    <h2>تمرين</h2>
+    <p>عندك قائمتين: [1, 2, 2, 3] و [3, 4]. اطبع العناصر المشتركة، واطبع كل العناصر من غير تكرار.</p>
+    <section class="editor ex" data-lesson="10">
+      <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
+      <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
+      <div class="row"><button class="btn primary run" type="button">شغّل</button></div>
+      <div class="status" aria-live="polite"></div>
+      <div class="out-label">الناتج</div>
+      <pre class="out" dir="ltr" aria-live="polite"></pre>
+    </section>
+    <div class="row"><button class="btn submit primary" type="button">إرسال</button><button class="btn hints" type="button">تلميحات</button></div>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="hint" aria-live="polite"></div>
+  </section>
+  <section class="quiz" data-lesson="10">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <ol class="q-list">
+      <li class="q" data-a="0">
+        <p class="q-t">إيه الفرق الأساسي بين التوبل والقائمة؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q10-0" value="0"><span>التوبل مش بيتغيّر بعد إنشائه</span></label>
+          <label><input type="radio" name="q10-0" value="1"><span>التوبل بيشيل أرقام بس</span></label>
+          <label><input type="radio" name="q10-0" value="2"><span>مفيش فرق</span></label>
+        </div>
+        <p class="q-why" hidden>التوبل ثابت: مفيش إضافة ولا تعديل ولا حذف. القائمة بتتغيّر.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">إيه اللي هيطبعه السطر ده؟  print({1, 2, 2, 3})</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q10-1" value="0"><span>{1, 2, 2, 3}</span></label>
+          <label><input type="radio" name="q10-1" value="1"><span>{1, 2, 3}</span></label>
+          <label><input type="radio" name="q10-1" value="2"><span>خطأ</span></label>
+        </div>
+        <p class="q-why" hidden>الـ set بيرمي التكرار أوتوماتيك، فالقيمة 2 بتتخزن مرة واحدة.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">عايز العناصر المشتركة بين مجموعتين. تستخدم إيه؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q10-2" value="0"><span>a | b</span></label>
+          <label><input type="radio" name="q10-2" value="1"><span>a &amp; b</span></label>
+          <label><input type="radio" name="q10-2" value="2"><span>a + b</span></label>
+        </div>
+        <p class="q-why" hidden>&amp; هي التقاطع (المشترك)، و | هي الاتحاد (الكل من غير تكرار).</p>
+      </li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="lesson-09.html"><small>الدرس اللي فات</small>النصوص</a>
+  </nav>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في درس؟ ابعت إيميل، وهنرد عليك.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+    </div>
+  </section>
+</main>
+<footer>برمجة في دقيقة — Omar Hani · تعلّم بايثون من الصفر بالمصري · <a href="privacy.html">سياسة الخصوصية</a></footer>
+</div>
+<script src="config.js?v=3"></script>
+<script src="hints.js?v=4"></script>
+<script src="auth.js?v=7"></script>
+<script src="checks.js?v=4"></script>
+<script src="app.js?v=6"></script>
+</body>
+</html>
