@@ -335,3 +335,33 @@ header.lbar{position:sticky;top:0;z-index:30;background:rgba(8,11,18,.95);border
   .lessons-list .lgo{display:none}
   .lp-head h1{font-size:1.35rem}
 }
+
+/* ---- method layer: plan, problems, debug, trace, homework ---- */
+.method{margin-top:26px;border-top:1px dashed var(--line);padding-top:16px}
+.m-intro{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+.m-prob{background:rgba(255,212,59,.07);border:1px solid rgba(255,212,59,.26);border-inline-start:4px solid var(--yellow);border-radius:10px;padding:11px 13px;margin:12px 0;font-size:.95rem}
+.m-prob b{color:var(--yellow)}
+.m-ask{font-weight:700;margin:10px 0 8px;font-size:.95rem}
+.m-note{color:var(--muted);font-size:.9rem;margin:8px 0}
+.m-rev{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:12px 0;font-size:.93rem}
+.m-rev>summary{cursor:pointer;color:var(--blue);font-size:.9rem;line-height:1.7}
+.m-rev[open]>summary{margin-bottom:8px}
+.m-rev.sm{margin:8px 0;padding:8px 10px}
+.m-probs{margin:0;padding-inline-start:22px}
+.m-probs li{margin:0 0 14px}
+.m-pt{margin:0 0 6px}
+table.trace{width:100%;border-collapse:collapse;margin:10px 0;font-size:.86rem}
+table.trace th,table.trace td{border:1px solid var(--line);padding:7px 9px;text-align:start;vertical-align:top}
+table.trace th{background:#18202e;color:var(--yellow);font-weight:700}
+.hw-ed{margin-top:12px}
+.hw-tests{list-style:none;margin:12px 0 0;padding:0}
+.hw-tests li{border-radius:10px;padding:10px 12px;margin:8px 0;font-size:.92rem;border:1px solid var(--line);background:var(--card2)}
+.hw-tests li.ok{border-color:rgba(63,185,80,.4);background:rgba(63,185,80,.08)}
+.hw-tests li.bad{border-color:rgba(255,123,114,.36);background:rgba(255,123,114,.07)}
+.hw-tests li b{display:block;margin-bottom:5px}
+.hw-tests li.ok b{color:#8ce99a}
+.hw-tests li.bad b{color:#ffb3ad}
+.hw-d code{display:inline-block;background:#05080e;border:1px solid #1c2434;border-radius:6px;padding:1px 6px;font-size:.85rem;word-break:break-word;direction:ltr;text-align:left}
+.hw-w{color:var(--muted);font-size:.88rem;margin-top:6px}
+.hw-sol{margin-top:14px}
+@media(max-width:560px){table.trace{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
