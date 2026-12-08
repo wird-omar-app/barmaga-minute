@@ -119,7 +119,7 @@
     $('#examSubmit').disabled = passed;
     if (passed) {
       state.passed = true;
-      window.BM_auth.user().then(function (u) {
+      window.BM_auth.authUser().then(function (u) {
         if (!u) return;
         window.BM_auth.save(EXAM_LESSON).then(function (r) {
           var cert = document.getElementById('examCert');
@@ -141,7 +141,7 @@
   }
 
   function start() {
-    window.BM_auth.user().then(function (u) {
+    window.BM_auth.authUser().then(function (u) {
       if (!u) {
         gate('<p>الامتحان النهائي بيفتح بعد تسجيل الدخول بجوجل، عشان نعرف مين خلّص الكورس ونحفظ الشهادة في حسابه.</p>' +
              '<button class="btn g" id="gateSignIn2" type="button">دخول بجوجل</button>' +
@@ -150,7 +150,7 @@
         if (b) b.addEventListener('click', window.BM_auth.signIn);
         return;
       }
-      window.BM_auth.progress().then(function (rows) {
+      window.BM_auth.loadProgress().then(function (rows) {
         var done = (rows || []).map(function (r) { return r.lesson; });
         var missing = [];
         for (var i = 1; i <= LEVELS; i++) if (done.indexOf(i) === -1) missing.push(i);
