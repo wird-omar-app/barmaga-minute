@@ -296,3 +296,5 @@ body[data-lesson]:not([data-lesson="0"]) main{max-width:1120px}
   .lesson-h1{font-size:1.3rem}
   .lesson-lede{font-size:.96rem}
 }
+.course .c-badge{align-self:flex-start}
+.course.soon{justify-content:flex-start}
