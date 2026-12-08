@@ -154,7 +154,8 @@ table.board td.nm{word-break:break-word}
 .gate-priv{display:inline-block;margin-inline-start:10px;font-size:.82rem;color:var(--muted)}
 
 /* ---------- locked lessons: nothing behind the gate is reachable ---------- */
-html.locked .video,html.locked .dl,html.locked .dl-note{display:none!important}
+html.locked .dl,html.locked .dl-note{display:none!important}
+.video .vlock{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.8));color:#e8eefb;font-size:14px;font-weight:600;pointer-events:none}
 .dl a.off{opacity:.55;cursor:not-allowed;pointer-events:none;text-decoration:none}
 
 /* ---------- quiz ---------- */

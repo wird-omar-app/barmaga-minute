@@ -158,11 +158,22 @@
     document.documentElement.classList.add('locked');
     Array.prototype.forEach.call(document.querySelectorAll('.video video'), function (v) {
       try { v.pause(); } catch (e) {}
+      if (v.getAttribute('src')) v.setAttribute('data-src', v.getAttribute('src'));
+      if (v.getAttribute('poster')) v.setAttribute('data-poster', v.getAttribute('poster'));
       v.removeAttribute('src');
-      v.removeAttribute('poster');
+      v.removeAttribute('controls');
       try { v.load(); } catch (e) {}
+      var box = v.parentNode;
+      if (box && !box.querySelector('.vlock')) {
+        var ov = document.createElement('div');
+        ov.className = 'vlock';
+        ov.textContent = '\uD83D\uDD12 \u0627\u0644\u0641\u064a\u062f\u064a\u0648 \u0628\u064a\u062a\u0641\u062a\u062d \u0628\u0639\u062f \u0627\u0644\u062f\u062e\u0648\u0644';
+        box.appendChild(ov);
+      }
     });
     Array.prototype.forEach.call(document.querySelectorAll('.dl a'), function (a) {
+      if (a.getAttribute('href')) a.setAttribute('data-href', a.getAttribute('href'));
+      if (a.getAttribute('download')) a.setAttribute('data-download', a.getAttribute('download'));
       a.removeAttribute('href');
       a.removeAttribute('download');
       a.textContent = '\u0627\u0644\u0641\u064a\u062f\u064a\u0648 \u0628\u064a\u062a\u0641\u062a\u062d \u0628\u0639\u062f \u0627\u0644\u062f\u062e\u0648\u0644';
@@ -181,6 +192,20 @@
   }
   function unlock() {
     document.documentElement.classList.remove('locked');
+    Array.prototype.forEach.call(document.querySelectorAll('.video video'), function (v) {
+      var s0 = v.getAttribute('data-src'), p0 = v.getAttribute('data-poster');
+      if (s0 && !v.getAttribute('src')) v.setAttribute('src', s0);
+      if (p0 && !v.getAttribute('poster')) v.setAttribute('poster', p0);
+      v.setAttribute('controls', 'controls');
+      var ov = v.parentNode && v.parentNode.querySelector('.vlock');
+      if (ov) ov.parentNode.removeChild(ov);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.dl a'), function (a) {
+      var h = a.getAttribute('data-href'), d = a.getAttribute('data-download');
+      if (h) a.setAttribute('href', h);
+      if (d) a.setAttribute('download', d);
+      a.classList.remove('off');
+    });
     var g = document.getElementById('gate');
     if (g) g.hidden = true;
   }
