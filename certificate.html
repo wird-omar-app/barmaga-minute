@@ -14,6 +14,8 @@
   .cert-msg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;line-height:1.9}
   .cert-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 40px}
   .cert-h{font-weight:900;font-size:1.2rem;margin:22px 0 8px}
+  .cert-hint{font-size:.92rem;color:var(--muted,#5a6478);margin:8px 0 0}
+  .cert-canvas{cursor:zoom-in}
 </style>
 </head>
 <body data-lesson="0">
@@ -35,6 +37,7 @@
     <h1 class="cert-h">شهادة إتمام الكورس</h1>
     <div id="certMsg" class="cert-msg">بنشوف تقدمك…</div>
     <canvas id="cert" class="cert-canvas" width="1536" height="1024" hidden></canvas>
+    <p class="cert-hint" id="certHint" hidden>دوس على الشهادة تشوفها بالحجم الكامل، أو حمّلها PNG بدقة ١٥٣٦×١٠٢٤.</p>
     <div class="cert-actions" id="certActions" hidden>
       <a class="btn primary" id="certDl" download="barmaga-certificate.png" href="#">حمّل الشهادة (صورة PNG)</a>
       <a class="btn ghost" href="index.html">رجوع للدروس</a>
@@ -110,7 +113,9 @@
         msg.hidden = true;
         cv.hidden = false;
         actions.hidden = false;
+        var hint = document.getElementById('certHint'); if (hint) hint.hidden = false;
         document.getElementById('certDl').href = cv.toDataURL('image/png');
+        cv.onclick = function () { window.open(cv.toDataURL('image/png'), '_blank'); };
       }, function () { draw(art, name, courseName, dateStr, number); msg.hidden = true; cv.hidden = false; actions.hidden = false; });
     };
     art.src = 'cert.jpg?v=3';
