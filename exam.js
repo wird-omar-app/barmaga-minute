@@ -183,6 +183,7 @@
     if (t && t.type === 'radio') state.picked[t.getAttribute('data-q')] = +t.value;
   });
 
-  if (window.BM_auth) start();
-  else document.addEventListener('DOMContentLoaded', function () { if (window.BM_auth) start(); });
+  function boot() { if (window.BM_auth) start(); }
+  if (document.readyState === 'complete') boot();
+  else window.addEventListener('load', boot);
 })();
