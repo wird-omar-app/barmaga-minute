@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برمجة في دقيقة — الدرس ١٧: الترتيب والبحث في القوائم</title>
+<meta name="description" content="درس ١٧ في بايثون بالمصري: الترتيب والبحث في القوائم — شرح في دقيقة، فيديو، ومحرّر تجرّب فيه الكود بنفسك.">
+<meta name="theme-color" content="#080b12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="برمجة في دقيقة — الدرس ١٧: الترتيب والبحث في القوائم">
+<meta property="og:description" content="درس ١٧ في بايثون بالمصري: الترتيب والبحث في القوائم — شرح في دقيقة، فيديو، ومحرّر تجرّب فيه الكود بنفسك.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=14">
+</head>
+<body data-lesson="17">
+<script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="site">
+  <div class="bar">
+    <a class="seal" href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى">
+      <img src="logo.jpg" alt="شعار برمجة في دقيقة" width="42" height="42">
+      <span class="wm"><b>برمجة <i>في</i> دقيقة</b><small>OMAR HANI</small></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="icon-btn" href="courses.html">الكورسات</a>
+    <button class="icon-btn" id="authBtn" type="button">دخول بجوجل</button>
+    <details class="menu">
+      <summary class="icon-btn" aria-label="الدروس">الدروس ▾</summary>
+      <nav class="menu-panel">
+        <a href="index.html" data-lesson="1"><span class="n">١</span><span>يعني إيه برمجة وأول برنامج</span></a>
+        <a href="lesson-02.html" data-lesson="2"><span class="n">٢</span><span>المتغيرات</span></a>
+        <a href="lesson-03.html" data-lesson="3"><span class="n">٣</span><span>الحساب والنصوص</span></a>
+        <a href="lesson-04.html" data-lesson="4"><span class="n">٤</span><span>الشروط if</span></a>
+        <a href="lesson-05.html" data-lesson="5"><span class="n">٥</span><span>الحلقات</span></a>
+        <a href="lesson-06.html" data-lesson="6"><span class="n">٦</span><span>القوائم</span></a>
+        <a href="lesson-07.html" data-lesson="7"><span class="n">٧</span><span>الدوال</span></a>
+        <a href="lesson-08.html" data-lesson="8"><span class="n">٨</span><span>القواميس</span></a>
+        <a href="lesson-09.html" data-lesson="9"><span class="n">٩</span><span>النصوص</span></a>
+        <a href="lesson-10.html" data-lesson="10"><span class="n">١٠</span><span>التوبل والمجموعات</span></a>
+        <a href="lesson-11.html" data-lesson="11"><span class="n">١١</span><span>enumerate و zip</span></a>
+        <a href="lesson-12.html" data-lesson="12"><span class="n">١٢</span><span>معالجة الأخطاء</span></a>
+        <a href="lesson-13.html" data-lesson="13"><span class="n">١٣</span><span>args و kwargs</span></a>
+        <a href="lesson-14.html" data-lesson="14"><span class="n">١٤</span><span>المكتبات</span></a>
+        <a href="lesson-15.html" data-lesson="15"><span class="n">١٥</span><span>الكلاسات</span></a>
+        <a href="lesson-16.html" data-lesson="16"><span class="n">١٦</span><span>الوراثة</span></a>
+        <a href="lesson-17.html" class="on" data-lesson="17"><span class="n">١٧</span><span>الترتيب والبحث</span></a>
+        <a href="leaderboard.html"><span class="n">★</span><span>الأوائل</span></a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main>
+  <div class="crumb"><span class="pill">الدرس ١٧ من ١٧</span><span>بايثون من الصفر</span><span class="pill done" id="donePill" hidden></span></div>
+  <h1>الترتيب والبحث في القوائم</h1>
+  <div id="gate" class="gate" hidden><p>الدرس ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الفيديو والشرح والمحرّرين والتحميل بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
+  <div class="video-note">فيديو المستوى ده لسه بيتصوّر. الشرح المكتوب والأمثلة والمحرّر والكويز شغالين دلوقتي.</div>
+  <div id="lesson-body">
+  <section class="read">
+    <p>الترتيب والبحث من أكتر الحاجات اللي هتتكرر في شغلك: ترتيب درجات، أسعار، أسماء، أو سجلات كاملة حسب حقل معيّن. بايثون فيها الدوال دي جاهزة، والفرق بينها هو اللي بيلخبط الناس في الأول.</p>
+    <h3 class="sub">sorted و sort: فرق مهم</h3>
+    <p>sorted بترجع قائمة جديدة وبتسيب الأصل زي ما هو. sort بتغيّر القائمة نفسها وبترجع None. لو محتاج الأصل يفضل بترتيبه، استخدم sorted.</p>
+    <pre class="snippet" dir="ltr"><code>nums = [3, 1, 2]
+nums.sort()
+print(nums)
+print(sorted(nums, reverse=True))</code></pre>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr">[1, 2, 3]
+[3, 2, 1]</pre>
+    <h3 class="sub">key: ترتيب حسب حاجة مش القيمة نفسها</h3>
+    <p>أحيانًا الترتيب مش أبجدي ولا رقمي. key بياخد دالة، وكل عنصر بيتحوّل لقيمة الترتيب. زي len لترتيب الكلمات حسب الطول.</p>
+    <pre class="snippet" dir="ltr"><code>words = ["ccc", "a", "bb"]
+print(sorted(words, key=len))</code></pre>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr">['a', 'bb', 'ccc']</pre>
+    <h3 class="sub">ترتيب سجلات كاملة</h3>
+    <p>أشهر حالة في الشغل: قائمة قواميس، وعايز ترتّبها بحقل جوّاها. هنا lambda بتنفع: بتقول للترتيب يبص على الحقل الفلاني.</p>
+    <pre class="snippet" dir="ltr"><code>data = [
+    {"name": "عمر", "score": 75},
+    {"name": "سارة", "score": 90},
+]
+top = sorted(data, key=lambda d: d["score"], reverse=True)
+print(top[0]["name"], top[0]["score"])</code></pre>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr">سارة 90</pre>
+    <h3 class="sub">بحث وإحصائيات سريعة</h3>
+    <pre class="snippet" dir="ltr"><code>nums = [3, 1, 2]
+print(2 in nums)
+print(nums.index(3))
+print(max(nums), min(nums), sum(nums), len(nums))</code></pre>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr">True
+2
+3 1 6 3</pre>
+    <p>in بترجع True أو False، و index بترجع المكان أو بترمي ValueError لو مش موجودة. و max و min و sum و len بيدوك إحصائيات في سطر من غير أي حلقة.</p>
+    <h3 class="sub">أخطاء شائعة</h3>
+    <ul class="body-list">
+      <li>تستخدم sort وتفتكر إنها بترجع قائمة، فتطلع None.</li>
+      <li>ترتّب قائمة نصوص فيها أرقام كنصوص، فالترتيب يطلع غريب ("10" قبل "9").</li>
+      <li>تنسى reverse=True وتفتكر الترتيب غلط.</li>
+      <li>تستخدم index على قيمة مش موجودة من غير try.</li>
+    </ul>
+  </section>
+  <h2 class="sec">الخطوات</h2>
+  <ol class="steps">
+    <li>حدد لو محتاج تحافظ على الأصل (sorted) ولا تعدّل (sort).</li>
+    <li>حدد أساس الترتيب، ولو مش القيمة نفسها استخدم key.</li>
+    <li>لو قائمة قواميس، استخدم lambda لجلب الحقل.</li>
+    <li>استخدم in للبحث السريع و index للمكان.</li>
+    <li>استخدم max و min و sum للاحصائيات.</li>
+  </ol>
+  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: nums = nums.sort() — النتيجة None لأن sort بتعدّل القائمة وبترجع None.</div>
+  <section class="editor" data-lesson="17">
+    <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">nums = [3, 1, 2]
+print(sorted(nums))
+print(sorted(nums, reverse=True))
+print(max(nums), min(nums), sum(nums))</textarea>
+    <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
+    <div class="status" aria-live="polite"></div>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr" aria-live="polite">[1, 2, 3]
+[3, 2, 1]
+3 1 6</pre>
+  </section>
+  <section class="exercise" data-lesson="17">
+    <h2>تمرين</h2>
+    <p>عندك قائمة درجات [55, 90, 72]. اطبعها مرتبة تنازليًا، واطبع أعلى درجة وأقل درجة.</p>
+    <section class="editor ex" data-lesson="17">
+      <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
+      <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
+      <div class="row"><button class="btn primary run" type="button">شغّل</button></div>
+      <div class="status" aria-live="polite"></div>
+      <div class="out-label">الناتج</div>
+      <pre class="out" dir="ltr" aria-live="polite"></pre>
+    </section>
+    <div class="row"><button class="btn submit primary" type="button">إرسال</button><button class="btn hints" type="button">تلميحات</button></div>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="hint" aria-live="polite"></div>
+  </section>
+  <section class="quiz" data-lesson="17">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <ol class="q-list">
+      <li class="q" data-a="1">
+        <p class="q-t">إيه الفرق بين sorted و sort؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q17-0" value="0"><span>مفيش فرق</span></label>
+          <label><input type="radio" name="q17-0" value="1"><span>sorted بترجع قائمة جديدة، و sort بتعدّل الأصل</span></label>
+          <label><input type="radio" name="q17-0" value="2"><span>sort أسرع دايمًا</span></label>
+        </div>
+        <p class="q-why" hidden>sorted بترجع نسخة مرتبة، و sort بتغيّر القائمة نفسها وبترجع None.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">عايز ترتّب قائمة قواميس حسب حقل score. تستخدم إيه؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q17-1" value="0"><span>sorted(data)</span></label>
+          <label><input type="radio" name="q17-1" value="1"><span>sorted(data, key=lambda d: d["score"])</span></label>
+          <label><input type="radio" name="q17-1" value="2"><span>data.sort()</span></label>
+        </div>
+        <p class="q-why" hidden>key=lambda بتحدد الحقل اللي الترتيب بيبني عليه.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">nums = [3, 1, 2]; x = nums.sort(). x بتبقى إيه؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q17-2" value="0"><span>[1, 2, 3]</span></label>
+          <label><input type="radio" name="q17-2" value="1"><span>None</span></label>
+          <label><input type="radio" name="q17-2" value="2"><span>خطأ</span></label>
+        </div>
+        <p class="q-why" hidden>sort بترجع None، وبتعدّل nums نفسها. الصح تستخدم sorted لو محتاج قيمة مرجوعة.</p>
+      </li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="lesson-16.html"><small>الدرس اللي فات</small>الوراثة</a>
+  </nav>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في درس؟ ابعت إيميل، وهنرد عليك.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+    </div>
+  </section>
+</main>
+<footer>برمجة في دقيقة — Omar Hani · تعلّم بايثون من الصفر بالمصري · <a href="privacy.html">سياسة الخصوصية</a></footer>
+</div>
+<script src="config.js?v=3"></script>
+<script src="hints.js?v=4"></script>
+<script src="auth.js?v=7"></script>
+<script src="checks.js?v=4"></script>
+<script src="app.js?v=6"></script>
+</body>
+</html>
