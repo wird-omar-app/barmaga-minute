@@ -135,7 +135,7 @@
     var g = document.getElementById('gate');
     var body = document.getElementById('exam-body');
     if (body) body.hidden = true;
-    if (g) { g.innerHTML = html; g.hidden = false; }
+    if (g) { g.innerHTML = html; g.hidden = false; g.style.display = 'block'; }
     var c = document.getElementById('examCert');
     if (c) c.hidden = true;
   }
@@ -163,7 +163,7 @@
           return;
         }
         var g = document.getElementById('gate');
-        if (g) g.hidden = true;
+        if (g) { g.hidden = true; g.style.display = ''; }
         var body = document.getElementById('exam-body');
         if (body) body.hidden = false;
         if (done.indexOf(EXAM_LESSON) !== -1) {

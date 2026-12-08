@@ -438,7 +438,7 @@ def exam_page():
     parts.append('  <p class="dl-note" id="examNote" hidden></p>\n')
     parts.append('  <div id="exam-body"><p class="dl-note">بيحمّل الامتحان…</p></div>\n')
     parts.append('  <p class="dl-note" id="examCert" hidden><a class="btn primary" href="certificate.html">افتح شهادتك 🎓</a></p>\n')
-    parts.append(TAIL('<script src="exam.js?v=3"></script>\n'))
+    parts.append(TAIL('<script src="exam.js?v=4"></script>\n'))
     return ''.join(parts)
 
 open(OUT + 'exam.html', 'w', encoding='utf-8').write(exam_page())

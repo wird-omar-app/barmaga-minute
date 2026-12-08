@@ -197,7 +197,7 @@ def da_exam_page():
     p.append('  <p class="dl-note" id="examNote" hidden></p>\n')
     p.append('  <div id="exam-body"><p class="dl-note">بيحمّل الامتحان…</p></div>\n')
     p.append('  <p class="dl-note" id="examCert" hidden><a class="btn primary" href="da-certificate.html">افتح شهادتك 🎓</a></p>\n')
-    p.append(da_tail('<script src="da-exam.js?v=1"></script>\n'))
+    p.append(da_tail('<script src="da-exam.js?v=2"></script>\n'))
     return ''.join(p)
 
 open(OUT + 'da-exam.html', 'w', encoding='utf-8').write(da_exam_page())
