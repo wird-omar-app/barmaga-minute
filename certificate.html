@@ -67,10 +67,10 @@
   }
   var F = '"CairoBM",system-ui,"Noto Naskh Arabic",Tahoma,Arial,sans-serif';
   function font(size, weight) { return (weight || 700) + ' ' + size + 'px ' + F; }
-  var P = { nameX: 627, nameY: 505, nameMax: 690, nameSize: 52,
-            sentY: 610, sentSize: 54, sentMax: 980, sentX: 788,
-            dateX: 1103, dateY: 822, dateSize: 27,
-            numX: 1103, numY: 882, numSize: 22 };
+  var P = { nameX: 627, nameY: 505, nameMax: 660, nameSize: 44,
+            sentY: 604, sentSize: 46, sentMax: 980, sentX: 788,
+            dateX: 1103, dateY: 821, dateSize: 24,
+            numX: 1103, numY: 881, numSize: 21 };
   function draw(art, name, courseName, dateStr, number) {
     var ctx = cv.getContext('2d');
     ctx.drawImage(art, 0, 0, cv.width, cv.height);
@@ -79,7 +79,7 @@
     ctx.textBaseline = 'alphabetic';
     // learner name, inline on the «بأن الطالب /» line
     var size = P.nameSize;
-    while (size > 26) { ctx.font = font(size); if (ctx.measureText(name).width <= P.nameMax) break; size -= 2; }
+    while (size > 24) { ctx.font = font(size); if (ctx.measureText(name).width <= P.nameMax) break; size -= 2; }
     if (ctx.measureText(name).width <= P.nameMax) {
       ctx.fillText(name, P.nameX, P.nameY);
     } else {
@@ -113,7 +113,7 @@
         document.getElementById('certDl').href = cv.toDataURL('image/png');
       }, function () { draw(art, name, courseName, dateStr, number); msg.hidden = true; cv.hidden = false; actions.hidden = false; });
     };
-    art.src = 'cert.jpg';
+    art.src = 'cert.jpg?v=2';
   }
   var demo = /[?&]demo=1/.test(location.search);
   if (demo) {
