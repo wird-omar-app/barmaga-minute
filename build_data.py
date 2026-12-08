@@ -7,7 +7,7 @@ from da-data.js.
 
 Run build.py first (it owns the shared pages and the Python course), then this.
 """
-import json, os, sys, html
+import json, os, sys, html, hashlib
 
 SRC = os.environ.get('BM_SRC', '/home/sandbox/bm')
 OUT = os.environ.get('BM_OUT', '/home/sandbox/bm/site/').rstrip('/') + '/'
@@ -23,10 +23,18 @@ num = build.num
 esc = build.esc
 HEAD = build.HEAD.replace('<body data-lesson="{lesson}" data-total="{total}">',
                           '<body data-course="data" data-lesson="{lesson}" data-total="{total}">')
-TAIL_T = build.TAIL_T.replace('auth.js?v=12', 'auth.js?v=13').replace('hints.js?v=4', 'da-hints.js?v=1')
 COURSE = 'تحليل البيانات من الصفر'
 FIRST = 101
 TOTAL = len(DA_LESSONS)
+
+DATA_JS = 'window.BM_EXTRA = ' + json.dumps({str(k): v for k, v in DA_METHOD.items()}, ensure_ascii=False) + ';\n'
+HINTS_JS = 'window.BM_HINTS = ' + json.dumps({str(L['n']): L['hints'] for L in DA_LESSONS}, ensure_ascii=False) + ';\n'
+
+def stamp(txt):
+    return hashlib.md5(txt.encode('utf-8')).hexdigest()[:8]
+
+TAIL_T = build.TAIL_T.replace('auth.js?v=12', 'auth.js?v=13').replace('hints.js?v=4', 'da-hints.js?v=' + stamp(HINTS_JS))
+
 
 def disp(n):
     return num(max(n - 100, 0))
@@ -135,7 +143,7 @@ def da_page(L):
     </div>
   </section>
 ''' % (build.MAIL, build.MAIL))
-    p.append(da_tail('<script src="da-data.js?v=1"></script>\n<script src="coursework.js?v=2"></script>\n'))
+    p.append(da_tail('<script src="da-data.js?v=%s"></script>\n<script src="coursework.js?v=2"></script>\n' % stamp(DATA_JS)))
     return ''.join(p)
 
 def hub_page():
@@ -167,8 +175,7 @@ for L in DA_LESSONS:
     print(L['file'], len(txt))
 open(OUT + 'data.html', 'w', encoding='utf-8').write(hub_page())
 print('data.html ok')
-open(OUT + 'da-data.js', 'w', encoding='utf-8').write('window.BM_EXTRA = ' + json.dumps({str(k): v for k, v in DA_METHOD.items()}, ensure_ascii=False) + ';\n')
+open(OUT + 'da-data.js', 'w', encoding='utf-8').write(DATA_JS)
 print('da-data.js ok')
-hints = {str(L['n']): L['hints'] for L in DA_LESSONS}
-open(OUT + 'da-hints.js', 'w', encoding='utf-8').write('window.BM_HINTS = ' + json.dumps(hints, ensure_ascii=False) + ';\n')
+open(OUT + 'da-hints.js', 'w', encoding='utf-8').write(HINTS_JS)
 print('da-hints.js ok')
