@@ -212,10 +212,11 @@
   function markProgress(rows, lesson) {
     var rowsD = rows || [];
     rowsD.forEach(function (r) {
-      var a = document.querySelector('.menu-panel a[data-lesson="' + r.lesson + '"]');
-      if (a) a.classList.add('done');
+      Array.prototype.forEach.call(document.querySelectorAll('a[data-lesson="' + r.lesson + '"]'), function (a) {
+        a.classList.add('done');
+      });
     });
-    var total = document.querySelectorAll('.track li').length || 6;
+    var total = parseInt(document.body.getAttribute('data-total') || '0', 10) || document.querySelectorAll('.side-list a[data-lesson]').length || document.querySelectorAll('.track li').length || 6;
     var prog = document.getElementById('trackProg');
     if (prog) {
       prog.hidden = false;
@@ -224,6 +225,10 @@
       var pt = document.getElementById('progTxt'); if (pt) pt.textContent = arNum(rowsD.length) + ' \u0645\u0646 ' + arNum(total) + ' \u062f\u0631\u0648\u0633';
       var pp = document.getElementById('progPct'); if (pp) pp.textContent = arNum(pct) + '\u066a';
     }
+    var sFill = document.getElementById('sideFill');
+    if (sFill) sFill.style.width = Math.round(rowsD.length / total * 100) + '%';
+    var sCount = document.getElementById('sideCount');
+    if (sCount) sCount.textContent = '\u062e\u0644\u0651\u0635\u062a ' + arNum(rowsD.length) + ' \u0645\u0646 ' + arNum(total) + ' \u062f\u0631\u0648\u0633';
     Array.prototype.forEach.call(document.querySelectorAll('.track a[data-lesson]'), function (a) {
       var L = a.getAttribute('data-lesson');
       if (rowsD.some(function (r) { return String(r.lesson) === L; })) {

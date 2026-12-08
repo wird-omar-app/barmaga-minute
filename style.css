@@ -243,3 +243,44 @@ h2.sec::before{content:"";position:absolute;right:0;top:.28em;width:4px;height:1
 .read ul.body-list{margin:8px 0 14px;padding-inline-start:20px;line-height:1.95}
 .read ul.body-list li{margin:5px 0}
 .video-note{border:1px dashed #2a3550;border-radius:12px;padding:14px 16px;color:#9fb0cc;margin:14px 0}
+
+/* ---------- lesson page v2: eyouth-style two column ---------- */
+body[data-lesson]:not([data-lesson="0"]) main{max-width:1120px}
+.lesson-wrap{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
+.lesson-main{min-width:0}
+.lesson-h1{font-size:1.5rem;line-height:1.5;margin:16px 0 8px}
+.lesson-lede{color:#c9d4e6;font-size:1rem;margin:0 0 16px;max-width:64ch}
+.crumb .to-side{display:none}
+.side-card{background:linear-gradient(180deg,#121a28,#0e1521);border:1px solid var(--line);border-radius:16px;padding:14px}
+.side-head{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
+.side-head b{font-size:1.02rem}
+.side-head small{color:var(--muted);font-size:.78rem}
+.side-bar{height:6px;border-radius:99px;background:#1b2434;overflow:hidden;margin:8px 0}
+.side-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd43b,#3fb950);transition:width .35s}
+.side-count{font-size:.78rem;color:var(--muted);margin-bottom:8px}
+.side-list{display:flex;flex-direction:column;gap:2px;max-height:min(58vh,540px);overflow:auto}
+.side-list a{display:flex;gap:9px;align-items:center;padding:8px 9px;border-radius:10px;text-decoration:none;color:var(--text);font-size:.86rem;line-height:1.5;border:1px solid transparent}
+.side-list a:hover{background:#1b2434}
+.side-list a .sn{color:var(--yellow);font-variant-numeric:tabular-nums;min-width:1.7em;text-align:center;font-size:.8rem}
+.side-list a .st{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.side-list a.on{background:rgba(255,212,59,.12);border-color:rgba(255,212,59,.34)}
+.side-list a.done .sn{color:var(--ok)}
+.side-list a.done .sn::after{content:" \2713"}
+.side-exam{margin-top:8px;border-top:1px solid var(--line)!important;border-radius:0 0 10px 10px;padding-top:11px!important}
+@media(min-width:1000px){
+  .lesson-wrap{grid-template-columns:minmax(0,1fr) 312px}
+  .side{position:sticky;top:74px}
+}
+@media(max-width:999px){
+  .side{order:3}
+  .side-list{max-height:none}
+  .crumb .to-side{display:inline-flex;background:rgba(99,179,237,.14);border-color:rgba(99,179,237,.35);color:#a9d4ff}
+}
+/* ---------- courses listing v2 ---------- */
+.courses{gap:14px}
+.course{transition:transform .15s,border-color .15s;display:flex;flex-direction:column}
+.course.live:hover{transform:translateY(-2px);border-color:rgba(255,209,102,.7)}
+.course b{font-size:1.08rem}
+.c-lv{display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-size:.75rem;color:#ffd166;background:rgba(255,209,102,.1);border:1px solid rgba(255,209,102,.28);border-radius:999px;padding:2px 9px;align-self:flex-start}
+.c-go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;background:linear-gradient(135deg,#ffd43b,#ffb020);color:#1a1200;font-weight:800;font-size:.86rem;margin-top:12px;align-self:flex-start}
+.course.soon .c-go{display:none}
