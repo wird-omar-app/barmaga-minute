@@ -1,0 +1,182 @@
+{
+ "1": {
+  "code": "print(\"أهلاً يا عمر\")",
+  "out": "أهلاً يا عمر\n",
+  "err": "",
+  "rc": 0
+ },
+ "2": {
+  "code": "name = \"عمر\"\nage = 15\nprint(name)\nprint(age)",
+  "out": "عمر\n15\n",
+  "err": "",
+  "rc": 0
+ },
+ "3": {
+  "code": "price = 25\ncount = 3\ntotal = price * count\nprint(\"الإجمالي:\", total)\nprint(\"عمر\" + \" هاني\")",
+  "out": "الإجمالي: 75\nعمر هاني\n",
+  "err": "",
+  "rc": 0
+ },
+ "4": {
+  "code": "degree = 40\nif degree >= 50:\n    print(\"ناجح\")\nelse:\n    print(\"راسب\")",
+  "out": "راسب\n",
+  "err": "",
+  "rc": 0
+ },
+ "5": {
+  "code": "for i in range(1, 6):\n    print(i)",
+  "out": "1\n2\n3\n4\n5\n",
+  "err": "",
+  "rc": 0
+ },
+ "6": {
+  "code": "fruits = [\"تفاح\", \"موز\", \"عنب\"]\nprint(fruits[0])\nprint(len(fruits))\nfruits.append(\"مانجا\")\nprint(fruits)",
+  "out": "تفاح\n3\n['تفاح', 'موز', 'عنب', 'مانجا']\n",
+  "err": "",
+  "rc": 0
+ },
+ "7": {
+  "code": "def greet(name):\n    print(\"أهلاً\", name)\n\ngreet(\"عمر\")\ngreet(\"سارة\")",
+  "out": "أهلاً عمر\nأهلاً سارة\n",
+  "err": "",
+  "rc": 0
+ },
+ "8": {
+  "code": "student = {\"name\": \"عمر\", \"age\": 39, \"city\": \"القاهرة\"}\nprint(student[\"name\"])\nprint(student.get(\"phone\", \"مش متسجل\"))",
+  "out": "عمر\nمش متسجل\n",
+  "err": "",
+  "rc": 0
+ },
+ "9": {
+  "code": "name = \"عمر\"\nprice = 250\nprint(f\"أهلاً {name}\")\nprint(f\"السعر بعد الضريبة {price * 1.14:.2f}\")",
+  "out": "أهلاً عمر\nالسعر بعد الضريبة 285.00\n",
+  "err": "",
+  "rc": 0
+ },
+ "10": {
+  "code": "point = (3, 4)\nx, y = point\nprint(x, y)\nprint(point[0])",
+  "out": "3 4\n3\n",
+  "err": "",
+  "rc": 0
+ },
+ "11": {
+  "code": "squares = [x * x for x in range(1, 6)]\nprint(squares)",
+  "out": "[1, 4, 9, 16, 25]\n",
+  "err": "",
+  "rc": 0
+ },
+ "12": {
+  "code": "try:\n    n = int(\"5\")\nexcept ValueError:\n    print(\"مدخل غلط\")\nelse:\n    print(\"تمام، الرقم\", n)\nfinally:\n    print(\"خلصنا\")",
+  "out": "تمام، الرقم 5\nخلصنا\n",
+  "err": "",
+  "rc": 0
+ },
+ "13": {
+  "code": "def total(*nums):\n    return sum(nums)\n\nprint(total(1, 2, 3))\nprint(total())",
+  "out": "6\n0\n",
+  "err": "",
+  "rc": 0
+ },
+ "14": {
+  "code": "import math\nprint(math.sqrt(16))\nprint(round(math.pi, 2))\nprint(math.floor(3.7), math.ceil(3.2))",
+  "out": "4.0\n3.14\n3 4\n",
+  "err": "",
+  "rc": 0
+ },
+ "15": {
+  "code": "class Student:\n    def __init__(self, name, score):\n        self.name = name\n        self.score = score\n\n    def passed(self):\n        return self.score >= 50\n\ns = Student(\"عمر\", 75)\nprint(s.name, s.score)\nprint(s.passed())",
+  "out": "عمر 75\nTrue\n",
+  "err": "",
+  "rc": 0
+ },
+ "16": {
+  "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def speak(self):\n        return \"...\"\n\nclass Dog(Animal):\n    def speak(self):\n        return self.name + \" بيقول هاو\"\n\nprint(Dog(\"ريكس\").speak())",
+  "out": "ريكس بيقول هاو\n",
+  "err": "",
+  "rc": 0
+ },
+ "17": {
+  "code": "nums = [3, 1, 2]\nprint(sorted(nums))\nprint(sorted(nums, reverse=True))\nprint(max(nums), min(nums), sum(nums))",
+  "out": "[1, 2, 3]\n[3, 2, 1]\n3 1 6\n",
+  "err": "",
+  "rc": 0
+ },
+ "18": {
+  "code": "print(\"hello world\".replace(\"world\", \"عالم\"))\nprint(\"test@mail.com\".endswith(\".com\"))\nprint(\"a-b-c\".count(\"-\"))",
+  "out": "hello عالم\nTrue\n2\n",
+  "err": "",
+  "rc": 0
+ },
+ "19": {
+  "code": "for i in range(1, 4):\n    for j in range(1, 4):\n        print(i * j, end=\" \")\n    print()",
+  "out": "1 2 3 \n2 4 6 \n3 6 9 \n",
+  "err": "",
+  "rc": 0
+ },
+ "20": {
+  "code": "items = [\n    {\"name\": \"قلم\", \"price\": 15, \"qty\": 2},\n    {\"name\": \"كشكول\", \"price\": 40, \"qty\": 1},\n    {\"name\": \"مسطرة\", \"price\": 7.5, \"qty\": 3},\n]\n\ndef line_total(item):\n    return item[\"price\"] * item[\"qty\"]\n\nprint(\"إيصال مشتريات\")\nprint(\"-\" * 22)\nfor item in items:\n    print(f\"{item['name']}: {line_total(item):.2f}\")\n\nsubtotal = 0\nfor item in items:\n    subtotal = subtotal + line_total(item)\n\ntax = subtotal * 0.14\nprint(\"-\" * 22)\nprint(f\"الإجمالي: {subtotal:.2f}\")\nprint(f\"الضريبة: {tax:.2f}\")\nprint(f\"المطلوب: {subtotal + tax:.2f}\")",
+  "out": "إيصال مشتريات\n----------------------\nقلم: 30.00\nكشكول: 40.00\nمسطرة: 22.50\n----------------------\nالإجمالي: 92.50\nالضريبة: 12.95\nالمطلوب: 105.45\n",
+  "err": "",
+  "rc": 0
+ },
+ "21": {
+  "code": "secret = 37\nguesses = [50, 25, 40, 37]\ntries = 0\n\nfor g in guesses:\n    tries = tries + 1\n    if g == secret:\n        print(f\"صح! الرقم {secret} في {tries} محاولات\")\n        break\n    elif g < secret:\n        print(f\"{g} صغير — كبّر\")\n    else:\n        print(f\"{g} كبير — صغّر\")",
+  "out": "50 كبير — صغّر\n25 صغير — كبّر\n40 كبير — صغّر\nصح! الرقم 37 في 4 محاولات\n",
+  "err": "",
+  "rc": 0
+ },
+ "22": {
+  "code": "def fare(km, night=False):\n    price = 10 + km * 6\n    if night:\n        price = price + 5\n    if price < 25:\n        price = 25\n    return price\n\nprint(fare(2))\nprint(fare(5))\nprint(fare(5, night=True))",
+  "out": "25\n40\n45\n",
+  "err": "",
+  "rc": 0
+ },
+ "23": {
+  "code": "tasks = [\n    {\"title\": \"مراجعة الدرس\", \"done\": True},\n    {\"title\": \"حل التمرين\", \"done\": False},\n    {\"title\": \"كتابة كود الفاتورة\", \"done\": False},\n]\n\ndef add_task(tasks, title):\n    tasks.append({\"title\": title, \"done\": False})\n\ndef finish(tasks, title):\n    for t in tasks:\n        if t[\"title\"] == title:\n            t[\"done\"] = True\n            return True\n    return False\n\nadd_task(tasks, \"قراءة درس القواميس\")\nfinish(tasks, \"حل التمرين\")\n\nfor t in tasks:\n    mark = \"✓\" if t[\"done\"] else \"•\"\n    print(mark, t[\"title\"])\n\ndone = 0\nfor t in tasks:\n    if t[\"done\"]:\n        done = done + 1\nprint(f\"خلصت {done} من {len(tasks)}\")",
+  "out": "✓ مراجعة الدرس\n✓ حل التمرين\n• كتابة كود الفاتورة\n• قراءة درس القواميس\nخلصت 2 من 4\n",
+  "err": "",
+  "rc": 0
+ },
+ "24": {
+  "code": "line = \"  عمر, بايثون , 2024 \"\nparts = line.strip().split(\",\")\nprint(parts)\n\nclean = [p.strip() for p in parts]\nprint(clean)\n\nname, course, year = clean\nprint(name)\nprint(course)\nprint(year)",
+  "out": "['عمر', ' بايثون ', ' 2024']\n['عمر', 'بايثون', '2024']\nعمر\nبايثون\n2024\n",
+  "err": "",
+  "rc": 0
+ },
+ "25": {
+  "code": "def factorial(n):\n    if n == 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(5))\nprint(factorial(3))",
+  "out": "120\n6\n",
+  "err": "",
+  "rc": 0
+ },
+ "26": {
+  "code": "students = [\n    {\"name\": \"منى\", \"score\": 88},\n    {\"name\": \"علي\", \"score\": 95},\n    {\"name\": \"سارة\", \"score\": 72},\n]\n\nby_score = sorted(students, key=lambda s: s[\"score\"])\nfor s in by_score:\n    print(s[\"name\"], s[\"score\"])\n\ntop = sorted(students, key=lambda s: s[\"score\"], reverse=True)\nprint(\"الأول:\", top[0][\"name\"])",
+  "out": "سارة 72\nمنى 88\nعلي 95\nالأول: علي\n",
+  "err": "",
+  "rc": 0
+ },
+ "27": {
+  "code": "class Account:\n    def __init__(self, owner, balance=0):\n        self.owner = owner\n        self.balance = balance\n\n    def deposit(self, amount):\n        self.balance = self.balance + amount\n        return self.balance\n\n    def withdraw(self, amount):\n        if amount > self.balance:\n            print(\"الرصيد مش كفاية\")\n            return self.balance\n        self.balance = self.balance - amount\n        return self.balance\n\nacc = Account(\"عمر\", 100)\nacc.deposit(50)\nacc.withdraw(30)\nprint(acc.owner, acc.balance)",
+  "out": "عمر 120\n",
+  "err": "",
+  "rc": 0
+ },
+ "28": {
+  "code": "students = [\n    {\"name\": \"منى\", \"grades\": [80, 90, 85]},\n    {\"name\": \"علي\", \"grades\": [70, 60, 75]},\n    {\"name\": \"سارة\", \"grades\": [95, 100, 92]},\n]\n\ndef average(grades):\n    total = 0\n    for g in grades:\n        total = total + g\n    return total / len(grades)\n\nreport = []\nfor s in students:\n    report.append({\"name\": s[\"name\"], \"avg\": average(s[\"grades\"])})\n\nfor r in sorted(report, key=lambda r: r[\"avg\"], reverse=True):\n    status = \"ناجح\" if r[\"avg\"] >= 50 else \"راسب\"\n    print(f\"{r['name']}: {r['avg']:.1f} — {status}\")",
+  "out": "سارة: 95.7 — ناجح\nمنى: 85.0 — ناجح\nعلي: 68.3 — ناجح\n",
+  "err": "",
+  "rc": 0
+ },
+ "29": {
+  "code": "def average(numbers):\n    total = 0\n    for n in numbers:\n        total = total + n\n    return total / len(numbers)\n\nprint(average([10, 20, 30]))\nprint(average([5]))",
+  "out": "20.0\n5.0\n",
+  "err": "",
+  "rc": 0
+ },
+ "30": {
+  "code": "stock = {\n    \"قلم\": 12,\n    \"كشكول\": 3,\n    \"مسطرة\": 0,\n}\n\ndef sell(stock, item, qty):\n    if item not in stock:\n        return \"الصنف مش موجود\"\n    if stock[item] < qty:\n        return \"الكمية مش كفاية\"\n    stock[item] = stock[item] - qty\n    return \"تم البيع\"\n\nprint(sell(stock, \"قلم\", 2))\nprint(sell(stock, \"مسطرة\", 1))\nprint(sell(stock, \"ممحاة\", 1))\nprint(stock)",
+  "out": "تم البيع\nالكمية مش كفاية\nالصنف مش موجود\n{'قلم': 10, 'كشكول': 3, 'مسطرة': 0}\n",
+  "err": "",
+  "rc": 0
+ }
+}

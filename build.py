@@ -1,0 +1,436 @@
+# -*- coding: utf-8 -*-
+import json, sys, html, os
+sys.path.insert(0, '/home/sandbox/bm')
+from data import LESSONS
+from quiz_data import QUIZ
+try:
+    from full_lessons import FULL
+except Exception:
+    FULL = {}
+
+OUT = '/home/sandbox/bm/site/'
+CHANNEL = 'https://www.youtube.com/@X-mixhorror5831'
+PLAYLIST = 'https://www.youtube.com/playlist?list=PLA_ehYOKI0Yo'
+MAIL = 'omarhani.python@gmail.com'
+AR = '٠١٢٣٤٥٦٧٨٩'
+def num(n):
+    return ''.join(AR[int(d)] for d in str(n))
+
+def esc(s):
+    return html.escape(s, quote=False)
+
+HEAD = """<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="theme-color" content="#080b12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="{base}logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=22">
+</head>
+<body data-lesson="{lesson}" data-total="{total}">
+<script>try{{if({need})document.documentElement.className+=" locked";}}catch(e){{}}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+{header}<main>
+"""
+
+TAIL_T = """</main>
+<footer>برمجة في دقيقة — Omar Hani · تعلّم بايثون من الصفر بالمصري · <a href="privacy.html">سياسة الخصوصية</a></footer>
+</div>
+<script src="config.js?v=3"></script>
+<script src="hints.js?v=4"></script>
+<script src="auth.js?v=12"></script>
+<script src="checks.js?v=4"></script>
+<script src="app.js?v=6"></script>
+{extra}</body>
+</html>
+"""
+
+def TAIL(extra=''):
+    return TAIL_T.replace('{extra}', extra)
+
+LESSON_SCRIPTS = ('<script src="course-data.js?v=1"></script>\n'
+                  '<script src="coursework.js?v=1"></script>\n')
+
+SITE_HEADER = """<header class="site">
+  <div class="bar">
+    <a class="seal" href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى">
+      <img src="logo.jpg" alt="شعار برمجة في دقيقة" width="42" height="42">
+      <span class="wm"><b>برمجة <i>في</i> دقيقة</b><small>OMAR HANI</small></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="icon-btn" href="courses.html">الكورسات</a>
+    <button class="icon-btn" id="authBtn" type="button">دخول بجوجل</button>
+    <details class="menu">
+      <summary class="icon-btn" aria-label="الدروس">الدروس ▾</summary>
+      <nav class="menu-panel">
+{menu}
+      </nav>
+    </details>
+  </div>
+</header>
+"""
+
+LESSON_HEADER = """<header class="lbar">
+  <div class="lbar-in">
+    <a class="lbar-back" href="lessons.html" aria-label="كل دروس الكورس">☰ الدروس</a>
+    <div class="lbar-mid">
+      <a class="lbar-course" href="lessons.html">\u0628\u0627\u064a\u062b\u0648\u0646 \u0645\u0646 \u0627\u0644\u0635\u0641\u0631</a>
+      <span class="lbar-pos">{pos}</span>
+    </div>
+    <a class="lbar-courses" href="courses.html">\u0627\u0644\u0643\u0648\u0631\u0633\u0627\u062a</a>
+    <button class="icon-btn lbar-auth" id="authBtn" type="button">\u062f\u062e\u0648\u0644 \u0628\u062c\u0648\u062c\u0644</button>
+  </div>
+</header>"""
+
+def site_header(cur):
+    return SITE_HEADER.format(menu=menu_html(cur))
+
+def lesson_header(n):
+    return LESSON_HEADER.replace('{pos}', '\u0627\u0644\u062f\u0631\u0633 ' + num(n) + ' \u0645\u0646 ' + num(len(LESSONS)))
+
+def menu_html(cur):
+    out = []
+    for L in LESSONS:
+        cls = ' class="on"' if L['n'] == cur else ''
+        out.append('        <a href="%s"%s data-lesson="%d"><span class="n">%s</span><span>%s</span></a>' % (L['file'], cls, L['n'], num(L['n']), esc(L['short'])))
+    out.append('        <a href="exam.html"><span class="n">🏁</span><span>الامتحان النهائي</span></a>')
+    out.append('        <a href="leaderboard.html"><span class="n">★</span><span>الأوائل</span></a>')
+    return '\n'.join(out)
+
+def track_html():
+    rows = []
+    for L in LESSONS:
+        rows.append(
+            '    <li><a href="%s" data-lesson="%d"><span class="tn">%s</span>'
+            '<span class="tt"><b>%s</b><small>دقيقة واحدة · بايثون من الصفر</small></span>'
+            '<span class="go">ابدأ الدرس</span></a></li>'
+            % (L['file'], L['n'], num(L['n']), esc(L['short'])))
+    return '\n'.join(rows)
+
+COURSES = [
+    {'id': 'python', 'title': '\u0628\u0627\u064a\u062b\u0648\u0646 \u0645\u0646 \u0627\u0644\u0635\u0641\u0631',
+     'desc': '\u0645\u0646 \u0623\u0648\u0644 print \u0644\u062d\u062f \u0627\u0644\u0645\u0634\u0627\u0631\u064a\u0639. \u0643\u0644 \u062f\u0631\u0633: \u0641\u064a\u062f\u064a\u0648 \u062f\u0642\u064a\u0642\u0629\u060c \u0634\u0631\u062d \u0628\u0627\u0644\u0645\u0635\u0631\u064a\u060c \u0645\u062d\u0631\u0651\u0631 \u062a\u062c\u0631\u0651\u0628 \u0641\u064a\u0647\u060c \u062a\u062f\u0631\u064a\u0628\u0627\u062a \u062d\u0644 \u0645\u0634\u0627\u0643\u0644\u060c \u0643\u0648\u062f \u0641\u064a\u0647 \u063a\u0644\u0637 \u062a\u0635\u0644\u0651\u062d\u0647\u060c \u062a\u062a\u0628\u0651\u0639 \u0643\u0648\u062f\u060c \u0648\u0648\u0627\u062c\u0628 \u0628\u064a\u062a\u0635\u062d\u0651\u062d\u060c \u0648\u0643\u0648\u064a\u0632.',
+     'status': 'live', 'href': 'lessons.html'},
+    {'id': 'data', 'title': '\u062a\u062d\u0644\u064a\u0644 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a',
+     'desc': '\u0628\u064a\u062a\u0628\u0646\u0649 \u062f\u0644\u0648\u0642\u062a\u064a. \u0623\u0648\u0644 \u0645\u0627 \u064a\u062c\u0647\u0632 \u0647\u064a\u0628\u0642\u0649 \u0641\u064a \u0646\u0641\u0633 \u0627\u0644\u0637\u0631\u064a\u0642\u0629: \u062f\u0631\u0633 \u0648\u0631\u0627 \u062f\u0631\u0633 \u0648\u0643\u0648\u064a\u0632 \u0641\u064a \u0627\u0644\u0622\u062e\u0631.',
+     'status': 'soon'},
+    {'id': 'html', 'title': 'HTML',
+     'desc': '\u0644\u0633\u0647 \u0645\u0641\u064a\u0634 \u062f\u0631\u0648\u0633 \u0645\u062a\u0627\u062d\u0629. \u0647\u0646\u0628\u062f\u0623 \u0641\u064a\u0647 \u0642\u0631\u064a\u0628.',
+     'status': 'soon'},
+    {'id': 'css', 'title': 'CSS',
+     'desc': '\u0644\u0633\u0647 \u0645\u0641\u064a\u0634 \u062f\u0631\u0648\u0633 \u0645\u062a\u0627\u062d\u0629. \u0647\u0646\u0628\u062f\u0623 \u0641\u064a\u0647 \u0642\u0631\u064a\u0628.',
+     'status': 'soon'},
+    {'id': 'video', 'title': '\u0645\u0648\u0646\u062a\u0627\u062c \u0627\u0644\u0641\u064a\u062f\u064a\u0648',
+     'desc': '\u0644\u0633\u0647 \u0645\u0641\u064a\u0634 \u062f\u0631\u0648\u0633 \u0645\u062a\u0627\u062d\u0629. \u0647\u0646\u0628\u062f\u0623 \u0641\u064a\u0647 \u0642\u0631\u064a\u0628.',
+     'status': 'soon'},
+    {'id': 'art', 'title': '\u0627\u0644\u0631\u0633\u0645 \u0627\u0644\u0631\u0642\u0645\u064a',
+     'desc': '\u0644\u0633\u0647 \u0645\u0641\u064a\u0634 \u062f\u0631\u0648\u0633 \u0645\u062a\u0627\u062d\u0629. \u0647\u0646\u0628\u062f\u0623 \u0641\u064a\u0647 \u0642\u0631\u064a\u0628.',
+     'status': 'soon'},
+    {'id': 'security', 'title': '\u0627\u0644\u0623\u0645\u0646 \u0627\u0644\u0633\u064a\u0628\u0631\u0627\u0646\u064a',
+     'desc': '\u0644\u0633\u0647 \u0645\u0641\u064a\u0634 \u062f\u0631\u0648\u0633 \u0645\u062a\u0627\u062d\u0629. \u0647\u0646\u0628\u062f\u0623 \u0641\u064a\u0647 \u0642\u0631\u064a\u0628.',
+     'status': 'soon'},
+]
+
+def course_card(c):
+    if c['status'] == 'live':
+        meta = '%s \u062f\u0631\u0648\u0633 \u00b7 \u0645\u062a\u0627\u062d \u062f\u0644\u0648\u0642\u062a\u064a' % num(len(LESSONS))
+        return ('    <li class="course live"><a href="%s"><span class="c-badge">\u0645\u062a\u0627\u062d</span>'
+                '<b>%s</b><small>%s</small><span class="c-lv">\U0001F4DA %s \u0645\u0633\u062a\u0648\u0649</span><span class="c-meta">%s</span><span class="c-go">\u0627\u0628\u062f\u0623 \u0627\u0644\u0643\u0648\u0631\u0633 \u2190</span></a></li>'
+                % (c['href'], c['title'], c['desc'], num(len(LESSONS)), meta))
+    return ('    <li class="course soon"><span class="c-badge soon">\u0642\u0631\u064a\u0628\u064b\u0627</span>'
+            '<b>%s</b><small>%s</small></li>' % (c['title'], c['desc']))
+
+def courses_strip():
+    soon = ' \u00b7 '.join(c['title'] for c in COURSES if c['status'] != 'live')
+    return ('    <p class="more-courses">\u0639\u0644\u0649 \u0627\u0644\u0645\u0648\u0642\u0639 \u0643\u0645\u0627\u0646: ' + soon +
+            ' \u2014 <a href="courses.html">\u0634\u0648\u0641 \u0643\u0644 \u0627\u0644\u0643\u0648\u0631\u0633\u0627\u062a</a></p>')
+
+def courses_page():
+    title = '\u0627\u0644\u0643\u0648\u0631\u0633\u0627\u062a \u2014 \u0628\u0631\u0645\u062c \u0641\u064a \u062f\u0642\u064a\u0642\u0629'
+    desc = '\u0643\u0644 \u0627\u0644\u0643\u0648\u0631\u0633\u0627\u062a \u0639\u0644\u0649 \u0627\u0644\u0645\u0648\u0642\u0639\u060c \u0648\u0627\u0644\u062f\u0631\u0648\u0633 \u0628\u062a\u0631\u062a\u064a\u0628\u0647\u0627.'
+    parts = [HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/', header=site_header(0), lesson=0, total=len(LESSONS), need=0)]
+    parts.append('  <section class="hero small">\n    <p class="kick">\u0643\u0648\u0631\u0633\u0627\u062a \u0645\u062c\u0627\u0646\u064a\u0629 \u00b7 \u0628\u0627\u0644\u0645\u0635\u0631\u064a</p>\n    <h1>\u0627\u0644\u0643\u0648\u0631\u0633\u0627\u062a</h1>\n')
+    parts.append('    <p class="lede">\u0643\u0644 \u0643\u0648\u0631\u0633 \u0628\u062a\u0631\u062a\u064a\u0628\u0647: \u062f\u0631\u0633 \u0648\u0631\u0627 \u062f\u0631\u0633\u060c \u0648\u0645\u0634 \u0628\u064a\u0641\u062a\u062d \u0627\u0644\u062f\u0631\u0633 \u0627\u0644\u0644\u064a \u0628\u0639\u062f\u0647 \u063a\u064a\u0631 \u0644\u0645\u0627 \u062a\u062e\u0644\u0651\u0635 \u0627\u0644\u0644\u064a \u0642\u0628\u0644\u0647 \u0648\u062a\u0639\u062f\u0651\u064a \u0643\u0648\u064a\u0632\u0647. \u0643\u0644 \u062f\u0631\u0633 \u062f\u0642\u064a\u0642\u0629\u060c \u0648\u0645\u062c\u0627\u0646\u064a \u062a\u0645\u0627\u0645\u064b\u0627.</p>\n  </section>\n')
+    parts.append('  <ol class="courses">\n')
+    for c in COURSES:
+        parts.append(course_card(c) + '\n')
+    parts.append('  </ol>\n')
+    parts.append(TAIL())
+    return ''.join(parts)
+
+def hero_html():
+    tpl = open('/home/sandbox/bm/hero_tpl.html', encoding='utf-8').read()
+    cards = '\n'.join(course_card(c) for c in COURSES)
+    live = sum(1 for c in COURSES if c['status'] == 'live')
+    stats = ('<span><b>%s</b> \u0643\u0648\u0631\u0633\u0627\u062a</span>'
+             '<span><b>%s</b> \u0643\u0648\u0631\u0633 \u0645تاح \u062f\u0644\u0648\u0642\u062a\u064a</span>'
+             '<span><b>%s</b> \u0645\u0633\u062a\u0648\u0649 \u062c\u0627هز</span>'
+             % (num(len(COURSES)), num(live), num(len(LESSONS))))
+    return (tpl.replace('{track}', track_html())
+               .replace('{cards}', cards)
+               .replace('{stats}', stats))
+
+def quiz_html(n):
+    qs = QUIZ.get(n) or []
+    if not qs:
+        return ''
+    out = ['  <section class="quiz" data-lesson="%d">\n' % n]
+    out.append('    <h2>كويز الدرس</h2>\n')
+    out.append('    <p class="quiz-intro">%s سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>\n' % num(len(qs)))
+    out.append('    <ol class="q-list">\n')
+    for qi, q in enumerate(qs):
+        out.append('      <li class="q" data-a="%d">\n' % q['a'])
+        out.append('        <p class="q-t">%s</p>\n' % esc(q['q']))
+        out.append('        <div class="q-opts">\n')
+        for oi, opt in enumerate(q['opts']):
+            out.append('          <label><input type="radio" name="q%d-%d" value="%d"><span>%s</span></label>\n' % (n, qi, oi, esc(opt)))
+        out.append('        </div>\n')
+        out.append('        <p class="q-why" hidden>%s</p>\n' % esc(q['why']))
+        out.append('      </li>\n')
+    out.append('    </ol>\n')
+    out.append('    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>\n')
+    out.append('    <div class="feedback quiz-fb" aria-live="polite"></div>\n')
+    out.append('  </section>\n')
+    return ''.join(out)
+
+def side_html(n):
+    out = ['  <aside class="side" id="side">\n    <div class="side-card">\n']
+    out.append('      <div class="side-head"><b>\u0628\u0627\u064a\u062b\u0648\u0646 \u0645\u0646 \u0627\u0644\u0635\u0641\u0631</b><small>%s \u0645\u0633\u062a\u0648\u0649 \u00b7 \u0641\u064a\u062f\u064a\u0648 \u0648\u0634\u0631\u062d \u0648\u0643\u0648\u064a\u0632</small></div>\n' % num(len(LESSONS)))
+    out.append('      <div class="side-bar"><span id="sideFill"></span></div>\n')
+    out.append('      <div class="side-count" id="sideCount">\u0627\u0644\u062f\u0631\u0633 %s \u0645\u0646 %s</div>\n' % (num(n), num(len(LESSONS))))
+    out.append('      <nav class="side-list">\n')
+    for L in LESSONS:
+        cls = ' class="on"' if L['n'] == n else ''
+        out.append('        <a href="%s"%s data-lesson="%d"><span class="sn">%s</span><span class="st">%s</span></a>\n'
+                   % (L['file'], cls, L['n'], num(L['n']), esc(L['short'])))
+    out.append('        <a class="side-exam" href="exam.html"><span class="sn">\U0001F3C1</span><span class="st">\u0627\u0644\u0627\u0645\u062a\u062d\u0627\u0646 \u0627\u0644\u0646\u0647\u0627\u0626\u064a</span></a>\n')
+    out.append('      </nav>\n    </div>\n  </aside>\n')
+    return ''.join(out)
+
+def page(L):
+    n = L['n']
+    prev = LESSONS[n-2] if n > 1 else None
+    nxt = LESSONS[n] if n < len(LESSONS) else None
+    title = 'برمجة في دقيقة — الدرس %s: %s' % (num(n), L['title'])
+    desc = 'درس %s في بايثون بالمصري: %s — شرح في دقيقة، فيديو، ومحرّر تجرّب فيه الكود بنفسك.' % (num(n), L['title'])
+    lead = ''
+    body_items = L['body']
+    if body_items and not isinstance(body_items[0], dict):
+        lead = body_items[0]
+        body_items = body_items[1:]
+    elif body_items and isinstance(body_items[0], dict) and body_items[0].get('t') == 'p':
+        lead = body_items[0].get('x', '')
+        body_items = body_items[1:]
+    parts = []
+    parts.append(HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/', header=lesson_header(n), lesson=n, total=len(LESSONS), need=1 if n >= 3 else 0))
+    parts.append('  <div class="crumb"><span class="pill">الدرس %s من %s</span><span>بايثون من الصفر</span><a class="pill to-side" href="#side">كل الدروس</a><span class="pill done" id="donePill" hidden></span></div>\n' % (num(n), num(len(LESSONS))))
+    parts.append('  <div class="lesson-wrap">\n  <div class="lesson-main">\n')
+    parts.append('  <div id="gate" class="gate" hidden><p>الدرس ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الفيديو والشرح والمحرّرين والتحميل بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>\n')
+    if os.path.exists(OUT + 'media/ep%d.mp4' % n):
+        poster = (' poster="media/ep%d.jpg"' % n) if os.path.exists(OUT + 'media/ep%d.jpg' % n) else ''
+        parts.append('  <div class="video"><video controls playsinline preload="metadata"%s src="media/ep%d.mp4" aria-label="%s"></video></div>\n' % (poster, n, esc(L['title'])))
+        if os.path.exists(OUT + 'media/ep%d-marked.mp4' % n):
+            parts.append('  <div class="dl"><a class="btn" href="media/ep%d-marked.mp4" download="barmaga-fi-daqiqa-ep%d.mp4">⬇️ حمّل الفيديو (عليه علامة القناة)</a></div>\n' % (n, n))
+            parts.append('  <div class="dl-note">الفيديو اللي فوق من غير علامة، والنسخة اللي بتتحمّل عليها علامة «برمجة في دقيقة».</div>\n')
+    else:
+        parts.append('  <div class="video-note">فيديو المستوى ده لسه بيتصوّر. الشرح المكتوب والأمثلة والمحرّر والكويز شغالين دلوقتي.</div>\n')
+    parts.append('  <h1 class="lesson-h1">%s</h1>\n' % esc(L['title']))
+    if lead:
+        parts.append('  <p class="lesson-lede">%s</p>\n' % esc(lead))
+    parts.append('  <div id="lesson-body">\n')
+    parts.append('  <section class="read">\n')
+    for p in body_items:
+        if isinstance(p, dict):
+            t = p.get('t')
+            if t == 'h':
+                parts.append('    <h3 class="sub">%s</h3>\n' % esc(p['x']))
+            elif t == 'code':
+                cls = 'snippet bad' if p.get('bad') else 'snippet'
+                parts.append('    <pre class="%s" dir="ltr"><code>%s</code></pre>\n' % (cls, esc(p['x'])))
+                if p.get('out'):
+                    parts.append('    <div class="out-label">%s</div>\n    <pre class="out" dir="ltr">%s</pre>\n'
+                                 % ('الخطأ المتوقع' if p.get('bad') else 'الناتج', esc(p['out'])))
+            elif t == 'list':
+                parts.append('    <ul class="body-list">\n')
+                for i in p['x']:
+                    parts.append('      <li>%s</li>\n' % esc(i))
+                parts.append('    </ul>\n')
+            else:
+                parts.append('    <p>%s</p>\n' % esc(p.get('x', '')))
+        else:
+            parts.append('    <p>%s</p>\n' % esc(p))
+    parts.append('  </section>\n')
+    parts.append('  <h2 class="sec">الخطوات</h2>\n  <ol class="steps">\n')
+    for s in L['steps']:
+        parts.append('    <li>%s</li>\n' % esc(s))
+    parts.append('  </ol>\n')
+    parts.append('  <div class="mistake"><b>الغلطة الشائعة:</b> %s</div>\n' % esc(L['mistake']))
+    parts.append('''  <section class="editor" data-lesson="%d">
+    <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">%s</textarea>
+    <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
+    <div class="status" aria-live="polite"></div>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr" aria-live="polite">%s</pre>
+  </section>
+''' % (n, esc(L['code']), esc(L['out'].rstrip('\n'))))
+    parts.append('''  <section class="exercise" data-lesson="%d">
+    <h2>تمرين</h2>
+    <p>%s</p>
+    <section class="editor ex" data-lesson="%d">
+      <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
+      <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين">%s</textarea>
+      <div class="row"><button class="btn primary run" type="button">شغّل</button></div>
+      <div class="status" aria-live="polite"></div>
+      <div class="out-label">الناتج</div>
+      <pre class="out" dir="ltr" aria-live="polite"></pre>
+    </section>
+    <div class="row"><button class="btn submit primary" type="button">إرسال</button><button class="btn hints" type="button">تلميحات</button></div>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="hint" aria-live="polite"></div>
+  </section>
+''' % (n, esc(L['ex']), n, ''))
+    parts.append(quiz_html(n))
+    parts.append('  </div>\n')  # lesson-body
+    pg = []
+    if prev:
+        pg.append('    <a class="prev" href="%s"><small>الدرس اللي فات</small>%s</a>' % (prev['file'], esc(prev['short'])))
+    if nxt:
+        pg.append('    <a class="next" href="%s"><small>الدرس الجاي</small>%s</a>' % (nxt['file'], esc(nxt['short'])))
+    parts.append('  <nav class="pager">\n%s\n  </nav>\n' % '\n'.join(pg))
+    parts.append('  </div>\n')  # lesson-main
+    parts.append(side_html(n))
+    parts.append('  </div>\n')  # lesson-wrap
+    parts.append('''  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في درس؟ ابعت إيميل، وهنرد عليك.</p>
+    <div class="links">
+      <a href="mailto:%s">✉️ %s</a>
+    </div>
+  </section>
+''' % (MAIL, MAIL))
+    parts.append(TAIL(LESSON_SCRIPTS))
+    return ''.join(parts)
+
+LESSONS[0]['file'] = 'lesson-01.html'
+
+outs = json.load(open('/home/sandbox/bm/outputs.json'))
+for L in LESSONS:
+    if L['n'] in FULL:
+        L.update({k: v for k, v in FULL[L['n']].items()})
+    L['out'] = outs[str(L['n'])]['out']
+    html_txt = page(L)
+    open(OUT + L['file'], 'w', encoding='utf-8').write(html_txt)
+    print(L['file'], len(html_txt))
+
+def lessons_list_html():
+    rows = []
+    for L in LESSONS:
+        rows.append('    <li><a href="%s" data-lesson="%d"><span class="ln">%s</span>'
+                    '<span class="lt"><b>%s</b><small>فيديو · شرح · تدريبات وتتبّع أخطاء · واجب · كويز</small></span>'
+                    '<span class="lgo">افتح الدرس</span></a></li>'
+                    % (L['file'], L['n'], num(L['n']), esc(L['short'])))
+    return '\n'.join(rows)
+
+def home_page():
+    title = 'برمجة في دقيقة — اتعلم البرمجة بالمصري'
+    desc = 'سبع كورسات برمجة بالعربي المصري، مستوى ورا مستوى، مع فيديو وشرح وكويز في كل درس.'
+    parts = [HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/', header=site_header(0), lesson=0, total=len(LESSONS), need=0)]
+    tpl = open('/home/sandbox/bm/hero_tpl.html', encoding='utf-8').read()
+    cards = '\n'.join(course_card(c) for c in COURSES)
+    live = sum(1 for c in COURSES if c['status'] == 'live')
+    stats = ('<span><b>%s</b> كورسات</span><span><b>%s</b> كورس متاح دلوقتي</span><span><b>%s</b> مستوى جاهز</span>'
+             % (num(len(COURSES)), num(live), num(len(LESSONS))))
+    parts.append(tpl.replace('{cards}', cards).replace('{stats}', stats).replace('{track}', ''))
+    parts.append(TAIL())
+    return ''.join(parts)
+
+def lessons_page():
+    title = 'دروس كورس بايثون من الصفر — برمجة في دقيقة'
+    desc = 'كل دروس كورس بايثون من الصفر بالترتيب: ٣٠ مستوى، كل واحد فيديو وشرح وكويز.'
+    parts = [HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/', header=site_header(0), lesson=0, total=len(LESSONS), need=0)]
+    parts.append('  <section class="lp-head">\n')
+    parts.append('    <p class="kick">كورس · بايثون من الصفر</p>\n')
+    parts.append('    <h1>دروس الكورس</h1>\n')
+    parts.append('    <p class="lede">%s مستوى بالترتيب. كل درس فيه شرح وفيديو، وتدريبات حل مشاكل، وكود فيه غلط تصلّحه، وتتبّع كود، وواجب بتصحيح. مش بيفتح الدرس اللي بعده غير لما تخلّص اللي قبله وتعدّي كويزه.</p>\n' % num(len(LESSONS)))
+    parts.append('    <div class="lp-prog" id="lpProg" hidden><div class="prog-top"><span id="lpTxt">٠ من ٣٠</span><span class="prog-pct" id="lpPct">٠٪</span></div><div class="pbar"><i id="lpFill"></i></div></div>\n')
+    parts.append('    <div class="lp-cta"><a class="btn primary" href="lesson-01.html">ابدأ من الدرس ١</a><a class="btn ghost" href="courses.html">كل الكورسات</a></div>\n')
+    parts.append('  </section>\n')
+    parts.append('  <ol class="lessons-list">\n%s\n  </ol>\n' % lessons_list_html())
+    parts.append('  <div class="exam-cta">\n    <h2 class="sec">بعد الـ٣٠ مستوى</h2>\n    <p class="lede">امتحان نهائي ٢٠ سؤال على الكورس كله. النجاح ١٥ من ٢٠، وبعدها شهادة باسمك.</p>\n    <a class="btn primary" href="exam.html">الامتحان النهائي</a>\n  </div>\n')
+    parts.append(TAIL())
+    return ''.join(parts)
+
+open(OUT + 'index.html', 'w', encoding='utf-8').write(home_page())
+print('index.html ok')
+open(OUT + 'lessons.html', 'w', encoding='utf-8').write(lessons_page())
+print('lessons.html ok')
+
+# hints for the client
+hints = {str(L['n']): L['hints'] for L in LESSONS}
+open(OUT + 'hints.js', 'w', encoding='utf-8').write('window.BM_HINTS = ' + json.dumps(hints, ensure_ascii=False) + ';\n')
+print('hints.js ok')
+
+
+LEADER = open('/home/sandbox/bm/leader_tpl.html', encoding='utf-8').read()
+open(OUT + 'leaderboard.html', 'w', encoding='utf-8').write(LEADER.replace('{menu}', menu_html(0)))
+print('leaderboard.html ok')
+
+
+PRIV = [
+ 'الموقع ده مجاني، ومفيش فيه إعلانات. لو دخلت بجوجل بنحفظ حاجات بسيطة بس:',
+ 'اسمك وإيميلك اللي جايين من حساب جوجل. الاسم بس هو اللي يظهر في صفحة «الأوائل»، والإيميل مش بيظهر لحد.',
+ 'الدروس اللي خلصتها، والنقاط (١٠ نقاط لكل درس).',
+ 'بنحفظ الحاجات دي عشان نفتكر إنت واصل لفين، وتقدمك يفضل محفوظ لو قفلت الموقع ورجعت تاني، وعشان اسمك يظهر في «الأوائل».',
+ 'مش بنبيع بياناتك، ومش بنشاركها مع حد، ومفيش تتبع من شركات إعلانات.',
+ 'الصفحات مستضافة على GitHub Pages، وبيانات الحساب والتقدم على Supabase. الاتنين خدمات استضافة، مش بيستخدموا البيانات لأي حاجة تانية.',
+ 'لو مش عايز تسجل دخول خالص، الدرس ١ والدرس ٢ مفتوحين لك من غير حساب.',
+ 'عايز بياناتك تتمسح؟ ابعت من نفس الإيميل اللي سجلت بيه على omarhani.python@gmail.com، وهنمسح حسابك وتقدمك ونقاطك.',
+]
+
+def privacy_page():
+    title = 'سياسة الخصوصية — برمجة في دقيقة'
+    desc = 'إيه اللي الموقع بيحفظه عنك، وليه، وإزاي تمسحه.'
+    parts = []
+    parts.append(HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/', header=site_header(0), lesson=0, total=len(LESSONS), need=0))
+    parts.append('  <h1>سياسة الخصوصية</h1>\n  <section class="read">\n')
+    for i, para in enumerate(PRIV):
+        parts.append('    <p>%s</p>\n' % esc(para))
+    parts.append('  </section>\n')
+    parts.append('  <p class="dl-note">آخر تحديث: ديسمبر ٢٠٢٦</p>\n')
+    parts.append(TAIL())
+    return ''.join(parts)
+
+open(OUT + 'privacy.html', 'w', encoding='utf-8').write(privacy_page())
+print('privacy.html ok')
+
+open(OUT + 'courses.html', 'w', encoding='utf-8').write(courses_page())
+print('courses.html ok')
+
+def exam_page():
+    title = 'الامتحان النهائي — بايثون من الصفر'
+    desc = 'امتحان كورس بايثون النهائي: ٢٠ سؤال، النجاح ١٥ من ٢٠. بعد النجاح بتفتح شهادتك.'
+    parts = []
+    parts.append(HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/', header=site_header(0), lesson=0, total=len(LESSONS), need=0))
+    parts.append('  <div class="crumb"><span class="pill">بايثون من الصفر</span><span>الامتحان النهائي</span></div>\n')
+    parts.append('  <h1>الامتحان النهائي</h1>\n')
+    parts.append('  <p class="lede">٢٠ سؤال على الكورس كله. النجاح ١٥ من ٢٠. مفيش وقت، والمحاولات مفتوحة، والأسئلة بتتغير كل محاولة. بعد النجاح بتفتح شهادتك.</p>\n')
+    parts.append('  <div id="gate" class="gate" hidden></div>\n')
+    parts.append('  <p class="dl-note" id="examNote" hidden></p>\n')
+    parts.append('  <div id="exam-body"><p class="dl-note">بيحمّل الامتحان…</p></div>\n')
+    parts.append('  <p class="dl-note" id="examCert" hidden><a class="btn primary" href="certificate.html">افتح شهادتك 🎓</a></p>\n')
+    parts.append(TAIL('<script src="exam.js?v=3"></script>\n'))
+    return ''.join(parts)
+
+open(OUT + 'exam.html', 'w', encoding='utf-8').write(exam_page())
+print('exam.html ok')

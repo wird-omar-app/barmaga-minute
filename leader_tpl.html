@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأوائل — برمجة في دقيقة</title>
+<meta name="description" content="ترتيب المتعلمين في برمجة في دقيقة حسب النقاط.">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=7">
+</head>
+<body data-lesson="0">
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="site">
+  <div class="bar">
+    <a class="seal" href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى">
+      <img src="logo.jpg" alt="شعار برمجة في دقيقة" width="42" height="42">
+      <span class="wm"><b>برمج <i>في</i> دقيقة</b><small>OMAR HANI</small></span>
+    </a>
+    <span class="spacer"></span>
+    <button class="icon-btn" id="authBtn" type="button">دخول بجوجل</button>
+    <details class="menu">
+      <summary class="icon-btn" aria-label="الدروس">الدروس ▾</summary>
+      <nav class="menu-panel">
+{menu}
+      </nav>
+    </details>
+  </div>
+</header>
+<main>
+  <div class="crumb"><span class="pill">الأوائل</span></div>
+  <h1>الأوائل</h1>
+  <p>الترتيب بالنقاط اللي بتاخدها لما تحل تمرين درس. كل درس صح = ١٠ نقاط، ومرة واحدة بس لكل حساب.</p>
+  <div id="board"><div class="empty">بنحمّل النتايج…</div></div>
+  <div class="row" style="margin-top:16px"><a class="btn primary" href="index.html">ابدأ من الدرس الأول</a></div>
+</main>
+<footer>برمجة في دقيقة — Omar Hani · تعلّم بايثون من الصفر بالمصري</footer>
+</div>
+<script src="config.js?v=3"></script>
+<script src="hints.js?v=4"></script>
+<script src="auth.js?v=5"></script>
+<script src="app.js?v=5"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var box = document.getElementById('board');
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+  function empty() { box.innerHTML = '<div class="empty">لسه محدش جمع نقاط. خد الدرس الأول وحل التمرين، واسمك هيظهر هنا.</div>'; }
+  if (!window.BM_auth) { empty(); return; }
+  window.BM_auth.leaderboard().then(function (rows) {
+    if (!rows || !rows.length) { empty(); return; }
+    var h = '<table class="board"><thead><tr><th>#</th><th>الاسم</th><th>النقاط</th><th>دروس</th></tr></thead><tbody>';
+    rows.forEach(function (r, i) {
+      h += '<tr' + (i < 3 ? ' class="top"' : '') + '><td class="rank">' + (i + 1) + '</td><td class="nm">' + esc(r.display_name) + '</td><td class="pts">' + r.points + '</td><td>' + r.lessons + '</td></tr>';
+    });
+    box.innerHTML = h + '</tbody></table>';
+  });
+});
+</script>
+</body>
+</html>
