@@ -16,12 +16,20 @@ Two generators. Run both after any content change.
    into every lesson page at load time and enforces the homework gate on the quiz. It is data, not pages,
    which is why `build.py` does not produce it.
 
+3. `python3 build_data.py` — builds the data-analysis course: `da-01.html` … one page per level,
+   `data.html` (its list page), `da-data.js` (the method layer for those levels) and `da-hints.js`.
+   Content lives in `da_data.py`, `da_quiz.py` and `da_method.py`; levels are numbered 101+ internally so
+   progress and points never collide with the Python course, and each page shows the level as n-100.
+   It imports `build.py` for the shared shell, so run `build.py` first.
+
 Notes
 
 - Every lesson page must load `course-data.js` and `coursework.js` after `app.js`. `build.py` adds both.
 - Bump the `?v=` on `course-data.js` / `coursework.js` / `style.css` when you change them, or browsers
   keep the old file.
 - `build.py` writes `hints.js`, so edit hints in `data.py`, never in `hints.js`.
+- The data course pages carry `data-course="data"` on the body; `auth.js` uses it to gate and count progress
+  within 101+ only, and `coursework.js` renders their method layer from `da-data.js`.
 - Level 35 (the four types + list comprehension) was added after the big port: its content is appended at
   the end of `data.py` (`LESSONS.append`), `quiz_data.py` (`QUIZ[35]`) and `data_e.py` (`DATA["35"]`), so a
   rewrite of those literals would drop it. Move it inside the literals if you ever restructure them.

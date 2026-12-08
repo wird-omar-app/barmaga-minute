@@ -259,19 +259,28 @@
         if (!p || !p.first_name) maybeProfileModal(u, p);
       });
       var lesson = parseInt(document.body.getAttribute('data-lesson') || '0', 10);
-      var gated = lesson >= (C.gateFromLesson || 99);
+      var course = document.body.getAttribute('data-course') || 'python';
+      var firstOfCourse = course === 'data' ? 101 : 1;
+      var mine = function (rows) {
+        return (rows || []).filter(function (r) {
+          var n = parseInt(r.lesson, 10) || 0;
+          return course === 'data' ? n >= 101 : n < 101;
+        });
+      };
+      var gated = lesson >= (course === 'data' ? 101 : (C.gateFromLesson || 99));
       if (gated && !u) { stripLocked(); return; }
       if (gated && u) {
         loadProgress().then(function (rows) {
-          var done = (rows || []).map(function (r) { return r.lesson; });
-          if (done.indexOf(lesson - 1) === -1) { lockForOrder(lesson - 1); return; }
+          var own = mine(rows);
+          var done = own.map(function (r) { return r.lesson; });
+          if (lesson > firstOfCourse && done.indexOf(lesson - 1) === -1) { lockForOrder(lesson - 1); return; }
           unlock();
-          markProgress(rows, lesson);
+          markProgress(own, lesson);
         });
         return;
       }
       unlock();
-      if (u) loadProgress().then(function (rows) { markProgress(rows, lesson); });
+      if (u) loadProgress().then(function (rows) { markProgress(mine(rows), lesson); });
     });
   };
   window.BM_onSolved = function (lesson) {

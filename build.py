@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 import json, sys, html, os
-sys.path.insert(0, '/home/sandbox/bm')
+SRC = os.environ.get('BM_SRC', '/home/sandbox/bm')
+sys.path.insert(0, SRC)
 from data import LESSONS
 from quiz_data import QUIZ
 try:
@@ -8,7 +9,7 @@ try:
 except Exception:
     FULL = {}
 
-OUT = '/home/sandbox/bm/site/'
+OUT = os.environ.get('BM_OUT', '/home/sandbox/bm/site/').rstrip('/') + '/'
 CHANNEL = 'https://www.youtube.com/@X-mixhorror5831'
 PLAYLIST = 'https://www.youtube.com/playlist?list=PLA_ehYOKI0Yo'
 MAIL = 'omarhani.python@gmail.com'
@@ -48,8 +49,8 @@ TAIL_T = """</main>
 </div>
 <script src="config.js?v=3"></script>
 <script src="hints.js?v=4"></script>
-<script src="auth.js?v=12"></script>
-<script src="checks.js?v=4"></script>
+<script src="auth.js?v=13"></script>
+<script src="checks.js?v=5"></script>
 <script src="app.js?v=6"></script>
 {extra}</body>
 </html>
@@ -123,7 +124,7 @@ COURSES = [
      'status': 'live', 'href': 'lessons.html'},
     {'id': 'data', 'title': '\u062a\u062d\u0644\u064a\u0644 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a',
      'desc': '\u0628\u064a\u062a\u0628\u0646\u0649 \u062f\u0644\u0648\u0642\u062a\u064a. \u0623\u0648\u0644 \u0645\u0627 \u064a\u062c\u0647\u0632 \u0647\u064a\u0628\u0642\u0649 \u0641\u064a \u0646\u0641\u0633 \u0627\u0644\u0637\u0631\u064a\u0642\u0629: \u062f\u0631\u0633 \u0648\u0631\u0627 \u062f\u0631\u0633 \u0648\u0643\u0648\u064a\u0632 \u0641\u064a \u0627\u0644\u0622\u062e\u0631.',
-     'status': 'soon'},
+     'status': 'live', 'href': 'data.html'},
     {'id': 'html', 'title': 'HTML',
      'desc': '\u0644\u0633\u0647 \u0645\u0641\u064a\u0634 \u062f\u0631\u0648\u0633 \u0645\u062a\u0627\u062d\u0629. \u0647\u0646\u0628\u062f\u0623 \u0641\u064a\u0647 \u0642\u0631\u064a\u0628.',
      'status': 'soon'},
@@ -169,7 +170,7 @@ def courses_page():
     return ''.join(parts)
 
 def hero_html():
-    tpl = open('/home/sandbox/bm/hero_tpl.html', encoding='utf-8').read()
+    tpl = open(SRC + '/hero_tpl.html', encoding='utf-8').read()
     cards = '\n'.join(course_card(c) for c in COURSES)
     live = sum(1 for c in COURSES if c['status'] == 'live')
     stats = ('<span><b>%s</b> \u0643\u0648\u0631\u0633\u0627\u062a</span>'
@@ -180,8 +181,8 @@ def hero_html():
                .replace('{cards}', cards)
                .replace('{stats}', stats))
 
-def quiz_html(n):
-    qs = QUIZ.get(n) or []
+def quiz_html(n, quiz=None):
+    qs = (quiz if quiz is not None else QUIZ).get(n) or []
     if not qs:
         return ''
     out = ['  <section class="quiz" data-lesson="%d">\n' % n]
@@ -331,7 +332,7 @@ def page(L):
 
 LESSONS[0]['file'] = 'lesson-01.html'
 
-outs = json.load(open('/home/sandbox/bm/outputs.json'))
+outs = json.load(open(SRC + '/outputs.json'))
 for L in LESSONS:
     if L['n'] in FULL:
         L.update({k: v for k, v in FULL[L['n']].items()})
@@ -354,7 +355,7 @@ def home_page():
     title = 'برمجة في دقيقة — اتعلم البرمجة بالمصري'
     desc = 'سبع كورسات برمجة بالعربي المصري، مستوى ورا مستوى، مع فيديو وشرح وكويز في كل درس.'
     parts = [HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/', header=site_header(0), lesson=0, total=len(LESSONS), need=0)]
-    tpl = open('/home/sandbox/bm/hero_tpl.html', encoding='utf-8').read()
+    tpl = open(SRC + '/hero_tpl.html', encoding='utf-8').read()
     cards = '\n'.join(course_card(c) for c in COURSES)
     live = sum(1 for c in COURSES if c['status'] == 'live')
     stats = ('<span><b>%s</b> كورسات</span><span><b>%s</b> كورس متاح دلوقتي</span><span><b>%s</b> مستوى جاهز</span>'
@@ -390,7 +391,7 @@ open(OUT + 'hints.js', 'w', encoding='utf-8').write('window.BM_HINTS = ' + json.
 print('hints.js ok')
 
 
-LEADER = open('/home/sandbox/bm/leader_tpl.html', encoding='utf-8').read()
+LEADER = open(SRC + '/leader_tpl.html', encoding='utf-8').read()
 open(OUT + 'leaderboard.html', 'w', encoding='utf-8').write(LEADER.replace('{menu}', menu_html(0)))
 print('leaderboard.html ok')
 

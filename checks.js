@@ -97,6 +97,36 @@
         if (!hasFirst) return { ok: false, msg: 'عدد العناصر ظهر صح، بس أول عنصر مش في الناتج. أول عنصر رقمه 0 مش 1.' };
         return { ok: false, msg: 'أول عنصر ظهر، بس عدد العناصر مش في الناتج. len(' + name + ') بيرجع العدد.' };
       }
+    },
+    101: {
+      check: function (src, out) {
+        var o = normDigits(out);
+        if (!o.trim()) return { ok: false, msg: 'الكود شغال بس مفيش ناتج. اطبع التلات أرقام بـ print.' };
+        var miss = ['2000', '10000', '-8000'].filter(function (n) { return o.indexOf(n) === -1; });
+        if (!miss.length) return { ok: true, msg: 'تمام! النزول ٢٠٠٠، والجزء الجاي من العدد ١٠٠٠٠، والجزء الجاي من القيمة -٨٠٠٠.' };
+        return { ok: false, msg: 'الناتج ناقص: ' + miss.join('، ') + ' مش ظاهر. الجزء من العدد = فرق العدد × متوسط مارس، والجزء من القيمة = عدد أبريل × (متوسط مارس - متوسط أبريل).' };
+      }
+    },
+    102: {
+      check: function (src, out) {
+        var o = normDigits(out);
+        if (!o.trim()) return { ok: false, msg: 'مفيش ناتج. اطبع المتوسط والوسيط بـ print.' };
+        var hasMean = o.indexOf('4657') !== -1;
+        var hasMed = o.indexOf('2500') !== -1;
+        if (hasMean && hasMed) return { ok: true, msg: 'تمام! المتوسط ٤٦٥٧ والوسيط ٢٥٠٠ — والفرق الكبير ده أثر الشقة اللي بـ٢٠٠٠٠.' };
+        if (!hasMed) return { ok: false, msg: 'الوسيط مش ظاهر أو غلط. الوسيط = القيمة الرابعة بعد ترتيب الأسعار، يعني ٢٥٠٠.' };
+        return { ok: false, msg: 'الوسيط صح، والمتوسط مش ظاهر أو غلط. المتوسط = مجموع الأسعار ÷ ٧ = ٣٢٦٠٠ ÷ ٧ ≈ ٤٦٥٧.' };
+      }
+    },
+    103: {
+      check: function (src, out) {
+        var o = normDigits(out);
+        if (!o.trim()) return { ok: false, msg: 'مفيش ناتج. اطبع متوسط وانحراف كل مجموعة.' };
+        var sd1 = /1\.6/.test(o);
+        var sd2 = /48\.9|49(\.0)?(\D|$)/.test(o);
+        if (sd1 && sd2) return { ok: true, msg: 'تمام! المجموعتين متوسطهم ١٠٠، وانحرافهم ١.٦٣ و ٤٨.٩٩ — يعني التانية أعلى مخاطرة بكتير.' };
+        return { ok: false, msg: 'الانحرافين مش ظاهرين صح. المجموعة الأولى: مربعات الفروق ٤+٠+٤، فالتشتت صغير (≈١.٦٣). التانية: ٣٦٠٠+٠+٣٦٠٠، فالتشتت كبير (≈٤٨.٩٩).' };
+      }
     }
   };
   root.BM_CHECKS = CHECKS;
