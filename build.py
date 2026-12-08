@@ -58,7 +58,7 @@ TAIL_T = """</main>
 def TAIL(extra=''):
     return TAIL_T.replace('{extra}', extra)
 
-LESSON_SCRIPTS = ('<script src="course-data.js?v=2"></script>\n'
+LESSON_SCRIPTS = ('<script src="course-data.js?v=3"></script>\n'
                   '<script src="coursework.js?v=2"></script>\n')
 
 SITE_HEADER = """<header class="site">
@@ -222,9 +222,9 @@ def page(L):
     prev = LESSONS[n-2] if n > 1 else None
     nxt = LESSONS[n] if n < len(LESSONS) else None
     title = 'برمجة في دقيقة — الدرس %s: %s' % (num(n), L['title'])
-    desc = 'درس %s في بايثون بالمصري: %s — شرح في دقيقة، فيديو، ومحرّر تجرّب فيه الكود بنفسك.' % (num(n), L['title'])
-    lead = ''
-    body_items = L['body']
+    desc = L.get('desc') or 'درس %s في بايثون بالمصري: %s — شرح في دقيقة، فيديو، ومحرّر تجرّب فيه الكود بنفسك.' % (num(n), L['title'])
+    lead = L.get('lede', '')
+    body_items = L['body'] if 'body' in L else []
     if body_items and not isinstance(body_items[0], dict):
         lead = body_items[0]
         body_items = body_items[1:]
@@ -236,7 +236,9 @@ def page(L):
     parts.append('  <div class="crumb"><span class="pill">الدرس %s من %s</span><span>بايثون من الصفر</span><a class="pill to-side" href="#side">كل الدروس</a><span class="pill done" id="donePill" hidden></span></div>\n' % (num(n), num(len(LESSONS))))
     parts.append('  <div class="lesson-wrap">\n  <div class="lesson-main">\n')
     parts.append('  <div id="gate" class="gate" hidden><p>الدرس ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الفيديو والشرح والمحرّرين والتحميل بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>\n')
-    if os.path.exists(OUT + 'media/ep%d.mp4' % n):
+    if L.get('nofilm'):
+        parts.append('  <div class="m-note">المستوى ده شرح مكتوب ومحرّر كود، من غير فيديو لسه.</div>\n')
+    elif os.path.exists(OUT + 'media/ep%d.mp4' % n):
         poster = (' poster="media/ep%d.jpg"' % n) if os.path.exists(OUT + 'media/ep%d.jpg' % n) else ''
         parts.append('  <div class="video"><video controls playsinline preload="metadata"%s src="media/ep%d.mp4" aria-label="%s"></video></div>\n' % (poster, n, esc(L['title'])))
         if os.path.exists(OUT + 'media/ep%d-marked.mp4' % n):
@@ -248,8 +250,11 @@ def page(L):
     if lead:
         parts.append('  <p class="lesson-lede">%s</p>\n' % esc(lead))
     parts.append('  <div id="lesson-body">\n')
-    parts.append('  <section class="read">\n')
-    for p in body_items:
+    if L.get('body_html'):
+        parts.append(L['body_html'] + '\n')
+    else:
+      parts.append('  <section class="read">\n')
+      for p in body_items:
         if isinstance(p, dict):
             t = p.get('t')
             if t == 'h':
@@ -269,7 +274,7 @@ def page(L):
                 parts.append('    <p>%s</p>\n' % esc(p.get('x', '')))
         else:
             parts.append('    <p>%s</p>\n' % esc(p))
-    parts.append('  </section>\n')
+      parts.append('  </section>\n')
     parts.append('  <h2 class="sec">الخطوات</h2>\n  <ol class="steps">\n')
     for s in L['steps']:
         parts.append('    <li>%s</li>\n' % esc(s))
@@ -307,6 +312,8 @@ def page(L):
         pg.append('    <a class="prev" href="%s"><small>الدرس اللي فات</small>%s</a>' % (prev['file'], esc(prev['short'])))
     if nxt:
         pg.append('    <a class="next" href="%s"><small>الدرس الجاي</small>%s</a>' % (nxt['file'], esc(nxt['short'])))
+    else:
+        pg.append('    <a class="next" href="exam.html"><small>بعد الكورس</small>الامتحان النهائي</a>')
     parts.append('  <nav class="pager">\n%s\n  </nav>\n' % '\n'.join(pg))
     parts.append('  </div>\n')  # lesson-main
     parts.append(side_html(n))
@@ -328,7 +335,7 @@ outs = json.load(open('/home/sandbox/bm/outputs.json'))
 for L in LESSONS:
     if L['n'] in FULL:
         L.update({k: v for k, v in FULL[L['n']].items()})
-    L['out'] = outs[str(L['n'])]['out']
+    L['out'] = outs.get(str(L['n']), {}).get('out') or L.get('out', '')
     html_txt = page(L)
     open(OUT + L['file'], 'w', encoding='utf-8').write(html_txt)
     print(L['file'], len(html_txt))
@@ -337,9 +344,10 @@ def lessons_list_html():
     rows = []
     for L in LESSONS:
         rows.append('    <li><a href="%s" data-lesson="%d"><span class="ln">%s</span>'
-                    '<span class="lt"><b>%s</b><small>فيديو · شرح · تدريبات وتتبّع أخطاء · واجب · كويز</small></span>'
+                    '<span class="lt"><b>%s</b><small>%s</small></span>'
                     '<span class="lgo">افتح الدرس</span></a></li>'
-                    % (L['file'], L['n'], num(L['n']), esc(L['short'])))
+                    % (L['file'], L['n'], num(L['n']), esc(L['short']),
+                       'مستوى ملفات وبيانات · شرح ومحرّر وواجب وكويز' if L['n'] >= 31 else 'فيديو · شرح · تدريبات وتتبّع أخطاء · واجب · كويز'))
     return '\n'.join(rows)
 
 def home_page():
@@ -357,17 +365,17 @@ def home_page():
 
 def lessons_page():
     title = 'دروس كورس بايثون من الصفر — برمجة في دقيقة'
-    desc = 'كل دروس كورس بايثون من الصفر بالترتيب: ٣٠ مستوى، كل واحد فيديو وشرح وكويز.'
+    desc = 'كل دروس كورس بايثون من الصفر بالترتيب: %s مستوى، كل واحد فيديو وشرح وكويز.' % num(len(LESSONS))
     parts = [HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/', header=site_header(0), lesson=0, total=len(LESSONS), need=0)]
     parts.append('  <section class="lp-head">\n')
     parts.append('    <p class="kick">كورس · بايثون من الصفر</p>\n')
     parts.append('    <h1>دروس الكورس</h1>\n')
     parts.append('    <p class="lede">%s مستوى بالترتيب. كل درس فيه شرح وفيديو، وتدريبات حل مشاكل، وكود فيه غلط تصلّحه، وتتبّع كود، وواجب بتصحيح. مش بيفتح الدرس اللي بعده غير لما تخلّص اللي قبله وتعدّي كويزه.</p>\n' % num(len(LESSONS)))
-    parts.append('    <div class="lp-prog" id="lpProg" hidden><div class="prog-top"><span id="lpTxt">٠ من ٣٠</span><span class="prog-pct" id="lpPct">٠٪</span></div><div class="pbar"><i id="lpFill"></i></div></div>\n')
+    parts.append('    <div class="lp-prog" id="lpProg" hidden><div class="prog-top"><span id="lpTxt">٠ من %s</span><span class="prog-pct" id="lpPct">٠٪</span></div><div class="pbar"><i id="lpFill"></i></div></div>\n' % num(len(LESSONS)))
     parts.append('    <div class="lp-cta"><a class="btn primary" href="lesson-01.html">ابدأ من الدرس ١</a><a class="btn ghost" href="courses.html">كل الكورسات</a></div>\n')
     parts.append('  </section>\n')
     parts.append('  <ol class="lessons-list">\n%s\n  </ol>\n' % lessons_list_html())
-    parts.append('  <div class="exam-cta">\n    <h2 class="sec">بعد الـ٣٠ مستوى</h2>\n    <p class="lede">امتحان نهائي ٢٠ سؤال على الكورس كله. النجاح ١٥ من ٢٠، وبعدها شهادة باسمك.</p>\n    <a class="btn primary" href="exam.html">الامتحان النهائي</a>\n  </div>\n')
+    parts.append('  <div class="exam-cta">\n    <h2 class="sec">بعد الـ%s مستوى</h2>\n    <p class="lede">امتحان نهائي ٢٠ سؤال على الكورس كله. النجاح ١٥ من ٢٠، وبعدها شهادة باسمك.</p>\n    <a class="btn primary" href="exam.html">الامتحان النهائي</a>\n  </div>\n' % num(len(LESSONS)))
     parts.append(TAIL())
     return ''.join(parts)
 

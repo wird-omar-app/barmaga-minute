@@ -178,5 +178,21 @@
   "out": "تم البيع\nالكمية مش كفاية\nالصنف مش موجود\n{'قلم': 10, 'كشكول': 3, 'مسطرة': 0}\n",
   "err": "",
   "rc": 0
+ },
+ "31": {
+  "code": "lines = [\"سطر أول\\n\", \"  سطر تاني  \\n\"]\nfor line in lines:\n    print(line.strip())\nprint(\"عدد السطور:\", len(lines))",
+  "out": "سطر أول\nسطر تاني\nعدد السطور: 2"
+ },
+ "32": {
+  "code": "rows = [{\"item\": \"قلم\", \"price\": \"5\", \"qty\": \"3\"}, {\"item\": \"\", \"price\": \"9\", \"qty\": \"2\"}]\ntotal = 0\nskipped = 0\nfor r in rows:\n    if not r[\"item\"].strip():\n        skipped = skipped + 1\n        continue\n    total = total + int(r[\"price\"]) * int(r[\"qty\"])\nprint(total, skipped)",
+  "out": "15 1"
+ },
+ "33": {
+  "code": "def total(prices):\n    return sum(prices)\n\ndef report(name, prices):\n    return f\"{name}: {total(prices)}\"\n\nprint(report(\"عمر\", [10, 20, 30]))",
+  "out": "عمر: 60"
+ },
+ "34": {
+  "code": "sales = [\n    {\"item\": \"قلم\", \"price\": \"5\", \"qty\": \"3\"},\n    {\"item\": \"كراسة\", \"price\": \"15\", \"qty\": \"1\"},\n    {\"item\": \"\", \"price\": \"9\", \"qty\": \"2\"}\n]\n\ntotals = {}\nskipped = 0\nfor row in sales:\n    if not row[\"item\"].strip():\n        skipped = skipped + 1\n        continue\n    totals[row[\"item\"]] = totals.get(row[\"item\"], 0) + int(row[\"price\"]) * int(row[\"qty\"])\n\nfor item, total in sorted(totals.items(), key=lambda kv: -kv[1]):\n    print(item, total)\nprint(\"اتخطى:\", skipped)",
+  "out": "قلم 15\nكراسة 15\nاتخطى: 1"
  }
 }

@@ -1096,3 +1096,192 @@ LESSONS.append({'n': 30,
  'mistake': 'أشهر غلطة: تنقص الكمية قبل ما تفحصها، فتطلع بكمية سالبة أو KeyError.',
  'ex': 'اعمل قاموس مخزون فيه قلم 5 وورق 0. اكتب دالة بيع بترفض البيع لو الكمية مش كفاية، وجرّبها على الصنفين.',
  'hints': ['stock = {"قلم": 5, "ورق": 0}', 'لو stock[item] < qty ارجع "الكمية مش كفاية".', 'بعد البيع اطبع القاموس، والمفروض قلم بقى 3 لو بعت 2.']})
+
+# ---- levels 31-34: ported from the upgrade agent generator so build.py covers all 34 levels ----
+LESSONS.extend([
+{'n': 31,
+ 'slug': 'lesson-31',
+ 'file': 'lesson-31.html',
+ 'video': None,
+ 'nofilm': True,
+ 'title': 'الملفات: قراءة وكتابة',
+ 'short': 'الملفات: قراءة وكتابة',
+ 'code': 'lines = ["سطر أول\\n", "  سطر تاني  \\n"]\nfor line in lines:\n    print(line.strip())\nprint("عدد السطور:", len(lines))',
+ 'out': 'سطر أول\nسطر تاني\nعدد السطور: 2',
+ 'lede': 'لحد دلوقتي كل بياناتك كانت جوه الكود وبتمسح أول ما تقفل الصفحة. الملفات هي أول حاجة بتخلي البرنامج يفتكر: تقرا من ملف، تكتب فيه، وتضيف عليه من غير ما تضيّع اللي قبله.',
+ 'body_html': '\n'
+              '    <section class="read">\n'
+              '      <p>فتح ملف في بايثون بيمشي بتلات خطوات: تفتحه بوضع معين، تشتغل عليه، وتقفله. الـ with بتعمل التلاتة في سطر واحد وبتقفل الملف لوحدها حتى لو حصل خطأ — وده اللي بيخليها الطريقة '
+              'الصح دايمًا.</p>\n'
+              '      <pre class="snippet" dir="ltr"><code>with open("notes.txt", "w", encoding="utf-8") as f:\n'
+              '    f.write("أول سطر\\n")\n'
+              '    f.write("تاني سطر\\n")</code></pre>\n'
+              '      <h3 class="sub">الأوضاع اللي هتستخدمها</h3>\n'
+              '      <ul class="body-list">\n'
+              '        <li><b>"r"</b> قراءة: بيفتح ملف موجود وبيقراه. لو الملف مش موجود، بيطلع FileNotFoundError.</li>\n'
+              '        <li><b>"w"</b> كتابة: بيمسح كل اللي في الملف ويكتب من الأول. خد بالك، ده بيمسح مش بيضيف.</li>\n'
+              '        <li><b>"a"</b> إضافة: بيحط الكلام الجديد في الآخر ويسيب القديم.</li>\n'
+              '        <li><b>"x"</b> إنشاء: بيكتب بس لو الملف مش موجود، وإلا يطلع خطأ. مفيد لما ما تحبش تكتب فوق ملف قديم.</li>\n'
+              '      </ul>\n'
+              '      <h3 class="sub">القراءة</h3>\n'
+              '      <p>أشهر طريقة: readlines بتجيب كل سطر في عنصر، وكل سطر جاي ومعاه \\n في الآخر — عشان كده بنستخدم strip() قبل ما نستخدمه. ولو الملف كبير، الأحسن تلف عليه سطر سطر بدل ما تحمّله '
+              'كله في الذاكرة.</p>\n'
+              '      <pre class="snippet" dir="ltr"><code>with open("notes.txt", "r", encoding="utf-8") as f:\n'
+              '    for line in f:\n'
+              '        print(line.strip())</code></pre>\n'
+              '      <h3 class="sub">encoding مش رفاهية</h3>\n'
+              '      <p>لو كتبت عربي من غير encoding="utf-8" ممكن تطلع رموز غريبة أو UnicodeDecodeError على ويندوز. حدد الـ encoding بنفسك دايمًا، ده بيوفر عليك ساعات تصليح.</p>\n'
+              '    </section>',
+ 'steps': ['افتح الملف بـ with open', 'حدد الوضع: r للقراءة، w للكتابة، a للإضافة', 'حدد encoding="utf-8"', 'اقرا سطر سطر أو اكتب بـ write', 'اتأكد إن الملف اتقفل (with بتعملها لوحدها)'],
+ 'mistake': 'أشهر غلطة: تستخدم "w" وانت فاكرها بتضيف، فتلاقي الملف القديم اتمسح. للإضافة استخدم "a".',
+ 'ex': 'اكتب برنامج بيكتب تلات سطور في ملف notes.txt (بـ "w")، وبعدين يقرا الملف ويطبع كل سطر لوحده من غير \\n.',
+ 'hints': ['with open("notes.txt", "w", encoding="utf-8") as f: وبعدين f.write لكل سطر، وخلي آخر كل سطر \\n',
+           'للقراءة: with open("notes.txt", "r", encoding="utf-8") as f: وبعدين for line in f:',
+           'اطبع line.strip() عشان تشيل السطر الجديد في الآخر.'],
+ 'desc': 'درس ٣١ في بايثون بالمصري: الملفات: قراءة وكتابة — شرح مكتوب، تدريبات، وتتبّع أخطاء.'},
+{'n': 32,
+ 'slug': 'lesson-32',
+ 'file': 'lesson-32.html',
+ 'video': None,
+ 'nofilm': True,
+ 'title': 'CSV و JSON: بيانات حقيقية',
+ 'short': 'CSV و JSON: بيانات حقيقية',
+ 'code': 'rows = [{"item": "قلم", "price": "5", "qty": "3"}, {"item": "", "price": "9", "qty": "2"}]\n'
+         'total = 0\n'
+         'skipped = 0\n'
+         'for r in rows:\n'
+         '    if not r["item"].strip():\n'
+         '        skipped = skipped + 1\n'
+         '        continue\n'
+         '    total = total + int(r["price"]) * int(r["qty"])\n'
+         'print(total, skipped)',
+ 'out': '15 1',
+ 'lede': 'البيانات الحقيقية مش بتيجي جاهزة جوه الكود: بتيجي في ملف CSV من إكسل، أو JSON من تطبيق. هنا هتتعلم تقرا الشكلين وتكتبهم، وتتعامل مع بيانات فيها مشاكل.',
+ 'body_html': '\n'
+              '    <section class="read">\n'
+              '      <p>CSV معناه قيم مفصولة بفاصلة: كل سطر صف، وكل فاصلة بتفصل عمود. ده نفس شكل ملفات إكسل لما تحفظها CSV. أسهل طريقة تقراه في بايثون هي وحدة csv الجاهزة، لأنها بتتعامل مع الحالات '
+              'الغريبة زي الفاصلة جوه نص بين علامات تنصيص.</p>\n'
+              '      <pre class="snippet" dir="ltr"><code>import csv\n'
+              '\n'
+              'with open("grades.csv", "r", encoding="utf-8") as f:\n'
+              '    reader = csv.DictReader(f)\n'
+              '    for row in reader:\n'
+              '        print(row["name"], row["score"])</code></pre>\n'
+              '      <p>DictReader بياخد أول سطر كأسماء أعمدة، وكل صف بعده بيبقى قاموس. ده أسهل بكتير من إنك تعدّ الأعمدة بنفسك.</p>\n'
+              '      <h3 class="sub">JSON: البيانات المتداخلة</h3>\n'
+              '      <p>JSON بيشبه القواميس والقوائم في بايثون، وبيستخدم في معظم الـ APIs. التحويل بينهم بسطرين: json.loads من نص لقاموس، و json.dumps من قاموس لنص. ولو بتقرا من ملف: json.load.</p>\n'
+              '      <pre class="snippet" dir="ltr"><code>import json\n'
+              '\n'
+              'data = {"name": "عمر", "scores": [80, 90]}\n'
+              'text = json.dumps(data, ensure_ascii=False)\n'
+              'print(text)\n'
+              'back = json.loads(text)\n'
+              'print(back["scores"][0])</code></pre>\n'
+              '      <p>ensure_ascii=False مهمة للعربي: من غيرها الحروف بتتحول لرموز \\uXXXX ويبقى الملف مش مقروء لبني آدم.</p>\n'
+              '      <h3 class="sub">البيانات الوسخة</h3>\n'
+              '      <p>في الشغل الحقيقي هتلاقي صفوف فاضية، خلايا فيها مسافات، أرقام مكتوبة كنص، وصفوف مكررة. البرنامج الشغال هو اللي بيتحمل ده كله: ينضّف، يتخطى الصفوف الغلط، ويقولك كام صف '
+              'اتخطى.</p>\n'
+              '    </section>',
+ 'steps': ['اقرا الملف بـ csv.DictReader', 'نضّف كل قيمة بـ strip', 'حوّل الأرقام بـ int أو float', 'اتخطى الصفوف الفاضية وسجّل عددها', 'اكتب الناتج كـ JSON بـ ensure_ascii=False'],
+ 'mistake': 'أشهر غلطة: تحوّل نص فاضي لرقم بـ int("") فترمي ValueError وتوقف البرنامج كله. اتأكد إن الخلية فيها قيمة الأول.',
+ 'ex': 'عندك قاموس فيه اسم ودرجات. حوّله لنص JSON (بـ ensure_ascii=False)، اطبعه، وبعدين رجّعه قاموس واطبع أول درجة.',
+ 'hints': ['import json في أول سطر', 'text = json.dumps(data, ensure_ascii=False)', 'back = json.loads(text) وبعدين back["scores"][0]'],
+ 'desc': 'درس ٣٢ في بايثون بالمصري: CSV و JSON: بيانات حقيقية — شرح مكتوب، تدريبات، وتتبّع أخطاء.'},
+{'n': 33,
+ 'slug': 'lesson-33',
+ 'file': 'lesson-33.html',
+ 'video': None,
+ 'nofilm': True,
+ 'title': 'تنظيم المشروع: ملفات و pip و venv',
+ 'short': 'تنظيم المشروع: ملفات و pip و venv',
+ 'code': 'def total(prices):\n    return sum(prices)\n\ndef report(name, prices):\n    return f"{name}: {total(prices)}"\n\nprint(report("عمر", [10, 20, 30]))',
+ 'out': 'عمر: 60',
+ 'lede': 'المشروع بيكبر لما يتقسم على ملفات، ومكتبات بايثون بتتثبت بـ pip جوه بيئة افتراضية عشان مشاريعك ما تتداخلش. ده المستوى اللي بيحوّلك من كاتب سكربتات لصاحب مشروع.',
+ 'body_html': '\n'
+              '    <section class="read">\n'
+              '      <p>لحد دلوقتي كل حاجة في ملف واحد. لما المشروع يكبر، الملف الواحد بيبقى صعب: بتدور على دالة نص ساعة، وأي تعديل بيخاطر بحاجة تانية. الحل تقسيم: ملف للحسابات، ملف للطباعة، وملف '
+              'رئيسي بيشغّل.</p>\n'
+              '      <pre class="snippet" dir="ltr"><code># calc.py\n'
+              'def total(prices):\n'
+              '    return sum(prices)\n'
+              '\n'
+              '# main.py\n'
+              'from calc import total\n'
+              '\n'
+              'print(total([10, 20, 30]))</code></pre>\n'
+              '      <p>from calc import total معناه: من الملف calc.py هات الدالة total. الملفات لازم تكون في نفس المجلد (أو في مسار بايثون).</p>\n'
+              '      <h3 class="sub">pip: المكتبات</h3>\n'
+              '      <p>بايثون جاي بمكتبة قياسية كبيرة، لكن فيه مكتبات بره بيستعملها الناس كل يوم. pip بيجيبها من الإنترنت:</p>\n'
+              '      <pre class="snippet" dir="ltr"><code>pip install requests</code></pre>\n'
+              '      <p>وبعدها import requests في الكود. لو المكتبة مش متثبتة هتلاقي ModuleNotFoundError، ومعناها إنها مش موجودة على الجهاز مش إن الكود غلط.</p>\n'
+              '      <h3 class="sub">venv: بيئة افتراضية لكل مشروع</h3>\n'
+              '      <p>لو ثبّتت كل المكتبات في نفس المكان، مشروع قديم ممكن يتكسر لما مشروع جديد يحتاج نسخة أحدث من نفس المكتبة. البيئة الافتراضية بتعزل كل مشروع:</p>\n'
+              '      <pre class="snippet" dir="ltr"><code>python -m venv .venv\n'
+              '# ويندوز\n'
+              '.venv\\Scripts\\activate\n'
+              '# ماك ولينكس\n'
+              'source .venv/bin/activate\n'
+              'pip install requests</code></pre>\n'
+              '      <p>وانت جوه البيئة، أي pip install بيروح للمشروع ده بس. وملف requirements.txt بيسجّل المكتبات عشان أي حد تاني يثبتها بأمر واحد: pip install -r requirements.txt.</p>\n'
+              '    </section>',
+ 'steps': ['قسّم المشروع: ملف لكل مسؤولية',
+           'استورد الدوال بـ from ملف import دالة',
+           'اتأكد إن الملفات في نفس المجلد',
+           'اعمل venv لكل مشروع وفعّلها',
+           'ثبّت المكتبات بـ pip وسجّلها في requirements.txt'],
+ 'mistake': 'أشهر غلطة: تسمّي ملفك زي مكتبة جاهزة (زي random.py) فيحصل تعارض في الاستيراد. سمّي ملفاتك بأسماء خاصة بمشروعك.',
+ 'ex': 'في نفس الملف، اعمل دالتين: total(prices) و report(name, prices) بترجع نص فيه الاسم والمجموع، واستخدم total جوه report بدل ما تكرر sum.',
+ 'hints': ['def total(prices): return sum(prices)', 'def report(name, prices): return f"{name}: {total(prices)}"', 'نادي report في آخر سطر واطبع الناتج'],
+ 'desc': 'درس ٣٣ في بايثون بالمصري: تنظيم المشروع: ملفات و pip و venv — شرح مكتوب، تدريبات، وتتبّع أخطاء.'},
+{'n': 34,
+ 'slug': 'lesson-34',
+ 'file': 'lesson-34.html',
+ 'video': None,
+ 'nofilm': True,
+ 'title': 'المشروع المتوسط: خط معالجة بيانات',
+ 'short': 'المشروع المتوسط: خط معالجة بيانات',
+ 'code': 'sales = [\n'
+         '    {"item": "قلم", "price": "5", "qty": "3"},\n'
+         '    {"item": "كراسة", "price": "15", "qty": "1"},\n'
+         '    {"item": "", "price": "9", "qty": "2"}\n'
+         ']\n'
+         '\n'
+         'totals = {}\n'
+         'skipped = 0\n'
+         'for row in sales:\n'
+         '    if not row["item"].strip():\n'
+         '        skipped = skipped + 1\n'
+         '        continue\n'
+         '    totals[row["item"]] = totals.get(row["item"], 0) + int(row["price"]) * int(row["qty"])\n'
+         '\n'
+         'for item, total in sorted(totals.items(), key=lambda kv: -kv[1]):\n'
+         '    print(item, total)\n'
+         'print("اتخطى:", skipped)',
+ 'out': 'قلم 15\nكراسة 15\nاتخطى: 1',
+ 'lede': 'ده امتحان الكورس الحقيقي: مشروع متوسط بيجمع كل حاجة اتعلمتها — ملفات، CSV، دوال، كلاسات، معالجة أخطاء، وتقرير نهائي. من غيره متقولش إنك خلّصت بايثون.',
+ 'body_html': '\n'
+              '    <section class="read">\n'
+              '      <p>المشروع: عندك ملف CSV فيه مبيعات فيها مشاكل (صفوف فاضية، أرقام كنص، أصناف مكررة). المطلوب خط معالجة بيرجع تقرير: إجمالي كل صنف، عدد الصفوف اللي اتخطت، وأعلى صنف مبيعًا.</p>\n'
+              '      <h3 class="sub">المرحلة ١: القراءة والتنظيف</h3>\n'
+              '      <p>اقرا الملف بـ csv.DictReader، ونضّف كل صف: strip لكل قيمة، تخطي الصفوف اللي مفيهاش اسم أو كمية، وحوّل الأرقام بـ try/except بدل ما البرنامج يقع.</p>\n'
+              '      <h3 class="sub">المرحلة ٢: الحساب</h3>\n'
+              '      <p>اجمع إجمالي كل صنف في قاموس: totals[item] = totals.get(item, 0) + price * qty. وبعدين رتّب الناتج بـ sorted مع key=lambda.</p>\n'
+              '      <h3 class="sub">المرحلة ٣: التقرير</h3>\n'
+              '      <p>اطبع التقرير منسّق، واكتب نسخة منه في ملف report.txt، واطبع عدد الصفوف اللي اتخطت — الشفافية جزء من المشروع، لأن اللي بيقرا التقرير لازم يعرف إن فيه بيانات ناقصة.</p>\n'
+              '      <h3 class="sub">إزاي تحكم إنك نجحت</h3>\n'
+              '      <ul class="body-list">\n'
+              '        <li>البرنامج بيشتغل على ملف فيه مشاكل من غير ما يقف.</li>\n'
+              '        <li>المجاميع صح، وتقدر تتحقق منها بأرقام صغيرة تحسبها في دماغك.</li>\n'
+              '        <li>عدد الصفوف المتخطاة مذكور بوضوح.</li>\n'
+              '        <li>التقرير مكتوب في ملف كمان، مش على الشاشة بس.</li>\n'
+              '        <li>الكود مقسّم على دوال، كل دالة بتعمل حاجة واحدة.</li>\n'
+              '      </ul>\n'
+              '    </section>',
+ 'steps': ['اقرا CSV بـ DictReader', 'نضّف الصفوف وتخطى الغلط وسجّل عدده', 'اجمع إجمالي كل صنف في قاموس', 'رتب الناتج بـ sorted و key', 'اطبع التقرير واكتبه في ملف'],
+ 'mistake': 'أشهر غلطة في المشاريع المتوسطة: تكتب كل حاجة في دالة واحدة طويلة. قسّم من الأول، وإلا هتضيع وقت في التصليح.',
+ 'ex': 'خد القائمة sales فوق واطبع تقرير: إجمالي كل صنف من الأعلى للأقل، وبعده عدد الصفوف اللي اتخطت (لأن الاسم فاضي).',
+ 'hints': ['نضّف الاسم بـ strip، ولو فاضي زوّد عدّاد skipped واعمل continue',
+           'الإجمالي: totals[row["item"]] = totals.get(row["item"], 0) + int(row["price"]) * int(row["qty"])',
+           'الترتيب: sorted(totals.items(), key=lambda kv: -kv[1])'],
+ 'desc': 'درس ٣٤ في بايثون بالمصري: المشروع المتوسط: خط معالجة بيانات — شرح مكتوب، تدريبات، وتتبّع أخطاء.'},
+])
