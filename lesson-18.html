@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برمجة في دقيقة — الدرس ١٨: أدوات النصوص والتحقق من المدخلات</title>
+<meta name="description" content="درس ١٨ في بايثون بالمصري: أدوات النصوص والتحقق من المدخلات — شرح في دقيقة، فيديو، ومحرّر تجرّب فيه الكود بنفسك.">
+<meta name="theme-color" content="#080b12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="برمجة في دقيقة — الدرس ١٨: أدوات النصوص والتحقق من المدخلات">
+<meta property="og:description" content="درس ١٨ في بايثون بالمصري: أدوات النصوص والتحقق من المدخلات — شرح في دقيقة، فيديو، ومحرّر تجرّب فيه الكود بنفسك.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=14">
+</head>
+<body data-lesson="18">
+<script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="site">
+  <div class="bar">
+    <a class="seal" href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى">
+      <img src="logo.jpg" alt="شعار برمجة في دقيقة" width="42" height="42">
+      <span class="wm"><b>برمجة <i>في</i> دقيقة</b><small>OMAR HANI</small></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="icon-btn" href="courses.html">الكورسات</a>
+    <button class="icon-btn" id="authBtn" type="button">دخول بجوجل</button>
+    <details class="menu">
+      <summary class="icon-btn" aria-label="الدروس">الدروس ▾</summary>
+      <nav class="menu-panel">
+        <a href="index.html" data-lesson="1"><span class="n">١</span><span>يعني إيه برمجة وأول برنامج</span></a>
+        <a href="lesson-02.html" data-lesson="2"><span class="n">٢</span><span>المتغيرات</span></a>
+        <a href="lesson-03.html" data-lesson="3"><span class="n">٣</span><span>الحساب والنصوص</span></a>
+        <a href="lesson-04.html" data-lesson="4"><span class="n">٤</span><span>الشروط if</span></a>
+        <a href="lesson-05.html" data-lesson="5"><span class="n">٥</span><span>الحلقات</span></a>
+        <a href="lesson-06.html" data-lesson="6"><span class="n">٦</span><span>القوائم</span></a>
+        <a href="lesson-07.html" data-lesson="7"><span class="n">٧</span><span>الدوال</span></a>
+        <a href="lesson-08.html" data-lesson="8"><span class="n">٨</span><span>القواميس</span></a>
+        <a href="lesson-09.html" data-lesson="9"><span class="n">٩</span><span>النصوص</span></a>
+        <a href="lesson-10.html" data-lesson="10"><span class="n">١٠</span><span>التوبل والمجموعات</span></a>
+        <a href="lesson-11.html" data-lesson="11"><span class="n">١١</span><span>enumerate و zip</span></a>
+        <a href="lesson-12.html" data-lesson="12"><span class="n">١٢</span><span>معالجة الأخطاء</span></a>
+        <a href="lesson-13.html" data-lesson="13"><span class="n">١٣</span><span>args و kwargs</span></a>
+        <a href="lesson-14.html" data-lesson="14"><span class="n">١٤</span><span>المكتبات</span></a>
+        <a href="lesson-15.html" data-lesson="15"><span class="n">١٥</span><span>الكلاسات</span></a>
+        <a href="lesson-16.html" data-lesson="16"><span class="n">١٦</span><span>الوراثة</span></a>
+        <a href="lesson-17.html" data-lesson="17"><span class="n">١٧</span><span>الترتيب والبحث</span></a>
+        <a href="lesson-18.html" class="on" data-lesson="18"><span class="n">١٨</span><span>أدوات النصوص</span></a>
+        <a href="leaderboard.html"><span class="n">★</span><span>الأوائل</span></a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main>
+  <div class="crumb"><span class="pill">الدرس ١٨ من ١٨</span><span>بايثون من الصفر</span><span class="pill done" id="donePill" hidden></span></div>
+  <h1>أدوات النصوص والتحقق من المدخلات</h1>
+  <div id="gate" class="gate" hidden><p>الدرس ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الفيديو والشرح والمحرّرين والتحميل بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
+  <div class="video-note">فيديو المستوى ده لسه بيتصوّر. الشرح المكتوب والأمثلة والمحرّر والكويز شغالين دلوقتي.</div>
+  <div id="lesson-body">
+  <section class="read">
+    <p>أغلب المشاكل في البرامج الحقيقية مش في الحساب، هي في النصوص اللي جاية من المستخدم: مسافة زيادة، حرف غلط، إيميل من غير @. الأدوات دي بتخلّيك تنضّف وتتحقق قبل ما تكمّل، وده بيمنع أخطاء غريبة بعدين.</p>
+    <h3 class="sub">الاستبدال والبحث</h3>
+    <p>replace بترجع نص جديد بعد الاستبدال (وهي مش بتغيّر الأصل). startswith و endswith بيرجعوا True أو False، و count بتعدّ الظهور.</p>
+    <pre class="snippet" dir="ltr"><code>print("hello world".replace("world", "عالم"))
+print("test@mail.com".endswith(".com"))
+print("a-b-c".count("-"))</code></pre>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr">hello عالم
+True
+2</pre>
+    <h3 class="sub">التحقق: أرقام ولا حروف؟</h3>
+    <p>isdigit بترجع True لو النص كله أرقام. ودي أهم فحص قبل int()، لأن int("4a") بيرمي ValueError. و zfill بتضيف أصفار على الشمال لحد الطول المطلوب، ودي بتستخدمها في أرقام الفواتير والكروت.</p>
+    <pre class="snippet" dir="ltr"><code>print("42".isdigit(), "4a".isdigit())
+print("7".zfill(3))</code></pre>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr">True False
+007</pre>
+    <h3 class="sub">مثال حقيقي: التحقق من رقم موبايل</h3>
+    <p>قاعدة بسيطة: اختبر الشكل قبل ما تحوّل أو تحفظ. الرقم المصري ١١ رقم وبيبدأ بـ 01، والفحص ده سطرين.</p>
+    <pre class="snippet" dir="ltr"><code>phone = "01012345678"
+print(phone.isdigit(), len(phone) == 11)
+print(phone.startswith("01"))</code></pre>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr">True True
+True</pre>
+    <h3 class="sub">أدوات تانية بتستحق تعرفها</h3>
+    <ul class="body-list">
+      <li>upper و lower لتغيير حالة الحروف (للإنجليزي).</li>
+      <li>title و capitalize لأول حرف كبير.</li>
+      <li>find بترجع مكان أول ظهور أو -1 لو مش موجودة (مش بترمي خطأ زي index).</li>
+      <li>splitlines بتقسّم النص لسطور.</li>
+    </ul>
+    <h3 class="sub">أخطاء شائعة</h3>
+    <ul class="body-list">
+      <li>تفتكر replace بتغيّر النص الأصلي — هي بترجع نص جديد، لازم تسنده.</li>
+      <li>تستخدم int() على مدخل من غير isdigit، فبيرمي ValueError.</li>
+      <li>تنسى إن len بتحسب المسافات كحروف.</li>
+    </ul>
+  </section>
+  <h2 class="sec">الخطوات</h2>
+  <ol class="steps">
+    <li>نضّف المدخل بـ strip الأول.</li>
+    <li>اختبر الشكل بـ isdigit أو startswith.</li>
+    <li>استبدل أو قسّم بـ replace و split لو محتاج.</li>
+    <li>حوّل النوع بعد ما تتأكد إنه سليم.</li>
+    <li>اطبع رسالة واضحة لو التحقق فشل.</li>
+  </ol>
+  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: int(input) من غير فحص، أو استخدام replace من غير إسناد الناتج لمتغير.</div>
+  <section class="editor" data-lesson="18">
+    <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">print("hello world".replace("world", "عالم"))
+print("test@mail.com".endswith(".com"))
+print("a-b-c".count("-"))</textarea>
+    <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
+    <div class="status" aria-live="polite"></div>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr" aria-live="polite">hello عالم
+True
+2</pre>
+  </section>
+  <section class="exercise" data-lesson="18">
+    <h2>تمرين</h2>
+    <p>عندك نص فيه رقم موبايل بمسافات. نضّفه، وتأكد إنه ١١ رقم ويبدأ بـ 01، واطبع النتيجة.</p>
+    <section class="editor ex" data-lesson="18">
+      <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
+      <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
+      <div class="row"><button class="btn primary run" type="button">شغّل</button></div>
+      <div class="status" aria-live="polite"></div>
+      <div class="out-label">الناتج</div>
+      <pre class="out" dir="ltr" aria-live="polite"></pre>
+    </section>
+    <div class="row"><button class="btn submit primary" type="button">إرسال</button><button class="btn hints" type="button">تلميحات</button></div>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="hint" aria-live="polite"></div>
+  </section>
+  <section class="quiz" data-lesson="18">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <ol class="q-list">
+      <li class="q" data-a="1">
+        <p class="q-t">إيه ناتج "a-b-c".count("-")؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q18-0" value="0"><span>1</span></label>
+          <label><input type="radio" name="q18-0" value="1"><span>2</span></label>
+          <label><input type="radio" name="q18-0" value="2"><span>3</span></label>
+        </div>
+        <p class="q-why" hidden>الشرطة ظاهرة مرتين في النص، فـ count بترجع 2.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">قبل int(x) إيه أأمن فحص؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q18-1" value="0"><span>len(x) &gt; 0</span></label>
+          <label><input type="radio" name="q18-1" value="1"><span>x.isdigit()</span></label>
+          <label><input type="radio" name="q18-1" value="2"><span>x.startswith("1")</span></label>
+        </div>
+        <p class="q-why" hidden>isdigit بتتأكد إن كل حروف النص أرقام، فـ int مش هيرمي ValueError.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">s.replace("a", "b") من غير إسناد. إيه اللي بيحصل للنص الأصلي؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q18-2" value="0"><span>بيتغيّر</span></label>
+          <label><input type="radio" name="q18-2" value="1"><span>مش بيتغيّر، والنتيجة لازم تتسند لمتغير</span></label>
+          <label><input type="radio" name="q18-2" value="2"><span>بيرجع None</span></label>
+        </div>
+        <p class="q-why" hidden>النصوص في بايثون ثابتة، replace بترجع نص جديد ولازم تسنده.</p>
+      </li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="lesson-17.html"><small>الدرس اللي فات</small>الترتيب والبحث</a>
+  </nav>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في درس؟ ابعت إيميل، وهنرد عليك.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+    </div>
+  </section>
+</main>
+<footer>برمجة في دقيقة — Omar Hani · تعلّم بايثون من الصفر بالمصري · <a href="privacy.html">سياسة الخصوصية</a></footer>
+</div>
+<script src="config.js?v=3"></script>
+<script src="hints.js?v=4"></script>
+<script src="auth.js?v=7"></script>
+<script src="checks.js?v=4"></script>
+<script src="app.js?v=6"></script>
+</body>
+</html>
