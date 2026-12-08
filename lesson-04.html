@@ -51,18 +51,77 @@
   <div class="dl-note">الفيديو اللي فوق من غير علامة، والنسخة اللي بتتحمّل عليها علامة «برمجة في دقيقة».</div>
   <div id="lesson-body">
   <section class="read">
-    <p>if بيخلي البرنامج ياخد قرار. بتكتب شرط، ولو الشرط صح بينفّذ اللي جوّه if، ولو غلط بيروح للفرع التاني else.</p>
-    <p>المقارنة بتتكتب بعلامتين: == يعني «يساوي»، != «مش يساوي»، وفيه &gt; و &lt; و &gt;= و &lt;=. علامة = لوحدها بتخزّن في متغير، مش بتقارن.</p>
-    <p>بعد الشرط لازم نقطتين :، والسطر اللي جوّه if لازم يكون متزحزح لجوه بمسافة. الإزاحة دي جزء من اللغة، مش تنسيق بس.</p>
+    <p>لحد دلوقتي الكود بتاعك بيمشي في خط مستقيم: سطر ورا سطر، مهما حصل. البرامج الحقيقية بتاخد قرارات: لو المستخدم داخل صح، افتحله؛ لو الرصيد أقل من المبلغ، ارفض العملية. القرارات دي بتتكتب بالشروط.</p>
+    <h3 class="sub">المقارنات: إزاي تسأل بايثون سؤال</h3>
+    <ul class="body-list">
+      <li>يساوي == (علامتين، مش واحدة، لأن = للحفظ في المتغير).</li>
+      <li>مش يساوي !=</li>
+      <li>أكبر من &gt; وأصغر من &lt;</li>
+      <li>أكبر أو يساوي &gt;= وأصغر أو يساوي &lt;=</li>
+      <li>النتيجة دايمًا True أو False، وده النوع اللي اسمه bool.</li>
+    </ul>
+    <pre class="snippet" dir="ltr"><code>print(5 &gt; 3)
+print(5 == 3)
+print("عمر" == "عمر")</code></pre>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr">True
+False
+True</pre>
+    <h3 class="sub">شكل جملة الشرط</h3>
+    <p>بتبدأ بـ if، وبعدها الشرط، وبعدها نقطتين :. اللي بعد كده بيتكتب متزحزح لجوه بمسافة (٤ مسافات عادة)، وده اسمه بلوك الشرط. البلوك بيتنفّذ بس لو الشرط طلع True. لو الشرط False، بايثون بيتخطى البلوك بالكامل.</p>
+    <pre class="snippet" dir="ltr"><code>score = 75
+if score &gt;= 90:
+    print("امتياز")
+elif score &gt;= 75:
+    print("جيد جدًا")
+elif score &gt;= 50:
+    print("ناجح")
+else:
+    print("راسب")</code></pre>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr">جيد جدًا</pre>
+    <p>لاحظ الترتيب: بايثون بيختبر الشروط من فوق لتحت، وأول شرط يطلع True بينفّذه وبيتخطى الباقي كله. عشان كده الترتيب مهم: لو حطيت score &gt;= 50 الأول، أي حد جايب ٧٥ هيدخل عليه ويطلع «ناجح» غلط. من فوق لتحت، من الأصعب للأسهل.</p>
+    <h3 class="sub">تجميع الشروط بـ and و or و not</h3>
+    <ul class="body-list">
+      <li>and: لازم الشرطين صح، زي «السن ١٨+ وعنده بطاقة».</li>
+      <li>or: يكفي واحد صح، زي «عنده كاش أو كارت».</li>
+      <li>not: بيعكس النتيجة، not True بقت False.</li>
+    </ul>
+    <pre class="snippet" dir="ltr"><code>age = 20
+has_id = True
+if age &gt;= 18 and has_id:
+    print("ينفع تدخل")
+else:
+    print("مش مسموح")</code></pre>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr">ينفع تدخل</pre>
+    <h3 class="sub">المسافة مش ديكور: IndentationError</h3>
+    <p>في بايثون، المسافة في أول السطر جزء من اللغة، مش تنسيق. لو نسيت تزوّح السطر اللي جوه if، بايثون هيقف ويقولك إنه كان مستني بلوك متزوّح. الكود ده بيفشل:</p>
+    <pre class="snippet bad" dir="ltr"><code>x = 10
+if x &gt; 5:
+print("كبير")</code></pre>
+    <div class="out-label">الخطأ المتوقع</div>
+    <pre class="out" dir="ltr">IndentationError: expected an indented block after 'if' statement on line 2</pre>
+    <p>الحل سطر واحد: زوّح print أربع مسافات لجوه. ولو الكود شغّال ومش بيطلع حاجة خالص، راجع الشرط نفسه: يمكن الشرط False وأنت مش واخد بالك.</p>
+    <h3 class="sub">قيم بتتعامل كأنها صح أو خطأ</h3>
+    <p>في بايثون، مش لازم الشرط يكون مقارنة. الصفر، والنص الفاضي ""، والقائمة الفاضية، وNone كلهم بيتعاملوا كأنهم False. أي حاجة تانية True. ده مفيد جدًا في التحقق من إن المستخدم كتب حاجة فعلًا.</p>
+    <pre class="snippet" dir="ltr"><code>name = ""
+if name:
+    print("أهلاً " + name)
+else:
+    print("اكتب اسمك الأول")</code></pre>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr">اكتب اسمك الأول</pre>
   </section>
   <h2 class="sec">الخطوات</h2>
   <ol class="steps">
-    <li>خزّن الدرجة في متغير</li>
-    <li>اكتب if والشرط وبعده نقطتين</li>
-    <li>ازح السطر اللي جوّه if بمسافة</li>
-    <li>ضيف else: والفرع التاني متزحزح برضه</li>
+    <li>حدّد القرار اللي عايز البرنامج ياخده.</li>
+    <li>اكتب if والشرط وبعده نقطتين.</li>
+    <li>زوّح السطور اللي جوه الشرط ٤ مسافات.</li>
+    <li>أضف elif للحالات الوسطى وelse لآخر حالة.</li>
+    <li>رتّب الشروط من الأصعب للأسهل، وجرّب قيم مختلفة.</li>
   </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> تكتب if degree = 50 بدل == هيديك SyntaxError. وتنسى النقطتين بعد الشرط برضه SyntaxError. وتنسى الإزاحة هيديك IndentationError.</div>
+  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تستخدم = بدل == في المقارنة، أو تنسى المسافة بعد if. الأولى بتعمل SyntaxError أو بتغيّر القيمة، والتانية IndentationError.</div>
   <section class="editor" data-lesson="4">
     <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
     <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">degree = 40
@@ -77,7 +136,7 @@ else:
   </section>
   <section class="exercise" data-lesson="4">
     <h2>تمرين</h2>
-    <p>خزّن درجة 40 في متغير. لو الدرجة 50 أو أكتر اطبع «ناجح»، غير كده اطبع «راسب».</p>
+    <p>اعمل متغير فيه درجة طالب من ١٠٠، واطبع التقدير: ٩٠+ امتياز، ٨٠+ جيد جدًا، ٦٥+ جيد، ٥٠+ مقبول، غير كده راسب.</p>
     <section class="editor ex" data-lesson="4">
       <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
       <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
