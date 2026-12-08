@@ -281,7 +281,7 @@ DATA["6"] = {
 
 
 def main():
-    for mod in ("data_b", "data_c", "data_d"):
+    for mod in ("data_b", "data_c", "data_d", "data_e"):
         try:
             m = __import__(mod)
             DATA.update(m.DATA)
