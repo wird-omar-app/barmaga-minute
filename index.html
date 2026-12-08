@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>برمجة في دقيقة — الدرس ١: يعني إيه برمجة؟ وأول برنامج ليك</title>
-<meta name="description" content="درس ١ في بايثون بالمصري: يعني إيه برمجة؟ وأول برنامج ليك — شرح في دقيقة، فيديو، ومحرّر تجرّب فيه الكود بنفسك.">
+<title>برمجة في دقيقة — اتعلم البرمجة بالمصري</title>
+<meta name="description" content="سبع كورسات برمجة بالعربي المصري، مستوى ورا مستوى، مع فيديو وشرح وكويز في كل درس.">
 <meta name="theme-color" content="#080b12">
 <meta property="og:type" content="website">
-<meta property="og:title" content="برمجة في دقيقة — الدرس ١: يعني إيه برمجة؟ وأول برنامج ليك">
-<meta property="og:description" content="درس ١ في بايثون بالمصري: يعني إيه برمجة؟ وأول برنامج ليك — شرح في دقيقة، فيديو، ومحرّر تجرّب فيه الكود بنفسك.">
+<meta property="og:title" content="برمجة في دقيقة — اتعلم البرمجة بالمصري">
+<meta property="og:description" content="سبع كورسات برمجة بالعربي المصري، مستوى ورا مستوى، مع فيديو وشرح وكويز في كل درس.">
 <meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 </head>
-<body data-lesson="1" data-total="30">
+<body data-lesson="0" data-total="30">
 <script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="page">
@@ -31,7 +31,7 @@
     <details class="menu">
       <summary class="icon-btn" aria-label="الدروس">الدروس ▾</summary>
       <nav class="menu-panel">
-        <a href="index.html" class="on" data-lesson="1"><span class="n">١</span><span>يعني إيه برمجة وأول برنامج</span></a>
+        <a href="lesson-01.html" data-lesson="1"><span class="n">١</span><span>يعني إيه برمجة وأول برنامج</span></a>
         <a href="lesson-02.html" data-lesson="2"><span class="n">٢</span><span>المتغيرات</span></a>
         <a href="lesson-03.html" data-lesson="3"><span class="n">٣</span><span>الحساب والنصوص</span></a>
         <a href="lesson-04.html" data-lesson="4"><span class="n">٤</span><span>الشروط if</span></a>
@@ -73,7 +73,7 @@
     <h1>اتعلم البرمجة <span class="hl">في دقايق</span></h1>
     <p class="greet" id="greet" hidden></p>
     <p class="lede">سبع كورسات بالعربي: بايثون، تحليل البيانات، HTML، CSS، المونتاج، الرسم الرقمي، والأمن السيبراني. كل مستوى: شرح مفصل، أمثلة كود تشتغل قدامك، وكويز في الآخر.</p>
-    <div class="hero-cta"><a class="btn primary" href="#track">ابدأ من الأول</a><a class="btn ghost" href="courses.html">كل الكورسات</a></div>
+    <div class="hero-cta"><a class="btn primary" href="lesson-01.html">ابدأ من الأول</a><a class="btn ghost" href="courses.html">كل الكورسات</a></div>
     <div class="stats"><span><b>٧</b> كورسات</span><span><b>١</b> كورس متاح دلوقتي</span><span><b>٣٠</b> مستوى جاهز</span></div>
     <div class="prog" id="trackProg" hidden>
       <div class="prog-top"><span id="progTxt">٠ من ٦ دروس</span><span class="prog-pct" id="progPct">٠٪</span></div>
@@ -81,233 +81,20 @@
     </div>
   </section>
   <h2 class="sec" id="courses">الكورسات</h2>
-  <ol class="courses">    <li class="course live"><a href="index.html#track"><span class="c-badge">متاح</span><b>بايثون من الصفر</b><small>من أول print لحد الدوال. كل درس: فيديو دقيقة، شرح مكتوب بالمصري، محرّر تجرّب فيه، وكويز.</small><span class="c-lv">📚 ٣٠ مستوى</span><span class="c-meta">٣٠ دروس · متاح دلوقتي</span><span class="c-go">ابدأ الكورس ←</span></a></li>
+  <ol class="courses">    <li class="course live"><a href="lessons.html"><span class="c-badge">متاح</span><b>بايثون من الصفر</b><small>من أول print لحد الدوال. كل درس: فيديو دقيقة، شرح مكتوب بالمصري، محرّر تجرّب فيه، وكويز.</small><span class="c-lv">📚 ٣٠ مستوى</span><span class="c-meta">٣٠ دروس · متاح دلوقتي</span><span class="c-go">ابدأ الكورس ←</span></a></li>
     <li class="course soon"><span class="c-badge soon">قريبًا</span><b>تحليل البيانات</b><small>بيتبنى دلوقتي. أول ما يجهز هيبقى في نفس الطريقة: درس ورا درس وكويز في الآخر.</small></li>
     <li class="course soon"><span class="c-badge soon">قريبًا</span><b>HTML</b><small>لسه مفيش دروس متاحة. هنبدأ فيه قريب.</small></li>
     <li class="course soon"><span class="c-badge soon">قريبًا</span><b>CSS</b><small>لسه مفيش دروس متاحة. هنبدأ فيه قريب.</small></li>
     <li class="course soon"><span class="c-badge soon">قريبًا</span><b>مونتاج الفيديو</b><small>لسه مفيش دروس متاحة. هنبدأ فيه قريب.</small></li>
     <li class="course soon"><span class="c-badge soon">قريبًا</span><b>الرسم الرقمي</b><small>لسه مفيش دروس متاحة. هنبدأ فيه قريب.</small></li>
     <li class="course soon"><span class="c-badge soon">قريبًا</span><b>الأمن السيبراني</b><small>لسه مفيش دروس متاحة. هنبدأ فيه قريب.</small></li></ol>
-  <h2 class="sec" id="track">مستويات كورس بايثون</h2>
-  <ol class="track">
-    <li><a href="index.html" data-lesson="1"><span class="tn">١</span><span class="tt"><b>يعني إيه برمجة وأول برنامج</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-    <li><a href="lesson-02.html" data-lesson="2"><span class="tn">٢</span><span class="tt"><b>المتغيرات</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-    <li><a href="lesson-03.html" data-lesson="3"><span class="tn">٣</span><span class="tt"><b>الحساب والنصوص</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-    <li><a href="lesson-04.html" data-lesson="4"><span class="tn">٤</span><span class="tt"><b>الشروط if</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-    <li><a href="lesson-05.html" data-lesson="5"><span class="tn">٥</span><span class="tt"><b>الحلقات</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-    <li><a href="lesson-06.html" data-lesson="6"><span class="tn">٦</span><span class="tt"><b>القوائم</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-    <li><a href="lesson-07.html" data-lesson="7"><span class="tn">٧</span><span class="tt"><b>الدوال</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-    <li><a href="lesson-08.html" data-lesson="8"><span class="tn">٨</span><span class="tt"><b>القواميس</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-    <li><a href="lesson-09.html" data-lesson="9"><span class="tn">٩</span><span class="tt"><b>النصوص</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-    <li><a href="lesson-10.html" data-lesson="10"><span class="tn">١٠</span><span class="tt"><b>التوبل والمجموعات</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-    <li><a href="lesson-11.html" data-lesson="11"><span class="tn">١١</span><span class="tt"><b>enumerate و zip</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-    <li><a href="lesson-12.html" data-lesson="12"><span class="tn">١٢</span><span class="tt"><b>معالجة الأخطاء</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-    <li><a href="lesson-13.html" data-lesson="13"><span class="tn">١٣</span><span class="tt"><b>args و kwargs</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-    <li><a href="lesson-14.html" data-lesson="14"><span class="tn">١٤</span><span class="tt"><b>المكتبات</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-    <li><a href="lesson-15.html" data-lesson="15"><span class="tn">١٥</span><span class="tt"><b>الكلاسات</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-    <li><a href="lesson-16.html" data-lesson="16"><span class="tn">١٦</span><span class="tt"><b>الوراثة</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-    <li><a href="lesson-17.html" data-lesson="17"><span class="tn">١٧</span><span class="tt"><b>الترتيب والبحث</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-    <li><a href="lesson-18.html" data-lesson="18"><span class="tn">١٨</span><span class="tt"><b>أدوات النصوص</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-    <li><a href="lesson-19.html" data-lesson="19"><span class="tn">١٩</span><span class="tt"><b>الحلقات المتداخلة</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-    <li><a href="lesson-20.html" data-lesson="20"><span class="tn">٢٠</span><span class="tt"><b>مشروع صغير: فاتورة</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-    <li><a href="lesson-21.html" data-lesson="21"><span class="tn">٢١</span><span class="tt"><b>مشروع تاني: لعبة تخمين الرقم</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-    <li><a href="lesson-22.html" data-lesson="22"><span class="tn">٢٢</span><span class="tt"><b>ازاي تحل مسألة: مثال أجرة تاكسي</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-    <li><a href="lesson-23.html" data-lesson="23"><span class="tn">٢٣</span><span class="tt"><b>مشروع تالت: إدارة مهام</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-    <li><a href="lesson-24.html" data-lesson="24"><span class="tn">٢٤</span><span class="tt"><b>النصوص المتقدمة: split و join و strip</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-    <li><a href="lesson-25.html" data-lesson="25"><span class="tn">٢٥</span><span class="tt"><b>العودية: دالة بتنادي نفسها</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-    <li><a href="lesson-26.html" data-lesson="26"><span class="tn">٢٦</span><span class="tt"><b>الترتيب المتقدم: key و lambda</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-    <li><a href="lesson-27.html" data-lesson="27"><span class="tn">٢٧</span><span class="tt"><b>كلاس عملي: حساب بنكي</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-    <li><a href="lesson-28.html" data-lesson="28"><span class="tn">٢٨</span><span class="tt"><b>مشروع رابع: تقرير درجات</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-    <li><a href="lesson-29.html" data-lesson="29"><span class="tn">٢٩</span><span class="tt"><b>كود نضيف: عادات بتفرق</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-    <li><a href="lesson-30.html" data-lesson="30"><span class="tn">٣٠</span><span class="tt"><b>المشروع الأخير: نظام مخزون + خطواتك الجاية</b><small>دقيقة واحدة · بايثون من الصفر</small></span><span class="go">ابدأ الدرس</span></a></li>
-  </ol>
-  <div class="exam-cta">
-    <h2 class="sec">بعد الـ٣٠ مستوى</h2>
-    <p class="lede">امتحان نهائي ٢٠ سؤال على الكورس كله. النجاح ١٥ من ٢٠، وبعدها شهادة باسمك.</p>
-    <a class="btn primary" href="exam.html">الامتحان النهائي</a>
-  </div>
   <div class="start" id="start"></div>
-  <div class="crumb"><span class="pill">الدرس ١ من ٣٠</span><span>بايثون من الصفر</span><a class="pill to-side" href="#side">كل الدروس</a><span class="pill done" id="donePill" hidden></span></div>
-  <div class="lesson-wrap">
-  <div class="lesson-main">
-  <div id="gate" class="gate" hidden><p>الدرس ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الفيديو والشرح والمحرّرين والتحميل بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
-  <div class="video"><video controls playsinline preload="metadata" poster="media/ep1.jpg" src="media/ep1.mp4" aria-label="يعني إيه برمجة؟ وأول برنامج ليك"></video></div>
-  <div class="dl"><a class="btn" href="media/ep1-marked.mp4" download="barmaga-fi-daqiqa-ep1.mp4">⬇️ حمّل الفيديو (عليه علامة القناة)</a></div>
-  <div class="dl-note">الفيديو اللي فوق من غير علامة، والنسخة اللي بتتحمّل عليها علامة «برمجة في دقيقة».</div>
-  <h1 class="lesson-h1">يعني إيه برمجة؟ وأول برنامج ليك</h1>
-  <p class="lesson-lede">البرمجة ببساطة إنك بتكتب أوامر بلغة الكمبيوتر بيفهمها، وهو بينفّذها بالترتيب: أول سطر، وبعده اللي بعده، لحد آخر سطر. مش سحر ومش عبققرية؛ هي وصفة مكتوبة بدقة. لو الوصفة سليمة ومرتّبة، النتيجة تطلع زي ما انت عايز بالظبط.</p>
-  <div id="lesson-body">
-  <section class="read">
-    <p>الكمبيوتر ذكي في الحساب والسرعة، وغبي جدًا في الفهم. مش هيفهم «اعمل لي حاجة حلوة» ولا «ظبّط الشغل ده». لازم تقوله بالخطوة: اطبع ده، اجمع الرقمين دول، لو الحاجة دي حصلت اعمل كذا. كل اللي هتتعلمه في الكورس ده هو إزاي تكتب الخطوات دي بلغة اسمها بايثون.</p>
-    <h3 class="sub">إيه اللي بيحصل لما بتكتب كود؟</h3>
-    <p>أي برنامج بيمر بتلات مراحل. الأول بتكتب الكود في ملف، وامتداده في بايثون .py. التاني بايثون بيقرأ الملف سطر سطر ويترجمه لتعليمات يفهمها المعالج. التالت الكمبيوتر بينفّذ التعليمات ويوريك النتيجة على الشاشة، أو يحفظها في ملف، أو يبعتها على النت. انت في الكورس ده هتكتب الكود وتشغّله وتشوف الناتج قدامك في نفس الصفحة.</p>
-    <h3 class="sub">أول أمر في حياتك: print</h3>
-    <p>أمر print معناه «اطبع». اللي بتحطه بين القوسين، بايثون بيوريه على الشاشة. الكلمة نفسها بحروف صغيرة، مفيش capital، ومفيش مسافة قبلها.</p>
-    <pre class="snippet" dir="ltr"><code>print("أهلاً يا عمر")</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">أهلاً يا عمر</pre>
-    <p>فكّك السطر: كلمة print، وبعدها قوس مفتوح (، وبعدها النص بين علامتين تنصيص " "، وبعدها قوس مقفول ). علامات التنصيص هي اللي بتقول لبايثون «اللي بيني وبينك ده كلام عادي بيتطبع زي ما هو، مش أمر ومش حساب». لو شلتهم، بايثون هيفتكر إن الكلام ده اسم حاجة ويعمل بحث عنها ويرجعلك بخطأ.</p>
-    <p>تقدر تكتب أكتر من سطر، وبايثون هينفّذهم بالترتيب من فوق لتحت. والسطر اللي بيبدأ بعلامة # بايثون بيتجاهله تمامًا، ده اسمه تعليق، بنكتبه لنفسنا أو للي هيقرأ الكود بعدنا.</p>
-    <pre class="snippet" dir="ltr"><code># ده أول برنامج ليك
-print("اسمي عمر")
-print("بتعلم بايثون")</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">اسمي عمر
-بتعلم بايثون</pre>
-    <h3 class="sub">التنصيص مش زينة.. بيفرق في النتيجة</h3>
-    <p>لو حطيت الكلام بين تنصيص، بايثون بيطبعه زي ما هو. لو شلت التنصيص وكان اللي جواه أرقام وحساب، بايثون بيحسب الأول وبعدين يطبع الناتج. جرّب السطرين دول وشوف الفرق بنفسك:</p>
-    <pre class="snippet" dir="ltr"><code>print("7 + 5")
-print(7 + 5)</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">7 + 5
-12</pre>
-    <p>السطر الأول طلع 7 + 5 زي ما هي، لأنه نص. السطر التاني طلع 12، لأن من غير تنصيص بايثون فهم إنك بتقوله احسب. القاعدة دي هتفضل معاك للآخر: التنصيص معناه «خُد الكلام زي ما هو»، ومن غيره معناه «نفّذ».</p>
-    <h3 class="sub">ليه بايثون بالتحديد؟</h3>
-    <ul class="body-list">
-      <li>سهلة القراءة: الكود بيقرأ زي الإنجليزي تقريبًا، فمش هتقضي أول شهر في علامات غريبة.</li>
-      <li>مجانية ومفتوحة: تتحمّل وتتوزع وتشتغل على ويندوز وماك ولينكس من غير ما تدفع جنيه.</li>
-      <li>مطلوبة في السوق: تحليل البيانات، الذكاء الاصطناعي، مواقع الويب، الأتمتة، والاختبارات.</li>
-      <li>مكتبات جاهزة: أي حاجة تقريبًا محتاجها، فيه مكتبة معمولة قبل كده توفّر عليك شهور.</li>
-      <li>مناسبة للمبتدئ: بتسمحلك تكتب برنامج شغّال في أول ربع ساعة، وده أهم حاجة في البداية.</li>
-    </ul>
-    <h3 class="sub">إزاي تشغّل الكود بتاعك؟</h3>
-    <p>تحت الشرح ده فيه محرّر. اكتب الكود جواه، دوس «شغّل»، وهتلاقي الناتج ظهر تحت في خانة الناتج. لو ظهرلك خطأ، اقرأ آخر سطر فيه: بايثون بيقولك نوع الغلط ورقم السطر. جرّب، غلط، صلّح، وشغّل تاني. ده بالظبط اللي بيخلي المبتدئ يتعلم بسرعة.</p>
-    <h3 class="sub">أخطاء أول يوم (كلنا عملناها)</h3>
-    <ul class="body-list">
-      <li>نسيان علامات التنصيص: print(أهلاً) بيرجع NameError، لأن بايثون بيدوّر على اسم اسمه أهلاً.</li>
-      <li>قوس مش مقفول: print("أهلاً" بيرجع SyntaxError، ومعناها إن فيه حاجة ناقصة في السطر.</li>
-      <li>تنصيص عربي أو قوسين عربيين «أهلاً»: بايثون مش بيعرفهم، لازم " " الإنجليزي.</li>
-      <li>مسافة زيادة في أول السطر: IndentationError، والمسافات في بايثون مش حرية شخصية زي اللغات التانية.</li>
-      <li>كتابة Print بحرف كبير: بايثون حساس لحالة الحروف، والصحيح print.</li>
-    </ul>
-    <p>آخر حاجة قبل التمرين: متخافش من رسالة الخطأ. هي مش عقاب، هي أشطر حاجة في بايثون؛ بتقولك السطر اللي فيه المشكلة ونوعها. اقرأها بالراحة، ولو مش فاهمها حطّ الكود في جوجل، هتلاقي ألف واحد قبلك وقفوا عند نفس السطر.</p>
-  </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
-    <li>اكتب print بحروف صغيرة.</li>
-    <li>افتح قوس (.</li>
-    <li>اكتب النص بين علامتين تنصيص " ".</li>
-    <li>اقفل القوس ).</li>
-    <li>دوس شغّل وشوف الناتج تحت.</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تنسى علامات التنصيص أو تقفل القوس. بايثون مش هيفهم السطر وهيقولك SyntaxError، ومعناها «فيه حاجة مكتوبة غلط»، وبيقولك السطر رقم كام.</div>
-  <section class="editor" data-lesson="1">
-    <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
-    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">print("أهلاً يا عمر")</textarea>
-    <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
-    <div class="status" aria-live="polite"></div>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr" aria-live="polite">أهلاً يا عمر</pre>
-  </section>
-  <section class="exercise" data-lesson="1">
-    <h2>تمرين</h2>
-    <p>اطبع تلات سطور: اسمك، سنتك، والجملة «أنا بتعلم بايثون». كل واحدة بأمر print لوحده.</p>
-    <section class="editor ex" data-lesson="1">
-      <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
-      <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
-      <div class="row"><button class="btn primary run" type="button">شغّل</button></div>
-      <div class="status" aria-live="polite"></div>
-      <div class="out-label">الناتج</div>
-      <pre class="out" dir="ltr" aria-live="polite"></pre>
-    </section>
-    <div class="row"><button class="btn submit primary" type="button">إرسال</button><button class="btn hints" type="button">تلميحات</button></div>
-    <div class="feedback" aria-live="polite"></div>
-    <div class="hint" aria-live="polite"></div>
-  </section>
-  <section class="quiz" data-lesson="1">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
-    <ol class="q-list">
-      <li class="q" data-a="0">
-        <p class="q-t">إيه اللي السطر ده هيطبعه؟  print("أهلاً")</p>
-        <div class="q-opts">
-          <label><input type="radio" name="q1-0" value="0"><span>أهلاً</span></label>
-          <label><input type="radio" name="q1-0" value="1"><span>كلمة print</span></label>
-          <label><input type="radio" name="q1-0" value="2"><span>مفيش حاجة، الكود ناقص</span></label>
-        </div>
-        <p class="q-why" hidden>print بياخد اللي بين القوسين ويطبعه. النص بين تنصيص، فبيطلع أهلاً من غير علامات التنصيص.</p>
-      </li>
-      <li class="q" data-a="0">
-        <p class="q-t">لو كتبت print(أهلاً) من غير علامات تنصيص، إيه اللي يحصل؟</p>
-        <div class="q-opts">
-          <label><input type="radio" name="q1-1" value="0"><span>بايثون هيعتبره اسم متغير مش موجود وهيدي غلط</span></label>
-          <label><input type="radio" name="q1-1" value="1"><span>هيطبع أهلاً عادي</span></label>
-          <label><input type="radio" name="q1-1" value="2"><span>هيطبع علامات تنصيص حوالين الكلمة</span></label>
-        </div>
-        <p class="q-why" hidden>من غير تنصيص، بايثون بيدوّر على حاجة اسمها أهلاً. مش هيلاقيها، فهيدي NameError.</p>
-      </li>
-      <li class="q" data-a="0">
-        <p class="q-t">إيه وظيفة علامات التنصيص في print("عمر")؟</p>
-        <div class="q-opts">
-          <label><input type="radio" name="q1-2" value="0"><span>بتقول لبايثون إن اللي جوّاها نص، مش كود</span></label>
-          <label><input type="radio" name="q1-2" value="1"><span>بتزود مسافة قبل الكلمة</span></label>
-          <label><input type="radio" name="q1-2" value="2"><span>بتخلي الكود يشتغل أسرع</span></label>
-        </div>
-        <p class="q-why" hidden>التنصيص هو اللي بيفرّق بين نص وبين اسم متغير أو أمر. من غيره بايثون بيحاول ينفّذ الكلمة.</p>
-      </li>
-    </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
-    <div class="feedback quiz-fb" aria-live="polite"></div>
-  </section>
-  </div>
-  <nav class="pager">
-    <a class="next" href="lesson-02.html"><small>الدرس الجاي</small>المتغيرات</a>
-  </nav>
-  </div>
-  <aside class="side" id="side">
-    <div class="side-card">
-      <div class="side-head"><b>بايثون من الصفر</b><small>٣٠ مستوى · فيديو وشرح وكويز</small></div>
-      <div class="side-bar"><span id="sideFill"></span></div>
-      <div class="side-count" id="sideCount">الدرس ١ من ٣٠</div>
-      <nav class="side-list">
-        <a href="index.html" class="on" data-lesson="1"><span class="sn">١</span><span class="st">يعني إيه برمجة وأول برنامج</span></a>
-        <a href="lesson-02.html" data-lesson="2"><span class="sn">٢</span><span class="st">المتغيرات</span></a>
-        <a href="lesson-03.html" data-lesson="3"><span class="sn">٣</span><span class="st">الحساب والنصوص</span></a>
-        <a href="lesson-04.html" data-lesson="4"><span class="sn">٤</span><span class="st">الشروط if</span></a>
-        <a href="lesson-05.html" data-lesson="5"><span class="sn">٥</span><span class="st">الحلقات</span></a>
-        <a href="lesson-06.html" data-lesson="6"><span class="sn">٦</span><span class="st">القوائم</span></a>
-        <a href="lesson-07.html" data-lesson="7"><span class="sn">٧</span><span class="st">الدوال</span></a>
-        <a href="lesson-08.html" data-lesson="8"><span class="sn">٨</span><span class="st">القواميس</span></a>
-        <a href="lesson-09.html" data-lesson="9"><span class="sn">٩</span><span class="st">النصوص</span></a>
-        <a href="lesson-10.html" data-lesson="10"><span class="sn">١٠</span><span class="st">التوبل والمجموعات</span></a>
-        <a href="lesson-11.html" data-lesson="11"><span class="sn">١١</span><span class="st">enumerate و zip</span></a>
-        <a href="lesson-12.html" data-lesson="12"><span class="sn">١٢</span><span class="st">معالجة الأخطاء</span></a>
-        <a href="lesson-13.html" data-lesson="13"><span class="sn">١٣</span><span class="st">args و kwargs</span></a>
-        <a href="lesson-14.html" data-lesson="14"><span class="sn">١٤</span><span class="st">المكتبات</span></a>
-        <a href="lesson-15.html" data-lesson="15"><span class="sn">١٥</span><span class="st">الكلاسات</span></a>
-        <a href="lesson-16.html" data-lesson="16"><span class="sn">١٦</span><span class="st">الوراثة</span></a>
-        <a href="lesson-17.html" data-lesson="17"><span class="sn">١٧</span><span class="st">الترتيب والبحث</span></a>
-        <a href="lesson-18.html" data-lesson="18"><span class="sn">١٨</span><span class="st">أدوات النصوص</span></a>
-        <a href="lesson-19.html" data-lesson="19"><span class="sn">١٩</span><span class="st">الحلقات المتداخلة</span></a>
-        <a href="lesson-20.html" data-lesson="20"><span class="sn">٢٠</span><span class="st">مشروع صغير: فاتورة</span></a>
-        <a href="lesson-21.html" data-lesson="21"><span class="sn">٢١</span><span class="st">مشروع تاني: لعبة تخمين الرقم</span></a>
-        <a href="lesson-22.html" data-lesson="22"><span class="sn">٢٢</span><span class="st">ازاي تحل مسألة: مثال أجرة تاكسي</span></a>
-        <a href="lesson-23.html" data-lesson="23"><span class="sn">٢٣</span><span class="st">مشروع تالت: إدارة مهام</span></a>
-        <a href="lesson-24.html" data-lesson="24"><span class="sn">٢٤</span><span class="st">النصوص المتقدمة: split و join و strip</span></a>
-        <a href="lesson-25.html" data-lesson="25"><span class="sn">٢٥</span><span class="st">العودية: دالة بتنادي نفسها</span></a>
-        <a href="lesson-26.html" data-lesson="26"><span class="sn">٢٦</span><span class="st">الترتيب المتقدم: key و lambda</span></a>
-        <a href="lesson-27.html" data-lesson="27"><span class="sn">٢٧</span><span class="st">كلاس عملي: حساب بنكي</span></a>
-        <a href="lesson-28.html" data-lesson="28"><span class="sn">٢٨</span><span class="st">مشروع رابع: تقرير درجات</span></a>
-        <a href="lesson-29.html" data-lesson="29"><span class="sn">٢٩</span><span class="st">كود نضيف: عادات بتفرق</span></a>
-        <a href="lesson-30.html" data-lesson="30"><span class="sn">٣٠</span><span class="st">المشروع الأخير: نظام مخزون + خطواتك الجاية</span></a>
-        <a class="side-exam" href="exam.html"><span class="sn">🏁</span><span class="st">الامتحان النهائي</span></a>
-      </nav>
-    </div>
-  </aside>
-  </div>
-  <section class="contact">
-    <h2>تواصل معنا</h2>
-    <p>سؤال في درس؟ ابعت إيميل، وهنرد عليك.</p>
-    <div class="links">
-      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
-    </div>
-  </section>
 </main>
 <footer>برمجة في دقيقة — Omar Hani · تعلّم بايثون من الصفر بالمصري · <a href="privacy.html">سياسة الخصوصية</a></footer>
 </div>
 <script src="config.js?v=3"></script>
 <script src="hints.js?v=4"></script>
-<script src="auth.js?v=11"></script>
+<script src="auth.js?v=12"></script>
 <script src="checks.js?v=4"></script>
 <script src="app.js?v=6"></script>
 </body>

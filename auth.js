@@ -184,8 +184,8 @@
     stripLocked();
     var g = document.getElementById('gate');
     if (g) {
-      var link = document.querySelector('.menu-panel a[data-lesson="' + prev + '"]');
-      var href = link ? link.getAttribute('href') : 'index.html';
+      var link = document.querySelector('.side-list a[data-lesson="' + prev + '"], .lessons-list a[data-lesson="' + prev + '"], .menu-panel a[data-lesson="' + prev + '"]');
+      var href = link ? link.getAttribute('href') : 'lesson-01.html';
       g.innerHTML = '<p>\u0627\u0644\u062f\u0631\u0633 \u062f\u0647 \u0628\u064a\u0641\u062a\u062d \u0628\u0639\u062f \u0645\u0627 \u062a\u062e\u0644\u0651\u0635 \u0627\u0644\u062f\u0631\u0633 ' + arNum(prev) + ' \u0627\u0644\u0623\u0648\u0644. \u0627\u0644\u0643\u0648\u0631\u0633 \u0628\u0627\u0644\u062a\u0631\u062a\u064a\u0628\u060c \u062f\u0631\u0633 \u0648\u0631\u0627 \u062f\u0631\u0633.</p><a class="btn g" href="' + href + '">\u0631\u0648\u062d \u0644\u0644\u062f\u0631\u0633 ' + arNum(prev) + '</a>';
       g.hidden = false;
     }
@@ -224,6 +224,14 @@
       var fill = document.getElementById('progFill'); if (fill) fill.style.width = pct + '%';
       var pt = document.getElementById('progTxt'); if (pt) pt.textContent = arNum(rowsD.length) + ' \u0645\u0646 ' + arNum(total) + ' \u062f\u0631\u0648\u0633';
       var pp = document.getElementById('progPct'); if (pp) pp.textContent = arNum(pct) + '\u066a';
+    }
+    var lp = document.getElementById('lpProg');
+    if (lp) {
+      lp.hidden = false;
+      var lpPct = Math.round(rowsD.length / total * 100);
+      var lpFill = document.getElementById('lpFill'); if (lpFill) lpFill.style.width = lpPct + '%';
+      var lpTxt = document.getElementById('lpTxt'); if (lpTxt) lpTxt.textContent = arNum(rowsD.length) + ' \u0645\u0646 ' + arNum(total);
+      var lpP = document.getElementById('lpPct'); if (lpP) lpP.textContent = arNum(lpPct) + '\u066a';
     }
     var sFill = document.getElementById('sideFill');
     if (sFill) sFill.style.width = Math.round(rowsD.length / total * 100) + '%';
