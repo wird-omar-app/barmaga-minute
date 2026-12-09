@@ -11,7 +11,7 @@
     },
     /* مسارات مفتوحة بالتوازي، مش على خط الترتيب */
     tracks: [
-      { id: 'data', name: 'تحليل البيانات من الصفر', start: 'data.html', levels: 14, examLesson: 199, open: true }
+      { id: 'data', name: 'تحليل البيانات من الصفر', start: 'data.html', levels: 30, examLesson: 199, open: true }
     ]
   };
 

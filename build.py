@@ -799,7 +799,7 @@ def hh_cards_html():
     art = 'assets/art/'
     out = ['  <div class="hh-grid">\n']
     live = [('lessons.html', ['assets/python-logo.svg'], 'بايثون من الصفر', num(len(LESSONS)) + ' درس'),
-            ('data.html', [art + 'data-chart.svg'], 'تحليل البيانات', '١٤ مستوى')]
+            ('data.html', [art + 'data-chart.svg'], 'تحليل البيانات', num(da_count()) + ' مستوى')]
     for href, imgs, name, meta in live:
         imgs_html = ''.join('<img src="%s" alt="" width="120" height="90">' % i for i in imgs)
         out.append('    <a class="hc live" href="%s"><span class="hc-art">%s</span><b>%s</b><span class="hc-pill live">متاح الآن ✓</span><span class="hc-bar"><i style="width:0%%"></i></span><small>%s</small></a>\n' % (href, imgs_html, name, meta))
