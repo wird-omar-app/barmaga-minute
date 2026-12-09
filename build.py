@@ -20,7 +20,7 @@ def num(n):
 def esc(s):
     return html.escape(s, quote=False)
 
-STAMP = '2026-12-09a'
+STAMP = '2026-12-09b'
 try:
     open(OUT + 'version.txt', 'w', encoding='utf-8').write(STAMP + '\n')
 except Exception:
@@ -41,7 +41,7 @@ HEAD = """<!doctype html>
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
 <link rel="stylesheet" href="style.css?v=47">
-<link rel="stylesheet" href="mock.css?v=8">
+<link rel="stylesheet" href="mock.css?v=9">
 </head>
 <body data-lesson="{lesson}" data-total="{total}">
 <script>try{{if({need})document.documentElement.className+=" locked";}}catch(e){{}}</script>
@@ -64,7 +64,7 @@ TAIL_T = """</main>
 <script src="config.js?v=3"></script>
 <script src="hints.js?v=4"></script>
 <script src="video-gate.js?v=2"></script>
-<script src="auth.js?v=18"></script>
+<script src="auth.js?v=19"></script>
 <script src="checks.js?v=5"></script>
 <script src="app.js?v=10"></script>
 <script src="path.js?v=1"></script>

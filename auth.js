@@ -299,6 +299,94 @@
       pill.className = 'pill done';
     }
   }
+
+  /* ---------- الاشتراك في الكورسات (مجاني، بضغطة) ---------- */
+  var ADMIN_EMAIL = 'omarhani572011@gmail.com';
+  var COURSE_RANGES = { python: [0, 100], data: [101, 200], exp: [201, 300] };
+  var COURSE_NAMES = { python: 'بايثون من الصفر', data: 'تحليل البيانات من الصفر', exp: 'بناء الخبرات' };
+  function courseStart(c) { return c === 'data' ? 101 : (c === 'exp' ? 201 : 1); }
+  function loadEnrollments() {
+    return rest('bm_enrollments?select=course').then(function (rows) {
+      return (rows || []).map(function (r) { return r.course; });
+    }).catch(function () { return null; });
+  }
+  function enrollIn(course) {
+    return authUser().then(function (u) {
+      if (!u) return { ok: false, needSignIn: true };
+      return rest('bm_enrollments?on_conflict=user_id,course', {
+        method: 'POST',
+        headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+        body: JSON.stringify([{ user_id: u.id, course: course }])
+      }).then(function () { return { ok: true }; }, function (e) {
+        return { ok: false, error: String((e && e.message) || e) };
+      });
+    });
+  }
+  function doneIn(rows, course) {
+    var r = COURSE_RANGES[course] || COURSE_RANGES.python;
+    return (rows || []).filter(function (x) {
+      var n = parseInt(x.lesson, 10) || 0; return n >= r[0] && n <= r[1];
+    }).length;
+  }
+  function subscribePanel(course, signedIn) {
+    var host = document.getElementById('lesson-body') || document.querySelector('.wrap') || document.body;
+    var box = document.getElementById('mkSub');
+    if (!box) {
+      box = document.createElement('section');
+      box.id = 'mkSub';
+      box.className = 'mk-sub';
+      if (host.parentNode) host.parentNode.insertBefore(box, host); else document.body.appendChild(box);
+    }
+    box.hidden = false;
+    box.innerHTML = '<span class="mk-sub-k">كورس للمشتركين</span>'
+      + '<h2>اشترك عشان تكمّل «' + esc(COURSE_NAMES[course] || 'الكورس') + '»</h2>'
+      + '<p>كل دروس الكورس بتتفتح بعد الاشتراك. الاشتراك مجاني وبضغطة واحدة.</p>'
+      + '<button type="button" class="mk-btn mk-sub-btn" id="mkSubBtn">'
+      + (signedIn ? 'اشترك في الكورس' : 'سجّل دخولك واشترك') + '</button>'
+      + '<small>مجاني تمامًا، مفيش أي دفع.</small>';
+    var btn = document.getElementById('mkSubBtn');
+    btn.addEventListener('click', function () {
+      if (!signedIn) { var a = document.getElementById('authBtn'); if (a) a.click(); return; }
+      btn.disabled = true;
+      enrollIn(course).then(function (r) {
+        if (r && r.ok) { location.reload(); return; }
+        btn.disabled = false;
+        toast('مش قادرين نسجّل الاشتراك دلوقتي، جرّب تاني.');
+      });
+    });
+  }
+  function paintEnrollCards() {
+    var cards = document.querySelectorAll('.mk-c[data-course]');
+    var hasCards = cards.length > 0;
+    authUser().then(function (u) {
+      var jobs = [u ? loadEnrollments() : null, u ? loadProgress() : null];
+      Promise.all(jobs).then(function (res) {
+        var list = res[0] || [];
+        var rows = res[1] || [];
+        var admin = !!u && (u.email || '').toLowerCase() === ADMIN_EMAIL;
+        if (hasCards) Array.prototype.forEach.call(cards, function (card) {
+          var c = card.getAttribute('data-course');
+          if (card.classList.contains('soon') || !COURSE_RANGES[c]) return;
+          var done = doneIn(rows, c);
+          var enrolled = admin || (!!u && (list.indexOf(c) !== -1 || done > 0));
+          var label = card.querySelector('.mk-cta-row .mk-btn b');
+          if (label) label.textContent = (!u || !enrolled) ? 'اشترك في الكورس' : (done > 0 ? 'كمّل' : 'ابدأ الكورس');
+        });
+        if (!u) return;
+        document.addEventListener('click', function (ev) {
+          var a = ev.target && ev.target.closest ? ev.target.closest('a[data-lesson]') : null;
+          if (!a) return;
+          var n = parseInt(a.getAttribute('data-lesson'), 10) || 0;
+          var c = n >= 201 ? 'exp' : (n >= 101 ? 'data' : 'python');
+          if (n !== courseStart(c)) return;
+          if (admin || list.indexOf(c) !== -1 || doneIn(rows, c) > 0) return;
+          ev.preventDefault();
+          enrollIn(c).then(function (r) { if (r && r.ok) location.href = a.getAttribute('href'); });
+        }, true);
+      });
+    });
+  }
+
   var repaintProgress = null;
   function initAuthInner() {
     parseHash();
@@ -322,27 +410,35 @@
           return n >= range[0] && n <= range[1];
         });
       };
-      /* بناء الخبرات مفتوح زي بايثون: المحتوى ظاهر من غير دخول، والدخول للتقدم والاختبار والتسليم. */
-      var gated = course === 'exp' ? false : (lesson >= (course === 'data' ? 101 : (C.gateFromLesson || 99)));
-      if (gated && !u) { stripLocked(); return; }
-      if (gated && u) {
-        loadProgress().then(function (rows) {
-          var own = mine(rows);
-          var done = own.map(function (r) { return r.lesson; });
-          if (lesson > firstOfCourse) {
-            var prev = lesson - 1;
-            var noRow = done.indexOf(prev) === -1;
-            var noVid = hasVideo(prev) && !vidDone(prev);
-            var noHw = !hwDone(prev);
-            if (noRow || noVid || noHw) { lockForOrder(prev, { row: noRow, vid: noVid, hw: noHw }); return; }
-          }
-          unlock();
-          markProgress(own, lesson);
-        });
+      paintEnrollCards();
+      /* كل الدروس محتاجة اشتراك في الكورس: دخول + صف في bm_enrollments. صفحات الكورس نفسها مفتوحة. */
+      if (!lesson) {
+        unlock();
+        if (u) loadProgress().then(function (rows) { markProgress(mine(rows), lesson); });
         return;
       }
-      unlock();
-      if (u) loadProgress().then(function (rows) { markProgress(mine(rows), lesson); });
+      if (!u) { stripLocked(); subscribePanel(course, false); return; }
+      if ((u.email || '').toLowerCase() === ADMIN_EMAIL) {
+        unlock();
+        loadProgress().then(function (rows) { markProgress(mine(rows), lesson); });
+        return;
+      }
+      Promise.all([loadEnrollments(), loadProgress()]).then(function (res) {
+        var list = res[0] || [];
+        var own = mine(res[1] || []);
+        var enrolled = list.indexOf(course) !== -1 || own.length > 0;
+        if (!enrolled) { stripLocked(); subscribePanel(course, true); return; }
+        var done = own.map(function (r) { return r.lesson; });
+        if (lesson > firstOfCourse) {
+          var prev = lesson - 1;
+          var noRow = done.indexOf(prev) === -1;
+          var noVid = hasVideo(prev) && !vidDone(prev);
+          var noHw = !hwDone(prev);
+          if (noRow || noVid || noHw) { lockForOrder(prev, { row: noRow, vid: noVid, hw: noHw }); return; }
+        }
+        unlock();
+        markProgress(own, lesson);
+      }, function () { unlock(); });
     }, function (err) {
       console.error('[bm] session check failed', err);
       paintHeader(null);
