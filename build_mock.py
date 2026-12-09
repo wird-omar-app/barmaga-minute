@@ -139,7 +139,27 @@ def restyle_all():
             n += restyle_lesson(f, f.split('-')[0])
     print('restyled lesson pages', n)
 
+def restyle_certs():
+    ref = open(OUT + 'courses.html', encoding='utf-8').read()
+    hdr = re.search(r'<header class="mk-top">.*?</header>', ref, re.S).group(0)
+    tabs = re.search(r'<nav class="mk-tabs".*?</nav>', ref, re.S).group(0)
+    mv = re.search(r'mock\.css\?v=\d+', ref).group(0)
+    av = re.search(r'auth\.js\?v=\d+', ref).group(0)
+    for f in ('certificate.html', 'da-certificate.html', 'exp-certificate.html'):
+        p = OUT + f
+        t = open(p, encoding='utf-8').read()
+        if 'mk-top' in t: continue
+        t = re.sub(r'<header class="site">.*?</header>', lambda m: hdr, t, 1, re.S)
+        t = re.sub(r'(<link rel="stylesheet" href="style\.css\?v=\d+">)', lambda m: m.group(1) + '\n<link rel="stylesheet" href="' + mv + '">', t, 1)
+        t = re.sub(r'auth\.js\?v=\d+', av, t)
+        t = t.replace('<footer>', tabs + '\n<footer>', 1) if False else t
+        t = t.replace('</body>', tabs + '\n<script src="shell.js?v=1"></script>\n</body>', 1)
+        t = t.replace('<main>', '<main class="mk-main">', 1)
+        open(p, 'w', encoding='utf-8').write(t)
+    print('certs restyled')
+
 if __name__ == '__main__':
     build_search()
     write_pages()
     restyle_all()
+    restyle_certs()

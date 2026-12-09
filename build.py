@@ -36,7 +36,7 @@ HEAD = """<!doctype html>
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
 <link rel="stylesheet" href="style.css?v=47">
-<link rel="stylesheet" href="mock.css?v=6">
+<link rel="stylesheet" href="mock.css?v=7">
 </head>
 <body data-lesson="{lesson}" data-total="{total}">
 <script>try{{if({need})document.documentElement.className+=" locked";}}catch(e){{}}</script>

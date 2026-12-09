@@ -279,3 +279,6 @@ body:not(.home) .read{margin:0!important;padding-top:4px!important}
 .lr-mid{padding:18px 6px 8px!important}
 .lsn-fav{top:4px!important;left:4px!important}
 body:not(.home) .tab .ti.q{display:inline-grid!important;place-items:center;width:22px!important;height:22px!important;border-radius:50%!important;background:#3a9bff!important;color:#06143a;font-size:.85rem!important;font-weight:900;flex:0 0 22px}
+/* ===== certificate ===== */
+.cert-wrap{padding-bottom:90px}
+.cert-canvas{border:1.5px solid rgba(90,150,255,.7)!important;box-shadow:0 0 22px rgba(70,120,255,.4);border-radius:14px!important}
