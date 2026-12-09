@@ -33,20 +33,48 @@
     var panel = $('#privPanel');
     if (!panel || !A.authUser) return;
     var chk = $('#lbOptIn');
+    var nick = $('#lbNick');
+    var nickHint = $('#lbNickHint');
+    var nickErr = $('#lbNickErr');
     var note = $('#privNote');
+    function hintState() { if (nickHint) nickHint.hidden = !(chk && chk.checked); }
+    function nickSay(msg) {
+      if (!nickErr) return;
+      nickErr.textContent = msg || '';
+      nickErr.hidden = !msg;
+      if (nick) nick.classList.toggle('bad', !!msg);
+    }
     var delBtn = $('#delData');
     var delBox = $('#privFeedback');
     A.authUser().then(function (u) {
       if (!u) { panel.hidden = true; return; }
       panel.hidden = false;
-      api('bm_profiles?select=show_in_leaderboard&limit=1').then(function (rows) {
-        var on = !!(rows && rows[0] && rows[0].show_in_leaderboard);
-        if (chk) chk.checked = on;
+      api('bm_profiles?select=show_in_leaderboard,nickname&limit=1').then(function (rows) {
+        var row = (rows && rows[0]) || {};
+        if (chk) chk.checked = !!row.show_in_leaderboard;
+        if (nick) nick.value = row.nickname || '';
+        hintState();
       }).catch(function () {
         if (note) { note.textContent = 'مش قادرين نقرا إعداد الظهور دلوقتي.'; note.hidden = false; }
       });
+      if (nick) nick.addEventListener('blur', function () {
+        var v = String(nick.value || '').trim().replace(/\s+/g, ' ');
+        nick.value = v;
+        nickSay('');
+        if (v && (v.length < 2 || v.length > 20)) { nickSay('الاسم لازم يكون من ٢ لـ ٢٠ حرف.'); return; }
+        api('bm_profiles?id=eq.' + encodeURIComponent(u.id), {
+          method: 'PATCH',
+          headers: { 'Prefer': 'return=minimal' },
+          body: JSON.stringify({ nickname: v || null })
+        }).then(function () {
+          say(delBox, 'ok', v ? 'الاسم المستعار اتحفظ.' : 'الاسم المستعار اتشال.');
+        }).catch(function (e) {
+          nickSay('مش اتحفظ: ' + e.message);
+        });
+      });
       if (chk) chk.addEventListener('change', function () {
         chk.disabled = true;
+        hintState();
         api('bm_profiles?id=eq.' + encodeURIComponent(u.id), {
           method: 'PATCH',
           headers: { 'Prefer': 'return=minimal' },

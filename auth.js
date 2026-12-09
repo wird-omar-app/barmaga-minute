@@ -314,7 +314,7 @@
     var cFill = document.getElementById('ccFill');
     if (state === 'guest') {
       if (sCount) sCount.textContent = lvl + ' \u00b7 \u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644\u0643 \u0646\u062d\u0641\u0638 \u062a\u0642\u062f\u0645\u0643';
-      if (cCount) cCount.textContent = '\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644\u0643 \u0646\u062d\u0641\u0638 \u062a\u0642\u062f\u0645\u0643';
+      if (cCount) cCount.innerHTML = '<i>' + arNum(level) + '</i> / <em>' + arNum(total) + '</em>';
       if (sFill) sFill.style.width = '0%';
       if (cFill) cFill.style.width = '0%';
       if (sPct) sPct.textContent = '\u0660\u066a';

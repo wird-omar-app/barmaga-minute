@@ -8,7 +8,7 @@
 <meta name="description" content="ترتيب المتعلمين في برمجة في دقيقة حسب النقاط.">
 <meta name="theme-color" content="#f6f7f9">
 <link rel="icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=47">
+<link rel="stylesheet" href="style.css?v=52">
 </head>
 <body data-lesson="0">
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -33,29 +33,43 @@
   <div class="crumb"><span class="pill">الأوائل</span></div>
   <h1>الأوائل</h1>
   <p>الترتيب بالنقاط اللي بتاخدها لما تحل تمرين درس. كل درس صح = ١٠ نقاط، ومرة واحدة بس لكل حساب.</p>
-  <div id="board"><div class="empty">بنحمّل النتايج…</div></div>
+  <div id="board" aria-live="polite"><div class="skel" aria-label="بنحمّل النتايج"><div class="skel-row"></div><div class="skel-row"></div><div class="skel-row"></div></div></div>
   <div class="row" style="margin-top:16px"><a class="btn primary" href="index.html">ابدأ من الدرس الأول</a></div>
 </main>
 <footer>برمجة في دقيقة — Omar Hani · تعلّم بايثون من الصفر بالمصري</footer>
 </div>
 <script src="config.js?v=3"></script>
 <script src="hints.js?v=4"></script>
-<script src="auth.js?v=32"></script>
+<script src="auth.js?v=33"></script>
 <script src="app.js?v=10"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   var box = document.getElementById('board');
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
-  function empty() { box.innerHTML = '<div class="empty">لسه محدش جمع نقاط. خد الدرس الأول وحل التمرين، واسمك هيظهر هنا.</div>'; }
-  if (!window.BM_auth) { empty(); return; }
-  window.BM_auth.leaderboard().then(function (rows) {
-    if (!rows || !rows.length) { empty(); return; }
-    var h = '<table class="board"><thead><tr><th>#</th><th>الاسم</th><th>النقاط</th><th>دروس</th></tr></thead><tbody>';
-    rows.forEach(function (r, i) {
-      h += '<tr' + (i < 3 ? ' class="top"' : '') + '><td class="rank">' + (i + 1) + '</td><td class="nm">' + esc(String(r.display_name || "").split(" ")[0]) + '</td><td class="pts">' + r.points + '</td><td>' + r.lessons + '</td></tr>';
-    });
-    box.innerHTML = h + '</tbody></table>';
-  });
+  function empty() {
+    box.innerHTML = '<div class="state"><span class="st-ic">★</span><b>لسه محدش على اللوحة</b>' +
+      '<p>خد الدرس الأول، حل التمرين، وفعّل ظهورك من الإعدادات — واسمك يظهر هنا.</p></div>';
+  }
+  function failed() {
+    box.innerHTML = '<div class="state err"><span class="st-ic">!</span><b>النتايج ماجاتش</b>' +
+      '<p>النت مش راضي يجيب اللوحة دلوقتي. جرّب تاني بعد شوية.</p>' +
+      '<button class="btn" type="button" id="lbRetry">جرّب تاني</button></div>';
+    var b = document.getElementById('lbRetry');
+    if (b) b.addEventListener('click', function () { load(); });
+  }
+  function load() {
+    if (!window.BM_auth || !window.BM_auth.leaderboard) { empty(); return; }
+    window.BM_auth.leaderboard().then(function (rows) {
+      if (rows === null) { failed(); return; }
+      if (!rows || !rows.length) { empty(); return; }
+      var h = '<table class="board"><thead><tr><th>#</th><th>الاسم</th><th>النقاط</th><th>دروس</th></tr></thead><tbody>';
+      rows.forEach(function (r, i) {
+        h += '<tr' + (i < 3 ? ' class="top"' : '') + '><td class="rank">' + (i + 1) + '</td><td class="nm">' + esc(String(r.display_name || '')) + '</td><td class="pts">' + r.points + '</td><td>' + r.lessons + '</td></tr>';
+      });
+      box.innerHTML = h + '</tbody></table>';
+    }).catch(function () { failed(); });
+  }
+  load();
 });
 </script>
 </body>

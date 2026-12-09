@@ -46,8 +46,12 @@ def settings_page():
       '<section class="mk-panel"><h3>المساعدة والدعم</h3><p class="mk-dim">أي سؤال أو مشكلة، ابعتلنا على الإيميل.</p><a class="mk-btn" href="mailto:' + B.MAIL + '">تواصل معنا</a></section>\n'
       '<section class="mk-panel"><h3>الخصوصية</h3><p class="mk-dim">اعرف إيه البيانات اللي بنحفظها وليه.</p><a class="mk-btn" href="privacy.html">سياسة الخصوصية</a></section>\n'
       '<section class="mk-panel" id="privPanel" hidden><h3>الظهور والخصوصية</h3>'
-      '<label class="mk-row"><input type="checkbox" id="lbOptIn"> <span>أظهر اسمي الأول في قائمة الأوائل</span></label>'
-      '<p class="mk-dim">افتراضي إن اسمك مش ظاهر لحد. لو فعّلت الاختيار، بيظهر اسمك الأول والنقاط وعدد الدروس بس — من غير إيميل ولا موبايل.</p>'
+      '<div class="field"><label for="lbNick">الاسم المستعار</label>'
+      '<input type="text" id="lbNick" maxlength="20" placeholder="اكتب الاسم اللي تحب يظهر بيه" autocomplete="nickname" spellcheck="false">'
+      '<p class="fhint" id="lbNickHint" hidden>ده الاسم اللي هيظهر على لوحة الأوائل. لو سيبته فاضي، مش هتظهر عليها.</p>'
+      '<p class="fhint bad" id="lbNickErr" hidden></p></div>'
+      '<label class="mk-row"><input type="checkbox" id="lbOptIn"> <span>اظهر على لوحة الأوائل</span></label>'
+      '<p class="mk-dim">افتراضي إن اسمك مش ظاهر لحد. لو فعّلت الاختيار، بيظهر الاسم المستعار والنقاط وعدد الدروس بس — من غير إيميل ولا موبايل.</p>'
       '<p class="mk-dim" id="privNote" hidden></p>'
       '<hr class="mk-hr">'
       '<h3>حذف بياناتي</h3>'
@@ -55,7 +59,7 @@ def settings_page():
       '<button class="mk-btn danger" id="delData" type="button">احذف بياناتي</button>'
       '<div class="feedback" id="privFeedback" hidden></div></section>\n'
       '<button class="mk-out" id="sOut" type="button" hidden>تسجيل الخروج</button>\n</div>\n')
-    return _page('الإعدادات — برمجة في دقيقة', 'بيانات حسابك والمساعدة.', B.site_header(0), body, '<script src="pages-ui.js?v=3"></script>\n<script src="settings-extra.js?v=1"></script>\n', 'pg-set')
+    return _page('الإعدادات — برمجة في دقيقة', 'بيانات حسابك والمساعدة.', B.site_header(0), body, '<script src="pages-ui.js?v=3"></script>\n<script src="settings-extra.js?v=2"></script>\n', 'pg-set')
 CROWN = '<img class="pf-crown" src="assets/art/crown.svg" alt="" width="22" height="18">'
 def profile_page():
     hdr = ('<header class="mk-top"><div class="mk-in">'

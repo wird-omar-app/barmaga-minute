@@ -1,10 +1,10 @@
 /* الشكل الجديد: نفس تصميم الموك أب (كحلي، سماوي وبنفسجي، ألواح بتوهج).
    بيتحمّل بعد style.css وبيغلبه في الصفحات اللي اتغيّرت. */
 :root{
-  --mk-bg:#050a1e;--mk-bg2:#0a1440;--mk-line:rgba(70,150,255,.55);--mk-line2:rgba(160,110,255,.55);
-  --mk-card:rgba(10,18,56,.78);--mk-cy:#35d4ff;--mk-gold:#ffd24a;--mk-txt:#e9f0ff;--mk-dim:#9db3e6;
-  --mk-grad:linear-gradient(135deg,#3fc4ff 0%,#6d6cff 55%,#a857ff 100%);
-  --mk-glow:0 0 0 1px rgba(80,170,255,.35),0 0 18px rgba(70,130,255,.35),inset 0 0 20px rgba(70,110,255,.12);
+  --mk-bg:var(--ink-900);--mk-bg2:var(--ink-800);--mk-line:var(--line-2);--mk-line2:var(--line-3);
+  --mk-card:rgba(10,18,56,.78);--mk-cy:var(--cyan-400);--mk-gold:var(--gold-400);--mk-txt:var(--t-hi);--mk-dim:var(--t-mid);
+  --mk-grad:linear-gradient(135deg,var(--cyan-400) 0%,var(--violet-600) 55%,var(--violet-500) 100%);
+  --mk-glow:var(--glow-1);
 }
 html,body{background:var(--mk-bg)}
 body{
@@ -324,3 +324,39 @@ body:not(.home) .tab .ti.q{display:inline-grid!important;place-items:center;widt
 .ht-prev{display:block;width:100%;min-height:240px;margin-top:8px;border:1px solid rgba(150,170,220,.35);
   border-radius:14px;background:#fff}
 .ht-editor textarea.code{min-height:200px}
+
+/* ---------- 360px: the layout must not squeeze ---------- */
+@media (max-width:430px){
+  main,.mk-wrap{padding-inline:var(--s-3)}
+  body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  /* lesson header strip: progress + count on top, title full width under them */
+  .lsn-row{grid-template-columns:1fr 1fr!important;grid-template-areas:"prog cnt" "mid mid"!important;gap:var(--s-2)!important}
+  .lsn-row .lr-prog{grid-area:prog}
+  .lsn-row .lr-cnt{grid-area:cnt}
+  .lsn-row .lr-mid{grid-area:mid;align-items:center;text-align:center;padding:var(--s-3) var(--s-3) var(--s-2)!important}
+  .lsn-row .lr-mid b{font-size:var(--fs-base)}
+  .lsn-row .lr-mid span{font-size:var(--fs-sm)}
+  .lsn-fav{top:var(--s-1)!important;left:var(--s-1)!important}
+  /* header: drop the greeting line, keep the sign-in words readable */
+  .mk-ut small{display:none}
+  .mk-ut b{max-width:74px;font-size:.74rem}
+  .mk-av{width:40px;height:40px}
+  .mk-logo img{height:36px}
+  .mk-pts{padding:5px 9px;gap:5px}
+  .mk-pts img{width:22px}
+  .mk-pts b{font-size:1.1rem}
+  .mk-pts small{display:none}
+  /* bottom bar: five items inside 360 with no clipping */
+  .mk-tabs-in{padding-inline:2px}
+  .mk-tabs a{min-width:0;padding:5px 1px 6px;font-size:.68rem;gap:2px}
+  .mk-tabs a span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mk-tabs svg{width:23px;height:23px}
+  h1,.lesson-h1{font-size:var(--fs-xl);line-height:1.45}
+  .read p,.lesson-lede{font-size:var(--fs-md)}
+}
+
+/* chips wrap instead of hiding the last one behind a scroll at 360 */
+@media (max-width:560px){
+  .hh-chips{flex-wrap:wrap!important;overflow:visible!important;padding-bottom:0!important}
+  .hh-chips span{flex:0 0 auto}
+}
