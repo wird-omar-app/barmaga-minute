@@ -80,6 +80,66 @@ def write_pages():
     for name, fn in (('favorites.html', favorites_page), ('settings.html', settings_page), ('profile.html', profile_page)):
         open(OUT + name, 'w', encoding='utf-8').write(fn())
         print(name, 'ok')
+# ---------------------------------------------------------------- lesson pages restyle
+HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>'
+IC_BOOK = '<svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4.3 8.7 4.2 12 6c3.3-1.8 6.5-1.7 9-.5V19c-2.500-1.200-5.700-1.100-9 .7-3.300-1.800-6.500-1.900-9-.7z"/></svg>'
+IC_CODE = '<svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 7 3.500 12l5 5M15.500 7l5 5-5 5M13.500 5l-3 14" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+IC_Q = '<span class="ti q" aria-hidden="true">?</span>'
+IC_FF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14l8-7zm8 0v14l8-7z"/></svg>'
+IC_RE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6.500 12 11V8a5 5 0 1 1-5 5H5a7 7 0 1 0 7-8z"/></svg>'
+AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+def restyle_lesson(f, kind):
+    p = OUT + f
+    t = open(p, encoding='utf-8').read()
+    if 'lsn-row' in t: return False
+    # lesson counter row
+    m = re.search(r'<div class="course-card">.*?<b>(.*?)</b>.*?id="ccCount">(.*?)</span>.*?</div></div></div>\n', t, re.S)
+    if not m: return False
+    course = m.group(1)
+    cm = re.search(r'(\S+) (\S+) من (\S+)', m.group(2).replace('&nbsp;', ' '))
+    word, cur, tot = (cm.group(1), cm.group(2).translate(AR), cm.group(3).translate(AR)) if cm else ('الدرس', '', '')
+    tm = re.search(r'<h1 class="lesson-h1">(.*?)</h1>', t, re.S)
+    sub = tm.group(1) if tm else ''
+    ttl = _h.unescape(re.sub(r'<.*?>', '', sub))
+    fav = '<button class="mk-fav lsn-fav" type="button" data-fav="%s" data-kind="lesson" data-title="%s" aria-label="المفضلة">%s</button>' % (f, _h.escape(course + ' - ' + ttl, quote=True), HEART)
+    row = ('<div class="lsn-row"><div class="lr-prog"><small>التقدم</small><span class="lr-bar"><i id="ccFill"></i></span><b id="ccPct">0%%</b></div>'
+           '<div class="lr-mid">%s<b>%s</b><span>%s</span></div>'
+           '<div class="lr-cnt"><small>%s</small><b id="ccCount"><i>%s</i> / <em>%s</em></b></div></div>\n') % (fav, course, sub if tm else '', word, cur, tot)
+    t = t[:m.start()] + row + t[m.end():]
+    # tabs: code, explain, quiz
+    t = re.sub(r'<div class="tabs" id="lessonTabs" hidden>.*?</div>\n',
+        '<div class="tabs" id="lessonTabs" hidden><button class="tab" type="button" data-tab="code">%s<span>الكود</span></button><button class="tab is-active" type="button" data-tab="sharh">%s<span>شرح الدرس</span></button><button class="tab" type="button" data-tab="quiz">%s<span>اختبار الفهم</span></button></div>\n' % (IC_CODE, IC_BOOK, IC_Q), t, 1, re.S)
+    # explain panel header
+    if '<h1 class="lesson-h1">' in t and 'class="player-cap"' not in t:
+        t = re.sub(r'<div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">(.*?)</h1></div>',
+                   r'<div class="panel learn"><h1 class="sr">\1</h1><div class="panel-head"><span>💡</span><b>شرح الدرس</b></div>', t, 1, re.S)
+    else:
+        t = re.sub(r'<div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>.*?</b></div>',
+                   '<div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>شرح الدرس</b></div>', t, 1, re.S)
+    # extra info card
+    t = re.sub(r'(<section class="lcard tip"><div class="lcard-head">)<span class="lc-ic">.*?</span><b>.*?</b>',
+               r'\1<span class="lc-ic">★</span><b>معلومة إضافية</b>', t, 1, re.S)
+    t = re.sub(r'<img class="lc-bot"[^>]*>', '<img class="lc-bot" src="assets/mock/rocket.webp" alt="" width="64" height="64">', t, 1)
+    # pager
+    pm = re.search(r'<nav class="pager">(.*?)</nav>\n', t, re.S)
+    if pm:
+        pv = re.search(r'<a class="prev" href="([^"]+)"><small>(.*?)</small>(.*?)</a>', pm.group(1), re.S)
+        nx = re.search(r'<a class="next" href="([^"]+)"><small>(.*?)</small>(.*?)</a>', pm.group(1), re.S)
+        nlabel = 'الدرس التالي' if re.match(r'(lesson|da|exp)-\d+\.html', nx.group(1)) else nx.group(3)
+        new = '<nav class="pager mk-pager"><a class="next" href="%s">%s<span>%s</span></a><button class="restart" type="button" data-restart>%s<span>إعادة الدرس</span></button></nav>\n' % (nx.group(1), IC_FF, nlabel, IC_RE)
+        if pv: new += '<p class="mk-prev"><a href="%s">‹ %s: %s</a></p>\n' % (pv.group(1), pv.group(2), pv.group(3))
+        t = t[:pm.start()] + new + t[pm.end():]
+    t = t.replace('<script src="shell.js?v=1"></script>', '<script src="shell.js?v=1"></script>\n<script src="courses-ui.js?v=2"></script>', 1)
+    open(p, 'w', encoding='utf-8').write(t)
+    return True
+def restyle_all():
+    n = 0
+    for f in sorted(os.listdir(OUT)):
+        if re.match(r'(lesson|da|exp)-\d+\.html$', f):
+            n += restyle_lesson(f, f.split('-')[0])
+    print('restyled lesson pages', n)
+
 if __name__ == '__main__':
     build_search()
     write_pages()
+    restyle_all()

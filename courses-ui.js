@@ -57,6 +57,14 @@
       return '<a href="' + esc(it.h) + '"><span>' + esc(it.t) + '</span><small>' + esc(it.c) + '</small></a>';
     }).join('') : '<p>\u0645\u0641\u064a\u0634 \u0646\u062a\u064a\u062c\u0629 \u0644\u0644\u0628\u062d\u062b \u062f\u0647.</p>';
   }
-  q.addEventListener('input', run);
-  document.getElementById('mkSearch').addEventListener('submit', function (e) { e.preventDefault(); run(); });
+  if (q && res) { q.addEventListener('input', run); var sf = document.getElementById('mkSearch'); if (sf) sf.addEventListener('submit', function (e) { e.preventDefault(); run(); }); }
+
+  /* إعادة الدرس: يرجّع الفيديو للأول ويطلع لفوق */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-restart]');
+    if (!b) return;
+    var v = document.querySelector('video');
+    if (v) { try { v.pause(); v.currentTime = 0; } catch (x) {} }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 })();

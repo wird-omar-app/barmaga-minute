@@ -36,7 +36,7 @@ HEAD = """<!doctype html>
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
 <link rel="stylesheet" href="style.css?v=47">
-<link rel="stylesheet" href="mock.css?v=1">
+<link rel="stylesheet" href="mock.css?v=6">
 </head>
 <body data-lesson="{lesson}" data-total="{total}">
 <script>try{{if({need})document.documentElement.className+=" locked";}}catch(e){{}}</script>
@@ -58,7 +58,7 @@ TAIL_T = """</main>
 <script src="config.js?v=3"></script>
 <script src="hints.js?v=4"></script>
 <script src="video-gate.js?v=2"></script>
-<script src="auth.js?v=17"></script>
+<script src="auth.js?v=18"></script>
 <script src="checks.js?v=5"></script>
 <script src="app.js?v=10"></script>
 <script src="path.js?v=1"></script>
@@ -366,7 +366,7 @@ def courses_page():
     parts = [HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/',
                          header=site_header(0), lesson=0, total=len(LESSONS), need=0)]
     parts.append('<div class="mk-wrap" id="mkCourses">\n')
-    parts.append('<section class="mk-hero" aria-label="برمجة في دقيقة"><div class="mk-hero-art"></div><div class="mk-hero-tx"><h1><span>تعلم البرمجة بسهولة</span><span>في <b>دقيقة واحدة</b> فقط!</span></h1><i class="sw"></i></div><div class="mk-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></section>\n')
+    parts.append('<section class="mk-hero" aria-label="برمجة في دقيقة"><h1 class="sr">تعلم البرمجة بسهولة في دقيقة واحدة فقط!</h1><img src="assets/mock/banner-full.webp" width="850" height="266" alt="تعلم البرمجة بسهولة في دقيقة واحدة فقط!" fetchpriority="high"></section>\n')
     parts.append('<form class="mk-search" id="mkSearch" role="search" onsubmit="return false"><span class="lead">%s</span><input id="mkQ" type="search" placeholder="ابحث عن كورس أو درس..." autocomplete="off" aria-label="ابحث عن كورس أو درس"><button type="submit" aria-label="بحث">%s</button></form>\n' % ('', SVG_SEARCH))
     parts.append('<div class="mk-res" id="mkRes" role="listbox"></div>\n')
     parts.append('<div class="mk-h"><h2>%s كورساتنا</h2></div>\n' % SVG_STAR)

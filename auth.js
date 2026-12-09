@@ -283,6 +283,7 @@
     if (sPct) sPct.textContent = arNum(pctAll) + '\u066a';
     var cFill = document.getElementById('ccFill');
     if (cFill) cFill.style.width = pctAll + '%';
+    var cPct = document.getElementById('ccPct'); if (cPct) cPct.textContent = pctAll + '%';
     var sCount = document.getElementById('sideCount');
     if (sCount) sCount.textContent = '\u062e\u0644\u0651\u0635\u062a ' + arNum(rowsD.length) + ' \u0645\u0646 ' + arNum(total) + ' \u062f\u0631\u0648\u0633';
     Array.prototype.forEach.call(document.querySelectorAll('.track a[data-lesson]'), function (a) {
