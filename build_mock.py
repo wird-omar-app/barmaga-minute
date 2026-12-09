@@ -37,7 +37,7 @@ def favorites_page():
     body = ('<div class="mk-wrap">\n<div class="mk-h"><h2><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#ff5d8f"><path d="M12 21s-8-5.200-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg> المفضلة</h2></div>\n'
             '<div id="favList" class="mk-list"></div>\n'
             '<div class="mk-note" id="favEmpty" hidden><p>مفيش حاجة في المفضلة لسه. اضغط على القلب في أي كورس أو درس عشان تلاقيه هنا.</p><a class="mk-btn" href="courses.html">شوف الكورسات</a></div>\n</div>\n')
-    return _page('المفضلة — برمجة في دقيقة', 'الكورسات والدروس اللي حفظتها في المفضلة.', B.site_header(0), body, '<script src="pages-ui.js?v=2"></script>\n', 'pg-fav')
+    return _page('المفضلة — برمجة في دقيقة', 'الكورسات والدروس اللي حفظتها في المفضلة.', B.site_header(0), body, '<script src="pages-ui.js?v=3"></script>\n', 'pg-fav')
 def settings_page():
     body = ('<div class="mk-wrap">\n<div class="mk-h"><h2>⚙️ الإعدادات</h2></div>\n'
       '<section class="mk-panel" id="acct"><h3>معلومات الحساب</h3>'
@@ -46,7 +46,7 @@ def settings_page():
       '<section class="mk-panel"><h3>المساعدة والدعم</h3><p class="mk-dim">أي سؤال أو مشكلة، ابعتلنا على الإيميل.</p><a class="mk-btn" href="mailto:' + B.MAIL + '">تواصل معنا</a></section>\n'
       '<section class="mk-panel"><h3>الخصوصية</h3><p class="mk-dim">اعرف إيه البيانات اللي بنحفظها وليه.</p><a class="mk-btn" href="privacy.html">سياسة الخصوصية</a></section>\n'
       '<button class="mk-out" id="sOut" type="button" hidden>تسجيل الخروج</button>\n</div>\n')
-    return _page('الإعدادات — برمجة في دقيقة', 'بيانات حسابك والمساعدة.', B.site_header(0), body, '<script src="pages-ui.js?v=2"></script>\n', 'pg-set')
+    return _page('الإعدادات — برمجة في دقيقة', 'بيانات حسابك والمساعدة.', B.site_header(0), body, '<script src="pages-ui.js?v=3"></script>\n', 'pg-set')
 CROWN = '<img class="pf-crown" src="assets/art/crown.svg" alt="" width="22" height="18">'
 def profile_page():
     hdr = ('<header class="mk-top"><div class="mk-in">'
@@ -67,14 +67,14 @@ def profile_page():
     body = ('<div class="mk-wrap pf">\n'
       '<section class="pf-head"><div class="pf-av"><img id="pfAv" src="assets/mock/avatar.png" alt="" width="120" height="120">%s</div>'
       '<div class="pf-id"><h1><span id="pfName">—</span> <span id="pfCrown" hidden>%s</span></h1>'
-      '<span class="pf-lvl" id="pfLvl" hidden>★ <b></b></span><p class="pf-tag">” معاً نحو مستقبل أرقى “</p></div></section>\n'
+      '<span class="pf-lvl" id="pfLvl" hidden>★ <b></b></span> <span class="pf-lvl pf-role" id="pfRole" hidden><b></b></span><p class="pf-tag">” معاً نحو مستقبل أرقى “</p></div></section>\n'
       '<div class="mk-note" id="pfIn" hidden><p>سجّل دخولك بجوجل عشان تشوف ملفك الشخصي وتقدمك.</p><button class="mk-btn" type="button" data-signin>دخول بجوجل</button></div>\n'
       '<section class="pf-tiles">%s</section>\n'
       '<section class="mk-panel pf-box"><div class="pf-title"><b>★ إنجازاتي</b></div><div class="pf-achs">%s</div></section>\n'
-      '<section class="mk-panel pf-box"><div class="pf-title"><b>شهاداتي</b><a href="settings.html" hidden>عرض الكل ←</a></div><div id="pfCerts"></div></section>\n'
+      '<section class="mk-panel pf-box"><div class="pf-title"><b>شهاداتي</b><a href="settings.html" hidden>عرض الكل ←</a></div><div id="pfCerts"></div></section>\n'      '<section class="mk-panel pf-box" id="pfAdmin" hidden><div class="pf-title"><b>★ لوحة المسئول</b></div><div class="mk-list"><a class="mk-li" href="exp-review.html"><b>مراجعة تسليمات المشروع النهائي</b><small>بناء الخبرات — التسليمات والدرجات</small></a></div></section>\n'
       '<section class="pf-rows">%s</section>\n'
       '<button class="mk-out" id="pfOut" type="button" hidden>⎋ تسجيل الخروج</button>\n</div>\n') % ('', CROWN.replace('class="pf-crown"', 'class="pf-crown"'), t, a, r)
-    return _page('الملف الشخصي — برمجة في دقيقة', 'ملفك الشخصي: النقاط والإنجازات والشهادات.', hdr, body, '<script src="pages-ui.js?v=2"></script>\n', 'pg-prof')
+    return _page('الملف الشخصي — برمجة في دقيقة', 'ملفك الشخصي: النقاط والإنجازات والشهادات.', hdr, body, '<script src="pages-ui.js?v=3"></script>\n', 'pg-prof')
 
 def write_pages():
     for name, fn in (('favorites.html', favorites_page), ('settings.html', settings_page), ('profile.html', profile_page)):
@@ -129,7 +129,7 @@ def restyle_lesson(f, kind):
         new = '<nav class="pager mk-pager"><a class="next" href="%s">%s<span>%s</span></a><button class="restart" type="button" data-restart>%s<span>إعادة الدرس</span></button></nav>\n' % (nx.group(1), IC_FF, nlabel, IC_RE)
         if pv: new += '<p class="mk-prev"><a href="%s">‹ %s: %s</a></p>\n' % (pv.group(1), pv.group(2), pv.group(3))
         t = t[:pm.start()] + new + t[pm.end():]
-    t = t.replace('<script src="shell.js?v=2"></script>', '<script src="shell.js?v=2"></script>\n<script src="courses-ui.js?v=2"></script>', 1)
+    t = t.replace('<script src="shell.js?v=3"></script>', '<script src="shell.js?v=3"></script>\n<script src="courses-ui.js?v=2"></script>', 1)
     open(p, 'w', encoding='utf-8').write(t)
     return True
 def restyle_all():
@@ -153,7 +153,7 @@ def restyle_certs():
         t = re.sub(r'(<link rel="stylesheet" href="style\.css\?v=\d+">)', lambda m: m.group(1) + '\n<link rel="stylesheet" href="' + mv + '">', t, 1)
         t = re.sub(r'auth\.js\?v=\d+', av, t)
         t = t.replace('<footer>', tabs + '\n<footer>', 1) if False else t
-        t = t.replace('</body>', tabs + '\n<script src="shell.js?v=2"></script>\n</body>', 1)
+        t = t.replace('</body>', tabs + '\n<script src="shell.js?v=3"></script>\n</body>', 1)
         t = t.replace('<main>', '<main class="mk-main">', 1)
         open(p, 'w', encoding='utf-8').write(t)
     print('certs restyled')

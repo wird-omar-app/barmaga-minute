@@ -1,6 +1,22 @@
 /* القشرة المشتركة: التبويب السفلي، النقاط والمستوى في الهيدر، وإحصائيات المتعلم الحقيقية.
    كل الأرقام هنا جاية من تقدم الحساب (bm_progress). من غير دخول مفيش أرقام بتتعرض. */
 (function () {
+  /* لو الصفحة نفسها قديمة في الكاش (جيت هب بيخزّن HTML حوالي ١٠ دقايق) بنعمل ريفريش واحد
+     لنسخة جديدة بمجرد ما version.txt يقول إن فيه بناء أحدث. محمي عشان ميعملش لوب. */
+  try {
+    var have = document.documentElement.getAttribute('data-bm');
+    if (!have || !window.fetch) return;
+    fetch('version.txt', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+      t = (t || '').trim();
+      if (!t || t === have) return;
+      var last = +(sessionStorage.getItem('bmReloadAt') || 0);
+      if (Date.now() - last < 30000) return;
+      sessionStorage.setItem('bmReloadAt', String(Date.now()));
+      location.replace(location.pathname + '?z=' + Date.now() + (location.hash || ''));
+    }).catch(function () {});
+  } catch (e) {}
+})();
+(function () {
   'use strict';
   var AR = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
@@ -9,6 +25,13 @@
     { id: 'data', name: '\u062a\u062d\u0644\u064a\u0644 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a', first: 101, levels: 14, exam: 199, href: 'data.html', cert: 'da-certificate.html' },
     { id: 'exp', name: '\u0628\u0646\u0627\u0621 \u0627\u0644\u062e\u0628\u0631\u0627\u062a', first: 201, levels: 16, exam: 299, href: 'exp.html' }
   ];
+  /* الأدوار: محددة بالإيميل الموثّق في الجلسة. الشيب هنا شكلي بس؛
+     اللي بيحمي الحقيقة هو RLS على السيرفر. */
+  var ROLES = { 'omarhani572011@gmail.com': { trainer: '\u0645\u062f\u0631\u0628 \u062e\u0628\u064a\u0631', admin: '\u0645\u0633\u0626\u0648\u0644' } };
+  window.BM_ROLE = function (email) {
+    var r = ROLES[String(email || '').trim().toLowerCase()];
+    return r ? { trainer: r.trainer, admin: r.admin } : null;
+  };
   var P = window.BM_PATH;
   if (P) {
     var all = {}, k;

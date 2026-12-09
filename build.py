@@ -20,8 +20,13 @@ def num(n):
 def esc(s):
     return html.escape(s, quote=False)
 
+STAMP = '2026-12-09a'
+try:
+    open(OUT + 'version.txt', 'w', encoding='utf-8').write(STAMP + '\n')
+except Exception:
+    pass
 HEAD = """<!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-bm="{stamp}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -36,7 +41,7 @@ HEAD = """<!doctype html>
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
 <link rel="stylesheet" href="style.css?v=47">
-<link rel="stylesheet" href="mock.css?v=7">
+<link rel="stylesheet" href="mock.css?v=8">
 </head>
 <body data-lesson="{lesson}" data-total="{total}">
 <script>try{{if({need})document.documentElement.className+=" locked";}}catch(e){{}}</script>
@@ -44,6 +49,7 @@ HEAD = """<!doctype html>
 <div class="page">
 {header}<main>
 """
+HEAD = HEAD.replace('{stamp}', STAMP)
 
 TAIL_T = """</main>
 <footer class="sig"><div class="sig-in"><span class="sig-name">OMAR HANI</span><span class="sig-tag">تعلم .. طور نفسك .. حقق أحلامك</span><span class="sig-bars"><i></i><i></i><i></i></span></div><div class="sig-links"><a href="privacy.html">سياسة الخصوصية</a></div></footer>
@@ -63,7 +69,7 @@ TAIL_T = """</main>
 <script src="app.js?v=10"></script>
 <script src="path.js?v=1"></script>
 <script src="path-ui.js?v=1"></script>
-<script src="shell.js?v=2"></script>
+<script src="shell.js?v=3"></script>
 {extra}</body>
 </html>
 """
@@ -350,6 +356,52 @@ def mk_courses():
       {'id':'art','title':'الرسم الرقمي','desc':'أبدع في عالم الرسم الرقمي','live':False,'art':'c-tablet','n':0},
     ], n_exp
 
+def hero_slider():
+    """Slider: slide 1 is the mock banner itself, the rest use the same look and real counts."""
+    cards, n_exp = mk_courses()
+    art = {'py': ('assets/mock/py-big.webp', ''), 'data': ('assets/mock/c-data.webp', ''),
+           'exp': ('assets/art/exp-steps.svg', ''), 'cert': ('cert-mock.jpg', ' sl-doc')}
+    slides = [
+      ('lessons.html', None, None, None, None, '\u062a\u0639\u0644\u0645 \u0627\u0644\u0628\u0631\u0645\u062c\u0629 \u0628\u0633\u0647\u0648\u0644\u0629 \u0641\u064a \u062f\u0642\u064a\u0642\u0629 \u0648\u0627\u062d\u062f\u0629 \u0641\u0642\u0637!'),
+      ('lessons.html', 'py', '\u0628\u0627\u064a\u062b\u0648\u0646 \u0645\u0646 \u0627\u0644\u0635\u0641\u0631',
+       '%s \u062f\u0631\u0633 \u00b7 \u0645\u0646 \u0623\u0648\u0644 \u0633\u0637\u0631 \u0643\u0648\u062f \u0644\u0644\u0627\u0645\u062a\u062d\u0627\u0646 \u0627\u0644\u0646\u0647\u0627\u0626\u064a' % num(len(LESSONS)),
+       '\u0627\u0628\u062f\u0623 \u0627\u0644\u0622\u0646'),
+      ('data.html', 'data', '\u062a\u062d\u0644\u064a\u0644 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0645\u0646 \u0627\u0644\u0635\u0641\u0631',
+       '%s \u0645\u0633\u062a\u0648\u0649 \u00b7 \u0645\u0633\u0627\u0631 \u0644\u0648\u062d\u062f\u0647' % num(da_count()),
+       '\u0627\u0628\u062f\u0623 \u0627\u0644\u0643\u0648\u0631\u0633'),
+      ('exp.html', 'exp', '\u0628\u0646\u0627\u0621 \u0627\u0644\u062e\u0628\u0631\u0627\u062a',
+       '%s \u062f\u0631\u0633 \u00b7 \u0645\u0634\u0631\u0648\u0639 \u0646\u0647\u0627\u0626\u064a \u0628\u064a\u062a\u0633\u0644\u0651\u0645 \u0648\u064a\u062a\u0635\u062d\u062d' % num(n_exp),
+       '\u0627\u0628\u062f\u0623 \u0627\u0644\u0643\u0648\u0631\u0633'),
+      ('certificate.html', 'cert', '\u0634\u0647\u0627\u062f\u0629 \u0627\u0644\u0625\u062a\u0645\u0627\u0645',
+       '\u0627\u0645\u062a\u062d\u0627\u0646 \u0662\u0660 \u0633\u0624\u0627\u0644 \u00b7 \u0627\u0644\u0646\u062c\u0627\u062d \u0661\u0665 \u0645\u0646 \u0662\u0660 \u00b7 \u0627\u0644\u0634\u0647\u0627\u062f\u0629 \u0628\u0639\u062f \u0627\u0644\u0646\u062c\u0627\u062d',
+       '\u0634\u0648\u0641 \u0627\u0644\u0634\u0647\u0627\u062f\u0629'),
+    ]
+    out = ['<section class="mk-hero mk-slider" id="mkHero" aria-roledescription="carousel" aria-label="\u0628\u0631\u0645\u062c\u0629 \u0641\u064a \u062f\u0642\u064a\u0642\u0629">\n',
+           '  <h1 class="sr">\u062a\u0639\u0644\u0645 \u0627\u0644\u0628\u0631\u0645\u062c\u0629 \u0628\u0633\u0647\u0648\u0644\u0629 \u0641\u064a \u062f\u0642\u064a\u0642\u0629 \u0648\u0627\u062d\u062f\u0629 \u0641\u0642\u0637!</h1>\n',
+           '  <div class="mk-slides">\n']
+    for i, t in enumerate(slides):
+        href, key = t[0], t[1]
+        title, sub, cta = t[2], t[3], t[4]
+        alt = t[5] if len(t) > 5 else ''
+        on = ' on' if i == 0 else ''
+        if key is None:
+            out.append('    <a class="mk-sl mk-sl-banner%s" href="%s" aria-label="%s"><img src="assets/mock/banner-s1.webp" width="850" height="266" alt="%s"%s></a>\n'
+                       % (on, href, alt, alt, ' fetchpriority="high"' if i == 0 else ''))
+        else:
+            if key == 'cert':
+                out.append('    <a class="mk-sl mk-sl-c mk-sl-doc%s" href="%s"><img class="sl-doc" src="cert-mock.jpg" alt=""><span class="sl-tx"><b>%s</b><i>%s</i><span class="sl-cta">%s</span></span></a>\n'
+                           % (on, href, title, sub, cta))
+            else:
+                out.append('    <a class="mk-sl mk-sl-c%s" href="%s" style="--art:url(\'%s\')"><span class="sl-tx"><b>%s</b><i>%s</i><span class="sl-cta">%s</span></span></a>\n'
+                           % (on, href, art[key][0], title, sub, cta))
+    out.append('  </div>\n')
+    out.append('  <div class="mk-dots" role="tablist" aria-label="\u0634\u0631\u0627\u0626\u062d">')
+    for i in range(len(slides)):
+        out.append('<button type="button" role="tab" aria-label="%s"%s></button>'
+                   % (num(i + 1), ' class="on" aria-selected="true"' if i == 0 else ' aria-selected="false"'))
+    out.append('</div>\n</section>\n')
+    return ''.join(out)
+
 def courses_page():
     import re as _re
     title = 'الكورسات — برمجة في دقيقة'
@@ -366,7 +418,7 @@ def courses_page():
     parts = [HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/',
                          header=site_header(0), lesson=0, total=len(LESSONS), need=0)]
     parts.append('<div class="mk-wrap" id="mkCourses">\n')
-    parts.append('<section class="mk-hero" aria-label="برمجة في دقيقة"><h1 class="sr">تعلم البرمجة بسهولة في دقيقة واحدة فقط!</h1><img src="assets/mock/banner-full.webp" width="850" height="266" alt="تعلم البرمجة بسهولة في دقيقة واحدة فقط!" fetchpriority="high"></section>\n')
+    parts.append(hero_slider())
     parts.append('<form class="mk-search" id="mkSearch" role="search" onsubmit="return false"><span class="lead">%s</span><input id="mkQ" type="search" placeholder="ابحث عن كورس أو درس..." autocomplete="off" aria-label="ابحث عن كورس أو درس"><button type="submit" aria-label="بحث">%s</button></form>\n' % ('', SVG_SEARCH))
     parts.append('<div class="mk-res" id="mkRes" role="listbox"></div>\n')
     parts.append('<div class="mk-h"><h2>%s كورساتنا</h2></div>\n' % SVG_STAR)
@@ -376,7 +428,7 @@ def courses_page():
     parts.append(ld({"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "item": ld_course('python', 'بايثون من الصفر', 'كورس بايثون بالعربي المصري من الصفر.', 'lessons.html', len(LESSONS))},
         {"@type": "ListItem", "position": 2, "item": ld_course('data', 'تحليل البيانات من الصفر', 'كورس تحليل بيانات من الصفر.', 'data.html', da_count() or 14)}]}) + '\n')
-    parts.append(TAIL('<script src="search-index.js?v=1"></script>\n<script src="courses-ui.js?v=1"></script>\n'))
+    parts.append(TAIL('<script src="search-index.js?v=1"></script>\n<script src="courses-ui.js?v=2"></script>\n<script src="hero-slider.js?v=1"></script>\n'))
     return ''.join(parts)
 
 def hero_html():

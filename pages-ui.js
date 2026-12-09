@@ -55,7 +55,11 @@
       show('pfOut', true); $('pfOut').addEventListener('click', function () { A.signOut(); });
       $('pfLessons').textContent = ar(st.lessons); $('pfCourses').textContent = ar(st.finished);
       $('pfAvg').textContent = ar(st.avg) + '%'; $('pfPts').textContent = ar(st.points);
-      var lv = $('pfLvl'); lv.hidden = false; lv.querySelector('b').textContent = st.level;
+      var role = (window.BM_ROLE && window.BM_ROLE(u.email)) || null;
+      var lv = $('pfLvl'); lv.hidden = false;
+      lv.querySelector('b').textContent = role && role.trainer ? role.trainer : st.level;
+      if (role && role.trainer) lv.classList.add('pf-trainer');
+      if (role && role.admin) { var rl = $('pfRole'); if (rl) { rl.querySelector('b').textContent = role.admin; rl.hidden = false; } show('pfAdmin', true); }
       if (st.level === 'متعلم مميز') show('pfCrown', true);
       if (m.avatar_url) { var av = $('pfAv'); av.src = m.avatar_url; av.referrerPolicy = 'no-referrer'; }
       Array.prototype.forEach.call(document.querySelectorAll('[data-ach]'), function (e) {

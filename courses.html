@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-bm="2026-12-09a">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,7 +14,7 @@
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
 <link rel="stylesheet" href="style.css?v=47">
-<link rel="stylesheet" href="mock.css?v=7">
+<link rel="stylesheet" href="mock.css?v=8">
 </head>
 <body data-lesson="0" data-total="35">
 <script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -67,7 +67,17 @@
 </header>
 <main>
 <div class="mk-wrap" id="mkCourses">
-<section class="mk-hero" aria-label="برمجة في دقيقة"><h1 class="sr">تعلم البرمجة بسهولة في دقيقة واحدة فقط!</h1><img src="assets/mock/banner-full.webp" width="850" height="266" alt="تعلم البرمجة بسهولة في دقيقة واحدة فقط!" fetchpriority="high"></section>
+<section class="mk-hero mk-slider" id="mkHero" aria-roledescription="carousel" aria-label="برمجة في دقيقة">
+  <h1 class="sr">تعلم البرمجة بسهولة في دقيقة واحدة فقط!</h1>
+  <div class="mk-slides">
+    <a class="mk-sl mk-sl-banner on" href="lessons.html" aria-label="تعلم البرمجة بسهولة في دقيقة واحدة فقط!"><img src="assets/mock/banner-s1.webp" width="850" height="266" alt="تعلم البرمجة بسهولة في دقيقة واحدة فقط!" fetchpriority="high"></a>
+    <a class="mk-sl mk-sl-c" href="lessons.html" style="--art:url('assets/mock/py-big.webp')"><span class="sl-tx"><b>بايثون من الصفر</b><i>٣٥ درس · من أول سطر كود للامتحان النهائي</i><span class="sl-cta">ابدأ الآن</span></span></a>
+    <a class="mk-sl mk-sl-c" href="data.html" style="--art:url('assets/mock/c-data.webp')"><span class="sl-tx"><b>تحليل البيانات من الصفر</b><i>١٤ مستوى · مسار لوحده</i><span class="sl-cta">ابدأ الكورس</span></span></a>
+    <a class="mk-sl mk-sl-c" href="exp.html" style="--art:url('assets/art/exp-steps.svg')"><span class="sl-tx"><b>بناء الخبرات</b><i>١٦ درس · مشروع نهائي بيتسلّم ويتصحح</i><span class="sl-cta">ابدأ الكورس</span></span></a>
+    <a class="mk-sl mk-sl-c mk-sl-doc" href="certificate.html"><img class="sl-doc" src="cert-mock.jpg" alt=""><span class="sl-tx"><b>شهادة الإتمام</b><i>امتحان ٢٠ سؤال · النجاح ١٥ من ٢٠ · الشهادة بعد النجاح</i><span class="sl-cta">شوف الشهادة</span></span></a>
+  </div>
+  <div class="mk-dots" role="tablist" aria-label="شرائح"><button type="button" role="tab" aria-label="١" class="on" aria-selected="true"></button><button type="button" role="tab" aria-label="٢" aria-selected="false"></button><button type="button" role="tab" aria-label="٣" aria-selected="false"></button><button type="button" role="tab" aria-label="٤" aria-selected="false"></button><button type="button" role="tab" aria-label="٥" aria-selected="false"></button></div>
+</section>
 <form class="mk-search" id="mkSearch" role="search" onsubmit="return false"><span class="lead"></span><input id="mkQ" type="search" placeholder="ابحث عن كورس أو درس..." autocomplete="off" aria-label="ابحث عن كورس أو درس"><button type="submit" aria-label="بحث"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m20 20-4.800-4.800"/></svg></button></form>
 <div class="mk-res" id="mkRes" role="listbox"></div>
 <div class="mk-h"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.500 7 .8-5.200 4.800 1.400 7L12 17.600 5.800 21l1.400-7L2 9.300l7-.8z"/></svg> كورساتنا</h2></div>
@@ -94,8 +104,9 @@
 <script src="app.js?v=10"></script>
 <script src="path.js?v=1"></script>
 <script src="path-ui.js?v=1"></script>
-<script src="shell.js?v=2"></script>
+<script src="shell.js?v=3"></script>
 <script src="search-index.js?v=1"></script>
-<script src="courses-ui.js?v=1"></script>
+<script src="courses-ui.js?v=2"></script>
+<script src="hero-slider.js?v=1"></script>
 </body>
 </html>
