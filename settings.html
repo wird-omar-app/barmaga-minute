@@ -73,6 +73,7 @@
 <section class="mk-panel" id="acct"><h3>معلومات الحساب</h3><dl class="mk-dl"><dt>الاسم</dt><dd id="sName">—</dd><dt>الإيميل</dt><dd id="sMail">—</dd><dt>الموبايل</dt><dd id="sPhone">—</dd></dl><div class="mk-note" id="sIn" hidden><p>سجّل دخولك بجوجل عشان تشوف بيانات حسابك.</p><button class="mk-btn" type="button" data-signin>دخول بجوجل</button></div></section>
 <section class="mk-panel"><h3>المساعدة والدعم</h3><p class="mk-dim">أي سؤال أو مشكلة، ابعتلنا على الإيميل.</p><a class="mk-btn" href="mailto:omarhani.python@gmail.com">تواصل معنا</a></section>
 <section class="mk-panel"><h3>الخصوصية</h3><p class="mk-dim">اعرف إيه البيانات اللي بنحفظها وليه.</p><a class="mk-btn" href="privacy.html">سياسة الخصوصية</a></section>
+<section class="mk-panel" id="privPanel" hidden><h3>الظهور والخصوصية</h3><label class="mk-row"><input type="checkbox" id="lbOptIn"> <span>أظهر اسمي الأول في قائمة الأوائل</span></label><p class="mk-dim">افتراضي إن اسمك مش ظاهر لحد. لو فعّلت الاختيار، بيظهر اسمك الأول والنقاط وعدد الدروس بس — من غير إيميل ولا موبايل.</p><p class="mk-dim" id="privNote" hidden></p><hr class="mk-hr"><h3>حذف بياناتي</h3><p class="mk-dim">بيمسح تقدمك ونقاطك وواجباتك وبيانات حسابك من الموقع نهائي. مش هيترجع.</p><button class="mk-btn danger" id="delData" type="button">احذف بياناتي</button><div class="feedback" id="privFeedback" hidden></div></section>
 <button class="mk-out" id="sOut" type="button" hidden>تسجيل الخروج</button>
 </div>
 </main>
@@ -95,5 +96,6 @@
 <script src="path-ui.js?v=1"></script>
 <script src="shell.js?v=3"></script>
 <script src="pages-ui.js?v=3"></script>
+<script src="settings-extra.js?v=1"></script>
 </body>
 </html>

@@ -1,0 +1,81 @@
+/* إعدادات الخصوصية: الظهور في قائمة الأوائل (opt-in) + حذف البيانات */
+(function () {
+  'use strict';
+  var C = window.BM_CONFIG || {};
+  var A = window.BM_auth || {};
+  function $(s) { return document.querySelector(s); }
+  function say(box, kind, msg) {
+    if (!box) return;
+    box.className = 'feedback show ' + kind;
+    box.textContent = msg;
+    box.hidden = false;
+  }
+  function tok() {
+    var s = A.getSession ? A.getSession() : null;
+    return s && s.access_token ? s.access_token : null;
+  }
+  function api(path, opt) {
+    var o = opt || {};
+    var t = tok();
+    o.headers = Object.assign({
+      apikey: C.supabaseKey,
+      Authorization: 'Bearer ' + (t || C.supabaseKey),
+      'Content-Type': 'application/json'
+    }, o.headers || {});
+    return fetch(C.supabaseUrl + '/rest/v1/' + path, o).then(function (r) {
+      return r.text().then(function (txt) {
+        if (!r.ok) throw new Error('HTTP ' + r.status + ' — ' + (txt || ''));
+        return txt ? JSON.parse(txt) : null;
+      });
+    });
+  }
+  function boot() {
+    var panel = $('#privPanel');
+    if (!panel || !A.authUser) return;
+    var chk = $('#lbOptIn');
+    var note = $('#privNote');
+    var delBtn = $('#delData');
+    var delBox = $('#privFeedback');
+    A.authUser().then(function (u) {
+      if (!u) { panel.hidden = true; return; }
+      panel.hidden = false;
+      api('bm_profiles?select=show_in_leaderboard&limit=1').then(function (rows) {
+        var on = !!(rows && rows[0] && rows[0].show_in_leaderboard);
+        if (chk) chk.checked = on;
+      }).catch(function () {
+        if (note) { note.textContent = 'مش قادرين نقرا إعداد الظهور دلوقتي.'; note.hidden = false; }
+      });
+      if (chk) chk.addEventListener('change', function () {
+        chk.disabled = true;
+        api('bm_profiles?id=eq.' + encodeURIComponent(u.id), {
+          method: 'PATCH',
+          headers: { 'Prefer': 'return=minimal' },
+          body: JSON.stringify({ show_in_leaderboard: !!chk.checked })
+        }).then(function () {
+          say(delBox, 'ok', chk.checked ? 'اسمك الأول هيظهر في قائمة الأوائل.' : 'اسمك مش هيظهر في قائمة الأوائل.');
+        }).catch(function (e) {
+          chk.checked = !chk.checked;
+          say(delBox, 'bad', 'مش اتحفظ: ' + e.message);
+        }).then(function () { chk.disabled = false; });
+      });
+      if (delBtn) delBtn.addEventListener('click', function () {
+        if (delBtn.getAttribute('data-armed') !== '1') {
+          delBtn.setAttribute('data-armed', '1');
+          delBtn.textContent = 'متأكد؟ اضغط تاني للحذف';
+          say(delBox, 'bad', 'ده هيمسح تقدمك ونقاطك وواجباتك نهائي، ومش هيترجع.');
+          return;
+        }
+        delBtn.disabled = true;
+        api('rpc/bm_delete_my_data', { method: 'POST', body: JSON.stringify({}) }).then(function (r) {
+          say(delBox, 'ok', 'بياناتك اتمسحت. جاري تسجيل الخروج…');
+          setTimeout(function () { if (A.signOut) A.signOut(); else location.href = 'index.html'; }, 1800);
+        }).catch(function (e) {
+          delBtn.disabled = false;
+          say(delBox, 'bad', 'مش اتمسح: ' + e.message + ' — ابعتلنا على الإيميل ونمسحه بإيدينا.');
+        });
+      });
+    }).catch(function () { panel.hidden = true; });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
