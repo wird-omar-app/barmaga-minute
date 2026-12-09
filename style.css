@@ -758,3 +758,10 @@ body:not(.home) .copy-btn{top:auto;bottom:6px;right:auto;left:6px}
   body:not(.home) .q-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   body:not(.home) .q-opts label{margin:0}
 }
+
+/* ---------- v5: contents panel on the right (RTL start), content on the left ---------- */
+@media(min-width:1000px){
+  body:not(.home) .lesson-wrap{grid-template-columns:340px minmax(0,1fr)}
+  body:not(.home) .side{grid-column:1;grid-row:1}
+  body:not(.home) .lesson-main{grid-column:2;grid-row:1}
+}
