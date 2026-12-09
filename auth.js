@@ -174,9 +174,7 @@
     return rest('rpc/bm_leaderboard_data', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ p_limit: 100 })
-    }).catch(function () {
-      return rest('bm_leaderboard?select=display_name,points,lessons&order=points.desc,display_name.asc&limit=100');
+      body: JSON.stringify({ p_limit: 50 })
     }).catch(function () { return null; });
   }
   function toast(msg) {
