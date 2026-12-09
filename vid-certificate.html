@@ -88,7 +88,7 @@
 <script>
 (function () {
   'use strict';
-  var COURSE = { id: 'video', name: 'مونتاج الفيديو', levels: 12, examLesson: 699, first: 601 };
+  var COURSE = { id: 'video', name: 'مونتاج الفيديو', levels: 30, examLesson: 699, first: 601 };
   var NAMES = { python: 'بايثون', data: 'تحليل البيانات', html: 'HTML', css: 'CSS',
                 video: 'المونتاج', art: 'الرسم الرقمي', security: 'الأمن السيبراني' };
   var msg = document.getElementById('certMsg');
@@ -170,7 +170,7 @@
         return;
       }
       if (!done[COURSE.examLesson]) {
-        say('خلّصت الـ١٢ مستوى كلهم، فاضل الامتحان النهائي. الشهادة بتطلع بعد ما تنجح فيه.<br><a class="btn primary" href="vid-exam.html" style="margin-top:10px">ابدأ الامتحان</a>');
+        say('خلّصت الـ٣٠ مستوى كلهم، فاضل الامتحان النهائي. الشهادة بتطلع بعد ما تنجح فيه.<br><a class="btn primary" href="vid-exam.html" style="margin-top:10px">ابدأ الامتحان</a>');
         return;
       }
       var name = (p.first_name ? (p.first_name + ' ' + (p.last_name || '')).trim() : (p.display_name || '')).slice(0, 60);

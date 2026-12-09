@@ -20,7 +20,7 @@ def num(n):
 def esc(s):
     return html.escape(s, quote=False)
 
-STAMP = '2026-12-09m'
+STAMP = '2026-12-09n'
 try:
     open(OUT + 'version.txt', 'w', encoding='utf-8').write(STAMP + '\n')
 except Exception:
@@ -355,7 +355,7 @@ def mk_courses():
     return [
       {'id':'data','title':'تحليل البيانات','desc':'اكتشف أسرار البيانات وانقلها إلى معلومات','live':True,'amber':True,'art':'c-data','n':da_count() or 14,'href':'data.html'},
       {'id':'python','title':'بايثون من الصفر','desc':'ابدأ رحلتك في عالم البرمجة مع بايثون','live':True,'art':'c-py','n':len(LESSONS),'href':'lessons.html'},
-      {'id':'video','title':'مونتاج الفيديو','desc':'حول أفكارك إلى مقاطع مبهرة','live':True,'art':'c-clap','n':12,'href':'video.html'},
+      {'id':'video','title':'مونتاج الفيديو','desc':'حول أفكارك إلى مقاطع مبهرة','live':True,'art':'c-clap','n':30,'href':'video.html'},
       {'id':'htmlcss','title':'HTML و CSS','desc':'صمم صفحات ويب باحترافية','live':True,'art':'c-htmlcss','n':30,'href':'html.html'},
       {'id':'security','title':'الأمن السيبراني','desc':'احم نفسك في العالم الرقمي','live':True,'art':'c-shield','n':30,'href':'security.html'},
       {'id':'art','title':'الرسم الرقمي','desc':'أبدع في عالم الرسم الرقمي','live':True,'art':'c-tablet','n':30,'href':'art.html'},

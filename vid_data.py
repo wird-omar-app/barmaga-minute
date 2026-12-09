@@ -8,14 +8,19 @@ import re
 
 from vid_data_a import LESSONS_A
 from vid_data_b import LESSONS_B
+from vid_data_c import LESSONS_C
+from vid_data_d import LESSONS_D
+from vid_quiz_more import QUIZ_MORE
 from vid_extra import EXTRA
 from vid_extra2 import EXTRA2
+from vid_extra3 import EXTRA3
+from vid_extra4 import EXTRA4
 
 COURSE = 'مونتاج الفيديو'
 FIRST = 601
 EXAM = 699
 
-VID_LESSONS = LESSONS_A + LESSONS_B
+VID_LESSONS = LESSONS_A + LESSONS_B + LESSONS_C + LESSONS_D
 
 
 def _steps(v):
@@ -34,7 +39,7 @@ def _steps(v):
 for _l in VID_LESSONS:
     _l['steps'] = _steps(_l['code'])
     _l['code'] = str(_l['code']).strip()
-    for _src in (EXTRA, EXTRA2):
+    for _src in (EXTRA, EXTRA2, EXTRA3, EXTRA4):
         _x = _src.get(_l['n'])
         if _x:
             _l['body_html'] = _l['body_html'].replace('    </section>', _x + '    </section>', 1)
@@ -214,3 +219,5 @@ VID_QUIZ = {
           'التكرار المستمر بيغلب الشغل المثالي اللي بيحصل مرة في الشهر.'),
     ],
 }
+
+VID_QUIZ.update(QUIZ_MORE)
