@@ -253,25 +253,25 @@ def track_html():
 COURSES = [
     {'id': 'python', 'title': 'بايثون من الصفر', 'levels': 35,
      'desc': 'من أول print لحد المشاريع. كل درس: فيديو دقيقة، شرح بالمصري، محرّر، تدريبات، وكويز.',
-     'status': 'live', 'href': 'lessons.html'},
+     'status': 'live', 'href': 'lessons.html', 'cert': 'certificate.html'},
     {'id': 'data', 'title': 'تحليل البيانات', 'levels': 30,
      'desc': 'من السؤال والقرار لحد الرسوم والتقرير، مستوى ورا مستوى.',
-     'status': 'live', 'href': 'data.html'},
+     'status': 'live', 'href': 'data.html', 'cert': 'da-certificate.html'},
     {'id': 'exp', 'title': 'بناء الخبرات', 'levels': 16,
      'desc': 'مسار عملي: مشروع صغير كل مستوى، ومراجعة مكتوبة من الفريق.',
-     'status': 'live', 'href': 'exp.html'},
+     'status': 'live', 'href': 'exp.html', 'cert': None},
     {'id': 'html', 'title': 'HTML وCSS', 'levels': 30,
      'desc': 'من أول وسم لحد صفحة كاملة. محرّر ومعاينة مباشرة في كل مستوى.',
-     'status': 'live', 'href': 'html.html'},
+     'status': 'live', 'href': 'html.html', 'cert': 'ht-certificate.html'},
     {'id': 'security', 'title': 'الأمن السيبراني', 'levels': 30,
      'desc': 'أساسيات الحماية للمبرمج: كلمات السر، التشفير، الشبكات، وأشهر الثغرات.',
-     'status': 'live', 'href': 'security.html'},
+     'status': 'live', 'href': 'security.html', 'cert': 'sec-certificate.html'},
     {'id': 'art', 'title': 'الرسم الرقمي', 'levels': 30,
      'desc': 'من أول خط لحد لوحة كاملة: الطبقات، الألوان، والظل والنور بأدوات مجانية.',
-     'status': 'live', 'href': 'art.html'},
+     'status': 'live', 'href': 'art.html', 'cert': 'art-certificate.html'},
     {'id': 'video', 'title': 'مونتاج الفيديو', 'levels': 30,
      'desc': 'من أول قصة لحد فيديو جاهز للنشر: القص، الصوت، الألوان، والتسليم.',
-     'status': 'live', 'href': 'video.html'},
+     'status': 'live', 'href': 'video.html', 'cert': 'vid-certificate.html'},
 ]
 
 def course_card(c):
@@ -838,7 +838,8 @@ def home_page():
         n_da = len(da_data.DA_LESSONS)
     except Exception:
         n_da = 0
-    n_lessons = len(LESSONS) + n_da + 16 + 30 * 4  # python + data + exp + (html, security, art, video)
+    n_lessons = sum(int(c.get('levels') or 0) for c in COURSES)  # من بيانات الكورسات نفسها
+    n_certs = sum(1 for c in COURSES if c.get('cert'))
     art = 'assets/art/'
     parts = [HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/', header=site_header(0), lesson=0, total=len(LESSONS), need=0)]
     parts.append(ld(ld_site()) + '\n')
@@ -855,7 +856,7 @@ def home_page():
     parts.append('''  <section class="hh-stats">
     <div><img src="''' + art + '''data-chart.svg" alt="" width="26" height="26"><b>''' + num(len(live)) + '''</b><small>كورس متاح</small></div>
     <div><img src="assets/python-logo.svg" alt="" width="26" height="26"><b>''' + num(n_lessons) + '''</b><small>درس ومستوى</small></div>
-    <div><img src="''' + art + '''trophy.svg" alt="" width="26" height="26"><b>''' + num(len(live)) + '''</b><small>شهادة</small></div>
+    <div><img src="''' + art + '''trophy.svg" alt="" width="26" height="26"><b>''' + num(n_certs) + '''</b><small>شهادة</small></div>
   </section>
 ''')
     parts.append('  <p class="greet" id="greet" hidden></p>\n')
