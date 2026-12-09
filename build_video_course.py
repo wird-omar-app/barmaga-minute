@@ -163,13 +163,13 @@ def hub_page():
 
 def exam_page():
     title = 'الامتحان النهائي — مونتاج الفيديو'
-    desc = 'امتحان كورس مونتاج الفيديو: ١٢ سؤال، النجاح ٩ من ١٢. بعد النجاح بتفتح شهادتك.'
+    desc = 'امتحان كورس مونتاج الفيديو: ٢٠ سؤال، النجاح ١٥ من ٢٠. بعد النجاح بتفتح شهادتك.'
     p = []
     p.append(HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/',
                          header=vid_header(0), lesson=0, total=TOTAL, need=0))
     p.append('  <div class="crumb"><span class="pill">%s</span><span>الامتحان النهائي</span><a class="pill to-side" href="#side">كل المستويات</a></div>\n' % COURSE)
     p.append('  <h1>الامتحان النهائي</h1>\n')
-    p.append('  <p class="lede">١٢ سؤال على الكورس كله: المشروع والتايم لاين، القص والترتيب، الصوت، الألوان، النصوص، الإيقاع، والتصدير. النجاح ٩ من ١٢. مفيش وقت، والمحاولات مفتوحة. بعد النجاح بتفتح شهادتك.</p>\n')
+    p.append('  <p class="lede">٢٠ سؤال على الكورس كله: المشروع والتايم لاين، القص والترتيب، الصوت، الألوان، النصوص، الإيقاع، والتصدير. النجاح ١٥ من ٢٠. مفيش وقت، والمحاولات مفتوحة. بعد النجاح بتفتح شهادتك.</p>\n')
     p.append('  <div id="gate" class="gate" hidden></div>\n')
     p.append('  <p class="dl-note" id="examNote" hidden></p>\n')
     p.append('  <div id="exam-body"><p class="dl-note">بيحمّل الامتحان…</p></div>\n')
