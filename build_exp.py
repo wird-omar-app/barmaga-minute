@@ -58,7 +58,7 @@ def da_menu(cur):
         out.append('        <a href="%s"%s data-lesson="%d"><span class="n">%s</span><span>%s</span></a>'
                    % (L['file'], cls, L['n'], disp(L['n']), esc(L['short'])))
     out.append('        <a href="exp.html"><span class="n">☰</span><span>كل المستويات</span></a>')
-    out.append('        <a href="exp-exam.html"><span class="n">🏁</span><span>الامتحان النهائي</span></a>')
+    out.append('        <a href="exp-submit.html"><span class="n">📤</span><span>تسليم المشروع النهائي</span></a>')
     return '\n'.join(out)
 
 def da_site_header(cur):
@@ -75,7 +75,7 @@ def da_side(n):
         cls = ' class="on"' if L['n'] == n else ''
         out.append('        <a href="%s"%s data-lesson="%d"><span class="sn">%s</span><span class="st">%s</span></a>\n'
                    % (L['file'], cls, L['n'], disp(L['n']), esc(L['short'])))
-    out.append('        <a class="side-exam" href="exp-exam.html"><span class="sn">\U0001F3C1</span><span class="st">الامتحان النهائي</span></a>\n')
+    out.append('        <a class="side-exam" href="exp-submit.html"><span class="sn">\U0001F4E4</span><span class="st">تسليم المشروع النهائي</span></a>\n')
     out.append('      </nav>\n    </div>\n  </aside>\n')
     return ''.join(out)
 
@@ -84,8 +84,8 @@ def da_page(L):
     i = n - FIRST
     prev = EXP_LESSONS[i - 1] if i > 0 else None
     nxt = EXP_LESSONS[i + 1] if i + 1 < len(EXP_LESSONS) else None
-    title = 'تحليل البيانات — المستوى %s: %s' % (disp(n), L['title'])
-    desc = L.get('desc') or 'مستوى %s في تحليل البيانات بالمصري: %s' % (disp(n), L['title'])
+    title = 'بناء الخبرات — المستوى %s: %s' % (disp(n), L['title'])
+    desc = L.get('desc') or 'مستوى %s في بناء الخبرات بالمصري: %s' % (disp(n), L['title'])
     p = []
     p.append(HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/',
                          header=da_header(n), lesson=n, total=TOTAL, need=0))
@@ -146,7 +146,7 @@ def da_page(L):
     if nxt:
         pg.append('    <a class="next" href="%s"><small>المستوى الجاي</small>%s</a>' % (nxt['file'], esc(nxt['short'])))
     else:
-        pg.append('    <a class="next" href="exp-exam.html"><small>بعد الكورس</small>الامتحان النهائي</a>')
+        pg.append('    <a class="next" href="exp-submit.html"><small>بعد الـ١٦ مستوى</small>تسليم المشروع النهائي</a>')
     p.append('  <nav class="pager">\n%s\n  </nav>\n' % '\n'.join(pg))
     p.append('  </div>\n')
     p.append(da_side(n))
@@ -164,12 +164,12 @@ def da_page(L):
 
 def hub_page():
     title = 'بناء الخبرات — برمجة في دقيقة'
-    desc = 'كورس تحليل البيانات: الإحصاء اللي قبل الكود، بيانات حقيقية وسخة، Excel و SQL و Power BI وبايثون، ومن الرسم للتوصية.'
+    desc = 'كورس بناء الخبرات: ١٦ مستوى، كل مستوى قطعة في مشروع، ومشروع نهائي بيتسلّم ويتصحح.'
     p = []
     p.append(HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/',
                          header=da_site_header(0), lesson=0, total=TOTAL, need=0))
-    p.append('  <h1>تحليل البيانات من الصفر</h1>\n')
-    p.append('  <p class="lede">الكورس ده بيعلّمك تجاوب سؤال بقرار: الإحصاء اللي ورا كل رقم قبل ما تحسبه، بيانات حقيقية فيها نقص وتكرار مش نماذج مرتبة، اختيار الرسم وقراءته مش رسمه بس، وأدوات السوق: Excel و SQL و Power BI مع بايثون.</p>\n')
+    p.append('  <h1>بناء الخبرات: من متفرج لصانع</h1>\n')
+    p.append('  <p class="lede">١٦ مستوى بيبنوا عادة واحدة: مشروع بيخلص، وقرار بيتاخد، وكود بيتصان. كل مستوى قطعة في مشروع أكبر، وفي الآخر مشروع كامل بيتسلّم ويتصحح — الكود أولًا، وبعده جودة البيانات، وبعده النتيجة.</p>\n')
     p.append('  <div class="lesson-wrap">\n  <div class="lesson-main">\n')
     p.append('  <div class="m-note" style="opacity:1">كل مستوى: شرح مكتوب، محرّر تجرّب فيه، تمارين، كود فيه غلط تصلّحه، تتبّع كود، وواجب بيتصحّح قبل الكويز.</div>\n')
     p.append('  <ul class="lessons-list">\n')
@@ -179,11 +179,11 @@ def hub_page():
     p.append('  </ul>\n')
     p.append('''  <div class="exam-cta">
     <h2 class="sec">بعد الـ%s مستوى</h2>
-    <p class="lede">امتحان نهائي ٢٠ سؤال على الكورس كله. النجاح ١٥ من ٢٠، وبعدها شهادة باسمك.</p>
-    <a class="btn primary" href="exp-exam.html">الامتحان النهائي</a>
+    <p class="lede">التقييم النهائي مش امتحان: تسلّم ملف البايثون وملفات CSV اللي اشتغلت عليها، والتصحيح بيرجع لك على نفس الصفحة — الكود ٥٠٪، جودة البيانات ٣٠٪، النتيجة والتوصية ٢٠٪.</p>
+    <a class="btn primary" href="exp-submit.html">سلّم المشروع النهائي</a>
   </div>
 ''' % num(TOTAL))
-    p.append('  <p class="dl-note">المستويات اللي بعده بتتبني: القيم المتطرفة، الارتباط، تنظيف البيانات الوسخة، Excel المتقدم، SQL، pandas، اختيار الرسم، التوصية، ولوحة Power BI، ومشروع كامل في الآخر.</p>\n')
+    p.append('  <p class="dl-note">ترتيب المسار: بايثون (١) ثم بناء الخبرات (٢). كورس تحليل البيانات مسار موازي مفتوح في أي وقت.</p>\n')
     p.append('  </div>\n')
     p.append(da_side(0))
     p.append('  </div>\n')
@@ -247,19 +247,18 @@ open(OUT + 'exp-review.html', 'w', encoding='utf-8').write(review_page())
 print('exp-review.html ok')
 
 def da_exam_page():
-    title = 'الامتحان النهائي — تحليل البيانات من الصفر'
-    desc = 'امتحان كورس تحليل البيانات: ٢٠ سؤال، النجاح ١٥ من ٢٠. بعد النجاح بتفتح شهادتك.'
+    title = 'التقييم النهائي — بناء الخبرات'
+    desc = 'التقييم النهائي في بناء الخبرات بيتم على تسليم المشروع: ملف بايثون وملفات CSV.'
     p = []
     p.append(HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/',
                          header=da_site_header(0), lesson=0, total=TOTAL, need=0))
-    p.append('  <div class="crumb"><span class="pill">%s</span><span>الامتحان النهائي</span><a class="pill to-side" href="#side">كل المستويات</a></div>\n' % COURSE)
-    p.append('  <h1>الامتحان النهائي</h1>\n')
-    p.append('  <p class="lede">٢٠ سؤال على الكورس كله: الإحصاء، التنظيف، Excel، SQL، pandas، الرسوم، والتوصية. النجاح ١٥ من ٢٠. مفيش وقت، والمحاولات مفتوحة، والأسئلة بتتغير كل محاولة. بعد النجاح بتفتح شهادتك.</p>\n')
-    p.append('  <div id="gate" class="gate" hidden></div>\n')
-    p.append('  <p class="dl-note" id="examNote" hidden></p>\n')
-    p.append('  <div id="exam-body"><p class="dl-note">بيحمّل الامتحان…</p></div>\n')
-    p.append('  <p class="dl-note" id="examCert" hidden><a class="btn primary" href="exp-certificate.html">افتح شهادتك 🎓</a></p>\n')
-    p.append(da_tail('<script src="exp-exam.js?v=3"></script>\n'))
+    p.append('  <div class="crumb"><span class="pill">%s</span><span>التقييم النهائي</span><a class="pill to-side" href="#side">كل المستويات</a></div>\n' % COURSE)
+    p.append('  <h1>التقييم النهائي</h1>\n')
+    p.append('  <p class="lede">مفيش امتحان أسئلة في الكورس ده. التقييم بيتم على المشروع اللي سلّمته: ملف البايثون وملفات CSV اللي اشتغلت عليها، وبيتصحح ويرجع لك على نفس الصفحة.</p>\n')
+    p.append('  <p class="lede">الأوزان: الكود ٥٠٪ — جودة البيانات ٣٠٪ — النتيجة والتوصية ٢٠٪.</p>\n')
+    p.append('  <p><a class="btn primary" href="exp-submit.html">افتح صفحة التسليم</a></p>\n')
+    p.append('  <p class="dl-note">لو سلّمت قبل كده، تسليماتك ودرجاتها ظاهرة في صفحة التسليم تحت.</p>\n')
+    p.append(da_tail())
     return ''.join(p)
 
 open(OUT + 'exp-exam.html', 'w', encoding='utf-8').write(da_exam_page())
@@ -281,7 +280,7 @@ cert = cert.replace('href="index.html#track"', 'href="exp.html"')
 cert = cert.replace('<a class="btn ghost" href="index.html">رجوع للدروس</a>',
                     '<a class="btn ghost" href="exp.html">رجوع للمستويات</a>')
 cert = cert.replace("say('خلّصت كل المستويات، فاضل امتحان الكورس (٢٠ سؤال). الشهادة بتطلع بعد ما تنجح فيه.');",
-                    "say('خلّصت الـ%s مستوى كلهم، فاضل الامتحان النهائي (٢٠ سؤال). الشهادة بتطلع بعد ما تنجح فيه.<br><a class=\"btn primary\" href=\"exp-exam.html\" style=\"margin-top:10px\">ابدأ الامتحان</a>');" % num(TOTAL))
+                    "say('خلّصت الـ%s مستوى كلهم. فاضل حاجة واحدة: سلّم مشروعك النهائي، والشهادة بتطلع بعد التصحيح.<br><a class=\"btn primary\" href=\"exp-submit.html\" style=\"margin-top:10px\">سلّم المشروع</a>');" % num(TOTAL))
 cert = cert.replace('<a class="seal" href="index.html"', '<a class="seal" href="exp.html"')
 cert = cert.replace('auth.js?v=7', 'auth.js?v=13')
 open(OUT + 'exp-certificate.html', 'w', encoding='utf-8').write(cert)
