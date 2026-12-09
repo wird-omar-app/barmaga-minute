@@ -97,7 +97,9 @@ VIDEO_GATE_JS = r"""/* فيديو المستوى: لازم يتفرج عليه �
         if (box0 && box0.parentNode) {
           var p0 = document.createElement('p');
           p0.className = 'dl-note vid-note';
-          p0.textContent = 'المستوى ده من غير فيديو، فحلّ الواجب هو اللي بيفتح المستوى اللي بعده.';
+          p0.textContent = document.querySelector('.ht-editor')
+            ? 'المستوى ده من غير فيديو، والكويز هو اللي بيفتح المستوى اللي بعده.'
+            : 'المستوى ده من غير فيديو، فحلّ الواجب هو اللي بيفتح المستوى اللي بعده.';
           box0.parentNode.insertBefore(p0, box0.nextSibling);
         }
       }
