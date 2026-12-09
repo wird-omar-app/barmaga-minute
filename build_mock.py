@@ -129,7 +129,7 @@ def restyle_lesson(f, kind):
         new = '<nav class="pager mk-pager"><a class="next" href="%s">%s<span>%s</span></a><button class="restart" type="button" data-restart>%s<span>إعادة الدرس</span></button></nav>\n' % (nx.group(1), IC_FF, nlabel, IC_RE)
         if pv: new += '<p class="mk-prev"><a href="%s">‹ %s: %s</a></p>\n' % (pv.group(1), pv.group(2), pv.group(3))
         t = t[:pm.start()] + new + t[pm.end():]
-    t = t.replace('<script src="shell.js?v=3"></script>', '<script src="shell.js?v=3"></script>\n<script src="courses-ui.js?v=2"></script>', 1)
+    t = t.replace('<script src="shell.js?v=3"></script>', '<script src="shell.js?v=3"></script>\n<script src="courses-ui.js?v=3"></script>', 1)
     open(p, 'w', encoding='utf-8').write(t)
     return True
 def restyle_all():

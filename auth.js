@@ -364,6 +364,11 @@
         var list = res[0] || [];
         var rows = res[1] || [];
         var admin = !!u && (u.email || '').toLowerCase() === ADMIN_EMAIL;
+        window.BM_ENROLLED = {
+          python: admin || (!!u && (list.indexOf('python') !== -1 || doneIn(rows, 'python') > 0)),
+          data: admin || (!!u && (list.indexOf('data') !== -1 || doneIn(rows, 'data') > 0)),
+          exp: admin || (!!u && (list.indexOf('exp') !== -1 || doneIn(rows, 'exp') > 0))
+        };
         if (hasCards) Array.prototype.forEach.call(cards, function (card) {
           var c = card.getAttribute('data-course');
           if (card.classList.contains('soon') || !COURSE_RANGES[c]) return;

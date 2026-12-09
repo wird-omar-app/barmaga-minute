@@ -428,7 +428,7 @@ def courses_page():
     parts.append(ld({"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "item": ld_course('python', 'بايثون من الصفر', 'كورس بايثون بالعربي المصري من الصفر.', 'lessons.html', len(LESSONS))},
         {"@type": "ListItem", "position": 2, "item": ld_course('data', 'تحليل البيانات من الصفر', 'كورس تحليل بيانات من الصفر.', 'data.html', da_count() or 14)}]}) + '\n')
-    parts.append(TAIL('<script src="search-index.js?v=1"></script>\n<script src="courses-ui.js?v=2"></script>\n<script src="hero-slider.js?v=1"></script>\n'))
+    parts.append(TAIL('<script src="search-index.js?v=1"></script>\n<script src="courses-ui.js?v=3"></script>\n<script src="hero-slider.js?v=1"></script>\n'))
     return ''.join(parts)
 
 def hero_html():

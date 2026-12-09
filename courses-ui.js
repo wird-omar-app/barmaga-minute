@@ -37,7 +37,9 @@
       if (p) i.style.width = p.pct + '%';
     });
     Array.prototype.forEach.call(document.querySelectorAll('.mk-c[data-course]'), function (c) {
-      var p = st.per[c.getAttribute('data-course')], b = c.querySelector('[data-start] b');
+      var id = c.getAttribute('data-course'), p = st.per[id], b = c.querySelector('[data-start] b');
+      var en = window.BM_ENROLLED;
+      if (b && en && en[id] === false) { b.textContent = '\u0627\u0634\u062a\u0631\u0643 \u0641\u064a \u0627\u0644\u0643\u0648\u0631\u0633'; return; }
       if (p && b) b.textContent = p.passed ? '\u0631\u0627\u062c\u0639 \u0627\u0644\u0643\u0648\u0631\u0633' : (p.done > 0 ? '\u0643\u0645\u0651\u0644 \u0627\u0644\u0643\u0648\u0631\u0633' : '\u0627\u0628\u062f\u0623 \u0627\u0644\u0643\u0648\u0631\u0633');
     });
   });
