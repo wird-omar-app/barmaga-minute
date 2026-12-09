@@ -31,7 +31,7 @@
       el.className = el.className.replace(/ps--(open|locked|done)/g, '').replace(/\s+/g, ' ').replace(/ $/, '') + ' ps--' + s.state;
       var note = el.querySelector('.ps-note'); if (note) note.textContent = s.note;
       var meta = el.querySelector('.ps-meta');
-      if (meta) meta.textContent = arNum(levels[id]) + ' مستوى · خلّصت ' + arNum(s.doneCount);
+      if (meta) meta.textContent = arNum(levels[id]) + ' مستوى' + (s.doneCount ? ' · خلّصت ' + arNum(s.doneCount) : '');
       var bar = el.querySelector('.ps-bar i');
       if (bar) bar.style.width = (levels[id] ? Math.round(100 * s.doneCount / levels[id]) : 0) + '%';
       var cta = el.querySelector('.ps-cta');

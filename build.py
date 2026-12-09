@@ -35,7 +35,7 @@ HEAD = """<!doctype html>
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=46">
+<link rel="stylesheet" href="style.css?v=47">
 </head>
 <body data-lesson="{lesson}" data-total="{total}">
 <script>try{{if({need})document.documentElement.className+=" locked";}}catch(e){{}}</script>
@@ -581,6 +581,11 @@ def lessons_list_html():
     return '\n'.join(rows)
 
 
+SOON_CARDS = [(['assets/art/html5.svg', 'assets/art/css3.svg'], 'HTML \u0648CSS'),
+              (['assets/art/clapper.svg'], '\u0645\u0648\u0646\u062a\u0627\u062c \u0627\u0644\u0641\u064a\u062f\u064a\u0648'),
+              (['assets/art/tablet.svg'], '\u0627\u0644\u0631\u0633\u0645 \u0627\u0644\u0631\u0642\u0645\u064a'),
+              (['assets/art/shield.svg'], '\u0627\u0644\u0623\u0645\u0646 \u0627\u0644\u0633\u064a\u0628\u0631\u0627\u0646\u064a')]
+
 PATH_ART = {'python': 'assets/python-logo.svg', 'exp': 'assets/art/trophy.svg',
             'data': 'assets/art/data-chart.svg'}
 
@@ -611,13 +616,15 @@ def _ps_card(name, levels, done, note, cta, href, art):
             '          <span class="ps-art"><img src="%s" alt="" width="120" height="90"></span>\n'
             '          <span class="ps-body">\n'
             '            <b class="ps-name">%s</b>\n'
-            '            <small class="ps-meta">%s \u0645\u0633\u062a\u0648\u0649 \u00b7 \u062e\u0644\u0651\u0635\u062a %s</small>\n'
+            '            <small class="ps-meta">%s</small>\n'
             '            <span class="ps-bar"><i style="width:%d%%"></i></span>\n'
             '            <span class="ps-note">%s</span>\n'
             '          </span>\n'
             '          <a class="ps-cta" href="%s">%s</a>\n'
             '        </div>\n'
-            % (art, esc(name), num(levels), num(done), pct, esc(note), href, esc(cta)))
+            % (art, esc(name),
+               num(levels) + ' \u0645\u0633\u062a\u0648\u0649' + (' \u00b7 \u062e\u0644\u0651\u0635\u062a ' + num(done) if done else ''),
+               pct, esc(note), href, esc(cta)))
 
 def path_section_html(pd, with_head=False):
     st = pd['state']
@@ -648,12 +655,8 @@ def path_section_html(pd, with_head=False):
 
 def soon_cards_html():
     art = 'assets/art/'
-    soon = [([art + 'html5.svg', art + 'css3.svg'], 'HTML \u0648CSS'),
-            ([art + 'clapper.svg'], '\u0645\u0648\u0646\u062a\u0627\u062c \u0627\u0644\u0641\u064a\u062f\u064a\u0648'),
-            ([art + 'tablet.svg'], '\u0627\u0644\u0631\u0633\u0645 \u0627\u0644\u0631\u0642\u0645\u064a'),
-            ([art + 'shield.svg'], '\u0627\u0644\u0623\u0645\u0646 \u0627\u0644\u0633\u064a\u0628\u0631\u0627\u0646\u064a')]
     out = ['  <div class="hh-grid soon-grid">\n']
-    for imgs, name in soon:
+    for imgs, name in SOON_CARDS:
         imgs_html = ''.join('<img src="%s" alt="" width="120" height="90">' % i for i in imgs)
         out.append('    <div class="hc soon" aria-disabled="true"><span class="hc-art">%s</span><b>%s</b><span class="hc-pill soon">\u0642\u0631\u064a\u0628\u064b\u0627</span></div>\n' % (imgs_html, name))
     out.append('  </div>\n')
@@ -716,7 +719,7 @@ def home_page():
     <div><img src="''' + art + '''data-chart.svg" alt="" width="26" height="26"><b>''' + num(len(live)) + '''</b><small>كورس متاح</small></div>
     <div><img src="assets/python-logo.svg" alt="" width="26" height="26"><b>''' + num(n_lessons) + '''</b><small>درس ومستوى</small></div>
     <div><img src="''' + art + '''trophy.svg" alt="" width="26" height="26"><b>''' + num(len(live)) + '''</b><small>شهادة</small></div>
-    <div><img src="''' + art + '''crown.svg" alt="" width="26" height="26"><b>''' + num(len(soon)) + '''</b><small>كورس قريبًا</small></div>
+    <div><img src="''' + art + '''crown.svg" alt="" width="26" height="26"><b>''' + num(len(SOON_CARDS)) + '''</b><small>كورس قريبًا</small></div>
   </section>
 ''')
     parts.append('  <p class="greet" id="greet" hidden></p>\n')
