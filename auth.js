@@ -157,7 +157,7 @@
     return authUser().then(function (u) {
       if (!u) return { saved: false };
       return ensureProfile(u).then(function () {
-        /* النقاط بتتحسب في السيرفر. لو الدالة لسه مش موجودة، بنرجع للطريقة القديمة. */
+        /* النقاط بتتحسب في السيرفر بس. مفيش كتابة مباشرة على bm_progress من المتصفح. */
         return rest('rpc/bm_record_lesson', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -165,14 +165,7 @@
         }).then(function (d) {
           if (d && d.saved) return { saved: true, duplicate: !!d.duplicate, points: d.points || 0 };
           throw new Error('rpc-empty');
-        }).catch(function () {
-        return rest('bm_progress?select=lesson&lesson=eq.' + lesson).then(function (rows) {
-          if (rows && rows.length) return { saved: true, duplicate: true, points: 0 };
-          return rest('bm_progress', {
-            method: 'POST',
-            headers: { 'Prefer': 'return=minimal' },
-            body: JSON.stringify([{ user_id: u.id, lesson: lesson, points: C.pointsPerLesson }])
-          }).then(function () { return { saved: true, duplicate: false, points: C.pointsPerLesson }; });
+        });
         });
         });
       });
