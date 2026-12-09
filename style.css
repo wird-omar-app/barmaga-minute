@@ -1033,3 +1033,8 @@ body:not(.home) .ps--done .ps-cta{color:#cfe9ff}
   .ps-cta{grid-area:cta;align-self:center;padding:10px 16px}
   .ps-name{font-size:.98rem}
 }
+
+/* حماية المحتوى: النص مش بيتحدد ولا بيتنسخ، ما عدا الكود والمحرر */
+body{-webkit-touch-callout:none;user-select:none}
+pre,code,textarea,.code,[contenteditable="true"],[contenteditable=""],.editor,.ht-editor,.mk-editor,input{user-select:text;-webkit-user-select:text}
+@media print{body>*{display:none!important}body::before{content:"المحتوى محمي بحقوق النشر — عمر هاني";display:block;padding:24px;font-size:18px}}

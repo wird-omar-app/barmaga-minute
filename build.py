@@ -42,7 +42,7 @@ HEAD = """<!doctype html>
 <meta name="copyright" content="جميع الحقوق محفوظة — عمر هاني — ٢٠٢٦">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=48">
+<link rel="stylesheet" href="style.css?v=49">
 <link rel="stylesheet" href="mock.css?v=11">
 </head>
 <body data-lesson="{lesson}" data-total="{total}">
@@ -54,6 +54,10 @@ HEAD = """<!doctype html>
 HEAD = HEAD.replace('{stamp}', STAMP)
 
 TAIL_T = """</main>
+<script>/* حماية المحتوى: منع النسخ والقص والقائمة اليمين، ما عدا الكود والمحرر */
+(function(){var ok=function(t){return !!(t&&t.closest&&t.closest('pre,code,textarea,.code,.editor,.ht-editor,input,[contenteditable="true"]'));};
+["copy","cut"].forEach(function(ev){document.addEventListener(ev,function(e){if(!ok(e.target)){e.preventDefault();}},true);});
+document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventDefault();}},true);})();</script>
 <footer class="sig"><div class="sig-in"><span class="sig-name">OMAR HANI</span><span class="sig-tag">تعلم .. طور نفسك .. حقق أحلامك</span><span class="sig-bars"><i></i><i></i><i></i></span></div><div class="sig-links"><a href="privacy.html">سياسة الخصوصية</a><a href="rights.html">حقوق المحتوى والشروط</a><span class="sig-cr">جميع الحقوق محفوظة — عمر هاني — ٢٠٢٦</span></div></footer>
 </div>
 <nav class="mk-tabs" aria-label="التنقل الرئيسي"><div class="mk-tabs-in">
@@ -573,7 +577,7 @@ def page(L):
     elif os.path.exists(OUT + 'media/ep%d.mp4' % n):
         poster = (' poster="media/ep%d.jpg"' % n) if os.path.exists(OUT + 'media/ep%d.jpg' % n) else ''
         cap = '<div class="player-cap"><h1 class="lesson-h1">%s</h1>%s</div>' % (esc(L['title']), ('<p class="lesson-lede">%s</p>' % esc(lead)) if lead else '')
-        parts.append('  <div class="player"><div class="video"><video controls playsinline preload="metadata"%s src="media/ep%d-marked.mp4" aria-label="%s"></video><button class="play-big" type="button" aria-label="تشغيل الفيديو"><span>▶</span></button><span class="hd">HD</span></div>%s</div>\n' % (poster, n, esc(L['title']), cap))
+        parts.append('  <div class="player"><div class="video"><video controls playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture oncontextmenu="return false"%s src="media/ep%d-marked.mp4" aria-label="%s"></video><button class="play-big" type="button" aria-label="تشغيل الفيديو"><span>▶</span></button><span class="hd">HD</span></div>%s</div>\n' % (poster, n, esc(L['title']), cap))
         has_player = True
         if os.path.exists(OUT + 'media/ep%d-marked.mp4' % n):
             parts.append('  <div class="dl"><a class="btn" href="media/ep%d-marked.mp4" download="barmaga-fi-daqiqa-ep%d.mp4">⬇️ حمّل الفيديو (عليه علامة القناة)</a></div>\n' % (n, n))
