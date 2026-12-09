@@ -108,7 +108,7 @@ def ht_page(L):
     <div class="row"><button class="btn primary run" type="button">شغّل وشوف</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
     <div class="status" aria-live="polite"></div>
     <div class="out-label">المعاينة</div>
-    <iframe class="ht-prev" title="معاينة الكود" sandbox="allow-same-origin" dir="ltr"></iframe>
+    <iframe class="ht-prev" title="معاينة الكود" sandbox="allow-scripts" dir="ltr"></iframe>
   </section>
 ''' % (n, esc(L['code'])))
     p.append('  </div>\n  <div class="tabpanel" data-tab="quiz">\n')
