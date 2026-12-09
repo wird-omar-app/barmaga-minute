@@ -83,7 +83,13 @@ def da_page(L):
              % (COURSE, num(disp(n))))
     p.append('  <div class="lesson-wrap">\n  <div class="lesson-main">\n')
     p.append('  <div id="gate" class="gate" hidden><p>المستوى ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الشرح والمحرّرين والواجب بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>\n')
-    p.append('  <div class="m-note">المستوى ده شرح مكتوب ومحرّر كود، من غير فيديو لسه.</div>\n')
+    slug = 'da-%02d' % (n - FIRST + 1)
+    if os.path.exists(OUT + 'media/%s.mp4' % slug):
+        poster = (' poster="media/%s.jpg"' % slug) if os.path.exists(OUT + 'media/%s.jpg' % slug) else ''
+        cap = '<b class="lesson-h1">%s</b>%s' % (esc(L['title']), ('<p class="lesson-lede">%s</p>' % esc(L['lede'])) if L.get('lede') else '')
+        p.append('  <div class="player"><div class="video"><video controls playsinline preload="metadata"%s src="media/%s.mp4" aria-label="%s"></video><button class="play-big" type="button" aria-label="\u062a\u0634\u063a\u064a\u0644 \u0627\u0644\u0641\u064a\u062f\u064a\u0648"><span>\u25b6</span></button><span class="hd">HD</span></div><div class="player-cap">%s</div></div>\n' % (poster, slug, esc(L['title']), cap))
+    else:
+        p.append('  <div class="m-note">المستوى ده شرح مكتوب ومحرّر كود، من غير فيديو لسه.</div>\n')
     p.append('  <div class="tabs" id="lessonTabs" hidden><button class="tab is-active" type="button" data-tab="sharh"><span class="ti">📖</span>شرح المستوى</button><button class="tab" type="button" data-tab="code"><span class="ti">&lt;/&gt;</span>الكود</button><button class="tab" type="button" data-tab="quiz"><span class="ti">?</span>اختبر فهمك</button></div>\n')
     p.append('  <div id="lesson-body">\n  <div class="tabpanel is-active" data-tab="sharh">\n')
     p.append('    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">%s</h1></div>' % esc(L['title']))
@@ -162,7 +168,7 @@ def hub_page():
         'data.html', TOTAL)) + '\n')
     p.append('  <p class="lede">الكورس ده بيعلّمك تجاوب سؤال بقرار: الإحصاء اللي ورا كل رقم قبل ما تحسبه، بيانات حقيقية فيها نقص وتكرار مش نماذج مرتبة، اختيار الرسم وقراءته مش رسمه بس، وأدوات السوق: Excel و SQL و Power BI مع بايثون.</p>\n')
     p.append('  <div class="lesson-wrap">\n  <div class="lesson-main">\n')
-    p.append('  <div class="m-note">كل مستوى: شرح مكتوب، محرّر تجرّب فيه، تمارين، كود فيه غلط تصلّحه، تتبّع كود، وواجب بيتصحّح قبل الكويز.</div>\n')
+    p.append('  <div class="m-note">كل مستوى: فيديو شرح بالصوت، وشرح مكتوب، ومحرّر تجرّب فيه، وتمارين، وكويز.</div>\n')
     p.append('  <ul class="lessons-list">\n')
     for L in DA_LESSONS:
         p.append('    <li><a href="%s" data-lesson="%d"><span class="ln">%s</span><span class="lt"><b>%s</b><small>مستوى %s · %s</small></span><span class="lgo">ابدأ المستوى</span></a></li>\n'

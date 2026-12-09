@@ -180,7 +180,7 @@ VIDEO_GATE_JS = r"""/* فيديو المستوى: لازم يتفرج عليه �
 
 def write_video_gate():
     levels = [n for n in range(1, len(LESSONS) + 1) if os.path.exists(OUT + 'media/ep%d.mp4' % n)]
-    for base, pre in ((300, 'ht'), (400, 'sec'), (500, 'art'), (600, 'vid')):
+    for base, pre in ((100, 'da'), (300, 'ht'), (400, 'sec'), (500, 'art'), (600, 'vid')):
         for i in range(1, 31):
             if os.path.exists(OUT + 'media/%s-%02d.mp4' % (pre, i)):
                 levels.append(base + i)
