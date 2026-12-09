@@ -247,40 +247,43 @@ def track_html():
     return '\n'.join(rows)
 
 COURSES = [
-    {'id': 'python', 'title': '\u0628\u0627\u064a\u062b\u0648\u0646 \u0645\u0646 \u0627\u0644\u0635\u0641\u0631',
-     'desc': '\u0645\u0646 \u0623\u0648\u0644 print \u0644\u062d\u062f \u0627\u0644\u0645\u0634\u0627\u0631\u064a\u0639. \u0643\u0644 \u062f\u0631\u0633: \u0641\u064a\u062f\u064a\u0648 \u062f\u0642\u064a\u0642\u0629\u060c \u0634\u0631\u062d \u0628\u0627\u0644\u0645\u0635\u0631\u064a\u060c \u0645\u062d\u0631\u0651\u0631 \u062a\u062c\u0631\u0651\u0628 \u0641\u064a\u0647\u060c \u062a\u062f\u0631\u064a\u0628\u0627\u062a \u062d\u0644 \u0645\u0634\u0627\u0643\u0644\u060c \u0643\u0648\u062f \u0641\u064a\u0647 \u063a\u0644\u0637 \u062a\u0635\u0644\u0651\u062d\u0647\u060c \u062a\u062a\u0628\u0651\u0639 \u0643\u0648\u062f\u060c \u0648\u0648\u0627\u062c\u0628 \u0628\u064a\u062a\u0635\u062d\u0651\u062d\u060c \u0648\u0643\u0648\u064a\u0632.',
+    {'id': 'python', 'title': 'بايثون من الصفر', 'levels': 35,
+     'desc': 'من أول print لحد المشاريع. كل درس: فيديو دقيقة، شرح بالمصري، محرّر، تدريبات، وكويز.',
      'status': 'live', 'href': 'lessons.html'},
-    {'id': 'data', 'title': '\u062a\u062d\u0644\u064a\u0644 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a',
-     'desc': '\u0628\u064a\u062a\u0628\u0646\u0649 \u062f\u0644\u0648\u0642\u062a\u064a. \u0623\u0648\u0644 \u0645\u0627 \u064a\u062c\u0647\u0632 \u0647\u064a\u0628\u0642\u0649 \u0641\u064a \u0646\u0641\u0633 \u0627\u0644\u0637\u0631\u064a\u0642\u0629: \u062f\u0631\u0633 \u0648\u0631\u0627 \u062f\u0631\u0633 \u0648\u0643\u0648\u064a\u0632 \u0641\u064a \u0627\u0644\u0622\u062e\u0631.',
+    {'id': 'data', 'title': 'تحليل البيانات', 'levels': 30,
+     'desc': 'من السؤال والقرار لحد الرسوم والتقرير، مستوى ورا مستوى.',
      'status': 'live', 'href': 'data.html'},
-    {'id': 'html', 'title': 'HTML',
-     'desc': '\u0644\u0633\u0647 \u0645\u0641\u064a\u0634 \u062f\u0631\u0648\u0633 \u0645\u062a\u0627\u062d\u0629. \u0647\u0646\u0628\u062f\u0623 \u0641\u064a\u0647 \u0642\u0631\u064a\u0628.',
-     'status': 'soon'},
-    {'id': 'css', 'title': 'CSS',
-     'desc': '\u0644\u0633\u0647 \u0645\u0641\u064a\u0634 \u062f\u0631\u0648\u0633 \u0645\u062a\u0627\u062d\u0629. \u0647\u0646\u0628\u062f\u0623 \u0641\u064a\u0647 \u0642\u0631\u064a\u0628.',
-     'status': 'soon'},
-    {'id': 'video', 'title': '\u0645\u0648\u0646\u062a\u0627\u062c \u0627\u0644\u0641\u064a\u062f\u064a\u0648',
-     'desc': '\u0644\u0633\u0647 \u0645\u0641\u064a\u0634 \u062f\u0631\u0648\u0633 \u0645\u062a\u0627\u062d\u0629. \u0647\u0646\u0628\u062f\u0623 \u0641\u064a\u0647 \u0642\u0631\u064a\u0628.',
-     'status': 'soon'},
-    {'id': 'art', 'title': '\u0627\u0644\u0631\u0633\u0645 \u0627\u0644\u0631\u0642\u0645\u064a',
-     'desc': '\u0644\u0633\u0647 \u0645\u0641\u064a\u0634 \u062f\u0631\u0648\u0633 \u0645\u062a\u0627\u062d\u0629. \u0647\u0646\u0628\u062f\u0623 \u0641\u064a\u0647 \u0642\u0631\u064a\u0628.',
-     'status': 'soon'},
-    {'id': 'security', 'title': '\u0627\u0644\u0623\u0645\u0646 \u0627\u0644\u0633\u064a\u0628\u0631\u0627\u0646\u064a',
-     'desc': '\u0644\u0633\u0647 \u0645\u0641\u064a\u0634 \u062f\u0631\u0648\u0633 \u0645\u062a\u0627\u062d\u0629. \u0647\u0646\u0628\u062f\u0623 \u0641\u064a\u0647 \u0642\u0631\u064a\u0628.',
-     'status': 'soon'},
+    {'id': 'exp', 'title': 'بناء الخبرات', 'levels': 16,
+     'desc': 'مسار عملي: مشروع صغير كل مستوى، ومراجعة مكتوبة من الفريق.',
+     'status': 'live', 'href': 'exp.html'},
+    {'id': 'html', 'title': 'HTML وCSS', 'levels': 30,
+     'desc': 'من أول وسم لحد صفحة كاملة. محرّر ومعاينة مباشرة في كل مستوى.',
+     'status': 'live', 'href': 'html.html'},
+    {'id': 'security', 'title': 'الأمن السيبراني', 'levels': 30,
+     'desc': 'أساسيات الحماية للمبرمج: كلمات السر، التشفير، الشبكات، وأشهر الثغرات.',
+     'status': 'live', 'href': 'security.html'},
+    {'id': 'art', 'title': 'الرسم الرقمي', 'levels': 30,
+     'desc': 'من أول خط لحد لوحة كاملة: الطبقات، الألوان، والظل والنور بأدوات مجانية.',
+     'status': 'live', 'href': 'art.html'},
+    {'id': 'video', 'title': 'مونتاج الفيديو', 'levels': 30,
+     'desc': 'من أول قصة لحد فيديو جاهز للنشر: القص، الصوت، الألوان، والتسليم.',
+     'status': 'live', 'href': 'video.html'},
 ]
 
 def course_card(c):
     if c['status'] == 'live':
+        lv = c.get('levels') or len(LESSONS)
         meta = '%s \u062f\u0631\u0648\u0633 \u00b7 \u0645\u062a\u0627\u062d \u062f\u0644\u0648\u0642\u062a\u064a' % num(len(LESSONS))
         return ('    <li class="course live"><a href="%s"><span class="c-badge">\u0645\u062a\u0627\u062d</span>'
                 '<b>%s</b><small>%s</small><span class="c-lv">\U0001F4DA %s \u0645\u0633\u062a\u0648\u0649</span><span class="c-meta">%s</span><span class="c-go">\u0627\u0628\u062f\u0623 \u0627\u0644\u0643\u0648\u0631\u0633 \u2190</span></a></li>'
-                % (c['href'], c['title'], c['desc'], num(len(LESSONS)), meta))
+                % (c['href'], c['title'], c['desc'], num(lv), meta))
     return ('    <li class="course soon"><span class="c-badge soon">\u0642\u0631\u064a\u0628\u064b\u0627</span>'
             '<b>%s</b><small>%s</small></li>' % (c['title'], c['desc']))
 
 def courses_strip():
     soon = ' \u00b7 '.join(c['title'] for c in COURSES if c['status'] != 'live')
+    if not soon:
+        return ''
     return ('    <p class="more-courses">\u0639\u0644\u0649 \u0627\u0644\u0645\u0648\u0642\u0639 \u0643\u0645\u0627\u0646: ' + soon +
             ' \u2014 <a href="courses.html">\u0634\u0648\u0641 \u0643\u0644 \u0627\u0644\u0643\u0648\u0631\u0633\u0627\u062a</a></p>')
 
@@ -444,10 +447,11 @@ def hero_html():
     tpl = open(SRC + '/hero_tpl.html', encoding='utf-8').read()
     cards = '\n'.join(course_card(c) for c in COURSES)
     live = sum(1 for c in COURSES if c['status'] == 'live')
+    lv_total = sum((c.get('levels') or 0) for c in COURSES if c['status'] == 'live')
     stats = ('<span><b>%s</b> \u0643\u0648\u0631\u0633\u0627\u062a</span>'
              '<span><b>%s</b> \u0643\u0648\u0631\u0633 \u0645تاح \u062f\u0644\u0648\u0642\u062a\u064a</span>'
              '<span><b>%s</b> \u0645\u0633\u062a\u0648\u0649 \u062c\u0627هز</span>'
-             % (num(len(COURSES)), num(live), num(len(LESSONS))))
+             % (num(len(COURSES)), num(live), num(lv_total)))
     return (tpl.replace('{track}', track_html())
                .replace('{cards}', cards)
                .replace('{stats}', stats))
@@ -848,7 +852,6 @@ def home_page():
     <div><img src="''' + art + '''data-chart.svg" alt="" width="26" height="26"><b>''' + num(len(live)) + '''</b><small>كورس متاح</small></div>
     <div><img src="assets/python-logo.svg" alt="" width="26" height="26"><b>''' + num(n_lessons) + '''</b><small>درس ومستوى</small></div>
     <div><img src="''' + art + '''trophy.svg" alt="" width="26" height="26"><b>''' + num(len(live)) + '''</b><small>شهادة</small></div>
-    <div><img src="''' + art + '''crown.svg" alt="" width="26" height="26"><b>''' + num(len(SOON_CARDS)) + '''</b><small>كورس قريبًا</small></div>
   </section>
 ''')
     parts.append('  <p class="greet" id="greet" hidden></p>\n')
@@ -858,16 +861,24 @@ def home_page():
 ''')
     _pd = path_data()
     parts.append(path_section_html(_pd) if _pd else legacy_live_cards_html())
-    parts.append('    <div class="hh-grid soon-grid">\n')
-    soon_cards = [
-        ([art + 'html5.svg', art + 'css3.svg'], 'HTML وCSS'),
-        ([art + 'clapper.svg'], 'مونتاج الفيديو'),
-        ([art + 'tablet.svg'], 'الرسم الرقمي'),
-        ([art + 'shield.svg'], 'الأمن السيبراني'),
-    ]
-    for imgs, name in soon_cards:
-        imgs_html = ''.join('<img src="%s" alt="" width="120" height="90">' % i for i in imgs)
-        parts.append('      <div class="hc soon" aria-disabled="true"><span class="hc-art">%s</span><b>%s</b><span class="hc-pill soon">قريبًا</span></div>\n' % (imgs_html, name))
+    more = [c for c in COURSES if c['id'] not in ('python', 'data', 'exp')]
+    if more:
+        parts.append('    <div class="hh-grid soon-grid">\n')
+        MORE_ART = {'html': [art + 'html5.svg', art + 'css3.svg'], 'security': [art + 'shield.svg'],
+                    'art': [art + 'tablet.svg'], 'video': [art + 'clapper.svg']}
+        for c in more:
+            imgs_html = ''.join('<img src="%s" alt="" width="120" height="90">' % i
+                                for i in MORE_ART.get(c['id'], [art + 'data-chart.svg']))
+            if c['status'] == 'live':
+                parts.append('      <a class="hc live" href="%s"><span class="hc-art">%s</span><b>%s</b>'
+                             '<span class="hc-pill live">\u0645\u062a\u0627\u062d \u0627\u0644\u0622\u0646 \u2713</span>'
+                             '<small>%s \u0645\u0633\u062a\u0648\u0649</small></a>\n'
+                             % (c['href'], imgs_html, c['title'], num(c.get('levels') or 0)))
+            else:
+                parts.append('      <div class="hc soon" aria-disabled="true"><span class="hc-art">%s</span><b>%s</b>'
+                             '<span class="hc-pill soon">\u0642\u0631\u064a\u0628\u064b\u0627</span></div>\n'
+                             % (imgs_html, c['title']))
+        parts.append('    </div>\n')
     parts.append('''    </div>
   </section>
   <section class="hh-quote">
