@@ -225,7 +225,7 @@ def submit_page():
   </section>
 ''')
     p.append('  <h2 class="sec">تسليماتك</h2>\n  <div id="subList"><p class="dl-note">بنشوف تسليماتك…</p></div>\n')
-    p.append(da_tail('<script src="exp-submit.js?v=2"></script>\n'))
+    p.append(da_tail('<script src="exp-submit.js?v=4"></script>\n'))
     return ''.join(p)
 
 open(OUT + 'exp-submit.html', 'w', encoding='utf-8').write(submit_page())

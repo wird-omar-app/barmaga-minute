@@ -298,6 +298,7 @@
       pill.className = 'pill done';
     }
   }
+  var repaintProgress = null;
   function initAuthInner() {
     parseHash();
     authUser().then(function (u) {
@@ -310,6 +311,10 @@
       var course = document.body.getAttribute('data-course') || 'python';
       var range = courseRange(course);
       var firstOfCourse = course === 'data' ? 101 : (course === 'exp' ? 201 : 1);
+      var repaint = function () {
+        return loadProgress().then(function (rows) { markProgress(mine(rows), lesson); });
+      };
+      repaintProgress = repaint;
       var mine = function (rows) {
         return (rows || []).filter(function (r) {
           var n = parseInt(r.lesson, 10) || 0;
@@ -355,6 +360,7 @@
       saveProgress(lesson).then(function (r) {
         if (r && r.saved && !r.duplicate) toast('+ ' + r.points + ' نقطة، اتسجلت في حسابك.');
         else if (r && r.duplicate) toast('الدرس ده متسجل عندك قبل كده.');
+        if (repaintProgress) repaintProgress();
       });
     });
   };
@@ -364,6 +370,7 @@
       saveProgress(lesson).then(function (r) {
         if (r && r.saved && !r.duplicate) toast('+ ' + r.points + ' \u0646\u0642\u0637\u0629\u060c \u0648\u0627\u0644\u062f\u0631\u0633 \u0627\u0644\u0644\u064a \u0628\u0639\u062f\u0647 \u0627\u062a\u0641\u062a\u062d.');
         else if (r && r.duplicate) toast('\u0627\u0644\u062f\u0631\u0633 \u062f\u0647 \u0645\u062a\u0633\u062c\u0644 \u0639\u0646\u062f\u0643 \u0642\u0628\u0644 \u0643\u062f\u0647\u060c \u0648\u0627\u0644\u0644\u064a \u0628\u0639\u062f\u0647 \u0645\u0641\u062a\u0648\u062d.');
+        if (repaintProgress) repaintProgress();
       });
     });
   };

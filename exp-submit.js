@@ -96,7 +96,11 @@
       $('#subForm').reset();
       loadMine();
     }).catch(function (err) {
-      say('bad', 'التسليم ما تمّش. <b>' + esc(err && err.message ? err.message : err) + '</b><br>ملفاتك لسه معاك — صلّح المشكلة وجرّب تاني.');
+      var m = (err && err.message) ? String(err.message) : '';
+      var reason = /failed to fetch|networkerror|load failed|network|timeout/i.test(m)
+        ? 'مشكلة في الاتصال — النت فصل أو السيرفر مردّش.'
+        : 'حصل خطأ وإحنا بنرفع الملفات.';
+      say('bad', 'التسليم ما تمّش. <b>' + reason + '</b><br>ملفاتك لسه معاك — صلّح المشكلة وجرّب تاني.');
     }).then(function () { btn.disabled = false; });
   }
 
