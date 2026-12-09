@@ -22,7 +22,9 @@ window.BM_VIDEO_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
         if (box0 && box0.parentNode) {
           var p0 = document.createElement('p');
           p0.className = 'dl-note vid-note';
-          p0.textContent = document.querySelector('.ht-editor')
+          var noHw = !!document.querySelector('.ht-editor') ||
+                     document.body.getAttribute('data-course') === 'security';
+          p0.textContent = noHw
             ? 'المستوى ده من غير فيديو، والكويز هو اللي بيفتح المستوى اللي بعده.'
             : 'المستوى ده من غير فيديو، فحلّ الواجب هو اللي بيفتح المستوى اللي بعده.';
           box0.parentNode.insertBefore(p0, box0.nextSibling);

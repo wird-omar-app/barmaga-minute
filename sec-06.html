@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-bm="2026-12-09f">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأمن السيبراني — المستوى ٦: الشبكات والواي فاي: مين شايف بياناتك</title>
+<meta name="description" content="مستوى ٦ في الأمن السيبراني بالمصري: الشبكات والواي فاي: مين شايف بياناتك">
+<meta name="theme-color" content="#070b1f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="الأمن السيبراني — المستوى ٦: الشبكات والواي فاي: مين شايف بياناتك">
+<meta property="og:description" content="مستوى ٦ في الأمن السيبراني بالمصري: الشبكات والواي فاي: مين شايف بياناتك">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=47">
+<link rel="stylesheet" href="mock.css?v=11">
+</head>
+<body data-course="security" data-lesson="406" data-total="12">
+<script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="mk-top">
+  <div class="mk-in">
+    <a class="back" href="security.html" aria-label="كل المستويات">&#8592;</a>
+    <details class="drawer mk-menu"><summary class="burger" aria-label="القائمة">☰</summary><nav class="drawer-panel">        <a href="sec-01.html" data-lesson="401"><span class="n">١</span><span>يعني إيه أمان</span></a>
+        <a href="sec-02.html" data-lesson="402"><span class="n">٢</span><span>تهديدات شائعة</span></a>
+        <a href="sec-03.html" data-lesson="403"><span class="n">٣</span><span>كلمات المرور</span></a>
+        <a href="sec-04.html" data-lesson="404"><span class="n">٤</span><span>مصادقة ثنائية</span></a>
+        <a href="sec-05.html" data-lesson="405"><span class="n">٥</span><span>تحديثات</span></a>
+        <a href="sec-06.html" class="on" data-lesson="406"><span class="n">٦</span><span>شبكات وواي فاي</span></a>
+        <a href="sec-07.html" data-lesson="407"><span class="n">٧</span><span>التصيّد</span></a>
+        <a href="sec-08.html" data-lesson="408"><span class="n">٨</span><span>حماية الجهاز</span></a>
+        <a href="sec-09.html" data-lesson="409"><span class="n">٩</span><span>خصوصية</span></a>
+        <a href="sec-10.html" data-lesson="410"><span class="n">١٠</span><span>أجهزة مشتركة</span></a>
+        <a href="sec-11.html" data-lesson="411"><span class="n">١١</span><span>الاستجابة</span></a>
+        <a href="sec-12.html" data-lesson="412"><span class="n">١٢</span><span>خطة شخصية</span></a>
+        <a href="security.html"><span class="n">☰</span><span>كل المستويات</span></a>
+        <a href="sec-exam.html"><span class="n">🏁</span><span>الامتحان النهائي</span></a></nav></details>
+    <a class="mk-logo" href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى"><img src="assets/mock/logo.webp" alt="برمجة في دقيقة by Omar Hani" width="190" height="52"></a>
+    <button class="mk-user user-chip" id="authBtn" type="button"><span class="mk-av"><img src="assets/mock/avatar.png" alt="" width="44" height="44" id="mkAv"></span><span class="mk-ut"><small id="mkHi">أهلاً بك</small><b id="authName">دخول بجوجل</b><em id="mkLevel" hidden></em></span></button>
+    <a class="mk-pts" href="profile.html" aria-label="النقاط الحالية"><img src="assets/mock/trophy.webp" alt="" width="30" height="32"><span><small>النقاط الحالية</small><b id="mkPts">—</b></span></a>
+  </div>
+</header>
+<main>
+  <div class="course-card"><span class="cc-logo">🌐</span><div class="cc-body"><b>الأمن السيبراني</b><span class="cc-badge">متاح الآن ✓</span><div class="cc-prog"><span id="ccFill"></span></div><div class="cc-meta"><span id="ccCount">المستوى ٦ من ١٢</span><span class="cc-chart">▮▮▮</span></div></div></div>
+  <div class="crumb"><a class="bc" href="courses.html"><span class="bc-home">🏠</span><span>الكورسات</span><span class="bc-sep">‹</span><span>الأمن السيبراني</span><span class="bc-sep">‹</span><span class="bc-cur">المستوى ٦</span></a><span class="pill done" id="donePill" hidden></span></div>
+  <div class="lesson-wrap">
+  <div class="lesson-main">
+  <div id="gate" class="gate" hidden><p>المستوى ده محتاج تسجيل دخول بجوجل واشتراك في الكورس، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، والاشتراك مجاني.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
+  <div class="m-note">المستوى ده شرح مكتوب وخطوات تطبيق وكويز. مفيش فيديو لسه.</div>
+  <div class="tabs" id="lessonTabs" hidden><button class="tab is-active" type="button" data-tab="sharh"><span class="ti">📖</span>شرح المستوى</button><button class="tab" type="button" data-tab="code"><span class="ti">✅</span>طبّقها</button><button class="tab" type="button" data-tab="quiz"><span class="ti">?</span>اختبر فهمك</button></div>
+  <div id="lesson-body">
+  <div class="tabpanel is-active" data-tab="sharh">
+    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">الشبكات والواي فاي: مين شايف بياناتك</h1></div><p class="panel-body">الواي فاي العام مش خطر بطبيعته، الخطر في إنك متعرفش مين على نفس الشبكة، وفيه أدوات بتقرا اللي بيعدي.</p></div>
+  <section class="read">
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>HTTPS هو خط الدفاع الأول</b></div><div class="lcard-body"><p>لما بتوصل بشبكة، بياناتك بتعدي على أجهزة تانية قبل ما توصل للإنترنت. في بيتك الشبكة بتاعتك، وبرة البيت الشبكة مش بتاعتك ومش عارف مين شغال عليها.</p><p>أي موقع بتبدأ رابطه بـ<code>https</code> البيانات بينك وبينه مشفّرة، فالشبكة بتشوف إنك بتكلم الموقع، مش بتشوف إيه اللي بتبعته. القفل في المتصفح معناه الاتصال مشفّر، مش معناه الموقع أمين. موقع نصّاب بيقدر يستخدم HTTPS برضه.</p><h3 class="sub">الواي فاي العام</h3><ul class="body-list">
+        <li>متفتحش صفحات بنك أو إيميل على واي فاي عام لو تقدر، استخدم بيانات الموبايل.</li>
+        <li>لو الشبكة المفتوحة من غير كلمة مرور، أي حد على نفس الشبكة ممكن يشوف المواقع اللي بتفتحها.</li>
+        <li>الشبكة اللي اسمها قريب من اسم كافيه مش بالضرورة شبكة الكافيه. اسأل الموظف قبل ما تتصل.</li>
+        <li>اقفل المشاركة والطابعات على الشبكة وانت برة.</li>
+      </ul><h3 class="sub">الراوتر في البيت</h3><p>غيّر كلمة مرور الراوتر الافتراضية، واستخدم تشفير WPA2 أو WPA3، وخلي اسم الشبكة مش اسمك ولا رقم شقتك. وقفل WPS لو موجود، لأنه بيسهّل الاتصال بدون كلمة مرور. وافصل أي جهاز مش عارفه من قايمة الأجهزة المتصلة.</p><h3 class="sub">VPN: امتى يفيد فعلًا</h3><p>الـVPN بيشفّر كل الترافيك من جهازك لحد السيرفر، ومفيد على واي فاي عام، ومفيد في إنه بيخفي عنوانك عن المواقع. لكنه مش سحر: هو بينقل ثقتك من الشبكة لشركة الـVPN. متستخدمش VPN مجاني مش معروف، لأنك بتسلّمه كل ترافيكك.</p><h3 class="sub">قبل ما تسافر</h3><p>سجّل خروج من الحسابات على أي جهاز مش بتاعك، ومتخليش المتصفح يحفظ كلمة المرور على جهاز مستعار، واستخدم نافذة خاصة، وامسح التحميلات بعد الاستخدام.</p><h3 class="sub">لو الشبكة بتاعتك اتفتحت</h3><p>علامة إن حد تاني على شبكتك: النت بقى بطيء بشكل غريب، أو أجهزة ظهرت في القايمة، أو الراوتر بيعيد التشغيل لوحده. الحل: غيّر كلمة مرور الواي فاي، وشيل الأجهزة الغريبة، وحدّث firmware الراوتر، وراجع إعدادات الوصول عن بعد وقفلها.</p></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
+    <li>افتح إعدادات الراوتر وغيّر كلمة المرور الافتراضية.</li>
+    <li>تأكد إن التشفير WPA2 أو WPA3، وقفل WPS.</li>
+    <li>شوف قايمة الأجهزة المتصلة وشيل أي جهاز مش عارفه.</li>
+    <li>راجع إعدادات الموبايل: المشاركة والبلوتوث مقفولين وانت برة.</li>
+    <li>حدد المواقع اللي متفتحهاش أبدًا على واي فاي عام.</li>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">القفل في المتصفح معناه الاتصال مشفّر مش الموقع أمين. صفحات التصيّد كتير منها بيشتغل على HTTPS عادي، فالقفل مش دليل ثقة.</p></div></div></section>
+  </section>
+  </div>
+  <div class="tabpanel" data-tab="code">
+  <section class="read">
+    <div class="panel learn"><div class="panel-head"><span>✅</span><h2 class="lesson-h1">طبّقها بنفسك</h2></div>
+      <p class="panel-body">الخطوات دي هي التطبيق العملي للمستوى. اعملها بالترتيب، ولو خطوة مش متاحة عندك سيبهالك واكتب السبب.</p></div>
+    <div class="m-prob" style="white-space:pre-line">١. افتح إعدادات الراوتر وغيّر كلمة المرور الافتراضية.
+٢. تأكد إن التشفير WPA2 أو WPA3، وقفل WPS.
+٣. شوف قايمة الأجهزة المتصلة وشيل أي جهاز مش عارفه.
+٤. راجع إعدادات الموبايل: المشاركة والبلوتوث مقفولين وانت برة.
+٥. حدد المواقع اللي متفتحهاش أبدًا على واي فاي عام.</div>
+  </section>
+  </div>
+  <div class="tabpanel" data-tab="quiz">
+    <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>
+  <section class="quiz" data-lesson="406">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">٤ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <ol class="q-list">
+      <li class="q" data-a="1">
+        <p class="q-t">القفل في المتصفح معناه إيه؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q406-0" value="0"><span>الموقع أمين</span></label>
+          <label><input type="radio" name="q406-0" value="1"><span>الاتصال مشفّر بـHTTPS</span></label>
+          <label><input type="radio" name="q406-0" value="2"><span>الموقع تابع للبنك</span></label>
+        </div>
+        <p class="q-why" hidden>القفل بيقول إن الاتصال مشفّر، وممكن موقع نصّاب يستخدم HTTPS برضه.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">إيه أخطر حاجة في الواي فاي العام؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q406-1" value="0"><span>البطارية بتخلص</span></label>
+          <label><input type="radio" name="q406-1" value="1"><span>ممكن حد على نفس الشبكة يشوف اللي بيعدي</span></label>
+          <label><input type="radio" name="q406-1" value="2"><span>السرعة أقل</span></label>
+        </div>
+        <p class="q-why" hidden>الشبكة المفتوحة بتخلي الترافيك غير المشفّر مرئي لأي حد على نفس الشبكة.</p>
+      </li>
+      <li class="q" data-a="0">
+        <p class="q-t">إعداد لازم تقفله في الراوتر لأنه بيسهّل الاتصال من غير كلمة مرور؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q406-2" value="0"><span>WPS</span></label>
+          <label><input type="radio" name="q406-2" value="1"><span>DHCP</span></label>
+          <label><input type="radio" name="q406-2" value="2"><span>DNS</span></label>
+        </div>
+        <p class="q-why" hidden>WPS بيسمح بالاتصال بكود قصير أو زر، وثغراته معروفة، فالأفضل قفله.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">الـVPN المجاني المشهور إيه مشكلته؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q406-3" value="0"><span>بطيء بس</span></label>
+          <label><input type="radio" name="q406-3" value="1"><span>بتسلّم كل ترافيكك لجهة مش معروفة</span></label>
+          <label><input type="radio" name="q406-3" value="2"><span>مش بيشتغل على الموبايل</span></label>
+        </div>
+        <p class="q-why" hidden>الـVPN بينقل ثقتك من الشبكة للشركة. لو الشركة مجهولة، انت نقلت الخطر مش شيلته.</p>
+      </li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
+  </div>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="sec-05.html"><small>المستوى اللي فات</small>تحديثات</a>
+    <a class="next" href="sec-07.html"><small>المستوى الجاي</small>التصيّد</a>
+  </nav>
+  </div>
+  <aside class="side" id="side">
+    <div class="side-card">
+      <div class="side-head"><b>الأمن السيبراني</b><small>١٢ مستوى · شرح ومحرّر ومعاينة وكويز</small></div>
+      <div class="side-bar"><span id="sideFill"></span></div>
+      <div class="side-count" id="sideCount">المستوى ٦ من ١٢</div>
+      <nav class="side-list">
+        <a href="sec-01.html" data-lesson="401"><span class="sn">١</span><span class="st">يعني إيه أمان</span></a>
+        <a href="sec-02.html" data-lesson="402"><span class="sn">٢</span><span class="st">تهديدات شائعة</span></a>
+        <a href="sec-03.html" data-lesson="403"><span class="sn">٣</span><span class="st">كلمات المرور</span></a>
+        <a href="sec-04.html" data-lesson="404"><span class="sn">٤</span><span class="st">مصادقة ثنائية</span></a>
+        <a href="sec-05.html" data-lesson="405"><span class="sn">٥</span><span class="st">تحديثات</span></a>
+        <a href="sec-06.html" class="on" data-lesson="406"><span class="sn">٦</span><span class="st">شبكات وواي فاي</span></a>
+        <a href="sec-07.html" data-lesson="407"><span class="sn">٧</span><span class="st">التصيّد</span></a>
+        <a href="sec-08.html" data-lesson="408"><span class="sn">٨</span><span class="st">حماية الجهاز</span></a>
+        <a href="sec-09.html" data-lesson="409"><span class="sn">٩</span><span class="st">خصوصية</span></a>
+        <a href="sec-10.html" data-lesson="410"><span class="sn">١٠</span><span class="st">أجهزة مشتركة</span></a>
+        <a href="sec-11.html" data-lesson="411"><span class="sn">١١</span><span class="st">الاستجابة</span></a>
+        <a href="sec-12.html" data-lesson="412"><span class="sn">١٢</span><span class="st">خطة شخصية</span></a>
+        <a class="side-exam" href="sec-exam.html"><span class="sn">🏁</span><span class="st">الامتحان النهائي</span></a>
+      </nav>
+    </div>
+  </aside>
+  </div>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في مستوى؟ ابعت إيميل، وهنرد عليك.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+    </div>
+  </section>
+</main>
+<footer class="sig"><div class="sig-in"><span class="sig-name">OMAR HANI</span><span class="sig-tag">تعلم .. طور نفسك .. حقق أحلامك</span><span class="sig-bars"><i></i><i></i><i></i></span></div><div class="sig-links"><a href="privacy.html">سياسة الخصوصية</a></div></footer>
+</div>
+<nav class="mk-tabs" aria-label="التنقل الرئيسي"><div class="mk-tabs-in">
+<a href="index.html" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 11h2.5v9h5v-6h3v6h5v-9H21z"/></svg><span>الرئيسية</span></a>
+<a href="courses.html" data-tab="courses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 8.5l11 5.5 9-4.5V15h2V8.5zM5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.5z"/></svg><span>الكورسات</span></a>
+<a href="my-courses.html" data-tab="lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm6 4v8l6-4z"/></svg><span>دروسي</span></a>
+<a href="favorites.html" data-tab="favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg><span>المفضلة</span></a>
+<a href="settings.html" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.400 13a7.500 7.500 0 0 0 0-2l2.100-1.600-2-3.500-2.500 1a7.600 7.600 0 0 0-1.700-1L15 3.200h-4l-.4 2.700a7.600 7.600 0 0 0-1.700 1l-2.500-1-2 3.500L6.600 11a7.500 7.500 0 0 0 0 2l-2.100 1.600 2 3.500 2.500-1c.5.400 1.100.7 1.700 1l.4 2.700h4l.4-2.700c.6-.3 1.200-.6 1.700-1l2.500 1 2-3.500zM13 15.500a3.500 3.500 0 1 1 0-7 3.500 3.500 0 0 1 0 7z" transform="translate(-1 0)"/></svg><span>الإعدادات</span></a>
+</div></nav>
+<script src="config.js?v=3"></script>
+<script src="hints.js?v=4"></script>
+<script src="video-gate.js?v=5"></script>
+<script src="auth.js?v=21"></script>
+<script src="checks.js?v=5"></script>
+<script src="app.js?v=10"></script>
+<script src="path.js?v=1"></script>
+<script src="path-ui.js?v=1"></script>
+<script src="shell.js?v=3"></script>
+</body>
+</html>

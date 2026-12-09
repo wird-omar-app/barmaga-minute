@@ -20,7 +20,7 @@ def num(n):
 def esc(s):
     return html.escape(s, quote=False)
 
-STAMP = '2026-12-09e'
+STAMP = '2026-12-09f'
 try:
     open(OUT + 'version.txt', 'w', encoding='utf-8').write(STAMP + '\n')
 except Exception:
@@ -63,7 +63,7 @@ TAIL_T = """</main>
 </div></nav>
 <script src="config.js?v=3"></script>
 <script src="hints.js?v=4"></script>
-<script src="video-gate.js?v=3"></script>
+<script src="video-gate.js?v=5"></script>
 <script src="auth.js?v=21"></script>
 <script src="checks.js?v=5"></script>
 <script src="app.js?v=10"></script>
@@ -97,7 +97,9 @@ VIDEO_GATE_JS = r"""/* فيديو المستوى: لازم يتفرج عليه �
         if (box0 && box0.parentNode) {
           var p0 = document.createElement('p');
           p0.className = 'dl-note vid-note';
-          p0.textContent = document.querySelector('.ht-editor')
+          var noHw = !!document.querySelector('.ht-editor') ||
+                     document.body.getAttribute('data-course') === 'security';
+          p0.textContent = noHw
             ? 'المستوى ده من غير فيديو، والكويز هو اللي بيفتح المستوى اللي بعده.'
             : 'المستوى ده من غير فيديو، فحلّ الواجب هو اللي بيفتح المستوى اللي بعده.';
           box0.parentNode.insertBefore(p0, box0.nextSibling);
@@ -354,7 +356,7 @@ def mk_courses():
       {'id':'python','title':'بايثون من الصفر','desc':'ابدأ رحلتك في عالم البرمجة مع بايثون','live':True,'art':'c-py','n':len(LESSONS),'href':'lessons.html'},
       {'id':'video','title':'مونتاج الفيديو','desc':'حول أفكارك إلى مقاطع مبهرة','live':False,'art':'c-clap','n':0},
       {'id':'htmlcss','title':'HTML و CSS','desc':'صمم صفحات ويب باحترافية','live':True,'art':'c-htmlcss','n':12,'href':'html.html'},
-      {'id':'security','title':'الأمن السيبراني','desc':'احم نفسك في العالم الرقمي','live':False,'art':'c-shield','n':0},
+      {'id':'security','title':'الأمن السيبراني','desc':'احم نفسك في العالم الرقمي','live':True,'art':'c-shield','n':12,'href':'security.html'},
       {'id':'art','title':'الرسم الرقمي','desc':'أبدع في عالم الرسم الرقمي','live':False,'art':'c-tablet','n':0},
     ], n_exp
 
