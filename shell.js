@@ -7,7 +7,7 @@
   var COURSES = [
     { id: 'python', name: '\u0628\u0627\u064a\u062b\u0648\u0646 \u0645\u0646 \u0627\u0644\u0635\u0641\u0631', first: 1, levels: 35, exam: 99, href: 'lessons.html', cert: 'certificate.html' },
     { id: 'data', name: '\u062a\u062d\u0644\u064a\u0644 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a', first: 101, levels: 14, exam: 199, href: 'data.html', cert: 'da-certificate.html' },
-    { id: 'exp', name: '\u0628\u0646\u0627\u0621 \u0627\u0644\u062e\u0628\u0631\u0627\u062a', first: 201, levels: 16, exam: 299, href: 'exp.html', cert: 'exp-certificate.html' }
+    { id: 'exp', name: '\u0628\u0646\u0627\u0621 \u0627\u0644\u062e\u0628\u0631\u0627\u062a', first: 201, levels: 16, exam: 299, href: 'exp.html' }
   ];
   var P = window.BM_PATH;
   if (P) {

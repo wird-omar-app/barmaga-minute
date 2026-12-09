@@ -63,7 +63,7 @@ TAIL_T = """</main>
 <script src="app.js?v=10"></script>
 <script src="path.js?v=1"></script>
 <script src="path-ui.js?v=1"></script>
-<script src="shell.js?v=1"></script>
+<script src="shell.js?v=2"></script>
 {extra}</body>
 </html>
 """

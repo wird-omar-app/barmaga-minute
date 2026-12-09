@@ -61,7 +61,7 @@
       Array.prototype.forEach.call(document.querySelectorAll('[data-ach]'), function (e) {
         var k = e.getAttribute('data-ach'); if (ACH[k]) e.classList.toggle('on', !!ACH[k](st));
       });
-      var certs = st.courses.filter(function (c) { return st.per[c.id].passed; });
+      var certs = st.courses.filter(function (c) { return c.cert && st.per[c.id].passed; });
       $('pfCerts').innerHTML = certs.length ? certs.map(function (c) {
         return '<div class="pf-cert"><img src="assets/mock/medal.webp" alt=""><div><b>شهادة إتمام كورس</b><span>' + esc(c.name) + '</span></div><a class="mk-btn" href="' + c.cert + '">شاهد الشهادة</a></div>';
       }).join('') : '<p class="mk-dim">لسه مفيش شهادات. خلّص كورس وامتحانه عشان تظهر هنا.</p>';

@@ -223,7 +223,7 @@ cert = cert.replace('<title>شهادة إتمام الكورس — برمجة ف
 cert = cert.replace('content="شهادة إتمام كورس بايثون من الصفر — برمجة في دقيقة"',
                     'content="شهادة إتمام كورس تحليل البيانات من الصفر — برمجة في دقيقة"')
 cert = cert.replace('<body data-lesson="0">', '<body data-course="data" data-lesson="0">')
-cert = cert.replace("var COURSE = { id: 'python', name: 'بايثون', levels: 30, examLesson: 99 };",
+cert = cert.replace("var COURSE = { id: 'python', name: 'بايثون', levels: 35, examLesson: 99 };",
                     "var COURSE = { id: 'data', name: 'تحليل البيانات', levels: %d, examLesson: 199, first: %d };" % (TOTAL, FIRST))
 cert = cert.replace("for (var i = 1; i <= COURSE.levels; i++) if (!done[i]) missing.push(i);",
                     "for (var i = COURSE.first; i < COURSE.first + COURSE.levels; i++) if (!done[i]) missing.push(i);")

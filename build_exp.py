@@ -264,27 +264,8 @@ def da_exam_page():
 open(OUT + 'exp-exam.html', 'w', encoding='utf-8').write(da_exam_page())
 print('exp-exam.html ok')
 
-CERT = open(os.path.join(SRC, 'certificate.html'), encoding='utf-8').read()
-cert = CERT
-cert = cert.replace('<title>شهادة إتمام الكورس — برمجة في دقيقة</title>',
-                    '<title>شهادة إتمام كورس تحليل البيانات — برمجة في دقيقة</title>')
-cert = cert.replace('content="شهادة إتمام كورس بايثون من الصفر — برمجة في دقيقة"',
-                    'content="شهادة إتمام كورس تحليل البيانات من الصفر — برمجة في دقيقة"')
-cert = cert.replace('<body data-lesson="0">', '<body data-course="exp" data-lesson="0">')
-cert = cert.replace("var COURSE = { id: 'python', name: 'بايثون', levels: 30, examLesson: 99 };",
-                    "var COURSE = { id: 'data', name: 'تحليل البيانات', levels: %d, examLesson: 199, first: %d };" % (TOTAL, FIRST))
-cert = cert.replace("for (var i = 1; i <= COURSE.levels; i++) if (!done[i]) missing.push(i);",
-                    "for (var i = COURSE.first; i < COURSE.first + COURSE.levels; i++) if (!done[i]) missing.push(i);")
-cert = cert.replace("return 'BM-PY-' + s;", "return 'BM-DA-' + s;")
-cert = cert.replace('href="index.html#track"', 'href="exp.html"')
-cert = cert.replace('<a class="btn ghost" href="index.html">رجوع للدروس</a>',
-                    '<a class="btn ghost" href="exp.html">رجوع للمستويات</a>')
-cert = cert.replace("say('خلّصت كل المستويات، فاضل امتحان الكورس (٢٠ سؤال). الشهادة بتطلع بعد ما تنجح فيه.');",
-                    "say('خلّصت الـ%s مستوى كلهم. فاضل حاجة واحدة: سلّم مشروعك النهائي، والشهادة بتطلع بعد التصحيح.<br><a class=\"btn primary\" href=\"exp-submit.html\" style=\"margin-top:10px\">سلّم المشروع</a>');" % num(TOTAL))
-cert = cert.replace('<a class="seal" href="index.html"', '<a class="seal" href="exp.html"')
-cert = cert.replace('auth.js?v=7', 'auth.js?v=13')
-open(OUT + 'exp-certificate.html', 'w', encoding='utf-8').write(cert)
-print('exp-certificate.html ok')
+# exp has no certificate page: the course ends with a project submission
+if os.path.exists(OUT + 'exp-certificate.html'): os.remove(OUT + 'exp-certificate.html')
 
 open(OUT + 'exp-hints.js', 'w', encoding='utf-8').write(HINTS_JS)
 print('exp-hints.js ok')
