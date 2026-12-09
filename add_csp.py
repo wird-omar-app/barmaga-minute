@@ -35,7 +35,7 @@ for path in sorted(glob.glob(OUT + '*.html')):
     with open(path, encoding='utf-8') as f:
         s = f.read()
     # canonical: صفحة واحدة لكل عنوان، وindex.html بيرجع للجذر
-    if 'rel="canonical"' not in s and not os.path.basename(path).endswith('_tpl.html'):
+    if not re.search(r'<link[^>]+rel=["\']canonical["\']', s) and not os.path.basename(path).endswith('_tpl.html'):
         name = os.path.basename(path)
         href = BASE if name == 'index.html' else BASE + name
         tag = '<link rel="canonical" href="%s">\n' % href
