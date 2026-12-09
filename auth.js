@@ -239,6 +239,14 @@
       v.removeAttribute('src');
       v.removeAttribute('controls');
       try { v.load(); } catch (e) {}
+      /* المتصفح بيرسم أيقونة فيديو مكسور لما نشيل src، فبنخفي العنصر ونحط البوستر خلفية للحاوية */
+      var pv = v.getAttribute('data-poster') || v.getAttribute('poster');
+      if (pv && v.parentNode) {
+        v.parentNode.style.backgroundImage = 'url("' + pv + '")';
+        v.parentNode.style.backgroundSize = 'cover';
+        v.parentNode.style.backgroundPosition = 'center';
+      }
+      v.style.visibility = 'hidden';
       var box = v.parentNode;
       if (box && !box.querySelector('.vlock')) {
         var ov = document.createElement('div');
@@ -291,6 +299,8 @@
       if (s0 && !v.getAttribute('src')) v.setAttribute('src', s0);
       if (p0 && !v.getAttribute('poster')) v.setAttribute('poster', p0);
       v.setAttribute('controls', 'controls');
+      v.style.visibility = '';
+      if (v.parentNode) v.parentNode.style.backgroundImage = '';
       var ov = v.parentNode && v.parentNode.querySelector('.vlock');
       if (ov) ov.parentNode.removeChild(ov);
     });
