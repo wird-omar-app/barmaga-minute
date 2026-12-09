@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="32" data-total="35">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -81,38 +81,33 @@
   <div id="lesson-body">
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">البيانات الحقيقية مش بتيجي جاهزة جوه الكود: بتيجي في ملف CSV من إكسل، أو JSON من تطبيق. هنا هتتعلم تقرا الشكلين وتكتبهم، وتتعامل مع بيانات فيها مشاكل.</p></div>
-
-    <section class="read">
-      <p>CSV معناه قيم مفصولة بفاصلة: كل سطر صف، وكل فاصلة بتفصل عمود. ده نفس شكل ملفات إكسل لما تحفظها CSV. أسهل طريقة تقراه في بايثون هي وحدة csv الجاهزة، لأنها بتتعامل مع الحالات الغريبة زي الفاصلة جوه نص بين علامات تنصيص.</p>
-      <pre class="snippet" dir="ltr"><code>import csv
+  <section class="read">
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الشرح</b></div><div class="lcard-body"><p>CSV معناه قيم مفصولة بفاصلة: كل سطر صف، وكل فاصلة بتفصل عمود. ده نفس شكل ملفات إكسل لما تحفظها CSV. أسهل طريقة تقراه في بايثون هي وحدة csv الجاهزة، لأنها بتتعامل مع الحالات الغريبة زي الفاصلة جوه نص بين علامات تنصيص.</p></div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>import csv
 
 with open("grades.csv", "r", encoding="utf-8") as f:
     reader = csv.DictReader(f)
     for row in reader:
-        print(row["name"], row["score"])</code></pre>
-      <p>DictReader بياخد أول سطر كأسماء أعمدة، وكل صف بعده بيبقى قاموس. ده أسهل بكتير من إنك تعدّ الأعمدة بنفسك.</p>
-      <h3 class="sub">JSON: البيانات المتداخلة</h3>
-      <p>JSON بيشبه القواميس والقوائم في بايثون، وبيستخدم في معظم الـ APIs. التحويل بينهم بسطرين: json.loads من نص لقاموس، و json.dumps من قاموس لنص. ولو بتقرا من ملف: json.load.</p>
-      <pre class="snippet" dir="ltr"><code>import json
+        print(row["name"], row["score"])</code></pre></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>JSON: البيانات المتداخلة</b></div><div class="lcard-body"><p>DictReader بياخد أول سطر كأسماء أعمدة، وكل صف بعده بيبقى قاموس. ده أسهل بكتير من إنك تعدّ الأعمدة بنفسك.</p><p>JSON بيشبه القواميس والقوائم في بايثون، وبيستخدم في معظم الـ APIs. التحويل بينهم بسطرين: json.loads من نص لقاموس، و json.dumps من قاموس لنص. ولو بتقرا من ملف: json.load.</p></div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>import json
 
 data = {"name": "عمر", "scores": [80, 90]}
 text = json.dumps(data, ensure_ascii=False)
 print(text)
 back = json.loads(text)
-print(back["scores"][0])</code></pre>
-      <p>ensure_ascii=False مهمة للعربي: من غيرها الحروف بتتحول لرموز \uXXXX ويبقى الملف مش مقروء لبني آدم.</p>
-      <h3 class="sub">البيانات الوسخة</h3>
-      <p>في الشغل الحقيقي هتلاقي صفوف فاضية، خلايا فيها مسافات، أرقام مكتوبة كنص، وصفوف مكررة. البرنامج الشغال هو اللي بيتحمل ده كله: ينضّف، يتخطى الصفوف الغلط، ويقولك كام صف اتخطى.</p>
-    </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+print(back["scores"][0])</code></pre></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>البيانات الوسخة</b></div><div class="lcard-body"><p>ensure_ascii=False مهمة للعربي: من غيرها الحروف بتتحول لرموز \uXXXX ويبقى الملف مش مقروء لبني آدم.</p><p>في الشغل الحقيقي هتلاقي صفوف فاضية، خلايا فيها مسافات، أرقام مكتوبة كنص، وصفوف مكررة. البرنامج الشغال هو اللي بيتحمل ده كله: ينضّف، يتخطى الصفوف الغلط، ويقولك كام صف اتخطى.</p></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>اقرا الملف بـ csv.DictReader</li>
     <li>نضّف كل قيمة بـ strip</li>
     <li>حوّل الأرقام بـ int أو float</li>
     <li>اتخطى الصفوف الفاضية وسجّل عددها</li>
     <li>اكتب الناتج كـ JSON بـ ensure_ascii=False</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تحوّل نص فاضي لرقم بـ int("") فترمي ValueError وتوقف البرنامج كله. اتأكد إن الخلية فيها قيمة الأول.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تحوّل نص فاضي لرقم بـ int("") فترمي ValueError وتوقف البرنامج كله. اتأكد إن الخلية فيها قيمة الأول.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="32">

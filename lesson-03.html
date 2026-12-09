@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="3" data-total="35">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -82,67 +82,66 @@
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">بايثون آلة حاسبة قوية، وأول حاجة هتستخدمها في أي برنامج حقيقي هي الحساب. بس الفرق بينه وبين الآلة العادية إنه بيخلّيك تحسب على قيم متغيرة، وتكرر الحساب ألف مرة من غير ما تلمس الكيبورد.</p></div>
   <section class="read">
-    <h3 class="sub">العمليات السبع اللي هتستخدمهم دايمًا</h3>
-    <ul class="body-list">
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>العمليات السبع اللي هتستخدمهم دايمًا</b></div><div class="lcard-body">    <ul class="body-list">
       <li>الجمع + والطرح - والضرب *، زي أي آلة حاسبة.</li>
       <li>القسمة العادية / ونتيجتها دايمًا عدد عشري، حتى لو القسمة مضبوطة: 8 / 2 بتطلع 4.0.</li>
       <li>القسمة الصحيحة // وبترمي الكسر: 7 // 3 بتطلع 2.</li>
       <li>الباقي % وبيقولك فاضل إيه بعد القسمة: 7 % 3 بتطلع 1. ده اللي بتستخدمه تعرف الرقم زوجي ولا فردي.</li>
       <li>الأس ** وبيطلع القوة: 7 ** 2 بتطلع 49، يعني ٧ في نفسها مرتين.</li>
     </ul>
-    <div class="code-label"><span>&lt;/&gt;</span>مثال عملي</div>
-    <pre class="snippet" dir="ltr"><code>print(7 + 3, 7 - 3, 7 * 3, 7 / 3, 7 // 3, 7 % 3, 7 ** 2)</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">10 4 21 2.3333333333333335 2 1 49</pre>
-    <p>بص على 7 / 3: طلعت 2.3333333333333335، سبعتاشر رقم بعد العلامة. بايثون بيديك دقة عالية جدًا في القسمة، وده مفيد في العلم والهندسة، ومزعج في الفلوس. عشان كده بنقرّب بالدالة round لما نحتاج.</p>
-    <h3 class="sub">مثال شغّال: فاتورة</h3>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>print(7 + 3, 7 - 3, 7 * 3, 7 / 3, 7 // 3, 7 % 3, 7 ** 2)</code></pre>
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">10 4 21 2.3333333333333335 2 1 49</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>مثال شغّال: فاتورة</b></div><div class="lcard-body">    <p>بص على 7 / 3: طلعت 2.3333333333333335، سبعتاشر رقم بعد العلامة. بايثون بيديك دقة عالية جدًا في القسمة، وده مفيد في العلم والهندسة، ومزعج في الفلوس. عشان كده بنقرّب بالدالة round لما نحتاج.</p>
     <p>خلّينا نحسب فاتورة فيها منتج بسعر ٢٥٠ جنيه و٣ قطع، وبعدها نضيف ضريبة ١٤٪. لاحظ إني بستخدم متغيرات، فلو السعر اتغيّر بعدين بغيّر رقم واحد بس.</p>
-    <pre class="snippet" dir="ltr"><code>price = 250
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>price = 250
 qty = 3
 total = price * qty
 print("الإجمالي قبل الضريبة:", total)
 print("بعد الضريبة:", total * 1.14)
 print("بعد الضريبة (مقرّب):", round(total * 1.14, 2))</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">الإجمالي قبل الضريبة: 750
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">الإجمالي قبل الضريبة: 750
 بعد الضريبة: 854.9999999999999
-بعد الضريبة (مقرّب): 855.0</pre>
-    <p>شفت 854.9999999999999؟ دي مش غلطة منك، ده سلوك الأرقام العشرية في كل لغات البرمجة تقريبًا، لأن الكمبيوتر بيخزّنها بتقريب. عشان كده في أي حساب فلوس استخدم round(total, 2) قبل ما تعرض الرقم.</p>
-    <h3 class="sub">النصوص مش بس للطباعة</h3>
+بعد الضريبة (مقرّب): 855.0</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>النصوص مش بس للطباعة</b></div><div class="lcard-body">    <p>شفت 854.9999999999999؟ دي مش غلطة منك، ده سلوك الأرقام العشرية في كل لغات البرمجة تقريبًا، لأن الكمبيوتر بيخزّنها بتقريب. عشان كده في أي حساب فلوس استخدم round(total, 2) قبل ما تعرض الرقم.</p>
     <p>علامة + بين نصين بتلزقهم في بعض، وعلامة * بين نص ورقم بتكرر النص. ودالة len بترجعلك عدد الحروف في النص.</p>
-    <pre class="snippet" dir="ltr"><code>name = "عمر"
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>name = "عمر"
 print("أهلاً " + name)
 print("=" * 20)
 print(len(name))</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">أهلاً عمر
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">أهلاً عمر
 ====================
-3</pre>
-    <p>len("عمر") طلعت 3 لأن عندنا تلات حروف. خد بالك إن len بتحسب الحروف مش الكلمات، ولو النص فيه مسافات، المسافة بتتحسب حرف.</p>
-    <h3 class="sub">أولوية العمليات</h3>
+3</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>أولوية العمليات</b></div><div class="lcard-body">    <p>len("عمر") طلعت 3 لأن عندنا تلات حروف. خد بالك إن len بتحسب الحروف مش الكلمات، ولو النص فيه مسافات، المسافة بتتحسب حرف.</p>
     <p>الضرب والقسمة بيتموا قبل الجمع والطرح، زي الرياضيات. لو عايز ترتيب مختلف، استخدم الأقواس. القاعدة العملية: لما تشك، حط أقواس. أقواس زيادة مش غلط، لكن ترتيب غلط بيديك رقم غلط من غير أي رسالة خطأ، وده أخطر نوع غلط في البرمجة.</p>
-    <pre class="snippet" dir="ltr"><code>print(2 + 3 * 4)
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>print(2 + 3 * 4)
 print((2 + 3) * 4)</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">14
-20</pre>
-    <h3 class="sub">غلطة بتتكرر: تلزيق نص برقم</h3>
-    <p>print("العمر: " + 39) بيرجع TypeError، لأن + بين نص ورقم مش منطقية. الحل إنك تحوّل الرقم لنص بـ str، أو تستخدم فاصلة في print بدل +، وهي بتنفع مع أي نوع.</p>
-    <pre class="snippet" dir="ltr"><code>print("العمر: " + str(39))
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">14
+20</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>غلطة بتتكرر: تلزيق نص برقم</b></div><div class="lcard-body">    <p>print("العمر: " + 39) بيرجع TypeError، لأن + بين نص ورقم مش منطقية. الحل إنك تحوّل الرقم لنص بـ str، أو تستخدم فاصلة في print بدل +، وهي بتنفع مع أي نوع.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>print("العمر: " + str(39))
 print("العمر:", 39)</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">العمر: 39
-العمر: 39</pre>
-  </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">العمر: 39
+العمر: 39</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>اكتب العملية الحسابية بالأرقام أو بأسماء المتغيرات.</li>
     <li>لو محتاج ترتيب مختلف، حط أقواس.</li>
     <li>لو هتطبع نص ورقم مع بعض، استخدم فاصلة أو حوّل بـ str.</li>
     <li>لو النتيجة فلوس، قرّبها بـ round.</li>
     <li>شغّل وشوف الناتج قبل ما تكمّل.</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تتوقع إن 7 / 3 تطلع عدد صحيح، أو تنسى إن / بترجع عشري دايمًا. لو عايز الجزء الصحيح استخدم //.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تتوقع إن 7 / 3 تطلع عدد صحيح، أو تنسى إن / بترجع عشري دايمًا. لو عايز الجزء الصحيح استخدم //.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="3">

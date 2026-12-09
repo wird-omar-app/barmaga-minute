@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="12" data-total="35">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -82,17 +82,15 @@
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">كل البرامج اللي هتكتبها بعد كده هتستقبل مدخلات من برّه: مستخدم بيكتب، ملف بيتقرأ، رد من API. والمدخلات دي مش مضمونة، فلازم تتوقع إن حاجة تفشل. لو الخطأ حصل والبرنامج مش مستعد، بيقف خالص ومستخدمك بيشوف رسالة غريبة. try و except بيخلّوك تتحكم في اللحظة دي.</p></div>
   <section class="read">
-    <h3 class="sub">شكل البلوك</h3>
-    <p>الكود اللي ممكن يفشل بيتحط جوّه try، ولو حصل خطأ من النوع اللي حددته، بيتنفّذ البلوك اللي جوّه except بدل ما البرنامج يموت.</p>
-    <div class="code-label"><span>&lt;/&gt;</span>مثال عملي</div>
-    <pre class="snippet" dir="ltr"><code>try:
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>شكل البلوك</b></div><div class="lcard-body">    <p>الكود اللي ممكن يفشل بيتحط جوّه try، ولو حصل خطأ من النوع اللي حددته، بيتنفّذ البلوك اللي جوّه except بدل ما البرنامج يموت.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>try:
     x = int("abc")
 except ValueError:
     print("ده مش رقم")</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">ده مش رقم</pre>
-    <p>من غير try، السطر ده كان هيوقف البرنامج برسالة ValueError. دلوقتي البرنامج كمّل عادي، والمستخدم شاف رسالة مفهومة.</p>
-    <h3 class="sub">أنواع الأخطاء اللي هتشوفها كتير</h3>
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">ده مش رقم</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>أنواع الأخطاء اللي هتشوفها كتير</b></div><div class="lcard-body">    <p>من غير try، السطر ده كان هيوقف البرنامج برسالة ValueError. دلوقتي البرنامج كمّل عادي، والمستخدم شاف رسالة مفهومة.</p>
     <ul class="body-list">
       <li>ValueError: القيمة شكلها صح بس مش صالحة، زي int("abc").</li>
       <li>TypeError: نوع غلط، زي جمع نص مع رقم.</li>
@@ -101,23 +99,24 @@ except ValueError:
       <li>ZeroDivisionError: قسمة على صفر.</li>
       <li>FileNotFoundError: ملف مش موجود.</li>
     </ul>
-    <pre class="snippet" dir="ltr"><code>try:
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>try:
     print(10 / 0)
 except ZeroDivisionError:
     print("مينفعش تقسم على صفر")</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">مينفعش تقسم على صفر</pre>
-    <pre class="snippet" dir="ltr"><code>d = {"a": 1}
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">مينفعش تقسم على صفر</pre></div>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>d = {"a": 1}
 try:
     print(d["b"])
 except KeyError as e:
     print("المفتاح مش موجود:", e)</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">المفتاح مش موجود: 'b'</pre>
-    <p>كلمة as e بتديك الخطأ نفسه في متغير، فتقدر تطبع رسالته أو تسجّلها في لوج بدل ما تسيبها تضيع.</p>
-    <h3 class="sub">else و finally</h3>
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">المفتاح مش موجود: 'b'</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>else و finally</b></div><div class="lcard-body">    <p>كلمة as e بتديك الخطأ نفسه في متغير، فتقدر تطبع رسالته أو تسجّلها في لوج بدل ما تسيبها تضيع.</p>
     <p>else بيتنفّذ لو مفيش أي خطأ، و finally بيتنفّذ في كل الحالات، سواء نجح الكود أو فشل. finally مفيد في تنظيف الموارد، زي قفل ملف.</p>
-    <pre class="snippet" dir="ltr"><code>try:
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>try:
     n = int("5")
 except ValueError:
     print("مدخل غلط")
@@ -125,26 +124,26 @@ else:
     print("تمام، الرقم", n)
 finally:
     print("خلصنا")</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">تمام، الرقم 5
-خلصنا</pre>
-    <h3 class="sub">قواعد مهمة</h3>
-    <ul class="body-list">
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">تمام، الرقم 5
+خلصنا</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>قواعد مهمة</b></div><div class="lcard-body">    <ul class="body-list">
       <li>حدد نوع الخطأ بدقة؛ except لوحدها بتخفي كل الأخطاء وإنت مش واخد بالك.</li>
       <li>متعملش try حوالين عشرين سطر؛ خلّيه حوالين السطر اللي ممكن يفشل بس.</li>
       <li>متعالجش الخطأ بالسكوت: اكتب رسالة، أو سجّله، أو ارفعه تاني بـ raise.</li>
       <li>لو مش عارف تتعامل مع الخطأ، سيبه يظهر — أهون من إنك تخفيه.</li>
     </ul>
-  </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>حدّد السطر اللي ممكن يفشل.</li>
     <li>حطه جوّه try.</li>
     <li>اكتب except بنوع الخطأ المتوقع.</li>
     <li>استخدم else للنجاح و finally للتنظيف لو محتاج.</li>
     <li>اطبع رسالة مفهومة للمستخدم، أو سجّل الخطأ.</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: except من غير نوع، بتخفي كل خطأ حتى الأخطاء اللي في كودك انت، فبتقعد تدوّر ساعات على سبب مش ظاهر.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: except من غير نوع، بتخفي كل خطأ حتى الأخطاء اللي في كودك انت، فبتقعد تدوّر ساعات على سبب مش ظاهر.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="12">

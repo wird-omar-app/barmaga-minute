@@ -929,3 +929,35 @@ body .uc-crown{display:none}
 .q-opts.ex-opts{display:flex;flex-direction:column;gap:8px}
 .q-opts.ex-opts label{flex-direction:row}
 .q-opts.ex-opts .opt-t{text-align:right}
+
+/* ---- lesson explanation as cards (شرح الدرس) ---- */
+.lcard{position:relative;margin:0 0 14px;border-radius:18px;border:1px solid rgba(122,150,255,.26);
+  background:linear-gradient(180deg,rgba(32,40,84,.94),rgba(19,25,56,.94));
+  box-shadow:0 14px 34px rgba(5,9,28,.5);overflow:hidden}
+.lcard-head{display:flex;align-items:center;gap:9px;padding:11px 14px;color:#fff;font-size:15px;
+  background:linear-gradient(90deg,rgba(108,80,255,.95),rgba(52,116,255,.88))}
+.lcard-head b{font-weight:800}
+.lc-ic{width:26px;height:26px;display:inline-grid;place-items:center;border-radius:9px;
+  background:rgba(255,255,255,.2);font-size:14px;line-height:1;flex:0 0 26px}
+.lcard-body{padding:14px 15px 15px}
+.lcard-body>p{margin:0 0 10px}
+.lcard-body>p:last-child{margin-bottom:0}
+.lcard.cc .lcard-body{padding:12px}
+.lcard.cc.bad{border-color:rgba(255,110,130,.36)}
+.lcard.cc.bad .lcard-head{background:linear-gradient(90deg,rgba(255,88,110,.95),rgba(176,52,120,.9))}
+.lcard-sub{margin-top:10px;border-top:1px dashed rgba(140,165,255,.25);padding-top:9px}
+.ls-head{display:inline-block;font-size:12px;font-weight:800;color:#9fb4ff;margin-bottom:4px}
+.lcard.tip{border-color:rgba(61,220,132,.3);
+  background:linear-gradient(180deg,rgba(18,54,52,.94),rgba(14,32,40,.95))}
+.lcard.tip .lcard-head{background:linear-gradient(90deg,rgba(24,150,110,.95),rgba(20,110,140,.9))}
+.tip-row{display:flex;align-items:center;gap:12px}
+.tip-row img{flex:0 0 34px}
+.tip-t{margin:0;font-size:.97rem;color:#d9ffe9}
+/* the intro card matches the cards below it */
+.panel.learn{border-radius:18px;border:1px solid rgba(122,150,255,.26);overflow:hidden;
+  background:linear-gradient(180deg,rgba(32,40,84,.94),rgba(19,25,56,.94));
+  box-shadow:0 14px 34px rgba(5,9,28,.5)}
+.panel.learn .panel-head{background:linear-gradient(90deg,rgba(108,80,255,.95),rgba(52,116,255,.88));color:#fff}
+.panel.learn .panel-head b,.panel.learn .panel-head h1{color:#fff}
+.lcard.cc pre.snippet{font-size:12.5px;padding:12px 14px 38px}
+.lcard.cc pre.snippet .copy-btn{bottom:8px;top:auto}

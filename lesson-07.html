@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="7" data-total="35">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -82,43 +82,42 @@
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">لما تلاقي نفسك بتكتب نفس الكود أكتر من مرة، ده مش شغل ذكي. الدالة قطعة كود ليها اسم، بتكتبها مرة، وتستدعيها كل مرة تحتاجها. زي ما تعمل وصفة مرة وتحطها في الدرج، وكل مرة تجيبها وتنفّذها من غير ما تفكر فيها من الأول.</p></div>
   <section class="read">
-    <h3 class="sub">أول دالة في حياتك</h3>
-    <p>الدالة بتبدأ بكلمة def، وبعدها اسم الدالة، وبعدها قوسين، وبعدها نقطتين. اللي جوه الدالة بيتزوّح، وهو اللي بيتنفّذ لما تستدعيها. والاستدعاء سطر لوحده فيه اسم الدالة والقوسين.</p>
-    <div class="code-label"><span>&lt;/&gt;</span>مثال عملي</div>
-    <pre class="snippet" dir="ltr"><code>def greet():
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>أول دالة في حياتك</b></div><div class="lcard-body">    <p>الدالة بتبدأ بكلمة def، وبعدها اسم الدالة، وبعدها قوسين، وبعدها نقطتين. اللي جوه الدالة بيتزوّح، وهو اللي بيتنفّذ لما تستدعيها. والاستدعاء سطر لوحده فيه اسم الدالة والقوسين.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>def greet():
     print("أهلاً بيك")
 
 greet()
 greet()</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">أهلاً بيك
-أهلاً بيك</pre>
-    <p>لو كتبت اسم الدالة من غير قوسين، بايثون مش هينفّذها، هيقولك دي دالة كذا وكذا. القوسين هما الفرق بين «الدالة نفسها» و«نفّذ الدالة».</p>
-    <h3 class="sub">الباراميترز: تدّي الدالة مدخلات</h3>
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">أهلاً بيك
+أهلاً بيك</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الباراميترز: تدّي الدالة مدخلات</b></div><div class="lcard-body">    <p>لو كتبت اسم الدالة من غير قوسين، بايثون مش هينفّذها، هيقولك دي دالة كذا وكذا. القوسين هما الفرق بين «الدالة نفسها» و«نفّذ الدالة».</p>
     <p>القوسين مش للزينة، تقدر تحط فيهم أسماء بتستقبل قيم من بره. دي اسمها باراميترز. كل مرة تستدعي الدالة، بتبعت لها القيمة اللي انت عايزها.</p>
-    <pre class="snippet" dir="ltr"><code>def greet(name):
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>def greet(name):
     print("أهلاً", name)
 
 greet("عمر")
 greet("سارة")</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">أهلاً عمر
-أهلاً سارة</pre>
-    <p>نفس الكود اشتغل مرتين بقيمتين مختلفين. ده جوهر الدوال: كود واحد، استخدامات كتير. ولو حبيت تغيّر شكل الرسالة، تغيّرها في مكان واحد بس.</p>
-    <h3 class="sub">return: الدالة ترجّعلك قيمة</h3>
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">أهلاً عمر
+أهلاً سارة</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>return: الدالة ترجّعلك قيمة</b></div><div class="lcard-body">    <p>نفس الكود اشتغل مرتين بقيمتين مختلفين. ده جوهر الدوال: كود واحد، استخدامات كتير. ولو حبيت تغيّر شكل الرسالة، تغيّرها في مكان واحد بس.</p>
     <p>لحد دلوقتي الدالة بتطبع وخلاص. لكن أقوى استخدام إنها ترجّعلك نتيجة تستخدمها بعد كده في حسابات أو تخزنها. الكلمة هي return، ولما الدالة توصلها بتقف فورًا وبترجّع القيمة.</p>
-    <pre class="snippet" dir="ltr"><code>def add(a, b):
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>def add(a, b):
     return a + b
 
 print(add(3, 4))
 print(add(3, 4) * 2)</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">7
-14</pre>
-    <p>لاحظ السطر التاني: النتيجة ٧ اتضربت في ٢. ده لأن add رجّعت رقم فعلًا، مش نص مطبوع. لو كانت print جوه الدالة، كان زمانك مش قادر تعمل الحساب ده.</p>
-    <h3 class="sub">print جوه الدالة ولا return؟</h3>
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">7
+14</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>print جوه الدالة ولا return؟</b></div><div class="lcard-body">    <p>لاحظ السطر التاني: النتيجة ٧ اتضربت في ٢. ده لأن add رجّعت رقم فعلًا، مش نص مطبوع. لو كانت print جوه الدالة، كان زمانك مش قادر تعمل الحساب ده.</p>
     <p>ده الفرق اللي بيوقف ناس كتير. print بتوريك النتيجة على الشاشة وخلاص، والدالة بترجع None. return بتدّيك القيمة نفسها تتصرف فيها زي ما انت عايز. القاعدة: لو محتاج تستخدم النتيجة، استخدم return؛ لو محتاج تشوفها بس، print كفاية.</p>
-    <pre class="snippet" dir="ltr"><code>def add_print(a, b):
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>def add_print(a, b):
     print(a + b)
 
 def add_return(a, b):
@@ -127,37 +126,37 @@ def add_return(a, b):
 x = add_print(2, 3)
 y = add_return(2, 3)
 print(x, y)</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">5
-None 5</pre>
-    <h3 class="sub">قيم افتراضية</h3>
-    <p>تقدر تحط قيمة افتراضية لباراميتر، وبتستخدم لو مبعوتش قيمة. ده بيخلّي الدالة تصلح لحالتين من غير ما تكتبها مرتين.</p>
-    <pre class="snippet" dir="ltr"><code>def with_tax(price, rate=0.14):
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">5
+None 5</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>قيم افتراضية</b></div><div class="lcard-body">    <p>تقدر تحط قيمة افتراضية لباراميتر، وبتستخدم لو مبعوتش قيمة. ده بيخلّي الدالة تصلح لحالتين من غير ما تكتبها مرتين.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>def with_tax(price, rate=0.14):
     return round(price * (1 + rate), 2)
 
 print(with_tax(250))
 print(with_tax(250, 0.05))</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">285.0
-262.5</pre>
-    <h3 class="sub">أخطاء شائعة</h3>
-    <ul class="body-list">
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">285.0
+262.5</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>أخطاء شائعة</b></div><div class="lcard-body">    <ul class="body-list">
       <li>تنسى القوسين عند الاستدعاء: greet بدل greet().</li>
       <li>تنسى نقطتين بعد القوسين في سطر def، فبيطلع SyntaxError.</li>
       <li>تكتب return بره الدالة، أو تنسى التزوّح فتبقى خارجها.</li>
       <li>تستدعي الدالة قبل ما تعرّفها في نفس الملف (الترتيب مهم).</li>
       <li>تستخدم return من غير قيمة، فترجع None من غير ما تحس.</li>
     </ul>
-  </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>اكتب def واسم واضح للدالة وقوسين ونقطتين.</li>
     <li>زوّح جسم الدالة ٤ مسافات.</li>
     <li>استقبل المدخلات كباراميترز بين القوسين.</li>
     <li>استخدم return لو محتاج النتيجة بره الدالة.</li>
     <li>استدعي الدالة بالاسم والقوسين وجرّب قيم مختلفة.</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تنسى القوسين عند الاستدعاء، أو تتوقع إن الدالة اللي بتطبع بترجع قيمة. الدالة من غير return بترجع None.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تنسى القوسين عند الاستدعاء، أو تتوقع إن الدالة اللي بتطبع بترجع قيمة. الدالة من غير return بترجع None.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="7">

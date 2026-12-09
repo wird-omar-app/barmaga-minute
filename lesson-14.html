@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="14" data-total="35">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -82,25 +82,24 @@
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">أقوى حاجة في بايثون مش اللغة نفسها، ده اللي جاهز معاها. فيه مكتبة ضخمة اسمها المكتبة القياسية بتتحمّل مع بايثون، وفيها حلول لحاجات كتير: رياضيات، تواريخ، ملفات، نصوص، عشوائية. انت مش محتاج تكتبها، محتاج تعرف إنها موجودة وتستوردها.</p></div>
   <section class="read">
-    <h3 class="sub">إزاي تستورد مكتبة</h3>
-    <p>سطر import math في أول الملف بيديك وصول لكل حاجة جوّه المكتبة، وبتناديها بـ math.اسم_الدالة. ولو عايز تختصر، from math import sqrt بتنقلك الدالة لوحدها.</p>
-    <div class="code-label"><span>&lt;/&gt;</span>مثال عملي</div>
-    <pre class="snippet" dir="ltr"><code>import math
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>إزاي تستورد مكتبة</b></div><div class="lcard-body">    <p>سطر import math في أول الملف بيديك وصول لكل حاجة جوّه المكتبة، وبتناديها بـ math.اسم_الدالة. ولو عايز تختصر، from math import sqrt بتنقلك الدالة لوحدها.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>import math
 print(math.sqrt(16))
 print(round(math.pi, 2))
 print(math.floor(3.7), math.ceil(3.2))</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">4.0
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">4.0
 3.14
-3 4</pre>
-    <p>لاحظ الفروق: sqrt بترجع عشري دايمًا (4.0 مش 4)، و floor بتنزّل لأقرب صحيح تحت، و ceil بتطلّع لأقرب صحيح فوق. دي حاجات بتتكتب بالحلقة والشرط، ومكتبة math بتعملهالك في سطر.</p>
-    <h3 class="sub">العشوائية: random</h3>
+3 4</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>العشوائية: random</b></div><div class="lcard-body">    <p>لاحظ الفروق: sqrt بترجع عشري دايمًا (4.0 مش 4)، و floor بتنزّل لأقرب صحيح تحت، و ceil بتطلّع لأقرب صحيح فوق. دي حاجات بتتكتب بالحلقة والشرط، ومكتبة math بتعملهالك في سطر.</p>
     <p>random.randint(1, 6) بترجع رقم صحيح بين ١ و٦ بالطرفين، و random.choice بتختار عنصر من قائمة. النتيجة بتتغيّر كل تشغيل، وده طبيعي. ولو محتاج نفس النتيجة كل مرة، زي في الاختبارات، استخدم random.seed بقيمة ثابتة قبل النداء.</p>
-    <pre class="snippet" dir="ltr"><code>import random
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>import random
 print(random.randint(1, 6))
 print(random.choice(["حجر", "ورقة", "مقص"]))</code></pre>
-    <p>البلوك ده من غير ناتج ثابت، لأن كل تشغيل بيطلع رقم مختلف. جرّبه في المحرّر أكتر من مرة وشوف. ولو حطيت random.seed(1) في الأول، هتلاقي نفس النتيجة بتتكرر عندك.</p>
-    <h3 class="sub">مكتبات مش قياسية</h3>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>مكتبات مش قياسية</b></div><div class="lcard-body">    <p>البلوك ده من غير ناتج ثابت، لأن كل تشغيل بيطلع رقم مختلف. جرّبه في المحرّر أكتر من مرة وشوف. ولو حطيت random.seed(1) في الأول، هتلاقي نفس النتيجة بتتكرر عندك.</p>
     <p>فيه مكتبات تانية بتتثبّت بأمر pip، زي requests للإنترنت و pandas للبيانات. القياسية موجودة جاهزة، والتانية بتنزّلها مرة واحدة على جهازك أو السيرفر.</p>
     <h3 class="sub">أخطاء شائعة</h3>
     <ul class="body-list">
@@ -109,16 +108,17 @@ print(random.choice(["حجر", "ورقة", "مقص"]))</code></pre>
       <li>تستخدم random وتتوقع نفس النتيجة كل مرة من غير seed.</li>
       <li>تحسب الجذر التربيعي بـ ** 0.5 وتنسى إن math.sqrt أوضح للقارئ.</li>
     </ul>
-  </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>حدد لو محتاج مكتبة قياسية أو خارجية.</li>
     <li>اكتب import في أول الملف.</li>
     <li>نادي الدالة باسم المكتبة.</li>
     <li>لو محتاج نتيجة متكررة من random، استخدم seed.</li>
     <li>شغّل الكود وشوف الناتج قبل ما تكمّل.</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تنسى import، أو تسمّي ملفك بنفس اسم المكتبة (math.py) فيحصل تعارض وانت مش فاهم ليه.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تنسى import، أو تسمّي ملفك بنفس اسم المكتبة (math.py) فيحصل تعارض وانت مش فاهم ليه.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="14">

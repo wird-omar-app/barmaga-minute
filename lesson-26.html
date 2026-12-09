@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="26" data-total="35">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -82,10 +82,9 @@
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">الترتيب العادي سهل: sorted([3, 1, 2]). لكن في الشغل الحقيقي بترتب قواميس أو كائنات، وبتحدد انت بترتب على أنهي قيمة. ده اللي بيعمله المعامل key، ومعاه lambda بتكتب الدالة في سطر.</p></div>
   <section class="read">
-    <h3 class="sub">key: قول لـ sorted ترتب على إيه</h3>
-    <p>من غير key، بايثون مش عارفة ترتب قواميس. مع key، انت بتدي sorted دالة بتاخد العنصر وترجع القيمة اللي عليها الترتيب. هنا القيمة هي الدرجة.</p>
-    <div class="code-label"><span>&lt;/&gt;</span>مثال عملي</div>
-    <pre class="snippet" dir="ltr"><code>students = [
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>key: قول لـ sorted ترتب على إيه</b></div><div class="lcard-body">    <p>من غير key، بايثون مش عارفة ترتب قواميس. مع key، انت بتدي sorted دالة بتاخد العنصر وترجع القيمة اللي عليها الترتيب. هنا القيمة هي الدرجة.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>students = [
     {"name": "منى", "score": 88},
     {"name": "علي", "score": 95},
     {"name": "سارة", "score": 72},
@@ -97,30 +96,29 @@ for s in by_score:
 
 top = sorted(students, key=lambda s: s["score"], reverse=True)
 print("الأول:", top[0]["name"])</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">سارة 72
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">سارة 72
 منى 88
 علي 95
-الأول: علي</pre>
-    <p>sorted بترجع قائمة جديدة وبتحافظ على الأصل. reverse=True بتعكس الترتيب. و sorted شغالة على أي حاجة: نصوص، أطوال، tuples.</p>
-    <h3 class="sub">الترتيب بطول النص</h3>
+الأول: علي</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الترتيب بطول النص</b></div><div class="lcard-body">    <p>sorted بترجع قائمة جديدة وبتحافظ على الأصل. reverse=True بتعكس الترتيب. و sorted شغالة على أي حاجة: نصوص، أطوال، tuples.</p>
     <p>key=len معناها: رتّب حسب طول كل كلمة. نفس الفكرة تنفع مع أي دالة: len أو دالة كتبتها انت.</p>
-    <pre class="snippet" dir="ltr"><code>words = ["بايثون", "كود", "برمجة", "ذكاء"]
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>words = ["بايثون", "كود", "برمجة", "ذكاء"]
 print(sorted(words, key=len))
 print(sorted(words, key=len, reverse=True))</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">['كود', 'ذكاء', 'برمجة', 'بايثون']
-['بايثون', 'برمجة', 'ذكاء', 'كود']</pre>
-    <h3 class="sub">ترتيب tuples وأكتر من مفتاح</h3>
-    <p>sorted على tuples بترتب على أول عنصر، ولو اتساوى بتنتقل للتاني. ولو عايز ترتيب بمفتاحين، رجّع tuple من الـ key: الأول ثم التاني.</p>
-    <pre class="snippet" dir="ltr"><code>pairs = [("ب", 2), ("أ", 3), ("ج", 1)]
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">['كود', 'ذكاء', 'برمجة', 'بايثون']
+['بايثون', 'برمجة', 'ذكاء', 'كود']</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>ترتيب tuples وأكتر من مفتاح</b></div><div class="lcard-body">    <p>sorted على tuples بترتب على أول عنصر، ولو اتساوى بتنتقل للتاني. ولو عايز ترتيب بمفتاحين، رجّع tuple من الـ key: الأول ثم التاني.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>pairs = [("ب", 2), ("أ", 3), ("ج", 1)]
 print(sorted(pairs))
 print(sorted(pairs, key=lambda p: p[1]))</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">[('أ', 3), ('ب', 2), ('ج', 1)]
-[('ج', 1), ('ب', 2), ('أ', 3)]</pre>
-    <h3 class="sub">sorted ولا sort؟</h3>
-    <ul class="body-list">
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">[('أ', 3), ('ب', 2), ('ج', 1)]
+[('ج', 1), ('ب', 2), ('أ', 3)]</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>sorted ولا sort؟</b></div><div class="lcard-body">    <ul class="body-list">
       <li>sorted(list) بترجع قائمة جديدة، والقائمة الأصلية ما بتتغيّرش.</li>
       <li>list.sort() بترتب في مكانها وبترجع None — غلطة شائعة إنك تحط ناتجها في متغير.</li>
       <li>الاتنين بياخدوا key و reverse بنفس الشكل.</li>
@@ -147,16 +145,17 @@ print(sorted(pairs, key=lambda p: p[1]))</code></pre>
       <li>رتّب قائمة درجات تنازلي واطبع أعلى ٣.</li>
       <li>رتّب قواميس بمفتاحين: القسم، وبعدين الاسم.</li>
     </ul>
-  </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>حدّد القيمة اللي هترتب عليها (درجة، طول، تاريخ).</li>
     <li>اكتب key كدالة أو lambda ترجع القيمة دي.</li>
     <li>اختار sorted لو محتاج قائمة جديدة، أو sort لو هترتب في مكانها.</li>
     <li>لو عايز تنازلي، مرر reverse=True.</li>
     <li>لو فيه مفتاحين، رجّع tuple من الـ key.</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تحط ناتج list.sort() في متغير (بيرجع None)، أو تنسى key وترتب قواميس فتطلع TypeError.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تحط ناتج list.sort() في متغير (بيرجع None)، أو تنسى key وترتب قواميس فتطلع TypeError.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="26">

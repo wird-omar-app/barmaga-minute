@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="17" data-total="35">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -82,60 +82,59 @@
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">الترتيب والبحث من أكتر الحاجات اللي هتتكرر في شغلك: ترتيب درجات، أسعار، أسماء، أو سجلات كاملة حسب حقل معيّن. بايثون فيها الدوال دي جاهزة، والفرق بينها هو اللي بيلخبط الناس في الأول.</p></div>
   <section class="read">
-    <h3 class="sub">sorted و sort: فرق مهم</h3>
-    <p>sorted بترجع قائمة جديدة وبتسيب الأصل زي ما هو. sort بتغيّر القائمة نفسها وبترجع None. لو محتاج الأصل يفضل بترتيبه، استخدم sorted.</p>
-    <div class="code-label"><span>&lt;/&gt;</span>مثال عملي</div>
-    <pre class="snippet" dir="ltr"><code>nums = [3, 1, 2]
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>sorted و sort: فرق مهم</b></div><div class="lcard-body">    <p>sorted بترجع قائمة جديدة وبتسيب الأصل زي ما هو. sort بتغيّر القائمة نفسها وبترجع None. لو محتاج الأصل يفضل بترتيبه، استخدم sorted.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>nums = [3, 1, 2]
 nums.sort()
 print(nums)
 print(sorted(nums, reverse=True))</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">[1, 2, 3]
-[3, 2, 1]</pre>
-    <h3 class="sub">key: ترتيب حسب حاجة مش القيمة نفسها</h3>
-    <p>أحيانًا الترتيب مش أبجدي ولا رقمي. key بياخد دالة، وكل عنصر بيتحوّل لقيمة الترتيب. زي len لترتيب الكلمات حسب الطول.</p>
-    <pre class="snippet" dir="ltr"><code>words = ["ccc", "a", "bb"]
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">[1, 2, 3]
+[3, 2, 1]</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>key: ترتيب حسب حاجة مش القيمة نفسها</b></div><div class="lcard-body">    <p>أحيانًا الترتيب مش أبجدي ولا رقمي. key بياخد دالة، وكل عنصر بيتحوّل لقيمة الترتيب. زي len لترتيب الكلمات حسب الطول.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>words = ["ccc", "a", "bb"]
 print(sorted(words, key=len))</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">['a', 'bb', 'ccc']</pre>
-    <h3 class="sub">ترتيب سجلات كاملة</h3>
-    <p>أشهر حالة في الشغل: قائمة قواميس، وعايز ترتّبها بحقل جوّاها. هنا lambda بتنفع: بتقول للترتيب يبص على الحقل الفلاني.</p>
-    <pre class="snippet" dir="ltr"><code>data = [
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">['a', 'bb', 'ccc']</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>ترتيب سجلات كاملة</b></div><div class="lcard-body">    <p>أشهر حالة في الشغل: قائمة قواميس، وعايز ترتّبها بحقل جوّاها. هنا lambda بتنفع: بتقول للترتيب يبص على الحقل الفلاني.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>data = [
     {"name": "عمر", "score": 75},
     {"name": "سارة", "score": 90},
 ]
 top = sorted(data, key=lambda d: d["score"], reverse=True)
 print(top[0]["name"], top[0]["score"])</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">سارة 90</pre>
-    <h3 class="sub">بحث وإحصائيات سريعة</h3>
-    <pre class="snippet" dir="ltr"><code>nums = [3, 1, 2]
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">سارة 90</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>بحث وإحصائيات سريعة</b></div><div class="lcard-body"></div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>nums = [3, 1, 2]
 nums.sort()
 print(2 in nums)
 print(nums.index(3))
 print(max(nums), min(nums), sum(nums), len(nums))</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">True
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">True
 2
-3 1 6 3</pre>
-    <p>in بترجع True أو False، و index بترجع المكان أو بترمي ValueError لو مش موجودة. و max و min و sum و len بيدوك إحصائيات في سطر من غير أي حلقة.</p>
-    <h3 class="sub">أخطاء شائعة</h3>
+3 1 6 3</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>أخطاء شائعة</b></div><div class="lcard-body">    <p>in بترجع True أو False، و index بترجع المكان أو بترمي ValueError لو مش موجودة. و max و min و sum و len بيدوك إحصائيات في سطر من غير أي حلقة.</p>
     <ul class="body-list">
       <li>تستخدم sort وتفتكر إنها بترجع قائمة، فتطلع None.</li>
       <li>ترتّب قائمة نصوص فيها أرقام كنصوص، فالترتيب يطلع غريب ("10" قبل "9").</li>
       <li>تنسى reverse=True وتفتكر الترتيب غلط.</li>
       <li>تستخدم index على قيمة مش موجودة من غير try.</li>
     </ul>
-  </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>حدد لو محتاج تحافظ على الأصل (sorted) ولا تعدّل (sort).</li>
     <li>حدد أساس الترتيب، ولو مش القيمة نفسها استخدم key.</li>
     <li>لو قائمة قواميس، استخدم lambda لجلب الحقل.</li>
     <li>استخدم in للبحث السريع و index للمكان.</li>
     <li>استخدم max و min و sum للاحصائيات.</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: nums = nums.sort() — النتيجة None لأن sort بتعدّل القائمة وبترجع None.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: nums = nums.sort() — النتيجة None لأن sort بتعدّل القائمة وبترجع None.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="17">

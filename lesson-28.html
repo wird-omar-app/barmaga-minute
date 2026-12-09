@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="28" data-total="35">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -82,10 +82,9 @@
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">المشروع الرابع: تقرير درجات. عندك طلاب، وكل طالب عنده قائمة درجات. عايز متوسط كل طالب، ترتيب من الأعلى للأقل، متوسط الفصل، وأعلى طالب، ومين رسب. ده تمرين على كل حاجة اتعلمناها: قوائم، قواميس، دوال، حلقات، ترتيب.</p></div>
   <section class="read">
-    <h3 class="sub">١: متوسط كل طالب</h3>
-    <p>دالة average بتاخد قائمة درجات وترجع المتوسط: نجمع، وبعدين نقسم على العدد. وبعدين نبني قائمة تقرير، كل عنصر قاموس فيه الاسم والمتوسط.</p>
-    <div class="code-label"><span>&lt;/&gt;</span>مثال عملي</div>
-    <pre class="snippet" dir="ltr"><code>students = [
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>١: متوسط كل طالب</b></div><div class="lcard-body">    <p>دالة average بتاخد قائمة درجات وترجع المتوسط: نجمع، وبعدين نقسم على العدد. وبعدين نبني قائمة تقرير، كل عنصر قاموس فيه الاسم والمتوسط.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>students = [
     {"name": "منى", "grades": [80, 90, 85]},
     {"name": "علي", "grades": [70, 60, 75]},
     {"name": "سارة", "grades": [95, 100, 92]},
@@ -104,14 +103,14 @@ for s in students:
 for r in sorted(report, key=lambda r: r["avg"], reverse=True):
     status = "ناجح" if r["avg"] &gt;= 50 else "راسب"
     print(f"{r['name']}: {r['avg']:.1f} — {status}")</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">سارة: 95.7 — ناجح
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">سارة: 95.7 — ناجح
 منى: 85.0 — ناجح
-علي: 68.3 — ناجح</pre>
-    <p>الترتيب بقى سطر واحد بـ sorted مع key و reverse، و :.1f بتخلي المتوسط خانة عشرية واحدة. لاحظ إننا ما حسبناش المتوسط في مكانين — دالة واحدة بتستخدم لكل الطلاب.</p>
-    <h3 class="sub">٢: متوسط الفصل وأعلى طالب</h3>
+علي: 68.3 — ناجح</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>٢: متوسط الفصل وأعلى طالب</b></div><div class="lcard-body">    <p>الترتيب بقى سطر واحد بـ sorted مع key و reverse، و :.1f بتخلي المتوسط خانة عشرية واحدة. لاحظ إننا ما حسبناش المتوسط في مكانين — دالة واحدة بتستخدم لكل الطلاب.</p>
     <p>max مع key بترجع العنصر صاحب أعلى قيمة، مش القيمة لوحدها. وبنوصل للاسم بعدها بـ ["name"].</p>
-    <pre class="snippet" dir="ltr"><code>report = [
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>report = [
     {"name": "منى", "avg": 85.0},
     {"name": "علي", "avg": 68.33333333333333},
     {"name": "سارة", "avg": 95.66666666666667},
@@ -123,12 +122,12 @@ for r in report:
 
 print(f"متوسط الفصل: {class_total / len(report):.1f}")
 print(f"أعلى طالب: {max(report, key=lambda r: r['avg'])['name']}")</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">متوسط الفصل: 83.0
-أعلى طالب: سارة</pre>
-    <h3 class="sub">٣: مين رسب</h3>
-    <p>قائمة فهم بشرط واحد بتطلع أسماء اللي متوسطهم أقل من ٥٠، و len بيقول العدد. سطرين بدل حلقة كاملة.</p>
-    <pre class="snippet" dir="ltr"><code>report = [
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">متوسط الفصل: 83.0
+أعلى طالب: سارة</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>٣: مين رسب</b></div><div class="lcard-body">    <p>قائمة فهم بشرط واحد بتطلع أسماء اللي متوسطهم أقل من ٥٠، و len بيقول العدد. سطرين بدل حلقة كاملة.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>report = [
     {"name": "منى", "avg": 85.0},
     {"name": "علي", "avg": 40.0},
     {"name": "سارة", "avg": 95.7},
@@ -137,11 +136,10 @@ print(f"أعلى طالب: {max(report, key=lambda r: r['avg'])['name']}")</code
 failed = [r["name"] for r in report if r["avg"] &lt; 50]
 print(failed)
 print(len(failed), "من", len(report))</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">['علي']
-1 من 3</pre>
-    <h3 class="sub">إيه اللي اتعلمناه</h3>
-    <ul class="body-list">
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">['علي']
+1 من 3</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>إيه اللي اتعلمناه</b></div><div class="lcard-body">    <ul class="body-list">
       <li>دوال صغيرة لكل حسبة، وبعدين تركيبهم — ده اللي بيخلي المشروع الكبير ممكن.</li>
       <li>بنبني قائمة تقرير منفصلة، فالأصل ما بيتغيّرش.</li>
       <li>sorted + key + reverse تحل الترتيب كله في سطر.</li>
@@ -161,16 +159,17 @@ print(len(failed), "من", len(report))</code></pre>
       <li>احسب أعلى درجة في كل مادة على حدة.</li>
       <li>رتّب الطلاب بالاسم لو المتوسطات اتساوت.</li>
     </ul>
-  </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>اكتب دالة تحسب المتوسط من قائمة درجات.</li>
     <li>ابنِ قائمة تقرير فيها الاسم والمتوسط.</li>
     <li>رتّب التقرير بـ sorted و key و reverse.</li>
     <li>احسب متوسط الفصل وأعلى طالب.</li>
     <li>اعمل فلترة للراسبين وعدّهم.</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تقسم على قائمة فاضية من غير فحص، أو ترتب على نص بدل رقم.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تقسم على قائمة فاضية من غير فحص، أو ترتب على نص بدل رقم.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="28">

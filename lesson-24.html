@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="24" data-total="35">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -82,10 +82,9 @@
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">لما بتقرأ بيانات من ملف أو من مستخدم، بتيجي مش نضيفة: مسافات زيادة، فواصل غريبة، تنسيق مش ثابت. الدرس ده عن الأدوات اللي بتنضّف النص وتفككه: split و join و strip و replace و count.</p></div>
   <section class="read">
-    <h3 class="sub">split و strip: تفكيك سطر</h3>
-    <p>split بتقسّم النص عند فاصل وترجعه قائمة. strip بتشيل المسافات من الطرفين. ومهم تعرف إن strip بتشيل من الأطراف بس، مش من النص كله، فبتنضّف كل جزء لوحده.</p>
-    <div class="code-label"><span>&lt;/&gt;</span>مثال عملي</div>
-    <pre class="snippet" dir="ltr"><code>line = "  عمر, بايثون , 2024 "
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>split و strip: تفكيك سطر</b></div><div class="lcard-body">    <p>split بتقسّم النص عند فاصل وترجعه قائمة. strip بتشيل المسافات من الطرفين. ومهم تعرف إن strip بتشيل من الأطراف بس، مش من النص كله، فبتنضّف كل جزء لوحده.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>line = "  عمر, بايثون , 2024 "
 parts = line.strip().split(",")
 print(parts)
 
@@ -96,36 +95,35 @@ name, course, year = clean
 print(name)
 print(course)
 print(year)</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">['عمر', ' بايثون ', ' 2024']
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">['عمر', ' بايثون ', ' 2024']
 ['عمر', 'بايثون', '2024']
 عمر
 بايثون
-2024</pre>
-    <p>شوف الفرق بين أول طباعة وتانيها: الأول فيه مسافات ملزوقة في العناصر، والتاني نضيف. والتفكيك (unpacking) في آخر الكود بيدي كل عنصر اسم — بس بشرط إن عدد العناصر يساوي عدد الأسماء.</p>
-    <h3 class="sub">join: تجميع قائمة في نص</h3>
+2024</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>join: تجميع قائمة في نص</b></div><div class="lcard-body">    <p>شوف الفرق بين أول طباعة وتانيها: الأول فيه مسافات ملزوقة في العناصر، والتاني نضيف. والتفكيك (unpacking) في آخر الكود بيدي كل عنصر اسم — بس بشرط إن عدد العناصر يساوي عدد الأسماء.</p>
     <p>join عكس split: بتاخد قائمة وترجع نص، والفاصل هو اللي بتكتبه قبل join. انتبه: join بتشتغل على النصوص بس، فلو القائمة فيها أرقام لازم تحوّلها لنصوص الأول.</p>
-    <pre class="snippet" dir="ltr"><code>words = ["بايثون", "سهلة", "وممتعة"]
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>words = ["بايثون", "سهلة", "وممتعة"]
 sentence = " ".join(words)
 print(sentence)
 print("-".join(["a", "b", "c"]))
 print(len(sentence))</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">بايثون سهلة وممتعة
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">بايثون سهلة وممتعة
 a-b-c
-18</pre>
-    <h3 class="sub">replace و count</h3>
-    <p>replace بتستبدل كل مرة بتحصل فيها الكلمة، ولو عايز مرة واحدة بس فيه معامل تالت بتحدده. count بتعد لك كم مرة ظهر النص — مفيدة قبل ما تستبدل عشان تعرف حجم التغيير.</p>
-    <pre class="snippet" dir="ltr"><code>text = "اتصل على 0100-123-4567"
+18</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>replace و count</b></div><div class="lcard-body">    <p>replace بتستبدل كل مرة بتحصل فيها الكلمة، ولو عايز مرة واحدة بس فيه معامل تالت بتحدده. count بتعد لك كم مرة ظهر النص — مفيدة قبل ما تستبدل عشان تعرف حجم التغيير.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>text = "اتصل على 0100-123-4567"
 print(text.replace("-", ""))
 print(text.replace("اتصل", "كلّم"))
 print(text.count("-"))</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">اتصل على 01001234567
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">اتصل على 01001234567
 كلّم على 0100-123-4567
-2</pre>
-    <h3 class="sub">إيه اللي اتعلمناه</h3>
-    <ul class="body-list">
+2</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>إيه اللي اتعلمناه</b></div><div class="lcard-body">    <ul class="body-list">
       <li>strip بتشيل المسافات من الأطراف، والأحسن تطبّقها على كل جزء بعد split.</li>
       <li>split بترجع قائمة، و join بترجع نص — اعرف انت محتاج أنهي واحد.</li>
       <li>join بتشتغل على النصوص، فحوّل الأرقام بـ str الأول.</li>
@@ -145,16 +143,17 @@ print(text.count("-"))</code></pre>
       <li>استبدل كل مسافة زيادة بمسافة واحدة.</li>
       <li>خد رقم موبايل فيه شرطات واطبعه أرقام بس.</li>
     </ul>
-  </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>خد السطر الخام واطبع شكله الأول.</li>
     <li>اقسمه بـ split عند الفاصل الصح.</li>
     <li>نضّف كل جزء بـ strip (قائمة فهم أسهل طريقة).</li>
     <li>استخدم التفكيك لو عدد العناصر ثابت ومعروف.</li>
     <li>جمّع النتيجة بـ join، أو استبدل جزء بـ replace.</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تستخدم join على أرقام من غير str، أو تنسى إن replace بترجع نص جديد فما تحطش الناتج في متغير.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تستخدم join على أرقام من غير str، أو تنسى إن replace بترجع نص جديد فما تحطش الناتج في متغير.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="24">

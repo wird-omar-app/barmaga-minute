@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="21" data-total="35">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -82,10 +82,9 @@
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">المشروع التاني: لعبة تخمين الرقم. الكمبيوتر شايل رقم سري، واللاعب بيخمّن، والبرنامج بيقول له الرقم أكبر ولا أصغر، لحد ما يوصل. اللعبة دي صغيرة، بس فيها كل حاجة محتاجها في أي برنامج حقيقي: حلقة، شرط، عدّاد، ووقفة.</p></div>
   <section class="read">
-    <h3 class="sub">الفكرة قبل الكود</h3>
-    <p>محتاجين تلات حاجات: قائمة المحاولات، متغير بيعد المحاولات، وحلقة بتقارن كل محاولة بالرقم السري. أول ما نلاقي الرقم، بنوقف بـ break.</p>
-    <div class="code-label"><span>&lt;/&gt;</span>مثال عملي</div>
-    <pre class="snippet" dir="ltr"><code>secret = 37
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الفكرة قبل الكود</b></div><div class="lcard-body">    <p>محتاجين تلات حاجات: قائمة المحاولات، متغير بيعد المحاولات، وحلقة بتقارن كل محاولة بالرقم السري. أول ما نلاقي الرقم، بنوقف بـ break.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>secret = 37
 guesses = [50, 25, 40, 37]
 tries = 0
 
@@ -98,17 +97,17 @@ for g in guesses:
         print(f"{g} صغير — كبّر")
     else:
         print(f"{g} كبير — صغّر")</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">50 كبير — صغّر
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">50 كبير — صغّر
 25 صغير — كبّر
 40 كبير — صغّر
-صح! الرقم 37 في 4 محاولات</pre>
-    <p>لاحظ إن المحاولة الرابعة (37) ماطلعتش رسالة أكبر ولا أصغر، لأن الشرط الأول اتحقق قبلها ووقف اللعبة. ترتيب الشروط مش تفصيلة، ده اللي بيحدد النتيجة.</p>
-    <h3 class="sub">ليه break ضروري</h3>
+صح! الرقم 37 في 4 محاولات</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>ليه break ضروري</b></div><div class="lcard-body">    <p>لاحظ إن المحاولة الرابعة (37) ماطلعتش رسالة أكبر ولا أصغر، لأن الشرط الأول اتحقق قبلها ووقف اللعبة. ترتيب الشروط مش تفصيلة، ده اللي بيحدد النتيجة.</p>
     <p>من غير break، الحلقة هتكمّل على المحاولات اللي بعد ما كسبنا، والبرنامج هيطبع رسايل غلط. break بتقول: خلاص، الحلقة مش محتاجة تكمّل.</p>
     <h3 class="sub">نسخة while</h3>
     <p>نفس اللعبة تنفع بـ while: طالما التخمين مش هو الرقم، كمّل. الفرق إن while بتفحص الشرط في الأول، فلو الشرط اتحقق من البداية، الحلقة مش بتشتغل خالص.</p>
-    <pre class="snippet" dir="ltr"><code>secret = 40
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>secret = 40
 guess = 0
 tries = 0
 
@@ -117,11 +116,11 @@ while guess != secret:
     tries = tries + 1
 
 print(f"وصلنا لـ {guess} بعد {tries} محاولات")</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">وصلنا لـ 40 بعد 4 محاولات</pre>
-    <h3 class="sub">الحالة اللي مكسبتش: for مع else</h3>
-    <p>بايثون فيها حاجة لطيفة: else بعد for بتشتغل بس لو الحلقة خلصت من غير break. يعني "لو ملقيتش حاجة". دي بتغنيك عن متغير علامة.</p>
-    <pre class="snippet" dir="ltr"><code>secret = 37
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">وصلنا لـ 40 بعد 4 محاولات</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الحالة اللي مكسبتش: for مع else</b></div><div class="lcard-body">    <p>بايثون فيها حاجة لطيفة: else بعد for بتشتغل بس لو الحلقة خلصت من غير break. يعني "لو ملقيتش حاجة". دي بتغنيك عن متغير علامة.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>secret = 37
 guesses = [10, 20, 30]
 max_tries = 3
 
@@ -131,10 +130,9 @@ for i in range(max_tries):
         break
 else:
     print("خلصت المحاولات")</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">خلصت المحاولات</pre>
-    <h3 class="sub">إيه اللي اتعلمناه</h3>
-    <ul class="body-list">
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">خلصت المحاولات</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>إيه اللي اتعلمناه</b></div><div class="lcard-body">    <ul class="body-list">
       <li>الشرط اللي بيتفحص الأول بياخد الأولوية — رتّب شروطك من الأخص للأعم.</li>
       <li>break بتوقف الحلقة فورًا، وأي كود بعدها جوه الحلقة مش بيتنفّذ.</li>
       <li>else مع for بتشتغل لو الحلقة خلصت من غير break.</li>
@@ -154,16 +152,17 @@ else:
       <li>اطبع أحسن محاولة (أقرب رقم للرقم السري).</li>
       <li>خزّن المحاولات في قائمة واطبعها في الآخر.</li>
     </ul>
-  </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>حدّد الرقم السري وقائمة المحاولات.</li>
     <li>اعمل متغير tries يبدأ من صفر.</li>
     <li>لف على المحاولات وزد tries في كل لفة.</li>
     <li>قارن: يساوي؟ اطبع الفوز و break. أصغر؟ كبّر. أكبر؟ صغّر.</li>
     <li>جرّب نسخة while، وبعدين جرّب for مع else.</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تنسى break فتكمّل اللعبة بعد الفوز، أو تنسى تغيّر قيمة التخمين في while فتلف للأبد.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تنسى break فتكمّل اللعبة بعد الفوز، أو تنسى تغيّر قيمة التخمين في while فتلف للأبد.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="21">

@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-course="data" data-lesson="104" data-total="14">
 <script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -58,15 +58,9 @@
   <div id="lesson-body">
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">القيم المتطرفة: IQR والصندوق، وقرار واعي</h1></div><p class="panel-body">قيمة واحدة غريبة ممكن تخرب متوسطك وتوصيتك. المستوى ده بيعلّمك تلاقيها بطريقة مش بصرية، وبعدين تقرر: تشيلها ولا تفسّرها؟</p></div>
-    <section class="read">
-      <p>القيمة المتطرفة مش «رقم كبير». هي رقم بعيد عن باقي البيانات بمسافة تخلي وجوده مش طبيعي. والمشكلة إنها بتسحب المتوسط والانحراف، فالتوصية كلها تطلع غلط.</p>
-
-      <h3 class="sub">ليه مش بنستخدم «أكبر من كذا»</h3>
-      <p>لأن كل بيان ليه مقاسه. ٩٥ في عدد القطع المباعة ممكن تكون طبيعية في مصنع، ومستحيلة في كشك. الطريقة الصح إنك تقيس البُعد نسبة لباقي البيانات، مش بقيمة ثابتة.</p>
-
-      <h3 class="sub">IQR: المسافة اللي فيها نص البيانات</h3>
-      <p>رتّب البيانات، وخد الربع الأول (Q1، عند ٢٥٪) والربع التالت (Q3، عند ٧٥٪). الفرق بينهم هو IQR، وهو المسافة اللي فيها نص البيانات في النص. أي قيمة أبعد من Q1 - ١.٥×IQR أو Q3 + ١.٥×IQR بتتعلّم كشاذة.</p>
-<pre class="snippet" dir="ltr"><code>xs = [12, 14, 15, 15, 16, 17, 18, 19, 20, 21, 95]
+  <section class="read">
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>ليه مش بنستخدم «أكبر من كذا»</b></div><div class="lcard-body"><p>القيمة المتطرفة مش «رقم كبير». هي رقم بعيد عن باقي البيانات بمسافة تخلي وجوده مش طبيعي. والمشكلة إنها بتسحب المتوسط والانحراف، فالتوصية كلها تطلع غلط.</p><p>لأن كل بيان ليه مقاسه. ٩٥ في عدد القطع المباعة ممكن تكون طبيعية في مصنع، ومستحيلة في كشك. الطريقة الصح إنك تقيس البُعد نسبة لباقي البيانات، مش بقيمة ثابتة.</p><h3 class="sub">IQR: المسافة اللي فيها نص البيانات</h3><p>رتّب البيانات، وخد الربع الأول (Q1، عند ٢٥٪) والربع التالت (Q3، عند ٧٥٪). الفرق بينهم هو IQR، وهو المسافة اللي فيها نص البيانات في النص. أي قيمة أبعد من Q1 - ١.٥×IQR أو Q3 + ١.٥×IQR بتتعلّم كشاذة.</p></div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>xs = [12, 14, 15, 15, 16, 17, 18, 19, 20, 21, 95]
 s = sorted(xs)
 
 def q(p):
@@ -82,29 +76,22 @@ low, high = q1 - 1.5 * iqr, q3 + 1.5 * iqr
 print(&quot;Q1 و Q3:&quot;, q1, q3)
 print(&quot;IQR:&quot;, iqr)
 print(&quot;الحدود:&quot;, low, high)
-print(&quot;شواذ:&quot;, [x for x in s if x &lt; low or x &gt; high])</code></pre>
-      <p class="m-note">الناتج: <code dir="ltr">Q1 و Q3: 15.0 19.5 · IQR: 4.5 · الحدود: 8.25 26.25 · شواذ: [95]</code></p>
-      <p>القيمة ٩٥ بعيدة جدًا عن ٢١، فاتعلّمت. لاحظ إننا محتاجين نرجع للبيانات نفسها عشان نفهم: هل ٩٥ غلطة إدخال (٩٥ بدل ٩.٥)، ولا عميل كبير حقيقي؟</p>
-
-      <h3 class="sub">القرار: تلات احتمالات مش واحد</h3>
-      <ul class="body-list">
+print(&quot;شواذ:&quot;, [x for x in s if x &lt; low or x &gt; high])</code></pre></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>القرار: تلات احتمالات مش واحد</b></div><div class="lcard-body"><p class="m-note">الناتج: <code dir="ltr">Q1 و Q3: 15.0 19.5 · IQR: 4.5 · الحدود: 8.25 26.25 · شواذ: [95]</code></p><p>القيمة ٩٥ بعيدة جدًا عن ٢١، فاتعلّمت. لاحظ إننا محتاجين نرجع للبيانات نفسها عشان نفهم: هل ٩٥ غلطة إدخال (٩٥ بدل ٩.٥)، ولا عميل كبير حقيقي؟</p><ul class="body-list">
         <li>غلطة إدخال أو وحدة غلط: تتصلّح أو تتشال، وتكتب في التقرير إن فيه صف اتصلّح.</li>
         <li>قيمة حقيقية نادرة (عميل كبير، يوم عيد): تفضل، وتتحلل لوحدها، وتتذكر في التقرير.</li>
         <li>مش عارف: تسيبها وتحسب النتيجة مرة بيها ومرة من غيرها، وتقول الفرق. ده أصدق من إنك تقرر لوحدك.</li>
-      </ul>
-
-      <h3 class="sub">إيه اللي مينفعش تعمله</h3>
-      <p>تشيل الشواذ كلها بشكل أوتوماتيك عشان «الأرقام تبقى حلوة». الشاذة الحقيقية هي أغلى معلومة في الملف: بتقولك إن فيه عميل مختلف، أو مشكلة في فرع، أو غلط في النظام.</p>
-    </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+      </ul><h3 class="sub">إيه اللي مينفعش تعمله</h3><p>تشيل الشواذ كلها بشكل أوتوماتيك عشان «الأرقام تبقى حلوة». الشاذة الحقيقية هي أغلى معلومة في الملف: بتقولك إن فيه عميل مختلف، أو مشكلة في فرع، أو غلط في النظام.</p></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>رتّب البيانات واحسب Q1 و Q3 و IQR</li>
     <li>حدّد الحدود: Q1 - ١.٥×IQR و Q3 + ١.٥×IQR</li>
     <li>طلّع القيم اللي بره الحدود</li>
     <li>ارجع للصف نفسه: غلطة إدخال ولا حالة حقيقية؟</li>
     <li>اكتب قرارك في التقرير، واحسب النتيجة بالقيم وبمن غيرها لو مش متأكد</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تشيل الشواذ قبل ما تفهمها. كمان متنساش إن IQR بيتحسب من بيانات مرتبة، وإن طريقة حساب Q1 بتختلف شوية بين الأدوات — المهم تكون ثابت على طريقة واحدة.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تشيل الشواذ قبل ما تفهمها. كمان متنساش إن IQR بيتحسب من بيانات مرتبة، وإن طريقة حساب Q1 بتختلف شوية بين الأدوات — المهم تكون ثابت على طريقة واحدة.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="104">

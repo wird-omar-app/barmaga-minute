@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-course="data" data-lesson="110" data-total="14">
 <script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -58,16 +58,13 @@
   <div id="lesson-body">
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">SQL ٢: JOIN ومؤشرات (نسب ومتوسطات لكل مجموعة)</h1></div><p class="panel-body">البيانات الحقيقية متقسمة على جداول. المستوى ده بيوصلك بينهم، ويطلع مؤشرات بتتقال لصاحب القرار: نسبة كل عميل من الإجمالي.</p></div>
-    <section class="read">
-      <p>JOIN هو اللي بيحوّل جداول متفرقة لصورة كاملة: الطلبات في جدول، العملاء في جدول تاني، والمفتاح اللي بينهم هو رقم العميل.</p>
-
-      <h3 class="sub">أنواع JOIN</h3>
-      <ul class="body-list">
+  <section class="read">
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>أنواع JOIN</b></div><div class="lcard-body"><p>JOIN هو اللي بيحوّل جداول متفرقة لصورة كاملة: الطلبات في جدول، العملاء في جدول تاني، والمفتاح اللي بينهم هو رقم العميل.</p><ul class="body-list">
         <li>INNER JOIN: الصفوف اللي ليها مقابل في الجدولين بس.</li>
         <li>LEFT JOIN: كل صفوف الجدول الأول، واللي ملهوش مقابل بيظهر بـ NULL — وده اللي بتلاقي بيه العملاء اللي مالهمش طلبات.</li>
         <li>RIGHT JOIN: العكس، ونادرًا ما تحتاجه لو كتبت الاستعلام بالترتيب الصح.</li>
-      </ul>
-<pre class="snippet" dir="ltr"><code>-- JOIN: كل طلب مع اسم عميله
+      </ul></div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>-- JOIN: كل طلب مع اسم عميله
 SELECT c.name, o.amount
 FROM orders o
 JOIN customers c ON c.id = o.customer_id;
@@ -85,17 +82,13 @@ ORDER BY total DESC;
 SELECT c.name
 FROM customers c
 LEFT JOIN orders o ON o.customer_id = c.id
-WHERE o.id IS NULL;</code></pre>
-      <h3 class="sub">المؤشرات اللي بتفرق</h3>
-      <p>الإجمالي لوحده مش تقرير. المؤشرات اللي بتتقال: النسبة من الكل، المتوسط لكل صف، والعدد لكل مجموعة. وكل واحد فيهم بيجاوب سؤال مختلف:</p>
-      <ul class="body-list">
+WHERE o.id IS NULL;</code></pre></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>المؤشرات اللي بتفرق</b></div><div class="lcard-body"><p>الإجمالي لوحده مش تقرير. المؤشرات اللي بتتقال: النسبة من الكل، المتوسط لكل صف، والعدد لكل مجموعة. وكل واحد فيهم بيجاوب سؤال مختلف:</p><ul class="body-list">
         <li>الإجمالي: مين أكبر عميل؟</li>
         <li>المتوسط: مين أعلى قيمة فاتورة في المتوسط (مش الأكبر في المجموع)؟</li>
         <li>النسبة: لو خسرت العميل ده، هتخسر قد إيه من الشغل؟</li>
-      </ul>
-
-      <h3 class="sub">نفس الشغل بالكود</h3>
-<pre class="snippet" dir="ltr"><code>orders = [
+      </ul><h3 class="sub">نفس الشغل بالكود</h3></div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>orders = [
     {&quot;customer&quot;: 1, &quot;amount&quot;: 300},
     {&quot;customer&quot;: 2, &quot;amount&quot;: 120},
     {&quot;customer&quot;: 1, &quot;amount&quot;: 80},
@@ -113,19 +106,18 @@ for name, amount in joined:
 
 grand = sum(totals.values())
 for name, t in sorted(totals.items(), key=lambda kv: -kv[1]):
-    print(name, t, round(t / grand * 100, 1))</code></pre>
-      <p class="m-note">الناتج: <code dir="ltr">سارة 380 76.0 · أحمد 120 24.0</code></p>
-      <p>سارة لوحدها ٧٦٪ من الشغل. دي جملة تستاهل تروح لصاحب القرار النهاردة، مش رقم في جدول.</p>
-    </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+    print(name, t, round(t / grand * 100, 1))</code></pre></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الشرح</b></div><div class="lcard-body"><p class="m-note">الناتج: <code dir="ltr">سارة 380 76.0 · أحمد 120 24.0</code></p><p>سارة لوحدها ٧٦٪ من الشغل. دي جملة تستاهل تروح لصاحب القرار النهاردة، مش رقم في جدول.</p></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>حدّد مفتاح الربط في الجدولين وتأكد إنه نضيف</li>
     <li>INNER JOIN للصفوف المشتركة، LEFT JOIN لللي مالها مقابل</li>
     <li>GROUP BY للمجموعة اللي بتتكلم عنها</li>
     <li>احسب المؤشر: إجمالي، متوسط، عدد، أو نسبة</li>
     <li>اكتب المؤشر كجملة، مش كعمود في جدول</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: JOIN بيرجّع صفوف أكتر من الأصل (تكرار في جدول العملاء)، فتضاعف الإجمالي. اتأكد إن المفتاح فريد قبل الجمع.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: JOIN بيرجّع صفوف أكتر من الأصل (تكرار في جدول العملاء)، فتضاعف الإجمالي. اتأكد إن المفتاح فريد قبل الجمع.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="110">

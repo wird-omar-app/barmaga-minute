@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="31" data-total="35">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -81,36 +81,31 @@
   <div id="lesson-body">
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">لحد دلوقتي كل بياناتك كانت جوه الكود وبتمسح أول ما تقفل الصفحة. الملفات هي أول حاجة بتخلي البرنامج يفتكر: تقرا من ملف، تكتب فيه، وتضيف عليه من غير ما تضيّع اللي قبله.</p></div>
-
-    <section class="read">
-      <p>فتح ملف في بايثون بيمشي بتلات خطوات: تفتحه بوضع معين، تشتغل عليه، وتقفله. الـ with بتعمل التلاتة في سطر واحد وبتقفل الملف لوحدها حتى لو حصل خطأ — وده اللي بيخليها الطريقة الصح دايمًا.</p>
-      <pre class="snippet" dir="ltr"><code>with open("notes.txt", "w", encoding="utf-8") as f:
+  <section class="read">
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الشرح</b></div><div class="lcard-body"><p>فتح ملف في بايثون بيمشي بتلات خطوات: تفتحه بوضع معين، تشتغل عليه، وتقفله. الـ with بتعمل التلاتة في سطر واحد وبتقفل الملف لوحدها حتى لو حصل خطأ — وده اللي بيخليها الطريقة الصح دايمًا.</p></div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>with open("notes.txt", "w", encoding="utf-8") as f:
     f.write("أول سطر\n")
-    f.write("تاني سطر\n")</code></pre>
-      <h3 class="sub">الأوضاع اللي هتستخدمها</h3>
-      <ul class="body-list">
+    f.write("تاني سطر\n")</code></pre></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الأوضاع اللي هتستخدمها</b></div><div class="lcard-body"><ul class="body-list">
         <li><b>"r"</b> قراءة: بيفتح ملف موجود وبيقراه. لو الملف مش موجود، بيطلع FileNotFoundError.</li>
         <li><b>"w"</b> كتابة: بيمسح كل اللي في الملف ويكتب من الأول. خد بالك، ده بيمسح مش بيضيف.</li>
         <li><b>"a"</b> إضافة: بيحط الكلام الجديد في الآخر ويسيب القديم.</li>
         <li><b>"x"</b> إنشاء: بيكتب بس لو الملف مش موجود، وإلا يطلع خطأ. مفيد لما ما تحبش تكتب فوق ملف قديم.</li>
-      </ul>
-      <h3 class="sub">القراءة</h3>
-      <p>أشهر طريقة: readlines بتجيب كل سطر في عنصر، وكل سطر جاي ومعاه \n في الآخر — عشان كده بنستخدم strip() قبل ما نستخدمه. ولو الملف كبير، الأحسن تلف عليه سطر سطر بدل ما تحمّله كله في الذاكرة.</p>
-      <pre class="snippet" dir="ltr"><code>with open("notes.txt", "r", encoding="utf-8") as f:
+      </ul><h3 class="sub">القراءة</h3><p>أشهر طريقة: readlines بتجيب كل سطر في عنصر، وكل سطر جاي ومعاه \n في الآخر — عشان كده بنستخدم strip() قبل ما نستخدمه. ولو الملف كبير، الأحسن تلف عليه سطر سطر بدل ما تحمّله كله في الذاكرة.</p></div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>with open("notes.txt", "r", encoding="utf-8") as f:
     for line in f:
-        print(line.strip())</code></pre>
-      <h3 class="sub">encoding مش رفاهية</h3>
-      <p>لو كتبت عربي من غير encoding="utf-8" ممكن تطلع رموز غريبة أو UnicodeDecodeError على ويندوز. حدد الـ encoding بنفسك دايمًا، ده بيوفر عليك ساعات تصليح.</p>
-    </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+        print(line.strip())</code></pre></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>encoding مش رفاهية</b></div><div class="lcard-body"><p>لو كتبت عربي من غير encoding="utf-8" ممكن تطلع رموز غريبة أو UnicodeDecodeError على ويندوز. حدد الـ encoding بنفسك دايمًا، ده بيوفر عليك ساعات تصليح.</p></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>افتح الملف بـ with open</li>
     <li>حدد الوضع: r للقراءة، w للكتابة، a للإضافة</li>
     <li>حدد encoding="utf-8"</li>
     <li>اقرا سطر سطر أو اكتب بـ write</li>
     <li>اتأكد إن الملف اتقفل (with بتعملها لوحدها)</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تستخدم "w" وانت فاكرها بتضيف، فتلاقي الملف القديم اتمسح. للإضافة استخدم "a".</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تستخدم "w" وانت فاكرها بتضيف، فتلاقي الملف القديم اتمسح. للإضافة استخدم "a".</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="31">

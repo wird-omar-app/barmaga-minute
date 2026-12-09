@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="16" data-total="35">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -82,10 +82,9 @@
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">لما تلاقي كلاسين أو تلاتة فيهم نفس الكود، ده مش تكرار عادي، ده فرصة للوراثة. الوراثة بتخلّي كلاس ياخد كل حاجة من كلاس تاني، ويغيّر اللي مختلف بس. النتيجة كود أقل، وتعديل واحد بيسري على الكل.</p></div>
   <section class="read">
-    <h3 class="sub">كلاس ابن لكلاس أب</h3>
-    <p>بتكتب اسم الكلاس الأب بين قوسين بعد اسم الابن. الابن بياخد كل كل الدوال والقيم، ويقدر يغيّر أي دالة بإنه يعرّفها بنفس الاسم.</p>
-    <div class="code-label"><span>&lt;/&gt;</span>مثال عملي</div>
-    <pre class="snippet" dir="ltr"><code>class Animal:
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>كلاس ابن لكلاس أب</b></div><div class="lcard-body">    <p>بتكتب اسم الكلاس الأب بين قوسين بعد اسم الابن. الابن بياخد كل كل الدوال والقيم، ويقدر يغيّر أي دالة بإنه يعرّفها بنفس الاسم.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>class Animal:
     def __init__(self, name):
         self.name = name
 
@@ -102,13 +101,13 @@ class Cat(Animal):
 
 for a in (Dog("ريكس"), Cat("لولو")):
     print(a.speak())</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">ريكس بيقول هاو
-لولو بتقول مياو</pre>
-    <p>لاحظ إن Dog و Cat معرّفوش __init__ خالص، ومع كده قبلوا الاسم. ده لأنهم ورثوه من Animal. اللي اتغيّر بس هو speak.</p>
-    <h3 class="sub">super: تكمّل على شغل الأب</h3>
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">ريكس بيقول هاو
+لولو بتقول مياو</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>super: تكمّل على شغل الأب</b></div><div class="lcard-body">    <p>لاحظ إن Dog و Cat معرّفوش __init__ خالص، ومع كده قبلوا الاسم. ده لأنهم ورثوه من Animal. اللي اتغيّر بس هو speak.</p>
     <p>لو الابن محتاج يضيف على تهيئة الأب بدل ما يلغيها، بينادي super().__init__ وبيبعده القيم. ده بيمنع تكرار الكود وبيمنع نسيان حاجة.</p>
-    <pre class="snippet" dir="ltr"><code>class Animal:
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>class Animal:
     def __init__(self, name, legs=4):
         self.name = name
         self.legs = legs
@@ -120,11 +119,10 @@ class Bird(Animal):
 b = Bird("عصفور")
 print(b.name, b.legs)
 print(isinstance(b, Animal))</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">عصفور 2
-True</pre>
-    <h3 class="sub">isinstance و ليه مهمة</h3>
-    <p>isinstance بتسأل: النسخة دي من الكلاس ده (أو من كلاس بيورّث منه)؟ بترجع True حتى لو النسخة من الابن. وده بيخلّيك تعمل قوائم فيها أنواع مختلفة وتتعامل مع كل نوع بطريقته.</p>
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">عصفور 2
+True</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>isinstance و ليه مهمة</b></div><div class="lcard-body">    <p>isinstance بتسأل: النسخة دي من الكلاس ده (أو من كلاس بيورّث منه)؟ بترجع True حتى لو النسخة من الابن. وده بيخلّيك تعمل قوائم فيها أنواع مختلفة وتتعامل مع كل نوع بطريقته.</p>
     <h3 class="sub">قواعد مهمة</h3>
     <ul class="body-list">
       <li>الابن بياخد كل حاجة من الأب، ومش العكس.</li>
@@ -138,16 +136,17 @@ True</pre>
       <li>تستخدم الوراثة لمجرد مشاركة كود بين كلاسات مش بينها علاقة.</li>
       <li>تفتكر isinstance بترجع False للابن — هي بترجع True.</li>
     </ul>
-  </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>حدد الكلاس الأب المشترك.</li>
     <li>اكتب class الابن(الأب).</li>
     <li>غيّر الدوال اللي محتاجة تغيير بس.</li>
     <li>استخدم super() لو محتاج تكمل على تهيئة الأب.</li>
     <li>جرّب isinstance على نسخة من الابن.</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تنسى super().__init__ في الابن، فتلاقي القيم المشتركة مش موجودة، أو تكرر كود الأب بالكامل.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تنسى super().__init__ في الابن، فتلاقي القيم المشتركة مش موجودة، أو تكرر كود الأب بالكامل.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="16">

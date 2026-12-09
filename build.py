@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import json, sys, html, os
+import json, sys, html, os, re
 SRC = os.environ.get('BM_SRC', '/home/sandbox/bm')
 sys.path.insert(0, SRC)
 from data import LESSONS
@@ -35,7 +35,7 @@ HEAD = """<!doctype html>
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="{lesson}" data-total="{total}">
 <script>try{{if({need})document.documentElement.className+=" locked";}}catch(e){{}}</script>
@@ -328,6 +328,47 @@ def side_html(n):
     out.append('      </nav>\n    </div>\n  </aside>\n')
     return ''.join(out)
 
+ROBOT = '<img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37">'
+
+def cardify_read(html_txt):
+    s = html_txt or ''
+    m = re.search(r'<section class="read">(.*)</section>\s*$', s, re.S)
+    inner = m.group(1) if m else s
+    items = []
+    for mm in re.finditer(r'<(p|h3|ul|ol|pre)\b([^>]*)>(.*?)</\1>', inner, re.S):
+        items.append((mm.group(1), mm.group(2), mm.group(0), mm.group(3)))
+    parts = []
+    buf = []
+
+    def flush():
+        if not buf:
+            return
+        head = None
+        out = []
+        for tag, attrs, whole, body in buf:
+            if head is None and tag == 'h3':
+                head = re.sub(r'<[^>]+>', '', body).strip()
+                continue
+            out.append(whole)
+        parts.append(lcard('\U0001F4D6', head or '\u0627\u0644\u0634\u0631\u062d', ''.join(out)))
+        del buf[:]
+
+    for tag, attrs, whole, body in items:
+        if tag == 'pre':
+            flush()
+            bad = 'bad' in attrs
+            parts.append(lcard('\u26a0\ufe0f' if bad else '\U0001F9EA',
+                               '\u0627\u0644\u062e\u0637\u0623 \u0627\u0644\u0645\u062a\u0648\u0642\u0639' if bad else '\u0645\u062b\u0627\u0644 \u0639\u0645\u0644\u064a',
+                               whole, 'cc' + (' bad' if bad else '')))
+        else:
+            buf.append((tag, attrs, whole, body))
+    flush()
+    return ''.join(parts)
+
+def lcard(icon, head, body, cls=''):
+    return ('  <section class="lcard %s"><div class="lcard-head"><span class="lc-ic">%s</span><b>%s</b></div>'
+            '<div class="lcard-body">%s</div></section>\n' % (cls, icon, esc(head), body))
+
 def page(L):
     n = L['n']
     prev = LESSONS[n-2] if n > 1 else None
@@ -372,40 +413,60 @@ def page(L):
             parts.append('<p class="panel-body">%s</p>' % esc(lead))
         parts.append('</div>\n')
 
+    parts.append('  <section class="read">\n')
     if L.get('body_html'):
-        parts.append(L['body_html'] + '\n')
+        parts.append(cardify_read(L['body_html']))
     else:
-      parts.append('  <section class="read">\n')
-      code_labelled = False
+      def _flush(buf):
+          if not buf:
+              return
+          head = None
+          hi = -1
+          for k, it in enumerate(buf):
+              if isinstance(it, dict) and it.get('t') == 'h':
+                  head = it['x']
+                  hi = k
+                  break
+          inner = []
+          for k, it in enumerate(buf):
+              if k == hi:
+                  continue
+              if isinstance(it, dict):
+                  t = it.get('t')
+                  if t == 'h':
+                      inner.append('    <h3 class="sub">%s</h3>\n' % esc(it['x']))
+                  elif t == 'list':
+                      inner.append('    <ul class="body-list">\n')
+                      for i in it['x']:
+                          inner.append('      <li>%s</li>\n' % esc(i))
+                      inner.append('    </ul>\n')
+                  else:
+                      inner.append('    <p>%s</p>\n' % esc(it.get('x', '')))
+              else:
+                  inner.append('    <p>%s</p>\n' % esc(it))
+          parts.append(lcard('\U0001F4D6', head or '\u0627\u0644\u0634\u0631\u062d', ''.join(inner)))
+          del buf[:]
+      buf = []
       for p in body_items:
-        if isinstance(p, dict):
-            t = p.get('t')
-            if t == 'h':
-                parts.append('    <h3 class="sub">%s</h3>\n' % esc(p['x']))
-            elif t == 'code':
-                cls = 'snippet bad' if p.get('bad') else 'snippet'
-                if not p.get('bad') and not code_labelled:
-                    parts.append('    <div class="code-label"><span>&lt;/&gt;</span>مثال عملي</div>\n')
-                    code_labelled = True
-                parts.append('    <pre class="%s" dir="ltr"><code>%s</code></pre>\n' % (cls, esc(p['x'])))
-                if p.get('out'):
-                    parts.append('    <div class="out-label">%s</div>\n    <pre class="out" dir="ltr">%s</pre>\n'
-                                 % ('الخطأ المتوقع' if p.get('bad') else 'الناتج', esc(p['out'])))
-            elif t == 'list':
-                parts.append('    <ul class="body-list">\n')
-                for i in p['x']:
-                    parts.append('      <li>%s</li>\n' % esc(i))
-                parts.append('    </ul>\n')
-            else:
-                parts.append('    <p>%s</p>\n' % esc(p.get('x', '')))
+        if isinstance(p, dict) and p.get('t') == 'code':
+            _flush(buf)
+            bad = bool(p.get('bad'))
+            body = '<pre class="snippet%s" dir="ltr"><code>%s</code></pre>\n' % (' bad' if bad else '', esc(p['x']))
+            if p.get('out'):
+                body += ('<div class="lcard-sub"><span class="ls-head">%s</span><pre class="out%s" dir="ltr">%s</pre></div>\n'
+                         % ('\u0627\u0644\u062e\u0637\u0623 \u0627\u0644\u0645\u062a\u0648\u0642\u0639' if bad else '\u0627\u0644\u0646\u062a\u064a\u062c\u0629',
+                            ' err' if bad else '', esc(p['out'])))
+            parts.append(lcard('\u26a0\ufe0f' if bad else '\U0001F9EA',
+                               '\u0627\u0644\u062e\u0637\u0623 \u0627\u0644\u0645\u062a\u0648\u0642\u0639' if bad else '\u0645\u062b\u0627\u0644 \u0639\u0645\u0644\u064a',
+                               body, 'cc' + (' bad' if bad else '')))
         else:
-            parts.append('    <p>%s</p>\n' % esc(p))
-      parts.append('  </section>\n')
-    parts.append('  <h2 class="sec">الخطوات</h2>\n  <ol class="steps">\n')
-    for s in L['steps']:
-        parts.append('    <li>%s</li>\n' % esc(s))
-    parts.append('  </ol>\n')
-    parts.append('  <div class="mistake"><b>الغلطة الشائعة:</b> %s</div>\n' % esc(L['mistake']))
+            buf.append(p)
+      _flush(buf)
+    parts.append(lcard('\u270d\ufe0f', '\u062c\u0631\u0651\u0628 \u0628\u0646\u0641\u0633\u0643',
+                       '<ol class="steps">\n%s</ol>\n' % ''.join('    <li>%s</li>\n' % esc(s) for s in L['steps'])))
+    parts.append(lcard('\U0001F916', '\u062a\u0630\u0643\u0631 \u062f\u0627\u0626\u0645\u064b\u0627',
+                       '<div class="tip-row">' + ROBOT + '<p class="tip-t">%s</p></div>' % esc(L['mistake']), 'tip'))
+    parts.append('  </section>\n')
     parts.append('  </div>\n  <div class="tabpanel" data-tab="code">\n')
     parts.append('''  <section class="editor" data-lesson="%d">
     <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>

@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="20" data-total="35">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -82,30 +82,29 @@
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">ده أول مشروع صغير في الكورس. هنبني برنامج بيطبع إيصال مشتريات: الأصناف، سطر كل صنف، الإجمالي، الضريبة، والمطلوب. مش محتاجين أي مكتبة، بس اللي اتعلمناه: قوائم، قواميس، حلقات، دوال، و f-string.</p></div>
   <section class="read">
-    <h3 class="sub">الخطوة ١: خزّن الأصناف</h3>
-    <p>كل صنف قاموس فيه الاسم والسعر والكمية، وكل الأصناف في قائمة واحدة. الشكل ده بيخليك تضيف صنف جديد بسطر واحد، من غير ما تغيّر أي حاجة تانية.</p>
-    <div class="code-label"><span>&lt;/&gt;</span>مثال عملي</div>
-    <pre class="snippet" dir="ltr"><code>items = [
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الخطوة ١: خزّن الأصناف</b></div><div class="lcard-body">    <p>كل صنف قاموس فيه الاسم والسعر والكمية، وكل الأصناف في قائمة واحدة. الشكل ده بيخليك تضيف صنف جديد بسطر واحد، من غير ما تغيّر أي حاجة تانية.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>items = [
     {"name": "قلم", "price": 15, "qty": 2},
     {"name": "كشكول", "price": 40, "qty": 1},
 ]
 for item in items:
     print(item["name"], item["price"] * item["qty"])</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">قلم 30
-كشكول 40</pre>
-    <p>احنا حسبنا قيمة الصنف في نفس سطر الطباعة. أحسن نفصلها في دالة، عشان نستخدمها في الإيصال وفي الجمع كمان.</p>
-    <h3 class="sub">الخطوة ٢: دالة تحسب سطر الصنف</h3>
-    <pre class="snippet" dir="ltr"><code>def line_total(item):
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">قلم 30
+كشكول 40</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الخطوة ٢: دالة تحسب سطر الصنف</b></div><div class="lcard-body">    <p>احنا حسبنا قيمة الصنف في نفس سطر الطباعة. أحسن نفصلها في دالة، عشان نستخدمها في الإيصال وفي الجمع كمان.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>def line_total(item):
     return item["price"] * item["qty"]
 
 print(line_total({"name": "مسطرة", "price": 7.5, "qty": 3}))</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">22.5</pre>
-    <p>دالة صغيرة: مدخلها قاموس صنف، ومخرجها السعر × الكمية. من هنا ورايح أي مكان محتاج قيمة صنف ينادي الدالة دي، ومش بيكتب الحسبة تاني.</p>
-    <h3 class="sub">الخطوة ٣: البرنامج كامل</h3>
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">22.5</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الخطوة ٣: البرنامج كامل</b></div><div class="lcard-body">    <p>دالة صغيرة: مدخلها قاموس صنف، ومخرجها السعر × الكمية. من هنا ورايح أي مكان محتاج قيمة صنف ينادي الدالة دي، ومش بيكتب الحسبة تاني.</p>
     <p>دلوقتي نجمّع كل حاجة: نلف على الأصناف، نطبع كل سطر بخانتين عشريتين، نجمع الإجمالي، نحسب الضريبة ١٤٪، ونطبع المطلوب.</p>
-    <pre class="snippet" dir="ltr"><code>items = [
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>items = [
     {"name": "قلم", "price": 15, "qty": 2},
     {"name": "كشكول", "price": 40, "qty": 1},
     {"name": "مسطرة", "price": 7.5, "qty": 3},
@@ -128,8 +127,7 @@ print("-" * 22)
 print(f"الإجمالي: {subtotal:.2f}")
 print(f"الضريبة: {tax:.2f}")
 print(f"المطلوب: {subtotal + tax:.2f}")</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">إيصال مشتريات
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">إيصال مشتريات
 ----------------------
 قلم: 30.00
 كشكول: 40.00
@@ -137,9 +135,9 @@ print(f"المطلوب: {subtotal + tax:.2f}")</code></pre>
 ----------------------
 الإجمالي: 92.50
 الضريبة: 12.95
-المطلوب: 105.45</pre>
-    <h3 class="sub">إيه اللي حصل هنا</h3>
-    <ul class="body-list">
+المطلوب: 105.45</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>إيه اللي حصل هنا</b></div><div class="lcard-body">    <ul class="body-list">
       <li>جمعنا الإجمالي بمتغير بيبدأ من صفر وحلقة، مش بدالة جاهزة، عشان تشوف الخطوة بعينك.</li>
       <li>الضريبة محسوبة على الإجمالي كله مرة واحدة، مش على كل صنف.</li>
       <li>:.2f بتخلي الرقم بخانتين عشريتين، وده اللي بيخلي الفلوس تبان مظبوطة.</li>
@@ -159,16 +157,17 @@ print(f"المطلوب: {subtotal + tax:.2f}")</code></pre>
       <li>اعمل خصم ١٠٪ لو الإجمالي فوق ١٠٠ جنيه.</li>
       <li>اقرأ الأصناف من input بدل ما تكون مكتوبة في الكود.</li>
     </ul>
-  </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>اكتب الأصناف كقائمة قواميس فيها name و price و qty.</li>
     <li>اكتب دالة سطر الصنف اللي بترجع price * qty.</li>
     <li>لف على الأصناف واطبع كل سطر بـ .2f.</li>
     <li>اجمع الإجمالي في متغير بيبدأ من صفر.</li>
     <li>احسب الضريبة والمطلوب واطبعهم بـ .2f.</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تنسى تصفّر متغير المجموع قبل الحلقة، أو تطبع الفلوس من غير .2f فتطلع كسور طويلة.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تنسى تصفّر متغير المجموع قبل الحلقة، أو تطبع الفلوس من غير .2f فتطلع كسور طويلة.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="20">

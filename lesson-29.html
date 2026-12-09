@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="29" data-total="35">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -82,10 +82,9 @@
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">الكود النضيف مش كود شكله حلو، ده كود حد تاني يقدر يقراه ويعدّل فيه من غير ما يخاف. الدرس ده مش عن ميزة جديدة في بايثون، عن عادات بتفرق أكتر من أي مكتبة هتتعلمها.</p></div>
   <section class="read">
-    <h3 class="sub">١: أسماء بتقول الحاجة</h3>
-    <p>قارن f و l و t بـ average و numbers و total. نفس الكود بالظبط، بس واحد بيقرأه في ثانية، والتاني محتاج يوقف ويفكر. الأسماء بتوفر وقت أكتر من أي تعليق.</p>
-    <div class="code-label"><span>&lt;/&gt;</span>مثال عملي</div>
-    <pre class="snippet" dir="ltr"><code>def average(numbers):
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>١: أسماء بتقول الحاجة</b></div><div class="lcard-body">    <p>قارن f و l و t بـ average و numbers و total. نفس الكود بالظبط، بس واحد بيقرأه في ثانية، والتاني محتاج يوقف ويفكر. الأسماء بتوفر وقت أكتر من أي تعليق.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>def average(numbers):
     total = 0
     for n in numbers:
         total = total + n
@@ -93,23 +92,23 @@
 
 print(average([10, 20, 30]))
 print(average([5]))</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">20.0
-5.0</pre>
-    <p>لاحظ كمان إن الدالة صغيرة: بتعمل حاجة واحدة. لما الدالة تبقى طويلة، بتقسمها لدوال أصغر، وكل واحدة بتتجرّب لوحدها.</p>
-    <h3 class="sub">٢: مكان واحد للحسبة</h3>
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">20.0
+5.0</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>٢: مكان واحد للحسبة</b></div><div class="lcard-body">    <p>لاحظ كمان إن الدالة صغيرة: بتعمل حاجة واحدة. لما الدالة تبقى طويلة، بتقسمها لدوال أصغر، وكل واحدة بتتجرّب لوحدها.</p>
     <p>لو حسبة الضريبة مكتوبة في خمس أماكن، وأول ما الضريبة تتغير هتنسى واحدة. دالة واحدة معناها تعديل واحد.</p>
-    <pre class="snippet" dir="ltr"><code>def price_with_tax(price):
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>def price_with_tax(price):
     return price * 1.14
 
 print(f"{price_with_tax(100):.2f}")
 print(f"{price_with_tax(250):.2f}")</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">114.00
-285.00</pre>
-    <h3 class="sub">٣: اختبر بنفسك</h3>
-    <p>أسهل اختبار: قارن الناتج بقيمة متوقعة واطبع النتيجة. لو طلع False، يبقى فيه حاجة غلط — وده أرخص من إنك تكتشفها بعد أسبوع.</p>
-    <pre class="snippet" dir="ltr"><code>def average(numbers):
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">114.00
+285.00</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>٣: اختبر بنفسك</b></div><div class="lcard-body">    <p>أسهل اختبار: قارن الناتج بقيمة متوقعة واطبع النتيجة. لو طلع False، يبقى فيه حاجة غلط — وده أرخص من إنك تكتشفها بعد أسبوع.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>def average(numbers):
     total = 0
     for n in numbers:
         total = total + n
@@ -118,12 +117,11 @@ print(f"{price_with_tax(250):.2f}")</code></pre>
 print(average([10, 20, 30]) == 20.0)
 print(average([5]) == 5.0)
 print(average([2, 4]) == 3.0)</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">True
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">True
 True
-True</pre>
-    <h3 class="sub">٤: تعليقات بتشرح ليه، مش إيه</h3>
-    <ul class="body-list">
+True</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>٤: تعليقات بتشرح ليه، مش إيه</b></div><div class="lcard-body">    <ul class="body-list">
       <li>تعليق وحش: total = total + n  # نضيف n للـ total</li>
       <li>تعليق مفيد: # الضريبة ١٤٪ حسب قانون ٢٠٢٤، بتتغير أول يناير</li>
       <li>الكود بيقول "إيه"، والتعليق بيقول "ليه".</li>
@@ -150,16 +148,17 @@ True</pre>
       <li>اكتب ٣ اختبارات صغيرة لدالة الفاتورة.</li>
       <li>شيل كل تعليق بيقول "إيه"، وسيب اللي بيقول "ليه".</li>
     </ul>
-  </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>سمّي المتغيرات بأسماء بتوصف قيمتها.</li>
     <li>خلّي كل دالة تعمل حاجة واحدة.</li>
     <li>حط كل حسبة في دالة واحدة تستخدمها في كل مكان.</li>
     <li>اختبر بمقارنة الناتج بقيمة متوقعة.</li>
     <li>اكتب تعليقات بتشرح ليه، مش إيه.</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تكرار نفس الحسبة في أماكن كتير، وبعدين تعديل واحد بس ونسيان الباقي.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تكرار نفس الحسبة في أماكن كتير، وبعدين تعديل واحد بس ونسيان الباقي.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="29">

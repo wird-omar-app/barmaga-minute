@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="27" data-total="35">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -82,10 +82,9 @@
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">الكلاس وصفة، والكائن هو الحاجة اللي بتتعمل من الوصفة. في الدرس ده هنكتب كلاس واحد عملي: حساب بنكي، فيه اسم صاحب الحساب، ورصيد، وعمليتين: إيداع وسحب. ده الشكل اللي هتستخدمه في أغلب الكود الحقيقي.</p></div>
   <section class="read">
-    <h3 class="sub">__init__ و self</h3>
-    <p>__init__ بتشتغل أول ما تعمل كائن جديد، وبتحدد بياناته. self معناها "الكائن ده نفسه": self.balance هي الرصيد بتاع الحساب ده بالتحديد، مش رصيد أي حساب تاني.</p>
-    <div class="code-label"><span>&lt;/&gt;</span>مثال عملي</div>
-    <pre class="snippet" dir="ltr"><code>class Account:
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>__init__ و self</b></div><div class="lcard-body">    <p>__init__ بتشتغل أول ما تعمل كائن جديد، وبتحدد بياناته. self معناها "الكائن ده نفسه": self.balance هي الرصيد بتاع الحساب ده بالتحديد، مش رصيد أي حساب تاني.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>class Account:
     def __init__(self, owner, balance=0):
         self.owner = owner
         self.balance = balance
@@ -105,12 +104,12 @@ acc = Account("عمر", 100)
 acc.deposit(50)
 acc.withdraw(30)
 print(acc.owner, acc.balance)</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">عمر 120</pre>
-    <p>الترتيب: بدأنا بـ ١٠٠، إيداع ٥٠ بقى ١٥٠، سحب ٣٠ بقى ١٢٠. والدالة withdraw بتفحص الرصيد قبل السحب — القاعدة دي جوه الكلاس، فمستحيل حد يسحب أكتر من رصيده من غير ما يعدّي عليها.</p>
-    <h3 class="sub">__str__: شكل الكائن لما تطبعه</h3>
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">عمر 120</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>__str__: شكل الكائن لما تطبعه</b></div><div class="lcard-body">    <p>الترتيب: بدأنا بـ ١٠٠، إيداع ٥٠ بقى ١٥٠، سحب ٣٠ بقى ١٢٠. والدالة withdraw بتفحص الرصيد قبل السحب — القاعدة دي جوه الكلاس، فمستحيل حد يسحب أكتر من رصيده من غير ما يعدّي عليها.</p>
     <p>من غير __str__، طباعة الكائن بتطلع حاجة زي &lt;Account object at 0x...&gt; ومش مفيدة. __str__ بترجع النص اللي انت عايزه يظهر لما حد يطبع الكائن.</p>
-    <pre class="snippet" dir="ltr"><code>class Account:
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>class Account:
     def __init__(self, owner, balance=0):
         self.owner = owner
         self.balance = balance
@@ -126,14 +125,14 @@ total = 0
 for a in accounts:
     total = total + a.balance
 print(f"الإجمالي: {total}")</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">عمر: 100 جنيه
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">عمر: 100 جنيه
 منى: 250 جنيه
-الإجمالي: 350</pre>
-    <p>لاحظ إن الكائنات دي في قائمة عادية، وبتلف عليها بـ for، وبتوصل لبياناتها بـ a.balance. الكلاس مش عالم تاني، ده مجرد تنظيم.</p>
-    <h3 class="sub">متغير الكلاس</h3>
+الإجمالي: 350</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>متغير الكلاس</b></div><div class="lcard-body">    <p>لاحظ إن الكائنات دي في قائمة عادية، وبتلف عليها بـ for، وبتوصل لبياناتها بـ a.balance. الكلاس مش عالم تاني، ده مجرد تنظيم.</p>
     <p>لو عايز قيمة مشتركة بين كل الكائنات، حطها على الكلاس نفسه. هنا count بيتزود مع كل كائن جديد، وبنوصله بـ Counter.count مش self.count.</p>
-    <pre class="snippet" dir="ltr"><code>class Counter:
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>class Counter:
     count = 0
 
     def __init__(self):
@@ -142,10 +141,9 @@ print(f"الإجمالي: {total}")</code></pre>
 Counter()
 Counter()
 print(Counter.count)</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">2</pre>
-    <h3 class="sub">إيه اللي اتعلمناه</h3>
-    <ul class="body-list">
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">2</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>إيه اللي اتعلمناه</b></div><div class="lcard-body">    <ul class="body-list">
       <li>الكلاس بيجمع البيانات (owner, balance) والعمليات (deposit, withdraw) في مكان واحد.</li>
       <li>__init__ بتهيّئ الكائن، و self بتربط كل قيمة بالكائن الصح.</li>
       <li>__str__ بتحسن شكل الطباعة، ومفيدة جدًا في التصحيح.</li>
@@ -165,16 +163,17 @@ print(Counter.count)</code></pre>
       <li>اعمل كلاس فرعي SavingsAccount بيزوّد فايدة.</li>
       <li>اطبع كشف حساب: كل عملية وتاريخها.</li>
     </ul>
-  </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>حدّد بيانات الكلاس: إيه اللي بيميز الكائن.</li>
     <li>اكتب __init__ وحدد القيم الأولية بـ self.</li>
     <li>اكتب العمليات كدوال جوه الكلاس.</li>
     <li>حط القواعد (زي فحص الرصيد) جوه العملية نفسها.</li>
     <li>اعمل كائن وجرّب كل عملية لوحدها.</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تنسى self في تعريف الدالة أو في اسم المتغير، فتضيع القيمة أو تطلع TypeError.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تنسى self في تعريف الدالة أو في اسم المتغير، فتضيع القيمة أو تطلع TypeError.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="27">

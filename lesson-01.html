@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="1" data-total="35">
 <script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -82,32 +82,31 @@
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">البرمجة ببساطة إنك بتكتب أوامر بلغة الكمبيوتر بيفهمها، وهو بينفّذها بالترتيب: أول سطر، وبعده اللي بعده، لحد آخر سطر. مش سحر ومش عبققرية؛ هي وصفة مكتوبة بدقة. لو الوصفة سليمة ومرتّبة، النتيجة تطلع زي ما انت عايز بالظبط.</p></div>
   <section class="read">
-    <p>الكمبيوتر ذكي في الحساب والسرعة، وغبي جدًا في الفهم. مش هيفهم «اعمل لي حاجة حلوة» ولا «ظبّط الشغل ده». لازم تقوله بالخطوة: اطبع ده، اجمع الرقمين دول، لو الحاجة دي حصلت اعمل كذا. كل اللي هتتعلمه في الكورس ده هو إزاي تكتب الخطوات دي بلغة اسمها بايثون.</p>
-    <h3 class="sub">إيه اللي بيحصل لما بتكتب كود؟</h3>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>إيه اللي بيحصل لما بتكتب كود؟</b></div><div class="lcard-body">    <p>الكمبيوتر ذكي في الحساب والسرعة، وغبي جدًا في الفهم. مش هيفهم «اعمل لي حاجة حلوة» ولا «ظبّط الشغل ده». لازم تقوله بالخطوة: اطبع ده، اجمع الرقمين دول، لو الحاجة دي حصلت اعمل كذا. كل اللي هتتعلمه في الكورس ده هو إزاي تكتب الخطوات دي بلغة اسمها بايثون.</p>
     <p>أي برنامج بيمر بتلات مراحل. الأول بتكتب الكود في ملف، وامتداده في بايثون .py. التاني بايثون بيقرأ الملف سطر سطر ويترجمه لتعليمات يفهمها المعالج. التالت الكمبيوتر بينفّذ التعليمات ويوريك النتيجة على الشاشة، أو يحفظها في ملف، أو يبعتها على النت. انت في الكورس ده هتكتب الكود وتشغّله وتشوف الناتج قدامك في نفس الصفحة.</p>
     <h3 class="sub">أول أمر في حياتك: print</h3>
     <p>أمر print معناه «اطبع». اللي بتحطه بين القوسين، بايثون بيوريه على الشاشة. الكلمة نفسها بحروف صغيرة، مفيش capital، ومفيش مسافة قبلها.</p>
-    <div class="code-label"><span>&lt;/&gt;</span>مثال عملي</div>
-    <pre class="snippet" dir="ltr"><code>print("أهلاً يا عمر")</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">أهلاً يا عمر</pre>
-    <p>فكّك السطر: كلمة print، وبعدها قوس مفتوح (، وبعدها النص بين علامتين تنصيص " "، وبعدها قوس مقفول ). علامات التنصيص هي اللي بتقول لبايثون «اللي بيني وبينك ده كلام عادي بيتطبع زي ما هو، مش أمر ومش حساب». لو شلتهم، بايثون هيفتكر إن الكلام ده اسم حاجة ويعمل بحث عنها ويرجعلك بخطأ.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>print("أهلاً يا عمر")</code></pre>
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">أهلاً يا عمر</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الشرح</b></div><div class="lcard-body">    <p>فكّك السطر: كلمة print، وبعدها قوس مفتوح (، وبعدها النص بين علامتين تنصيص " "، وبعدها قوس مقفول ). علامات التنصيص هي اللي بتقول لبايثون «اللي بيني وبينك ده كلام عادي بيتطبع زي ما هو، مش أمر ومش حساب». لو شلتهم، بايثون هيفتكر إن الكلام ده اسم حاجة ويعمل بحث عنها ويرجعلك بخطأ.</p>
     <p>تقدر تكتب أكتر من سطر، وبايثون هينفّذهم بالترتيب من فوق لتحت. والسطر اللي بيبدأ بعلامة # بايثون بيتجاهله تمامًا، ده اسمه تعليق، بنكتبه لنفسنا أو للي هيقرأ الكود بعدنا.</p>
-    <pre class="snippet" dir="ltr"><code># ده أول برنامج ليك
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code># ده أول برنامج ليك
 print("اسمي عمر")
 print("بتعلم بايثون")</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">اسمي عمر
-بتعلم بايثون</pre>
-    <h3 class="sub">التنصيص مش زينة.. بيفرق في النتيجة</h3>
-    <p>لو حطيت الكلام بين تنصيص، بايثون بيطبعه زي ما هو. لو شلت التنصيص وكان اللي جواه أرقام وحساب، بايثون بيحسب الأول وبعدين يطبع الناتج. جرّب السطرين دول وشوف الفرق بنفسك:</p>
-    <pre class="snippet" dir="ltr"><code>print("7 + 5")
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">اسمي عمر
+بتعلم بايثون</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>التنصيص مش زينة.. بيفرق في النتيجة</b></div><div class="lcard-body">    <p>لو حطيت الكلام بين تنصيص، بايثون بيطبعه زي ما هو. لو شلت التنصيص وكان اللي جواه أرقام وحساب، بايثون بيحسب الأول وبعدين يطبع الناتج. جرّب السطرين دول وشوف الفرق بنفسك:</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>print("7 + 5")
 print(7 + 5)</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">7 + 5
-12</pre>
-    <p>السطر الأول طلع 7 + 5 زي ما هي، لأنه نص. السطر التاني طلع 12، لأن من غير تنصيص بايثون فهم إنك بتقوله احسب. القاعدة دي هتفضل معاك للآخر: التنصيص معناه «خُد الكلام زي ما هو»، ومن غيره معناه «نفّذ».</p>
-    <h3 class="sub">ليه بايثون بالتحديد؟</h3>
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">7 + 5
+12</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>ليه بايثون بالتحديد؟</b></div><div class="lcard-body">    <p>السطر الأول طلع 7 + 5 زي ما هي، لأنه نص. السطر التاني طلع 12، لأن من غير تنصيص بايثون فهم إنك بتقوله احسب. القاعدة دي هتفضل معاك للآخر: التنصيص معناه «خُد الكلام زي ما هو»، ومن غيره معناه «نفّذ».</p>
     <ul class="body-list">
       <li>سهلة القراءة: الكود بيقرأ زي الإنجليزي تقريبًا، فمش هتقضي أول شهر في علامات غريبة.</li>
       <li>مجانية ومفتوحة: تتحمّل وتتوزع وتشتغل على ويندوز وماك ولينكس من غير ما تدفع جنيه.</li>
@@ -126,16 +125,17 @@ print(7 + 5)</code></pre>
       <li>كتابة Print بحرف كبير: بايثون حساس لحالة الحروف، والصحيح print.</li>
     </ul>
     <p>آخر حاجة قبل التمرين: متخافش من رسالة الخطأ. هي مش عقاب، هي أشطر حاجة في بايثون؛ بتقولك السطر اللي فيه المشكلة ونوعها. اقرأها بالراحة، ولو مش فاهمها حطّ الكود في جوجل، هتلاقي ألف واحد قبلك وقفوا عند نفس السطر.</p>
-  </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>اكتب print بحروف صغيرة.</li>
     <li>افتح قوس (.</li>
     <li>اكتب النص بين علامتين تنصيص " ".</li>
     <li>اقفل القوس ).</li>
     <li>دوس شغّل وشوف الناتج تحت.</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تنسى علامات التنصيص أو تقفل القوس. بايثون مش هيفهم السطر وهيقولك SyntaxError، ومعناها «فيه حاجة مكتوبة غلط»، وبيقولك السطر رقم كام.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تنسى علامات التنصيص أو تقفل القوس. بايثون مش هيفهم السطر وهيقولك SyntaxError، ومعناها «فيه حاجة مكتوبة غلط»، وبيقولك السطر رقم كام.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="1">

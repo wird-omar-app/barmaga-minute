@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="22" data-total="35">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -82,12 +82,11 @@
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">أغلب الناس بتقف لما تشوف مسألة برمجية، مش لأنها صعبة، لأنها مش مقسّمة. الدرس ده مش عن كود جديد، عن طريقة تفكير: ناخد مسألة من الحياة، نفكّكها، ونطلع كود بيشتغل. المسألة: أجرة تاكسي.</p></div>
   <section class="read">
-    <h3 class="sub">القواعد الأول، والكود بعدين</h3>
-    <p>الأجرة عندنا: ١٠ جنيه فتحة العداد، و٦ جنيه لكل كيلومتر، وزيادة ٥ جنيه بالليل، وأقل أجرة ٢٥ جنيه مهما كانت المسافة. دي خمس قواعد صغيرة، وكل واحدة فيهم سطر أو اتنين.</p>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>القواعد الأول، والكود بعدين</b></div><div class="lcard-body">    <p>الأجرة عندنا: ١٠ جنيه فتحة العداد، و٦ جنيه لكل كيلومتر، وزيادة ٥ جنيه بالليل، وأقل أجرة ٢٥ جنيه مهما كانت المسافة. دي خمس قواعد صغيرة، وكل واحدة فيهم سطر أو اتنين.</p>
     <h3 class="sub">حوّلها لدالة</h3>
     <p>بنكتب دالة واحدة مدخلها المسافة والوقت، ومخرجها الأجرة. كل قاعدة بقت سطر جوه الدالة، وترتيبهم مهم: الزيادة الأول، والحد الأدنى في الآخر.</p>
-    <div class="code-label"><span>&lt;/&gt;</span>مثال عملي</div>
-    <pre class="snippet" dir="ltr"><code>def fare(km, night=False):
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>def fare(km, night=False):
     price = 10 + km * 6
     if night:
         price = price + 5
@@ -98,14 +97,14 @@
 print(fare(2))
 print(fare(5))
 print(fare(5, night=True))</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">25
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">25
 40
-45</pre>
-    <p>شوف الأرقام: ٢ كم = ١٠ + ١٢ = ٢٢، بس الحد الأدنى رفعها لـ ٢٥. ٥ كم = ٤٠. ٥ كم بالليل = ٤٥. الدالة اشتغلت على التلاتة من غير ما نغيّر فيها حرف.</p>
-    <h3 class="sub">استخدمها في حلقة</h3>
+45</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>استخدمها في حلقة</b></div><div class="lcard-body">    <p>شوف الأرقام: ٢ كم = ١٠ + ١٢ = ٢٢، بس الحد الأدنى رفعها لـ ٢٥. ٥ كم = ٤٠. ٥ كم بالليل = ٤٥. الدالة اشتغلت على التلاتة من غير ما نغيّر فيها حرف.</p>
     <p>القيمة الحقيقية للدالة إنك تقدر تستخدمها في أي مكان. هنا بنحسب إجمالي رحلات اليوم بثلاث سطور.</p>
-    <pre class="snippet" dir="ltr"><code>def fare(km):
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>def fare(km):
     price = 10 + km * 6
     if price &lt; 25:
         price = 25
@@ -118,11 +117,10 @@ for km in trips:
 
 print(f"عدد الرحلات: {len(trips)}")
 print(f"الإجمالي: {total}")</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">عدد الرحلات: 3
-الإجمالي: 147</pre>
-    <h3 class="sub">خطوات التفكير اللي استخدمناها</h3>
-    <ul class="body-list">
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">عدد الرحلات: 3
+الإجمالي: 147</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>خطوات التفكير اللي استخدمناها</b></div><div class="lcard-body">    <ul class="body-list">
       <li>اكتب المدخلات والمخرجات بكلامك: المدخل مسافة، المخرج جنيه.</li>
       <li>اكتب القواعد كلام، من غير كود خالص.</li>
       <li>حوّل كل قاعدة لسطر أو دالة صغيرة.</li>
@@ -142,16 +140,17 @@ print(f"الإجمالي: {total}")</code></pre>
       <li>اطبع تفصيل الأجرة: الفتحة، الكيلومترات، الزيادة، الحد الأدنى.</li>
       <li>خزّن كل رحلة كقاموس فيه المسافة والليل، بدل رقم واحد.</li>
     </ul>
-  </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>اكتب المدخلات والمخرجات بكلامك.</li>
     <li>اكتب القواعد كلام، من غير كود.</li>
     <li>حوّل كل قاعدة لسطر جوه دالة.</li>
     <li>رتّب القواعد صح: الزيادة قبل الحد الأدنى.</li>
     <li>جرّب بحالات صغيرة وحالات طرفية.</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تبدأ بالكود قبل ما تفهم القواعد، أو تحط الحد الأدنى قبل الزيادة الليلية فتطلع أجرة أكبر من الصح.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تبدأ بالكود قبل ما تفهم القواعد، أو تحط الحد الأدنى قبل الزيادة الليلية فتطلع أجرة أكبر من الصح.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="22">

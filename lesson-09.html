@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="9" data-total="35">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -82,60 +82,60 @@
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">النص هو نوع البيانات اللي هتلمسه أكتر من أي حاجة تانية: أسماء، رسائل، إيميلات، ردود من APIs. عشان كده فيه أدوات جاهزة للنصوص بتوفر عليك سطور كتير، وأهمها طريقة تركيب القيم جوّه النص.</p></div>
   <section class="read">
-    <h3 class="sub">f-string: أسهل طريقة تركّب قيم جوّه نص</h3>
-    <p>حط حرف f قبل علامة التنصيص، وبعدها أي حاجة بين قوسين مجعّدين بايثون هيحسبها ويحط نتيجتها مكانها. ده أنضف من + اللي كانت بتتعبك مع الأرقام.</p>
-    <div class="code-label"><span>&lt;/&gt;</span>مثال عملي</div>
-    <pre class="snippet" dir="ltr"><code>name = "عمر"
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>f-string: أسهل طريقة تركّب قيم جوّه نص</b></div><div class="lcard-body">    <p>حط حرف f قبل علامة التنصيص، وبعدها أي حاجة بين قوسين مجعّدين بايثون هيحسبها ويحط نتيجتها مكانها. ده أنضف من + اللي كانت بتتعبك مع الأرقام.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>name = "عمر"
 print(f"أهلاً {name}")
 print(f"المجموع {2 + 3}")</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">أهلاً عمر
-المجموع 5</pre>
-    <p>لاحظ إن f-string بتنفّذ أي تعبير جوّه الأقواس، مش بس متغيرات. وتحب تنسّق الأرقام؟ حط نقطتين وبعدها .2f يعني رقمين عشريين بس، وده اللي بيخلي الفلوس تبان مظبوطة.</p>
-    <pre class="snippet" dir="ltr"><code>price = 250
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">أهلاً عمر
+المجموع 5</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الشرح</b></div><div class="lcard-body">    <p>لاحظ إن f-string بتنفّذ أي تعبير جوّه الأقواس، مش بس متغيرات. وتحب تنسّق الأرقام؟ حط نقطتين وبعدها .2f يعني رقمين عشريين بس، وده اللي بيخلي الفلوس تبان مظبوطة.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>price = 250
 print(f"{price * 1.14:.2f}")
 print(f"السعر: {price} جنيه")</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">285.00
-السعر: 250 جنيه</pre>
-    <h3 class="sub">تنضيف وتقطيع النصوص</h3>
-    <p>أي بيانات جاية من المستخدم بتيجي فيها مسافات زيادة، و strip بتشيلهم من الطرفين. و split بتقسّم النص لقائمة على حسب فاصل تحدده، و join بتعمل العكس: بتلزق قائمة في نص واحد.</p>
-    <pre class="snippet" dir="ltr"><code>print("  عمر  ".strip())
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">285.00
+السعر: 250 جنيه</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>تنضيف وتقطيع النصوص</b></div><div class="lcard-body">    <p>أي بيانات جاية من المستخدم بتيجي فيها مسافات زيادة، و strip بتشيلهم من الطرفين. و split بتقسّم النص لقائمة على حسب فاصل تحدده، و join بتعمل العكس: بتلزق قائمة في نص واحد.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>print("  عمر  ".strip())
 print("a,b,c".split(","))
 print("-".join(["x", "y"]))</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">عمر
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">عمر
 ['a', 'b', 'c']
-x-y</pre>
-    <h3 class="sub">الفهرسة والتقطيع زي القوائم</h3>
-    <p>النص بيتعامل معاه زي قائمة حروف: أول حرف مكانه 0، وآخر حرف -1، والشريحة [0:3] بتديك أول تلات حروف. و in بتسأل: النص الصغير ده موجود جوّه الكبير؟</p>
-    <pre class="snippet" dir="ltr"><code>s = "python"
+x-y</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الفهرسة والتقطيع زي القوائم</b></div><div class="lcard-body">    <p>النص بيتعامل معاه زي قائمة حروف: أول حرف مكانه 0، وآخر حرف -1، والشريحة [0:3] بتديك أول تلات حروف. و in بتسأل: النص الصغير ده موجود جوّه الكبير؟</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>s = "python"
 print(s[0], s[-1])
 print(s[0:3])
 print(len(s))
 print("th" in s)</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">p n
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">p n
 pyt
 6
-True</pre>
-    <h3 class="sub">أخطاء شائعة</h3>
-    <ul class="body-list">
+True</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>أخطاء شائعة</b></div><div class="lcard-body">    <ul class="body-list">
       <li>تنسى حرف f قبل التنصيص، فتطلع الأقواس المجعّدة زي ما هي في النص.</li>
       <li>تستخدم + بين نص ورقم بدل f-string، فترجع TypeError.</li>
       <li>تفتكر إن strip بتشيل المسافات اللي في النص من جوه — هي بتشيل من الطرفين بس.</li>
       <li>تنسى إن النص غير قابل للتعديل: s[0] = "P" بترجع TypeError، والحل تبني نص جديد.</li>
     </ul>
-  </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>حط f قبل التنصيص.</li>
     <li>اكتب النص، وحط المتغيرات أو الحسابات بين { }.</li>
     <li>لو رقم عشري، ضيف :.2f جوه الأقواس.</li>
     <li>نضّف المدخلات بـ strip قبل ما تستخدمها.</li>
     <li>استخدم split و join للتحويل بين النص والقائمة.</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تنسى حرف f، فتطلع الأقواس المجعّدة في النص بدل القيم. والتانية: تحاول تعدّل حرف في نص جاهز بـ s[0] = "P"، والنص في بايثون ثابت.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تنسى حرف f، فتطلع الأقواس المجعّدة في النص بدل القيم. والتانية: تحاول تعدّل حرف في نص جاهز بـ s[0] = "P"، والنص في بايثون ثابت.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="9">

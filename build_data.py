@@ -97,12 +97,13 @@ def da_page(L):
     if L.get('lede'):
         p.append('<p class="panel-body">%s</p>' % esc(L['lede']))
     p.append('</div>\n')
-    p.append(L['body_html'] + '\n')
-    p.append('  <h2 class="sec">الخطوات</h2>\n  <ol class="steps">\n')
-    for s in L['steps']:
-        p.append('    <li>%s</li>\n' % esc(s))
-    p.append('  </ol>\n')
-    p.append('  <div class="mistake"><b>الغلطة الشائعة:</b> %s</div>\n' % esc(L['mistake']))
+    p.append('  <section class="read">\n')
+    p.append(build.cardify_read(L['body_html']))
+    p.append(build.lcard('\u270d\ufe0f', '\u062c\u0631\u0651\u0628 \u0628\u0646\u0641\u0633\u0643',
+                         '<ol class="steps">\n%s</ol>\n' % ''.join('    <li>%s</li>\n' % esc(s) for s in L['steps'])))
+    p.append(build.lcard('\U0001F916', '\u062a\u0630\u0643\u0631 \u062f\u0627\u0626\u0645\u064b\u0627',
+                         '<div class="tip-row">' + build.ROBOT + '<p class="tip-t">%s</p></div>' % esc(L['mistake']), 'tip'))
+    p.append('  </section>\n')
     p.append('  </div>\n  <div class="tabpanel" data-tab="code">\n')
     p.append('''  <section class="editor" data-lesson="%d">
     <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>

@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="30" data-total="35">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -82,10 +82,9 @@
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">آخر درس في الكورس: مشروع صغير بيجمع كل حاجة، وبعده خريطة لخطواتك الجاية. المشروع: نظام مخزون بسيط. عندك أصناف وكميات، وبتشتري صنف، والبرنامج يفحص: الصنف موجود؟ الكمية كفاية؟ وبعدين ينقص ويقول تم البيع.</p></div>
   <section class="read">
-    <h3 class="sub">الفحص قبل التعديل</h3>
-    <p>أهم فكرة في الدرس: افحص كل حاجة قبل ما تعدّل. الدالة بترجع رسالة واضحة في كل حالة، وبتعدّل المخزون بس لما كل الشروط تتحقق. الترتيب هنا هو اللي بيمنع كمية سالبة.</p>
-    <div class="code-label"><span>&lt;/&gt;</span>مثال عملي</div>
-    <pre class="snippet" dir="ltr"><code>stock = {
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الفحص قبل التعديل</b></div><div class="lcard-body">    <p>أهم فكرة في الدرس: افحص كل حاجة قبل ما تعدّل. الدالة بترجع رسالة واضحة في كل حالة، وبتعدّل المخزون بس لما كل الشروط تتحقق. الترتيب هنا هو اللي بيمنع كمية سالبة.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>stock = {
     "قلم": 12,
     "كشكول": 3,
     "مسطرة": 0,
@@ -103,28 +102,27 @@ print(sell(stock, "قلم", 2))
 print(sell(stock, "مسطرة", 1))
 print(sell(stock, "ممحاة", 1))
 print(stock)</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">تم البيع
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">تم البيع
 الكمية مش كفاية
 الصنف مش موجود
-{'قلم': 10, 'كشكول': 3, 'مسطرة': 0}</pre>
-    <p>بص على آخر طباعة: القلم نقص من ١٢ لـ ١٠، والمسطرة فضلت صفر، والممحاة ما اتضافتش. البرنامج ما عملش حاجة غلط في الحالات اللي مش مسموحة.</p>
-    <h3 class="sub">تقرير المخزون</h3>
+{'قلم': 10, 'كشكول': 3, 'مسطرة': 0}</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>تقرير المخزون</b></div><div class="lcard-body">    <p>بص على آخر طباعة: القلم نقص من ١٢ لـ ١٠، والمسطرة فضلت صفر، والممحاة ما اتضافتش. البرنامج ما عملش حاجة غلط في الحالات اللي مش مسموحة.</p>
     <p>قائمة فهم بتطلع الأصناف اللي كميتها أقل من ٥، و sorted بترتب الأسماء قبل الطباعة عشان التقرير يطلع ثابت الشكل كل مرة.</p>
-    <pre class="snippet" dir="ltr"><code>stock = {"قلم": 10, "كشكول": 3, "مسطرة": 0}
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>stock = {"قلم": 10, "كشكول": 3, "مسطرة": 0}
 
 low = [item for item in stock if stock[item] &lt; 5]
 print(low)
 
 for item in sorted(stock):
     print(item, stock[item])</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">['كشكول', 'مسطرة']
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">['كشكول', 'مسطرة']
 قلم 10
 كشكول 3
-مسطرة 0</pre>
-    <h3 class="sub">إيه اللي اتعلمناه في الكورس كله</h3>
-    <ul class="body-list">
+مسطرة 0</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>إيه اللي اتعلمناه في الكورس كله</b></div><div class="lcard-body">    <ul class="body-list">
       <li>المتغيرات والأنواع والشروط والحلقات: الأساس اللي كل حاجة مبنية عليه.</li>
       <li>القوائم والقواميس والدوال: تنظيم البيانات والعمليات.</li>
       <li>الكلاسات: لما البيانات والعمليات بيكتروا، بتحطهم في مكان واحد.</li>
@@ -152,16 +150,17 @@ for item in sorted(stock):
       <li>اطبع تقرير: أصناف خلصت، وأصناف قربت تخلص.</li>
       <li>خزّن المخزون في ملف JSON واقراه في بداية البرنامج.</li>
     </ul>
-  </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>مثّل المخزون كقاموس: الصنف ← الكمية.</li>
     <li>اكتب دالة بيع بتفحص وجود الصنف والكمية.</li>
     <li>عدّل المخزون بس بعد ما كل الفحوصات تعدي.</li>
     <li>رجّع رسالة واضحة في كل حالة.</li>
     <li>اطبع تقرير بالأصناف القليلة.</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تنقص الكمية قبل ما تفحصها، فتطلع بكمية سالبة أو KeyError.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تنقص الكمية قبل ما تفحصها، فتطلع بكمية سالبة أو KeyError.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="30">

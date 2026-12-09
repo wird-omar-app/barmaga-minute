@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="19" data-total="35">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -82,33 +82,32 @@
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">فيه شغل محتاج لفّة جوه لفّة: جدول ضرب، كل مقاس مع كل لون، كل طالب مع كل مادة. الحلقة المتداخلة بتحل ده، بس لازم تفهم ترتيب التنفيذ عشان متتلخبطش في النتايج.</p></div>
   <section class="read">
-    <h3 class="sub">إزاي بتشتغل بالظبط</h3>
-    <p>الحلقة الخارجية بتلف مرة، وفي كل لفة الحلقة الداخلية بتلف لآخرها. يعني عدد مرات التنفيذ = حاصل ضرب العددين. تلات في تلات = تسع مرات.</p>
-    <div class="code-label"><span>&lt;/&gt;</span>مثال عملي</div>
-    <pre class="snippet" dir="ltr"><code>for i in range(1, 4):
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>إزاي بتشتغل بالظبط</b></div><div class="lcard-body">    <p>الحلقة الخارجية بتلف مرة، وفي كل لفة الحلقة الداخلية بتلف لآخرها. يعني عدد مرات التنفيذ = حاصل ضرب العددين. تلات في تلات = تسع مرات.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>for i in range(1, 4):
     for j in range(1, 4):
         print(i * j, end=" ")
     print()</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">1 2 3 
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">1 2 3 
 2 4 6 
-3 6 9 </pre>
-    <p>end=" " بيمنع print من النزول لسطر جديد، فبتطبع على نفس السطر. و print() الفاضية بعد الحلقة الداخلية بتنزل سطر، فبيطلع شكل جدول.</p>
-    <h3 class="sub">مثال عملي: كل التوليفات</h3>
+3 6 9 </pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>مثال عملي: كل التوليفات</b></div><div class="lcard-body">    <p>end=" " بيمنع print من النزول لسطر جديد، فبتطبع على نفس السطر. و print() الفاضية بعد الحلقة الداخلية بتنزل سطر، فبيطلع شكل جدول.</p>
     <p>لو عندك اختيارين مستقلين، زي لون ومقاس، الحلقة المتداخلة بتديك كل التوليفات الممكنة. وده أساس حاجات زي اختبار كل الاحتمالات في الكود.</p>
-    <pre class="snippet" dir="ltr"><code>colors = ["أحمر", "أخضر"]
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>colors = ["أحمر", "أخضر"]
 sizes = ["S", "M"]
 for c in colors:
     for s in sizes:
         print(c, s)</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">أحمر S
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">أحمر S
 أحمر M
 أخضر S
-أخضر M</pre>
-    <h3 class="sub">break جوه حلقة متداخلة</h3>
-    <p>ده أهم تحذير في الدرس: break بتخرج من الحلقة اللي هي جوّاها بس. لو عايز توقف الاتنين، استخدم متغير علامة (flag) وتفحصه في الخارجية، أو حط المنطق في دالة وارجع بـ return.</p>
-    <pre class="snippet" dir="ltr"><code>found = False
+أخضر M</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>break جوه حلقة متداخلة</b></div><div class="lcard-body">    <p>ده أهم تحذير في الدرس: break بتخرج من الحلقة اللي هي جوّاها بس. لو عايز توقف الاتنين، استخدم متغير علامة (flag) وتفحصه في الخارجية، أو حط المنطق في دالة وارجع بـ return.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>found = False
 for i in range(3):
     for j in range(3):
         if i * j == 4:
@@ -117,25 +116,25 @@ for i in range(3):
     if found:
         break
 print("لقيناها:", found)</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">لقيناها: True</pre>
-    <h3 class="sub">أخطاء شائعة</h3>
-    <ul class="body-list">
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">لقيناها: True</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>أخطاء شائعة</b></div><div class="lcard-body">    <ul class="body-list">
       <li>تنسى التزوّح، فالحلقة الداخلية تطلع بره الخارجية وتبقى حلقتين متتاليتين.</li>
       <li>تتوقع إن break بتخرج من كل الحلقات.</li>
       <li>تستخدم نفس اسم المتغير في الحلقتين، فتضيع قيمة الخارجية.</li>
       <li>تعمل تداخل عميق أكتر من اللازم — غالبًا فيه طريقة أوضح.</li>
     </ul>
-  </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>اكتب الحلقة الخارجية الأول.</li>
     <li>جوّاها (متزوّحة) اكتب الحلقة الداخلية.</li>
     <li>زوّح جسم الحلقة الداخلية مستوى زيادة.</li>
     <li>جرّب أعداد صغيرة الأول عشان تشوف النمط.</li>
     <li>لو محتاج تخرج من الاتنين، استخدم flag أو return.</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تفتكر break بتخرج من كل الحلقات، أو تنسى تزوّح الحلقة الداخلية فتبقى بره الخارجية.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تفتكر break بتخرج من كل الحلقات، أو تنسى تزوّح الحلقة الداخلية فتبقى بره الخارجية.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="19">

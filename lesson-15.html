@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="15" data-total="35">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -82,10 +82,9 @@
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">لما البيانات والدوال اللي بتشتغل عليها بيبقوا منفصلين، الكود بيتشتت: قائمة أسماء، وقائمة درجات، ودالة بتاخد الاتنين. الكلاس بيلمّهم في حاجة واحدة: الطالب عنده اسمه ودرجته، وعنده دالة بتقولك ناجح ولا لأ. ده أول خطوة في البرمجة الكائنية.</p></div>
   <section class="read">
-    <h3 class="sub">تعريف كلاس</h3>
-    <p>بتبدأ بـ class والاسم، وبعدها دالة __init__ اللي بتشتغل أوتوماتيك أول ما تعمل نسخة. جوّاها بتحفظ القيم على self، و self معناه «النسخة دي بالتحديد».</p>
-    <div class="code-label"><span>&lt;/&gt;</span>مثال عملي</div>
-    <pre class="snippet" dir="ltr"><code>class Student:
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>تعريف كلاس</b></div><div class="lcard-body">    <p>بتبدأ بـ class والاسم، وبعدها دالة __init__ اللي بتشتغل أوتوماتيك أول ما تعمل نسخة. جوّاها بتحفظ القيم على self، و self معناه «النسخة دي بالتحديد».</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>class Student:
     def __init__(self, name, score):
         self.name = name
         self.score = score
@@ -96,13 +95,13 @@
 s = Student("عمر", 75)
 print(s.name, s.score)
 print(s.passed())</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">عمر 75
-True</pre>
-    <p>النسخة s شايلة القيم جواها، فتقدر توصل للاسم بـ s.name، وتنادي الدالة بـ s.passed(). لاحظ إن الدالة بتاخد self في التعريف، لكن عند النداء مش بتبعتلها حاجة — بايثون بيعملها لوحده.</p>
-    <h3 class="sub">أكتر من نسخة</h3>
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">عمر 75
+True</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>أكتر من نسخة</b></div><div class="lcard-body">    <p>النسخة s شايلة القيم جواها، فتقدر توصل للاسم بـ s.name، وتنادي الدالة بـ s.passed(). لاحظ إن الدالة بتاخد self في التعريف، لكن عند النداء مش بتبعتلها حاجة — بايثون بيعملها لوحده.</p>
     <p>أهم فكرة في الكلاسات إن كل نسخة ليها بياناتها. لو عملت طالب تاني بدرجة مختلفة، النسختين مش بيتأثروا ببعض.</p>
-    <pre class="snippet" dir="ltr"><code>class Student:
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>class Student:
     def __init__(self, name, score):
         self.name = name
         self.score = score
@@ -113,11 +112,11 @@ True</pre>
 a = Student("عمر", 75)
 b = Student("سارة", 40)
 print(a.passed(), b.passed())</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">True False</pre>
-    <h3 class="sub">str: إزاي النسخة تتطبع</h3>
-    <p>لو طبعت النسخة على طول، بايثون بيطبع عنوان في الذاكرة مش مفيد. دوال __str__ بترجع نص مقروء، وهو اللي بيتطبع.</p>
-    <pre class="snippet" dir="ltr"><code>class Student:
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">True False</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>str: إزاي النسخة تتطبع</b></div><div class="lcard-body">    <p>لو طبعت النسخة على طول، بايثون بيطبع عنوان في الذاكرة مش مفيد. دوال __str__ بترجع نص مقروء، وهو اللي بيتطبع.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>class Student:
     def __init__(self, name):
         self.name = name
 
@@ -125,10 +124,9 @@ print(a.passed(), b.passed())</code></pre>
         return "طالب اسمه " + self.name
 
 print(Student("سارة"))</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">طالب اسمه سارة</pre>
-    <h3 class="sub">قواعد مهمة</h3>
-    <ul class="body-list">
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">طالب اسمه سارة</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>قواعد مهمة</b></div><div class="lcard-body">    <ul class="body-list">
       <li>أي دالة جوّه الكلاس لازم تاخد self كأول باراميتر.</li>
       <li>self مش كلمة محجوزة، لكن كل بايثوني بيستخدمها، فخلّيك زي الناس.</li>
       <li>النسخة بتتعمل بنداء الكلاس زي دالة: Student("عمر", 75).</li>
@@ -140,16 +138,17 @@ print(Student("سارة"))</code></pre>
       <li>تنسى self. قبل اسم المتغير جوّه __init__، فالقيمة تضيع.</li>
       <li>تحاول تطبع النسخة وتتوقع الاسم، وتنسى __str__.</li>
     </ul>
-  </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>اكتب class واسم بحرف كبير.</li>
     <li>أضف __init__ واحفظ القيم على self.</li>
     <li>أضف الدوال اللي بتحتاجها، وكل واحدة تاخد self.</li>
     <li>اعمل نسخة بنداء الكلاس وقيمها.</li>
     <li>جرّب نسختين بقيم مختلفة.</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تنسى self في تعريف الدالة أو في حفظ القيم، فيطلع TypeError أو القيمة تضيع من النسخة.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تنسى self في تعريف الدالة أو في حفظ القيم، فيطلع TypeError أو القيمة تضيع من النسخة.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="15">

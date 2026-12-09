@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-course="data" data-lesson="112" data-total="14">
 <script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -58,20 +58,14 @@
   <div id="lesson-body">
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">اختيار الرسم الصح: كل رسم بيجاوب سؤال</h1></div><p class="panel-body">الرسم مش ديكور. كل نوع بيجاوب سؤال مختلف، واختيار الغلط بيخلي القارئ يوصل لاستنتاج غلط. المستوى ده عن الاختيار قبل الرسم.</p></div>
-    <section class="read">
-      <p>قبل ما ترسم، اسأل: السؤال إيه؟ التغير مع الوقت؟ المقارنة بين فئات؟ التوزيع؟ العلاقة بين متغيرين؟ كل واحد ليه رسم.</p>
-
-      <h3 class="sub">الأنواع الأربعة الأساسية</h3>
-      <ul class="body-list">
+  <section class="read">
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الأنواع الأربعة الأساسية</b></div><div class="lcard-body"><p>قبل ما ترسم، اسأل: السؤال إيه؟ التغير مع الوقت؟ المقارنة بين فئات؟ التوزيع؟ العلاقة بين متغيرين؟ كل واحد ليه رسم.</p><ul class="body-list">
         <li>خط (line): التغير مع الوقت. المحور الأفقي زمن بترتيب.</li>
         <li>أعمدة (bar): مقارنة فئات. رتّبهم تنازلي عشان القارئ يشوف الفرق فورًا.</li>
         <li>هيستوجرام (histogram): توزيع قيمة واحدة — بيبان فيه الشكل والتشتت والشواذ.</li>
         <li>نقاط (scatter): العلاقة بين متغيرين — وبيبان فيه الشواذ والعلاقة غير الخطية.</li>
-      </ul>
-
-      <h3 class="sub">قبل الرسم: جهّز الأرقام</h3>
-      <p>الرسم بيعرض أرقام، فلازم تجهزها الأول. الكود ده بيطلع بالظبط الأرقام اللي محتاجها رسم الخط والأعمدة، وكمان الفرق عن الشهر اللي قبله — وده اللي بيكشف التغير الحقيقي:</p>
-<pre class="snippet" dir="ltr"><code>month = [&quot;يناير&quot;, &quot;فبراير&quot;, &quot;مارس&quot;, &quot;أبريل&quot;]
+      </ul><h3 class="sub">قبل الرسم: جهّز الأرقام</h3><p>الرسم بيعرض أرقام، فلازم تجهزها الأول. الكود ده بيطلع بالظبط الأرقام اللي محتاجها رسم الخط والأعمدة، وكمان الفرق عن الشهر اللي قبله — وده اللي بيكشف التغير الحقيقي:</p></div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>month = [&quot;يناير&quot;, &quot;فبراير&quot;, &quot;مارس&quot;, &quot;أبريل&quot;]
 sales = [120, 150, 90, 170]
 
 print(&quot;خط زمني (line):&quot;)
@@ -85,26 +79,24 @@ for m, s in sorted(zip(month, sales), key=lambda p: -p[1]):
 print(&quot;الفرق عن الشهر اللي قبله:&quot;)
 for i in range(1, len(sales)):
     diff = sales[i] - sales[i - 1]
-    print(month[i], diff)</code></pre>
-      <p class="m-note">الناتج: <code dir="ltr">خط زمني (line): · يناير 120 · فبراير 150 · مارس 90 · أبريل 170 · مقارنة فئات (bar) — مرتبة: · أبريل 170 · فبراير 150 · يناير 120 · مارس 90 · الفرق عن الشهر اللي قبله: · فبراير 30 · مارس -60 · أبريل 80</code></p>
-      <h3 class="sub">أخطاء بتخلي الرسم يكذب</h3>
-      <ul class="body-list">
+    print(month[i], diff)</code></pre></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>أخطاء بتخلي الرسم يكذب</b></div><div class="lcard-body"><p class="m-note">الناتج: <code dir="ltr">خط زمني (line): · يناير 120 · فبراير 150 · مارس 90 · أبريل 170 · مقارنة فئات (bar) — مرتبة: · أبريل 170 · فبراير 150 · يناير 120 · مارس 90 · الفرق عن الشهر اللي قبله: · فبراير 30 · مارس -60 · أبريل 80</code></p><ul class="body-list">
         <li>محور رأسي مش بيبدأ من صفر في رسم الأعمدة — بيكبّر الفروق.</li>
         <li>خط زمني بأشهر مش مرتبة أو فيها فجوة مخفية.</li>
         <li>أعمدة كتير في رسمة واحدة (أكتر من ٧ فئات) — العين مش بتقارن.</li>
         <li>ألوان كتير بلا معنى، أو محورين رأسيين بمقاسات مختلفة في رسمة واحدة.</li>
         <li>رسم دايرة (pie) بأكتر من ٣ أو ٤ شرائح — استخدم أعمدة بدلها.</li>
-      </ul>
-    </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+      </ul></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>حدّد السؤال: تغير؟ مقارنة؟ توزيع؟ علاقة؟</li>
     <li>اختار الرسم المناسب للسؤال</li>
     <li>جهّز الأرقام (تجميع، ترتيب، فروق)</li>
     <li>رتّب الفئات تنازلي، وخلي المحور من صفر</li>
     <li>شيل كل حاجة مش بتخدم السؤال</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تختار الرسم عشان شكله حلو. الرسم اللي مش بيجاوب السؤال بيبقى ديكور، وأسوأ من مفيش رسم لأنه بيوهم بتحليل.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تختار الرسم عشان شكله حلو. الرسم اللي مش بيجاوب السؤال بيبقى ديكور، وأسوأ من مفيش رسم لأنه بيوهم بتحليل.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="112">

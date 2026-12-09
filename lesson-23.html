@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="23" data-total="35">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -82,10 +82,9 @@
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">المشروع التالت: برنامج إدارة مهام صغير. بيضيف مهمة، بيعلّم مهمة إنها خلصت، بيطبع القائمة، وبيعد اللي خلص. كل ده بقائمة قواميس ودوال قصيرة، من غير أي مكتبة.</p></div>
   <section class="read">
-    <h3 class="sub">الترسيمة: قائمة قواميس</h3>
-    <p>كل مهمة قاموس فيه عنوان وحالة. والقائمة هي البرنامج كله: أي عملية بتقرأ منها أو بتكتب فيها. الدوال بتاخد القائمة كمدخل، عشان تشتغل على أي قائمة، مش على واحدة ثابتة.</p>
-    <div class="code-label"><span>&lt;/&gt;</span>مثال عملي</div>
-    <pre class="snippet" dir="ltr"><code>tasks = [
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الترسيمة: قائمة قواميس</b></div><div class="lcard-body">    <p>كل مهمة قاموس فيه عنوان وحالة. والقائمة هي البرنامج كله: أي عملية بتقرأ منها أو بتكتب فيها. الدوال بتاخد القائمة كمدخل، عشان تشتغل على أي قائمة، مش على واحدة ثابتة.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>tasks = [
     {"title": "مراجعة الدرس", "done": True},
     {"title": "حل التمرين", "done": False},
     {"title": "كتابة كود الفاتورة", "done": False},
@@ -113,16 +112,16 @@ for t in tasks:
     if t["done"]:
         done = done + 1
 print(f"خلصت {done} من {len(tasks)}")</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">✓ مراجعة الدرس
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">✓ مراجعة الدرس
 ✓ حل التمرين
 • كتابة كود الفاتورة
 • قراءة درس القواميس
-خلصت 2 من 4</pre>
-    <p>خد بالك من finish: أول ما تلاقي المهمة بتغيّر حالتها وبترجع True، و return بتوقف الدالة فورًا. لو ما لقتهاش، بتوصل لآخر سطر وبترجع False. ده الفرق بين "عملت الحاجة" و"الحاجة موجودة أصلًا".</p>
-    <h3 class="sub">فلترة اللي لسه ما خلصش</h3>
+خلصت 2 من 4</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>فلترة اللي لسه ما خلصش</b></div><div class="lcard-body">    <p>خد بالك من finish: أول ما تلاقي المهمة بتغيّر حالتها وبترجع True، و return بتوقف الدالة فورًا. لو ما لقتهاش، بتوصل لآخر سطر وبترجع False. ده الفرق بين "عملت الحاجة" و"الحاجة موجودة أصلًا".</p>
     <p>قائمة الفهم بتعمل في سطر واحد اللي كنا بنعمله بحلقة و append: نلف على المهام، وناخد اللي حالته False بس.</p>
-    <pre class="snippet" dir="ltr"><code>tasks = [
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>tasks = [
     {"title": "مراجعة الدرس", "done": True},
     {"title": "حل التمرين", "done": False},
     {"title": "كتابة كود الفاتورة", "done": False},
@@ -131,19 +130,18 @@ print(f"خلصت {done} من {len(tasks)}")</code></pre>
 pending = [t["title"] for t in tasks if not t["done"]]
 print(pending)
 print(len(pending))</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">['حل التمرين', 'كتابة كود الفاتورة']
-2</pre>
-    <h3 class="sub">قيم افتراضية بـ get</h3>
-    <p>لو دوّرت على مفتاح مش موجود بـ [] هيطلع KeyError. get بترجع None أو القيمة اللي تحددها، فالكود ما يقفش لو المفتاح ناقص.</p>
-    <pre class="snippet" dir="ltr"><code>task = {"title": "مراجعة الدرس", "done": False}
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">['حل التمرين', 'كتابة كود الفاتورة']
+2</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>قيم افتراضية بـ get</b></div><div class="lcard-body">    <p>لو دوّرت على مفتاح مش موجود بـ [] هيطلع KeyError. get بترجع None أو القيمة اللي تحددها، فالكود ما يقفش لو المفتاح ناقص.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>task = {"title": "مراجعة الدرس", "done": False}
 print(task.get("note", "مفيش ملاحظة"))
 print(task.get("done"))</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">مفيش ملاحظة
-False</pre>
-    <h3 class="sub">إيه اللي اتعلمناه</h3>
-    <ul class="body-list">
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">مفيش ملاحظة
+False</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>إيه اللي اتعلمناه</b></div><div class="lcard-body">    <ul class="body-list">
       <li>القائمة بتمثل البيانات، والدوال بتمثل العمليات — الفصل ده هو أساس أي برنامج.</li>
       <li>الدالة بتاخد القائمة كمدخل، فتقدر تجربها على قائمة فاضية أو قائمة كبيرة.</li>
       <li>return True / False بتخلي الدالة تقول لك إذا كان الشغل حصل ولا لأ.</li>
@@ -163,16 +161,17 @@ False</pre>
       <li>احسب نسبة الإنجاز: خلص كام في المية.</li>
       <li>خزّن تاريخ الإضافة لكل مهمة واطبع الأقدم الأول.</li>
     </ul>
-  </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>مثّل كل مهمة كقاموس فيه title و done.</li>
     <li>حط المهام في قائمة واحدة.</li>
     <li>اكتب دالة تضيف مهمة جديدة.</li>
     <li>اكتب دالة تخلّص مهمة بالعنوان، وبترجع True أو False.</li>
     <li>اطبع القائمة، وبعدين اعمل فلترة للي لسه ما خلصش.</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تنسى return False في آخر دالة البحث، فترجع None وتلخبط الشرط اللي بعدها.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تنسى return False في آخر دالة البحث، فترجع None وتلخبط الشرط اللي بعدها.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="23">

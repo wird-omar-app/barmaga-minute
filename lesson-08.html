@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="8" data-total="35">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -82,76 +82,76 @@
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">القائمة كويسة لما البيانات بترتيب وبتتكرر زي درجات أو أسماء. لكن لو عندك سجل فيه حقول مختلفة (اسم، سن، مدينة، رقم)، القاموس أنسب: بتربط كل قيمة باسمها، مش برقم مكانها.</p></div>
   <section class="read">
-    <h3 class="sub">شكل القاموس</h3>
-    <p>القاموس بين قوسين مجعّدين { }، وجواه مفاتيح وقيم: المفتاح، نقطتين، القيمة، وبين كل عنصر والتاني فاصلة. الوصول للقيمة بيبقى باسم المفتاح مش برقم.</p>
-    <div class="code-label"><span>&lt;/&gt;</span>مثال عملي</div>
-    <pre class="snippet" dir="ltr"><code>student = {"name": "عمر", "age": 39}
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>شكل القاموس</b></div><div class="lcard-body">    <p>القاموس بين قوسين مجعّدين { }، وجواه مفاتيح وقيم: المفتاح، نقطتين، القيمة، وبين كل عنصر والتاني فاصلة. الوصول للقيمة بيبقى باسم المفتاح مش برقم.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>student = {"name": "عمر", "age": 39}
 print(student["name"])
 print(student["age"])</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">عمر
-39</pre>
-    <p>لو طلبت مفتاح مش موجود بـ [ ]، بايثون بيرجع KeyError وبيوقف. عشان كده فيه طريقة أأمن: get، وبترجعلك قيمة افتراضية بدل ما توقف البرنامج.</p>
-    <pre class="snippet" dir="ltr"><code>student = {"name": "عمر"}
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">عمر
+39</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الشرح</b></div><div class="lcard-body">    <p>لو طلبت مفتاح مش موجود بـ [ ]، بايثون بيرجع KeyError وبيوقف. عشان كده فيه طريقة أأمن: get، وبترجعلك قيمة افتراضية بدل ما توقف البرنامج.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>student = {"name": "عمر"}
 print(student.get("name"))
 print(student.get("phone", "مش متسجل"))</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">عمر
-مش متسجل</pre>
-    <h3 class="sub">إضافة وتعديل وحذف</h3>
-    <ul class="body-list">
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">عمر
+مش متسجل</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>إضافة وتعديل وحذف</b></div><div class="lcard-body">    <ul class="body-list">
       <li>إضافة: student["city"] = "القاهرة" — لو المفتاح مش موجود بيتضاف.</li>
       <li>تعديل: student["age"] = 40 — لو المفتاح موجود القيمة بتتغيّر.</li>
       <li>حذف: del student["age"] أو student.pop("age").</li>
       <li>معرفة المفاتيح: student.keys()، والقيم: student.values().</li>
     </ul>
-    <pre class="snippet" dir="ltr"><code>student = {"name": "عمر", "age": 39}
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>student = {"name": "عمر", "age": 39}
 student["city"] = "القاهرة"
 student["age"] = 40
 del student["age"]
 print(student)
 print(student.keys())</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">{'name': 'عمر', 'city': 'القاهرة'}
-dict_keys(['name', 'city'])</pre>
-    <h3 class="sub">اللف على قاموس</h3>
-    <p>for k in student بيديك المفاتيح. ولو عايز المفتاح والقيمة مع بعض، استخدم items(): بترجعلك الاتنين في كل لفة.</p>
-    <pre class="snippet" dir="ltr"><code>student = {"name": "عمر", "city": "القاهرة"}
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">{'name': 'عمر', 'city': 'القاهرة'}
+dict_keys(['name', 'city'])</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>اللف على قاموس</b></div><div class="lcard-body">    <p>for k in student بيديك المفاتيح. ولو عايز المفتاح والقيمة مع بعض، استخدم items(): بترجعلك الاتنين في كل لفة.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>student = {"name": "عمر", "city": "القاهرة"}
 for k, v in student.items():
     print(k, "=", v)</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">name = عمر
-city = القاهرة</pre>
-    <h3 class="sub">قاموس جوّه قائمة: شكل البيانات الحقيقي</h3>
-    <p>أغلب البيانات اللي هتشوفها في الشغل شكلها كده: قائمة، وكل عنصر فيها قاموس بيمثّل سجل. ده نفس شكل JSON اللي بترجعه أي API على النت.</p>
-    <pre class="snippet" dir="ltr"><code>students = [
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">name = عمر
+city = القاهرة</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>قاموس جوّه قائمة: شكل البيانات الحقيقي</b></div><div class="lcard-body">    <p>أغلب البيانات اللي هتشوفها في الشغل شكلها كده: قائمة، وكل عنصر فيها قاموس بيمثّل سجل. ده نفس شكل JSON اللي بترجعه أي API على النت.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>students = [
     {"name": "عمر", "score": 75},
     {"name": "سارة", "score": 90},
 ]
 for s in students:
     print(s["name"], s["score"])
 print(sum(s["score"] for s in students) / len(students))</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">عمر 75
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">عمر 75
 سارة 90
-82.5</pre>
-    <h3 class="sub">أخطاء شائعة</h3>
-    <ul class="body-list">
+82.5</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>أخطاء شائعة</b></div><div class="lcard-body">    <ul class="body-list">
       <li>استخدام [ ] على مفتاح مش موجود، فبيرجع KeyError — استخدم get.</li>
       <li>المفاتيح لازم تكون قيم ثابتة (نص أو رقم)، مش قائمة.</li>
       <li>الاعتماد على ترتيب القاموس؛ هو محافظ على الترتيب في بايثون الحديث، لكن الأفضل تعتمد على المفاتيح.</li>
       <li>نسيان إن student["age"] = 40 بيعدّل، مش بيضيف عنصر جديد لو المفتاح موجود.</li>
     </ul>
-  </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>اعمل القاموس بين { } بمفاتيح وقيم.</li>
     <li>وصل للقيمة بالمفتاح، واستخدم get لو المفتاح مش مضمون.</li>
     <li>أضف أو عدّل بمفتاح جديد أو موجود.</li>
     <li>لف عليه بـ items لو محتاج المفاتيح والقيم.</li>
     <li>لو عندك سجلات كتير، حط كل قاموس في قائمة.</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: student["phone"] على مفتاح مش موجود بيرجع KeyError ويوقف البرنامج. الأأمن student.get("phone", "مش متسجل").</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: student["phone"] على مفتاح مش موجود بيرجع KeyError ويوقف البرنامج. الأأمن student.get("phone", "مش متسجل").</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="8">

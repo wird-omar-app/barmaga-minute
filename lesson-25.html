@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="25" data-total="35">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -82,23 +82,22 @@
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">العودية (recursion) يعني دالة بتنادي نفسها. الفكرة بسيطة: بدل ما تحل المشكلة كلها مرة واحدة، حل جزء صغير، وسيب الباقي لنفس الدالة على نسخة أصغر منها، لحد ما توصل لحالة صغيرة معروفة الجواب.</p></div>
   <section class="read">
-    <h3 class="sub">الحالة الأساسية: أهم سطر في الدالة</h3>
-    <p>كل دالة عودية لازم يكون فيها شرط بيوقف النداء. من غيره الدالة هتفضل تنادي نفسها للأبد. في المضروب، الحالة الأساسية هي n == 1 بترجع 1.</p>
-    <div class="code-label"><span>&lt;/&gt;</span>مثال عملي</div>
-    <pre class="snippet" dir="ltr"><code>def factorial(n):
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الحالة الأساسية: أهم سطر في الدالة</b></div><div class="lcard-body">    <p>كل دالة عودية لازم يكون فيها شرط بيوقف النداء. من غيره الدالة هتفضل تنادي نفسها للأبد. في المضروب، الحالة الأساسية هي n == 1 بترجع 1.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>def factorial(n):
     if n == 1:
         return 1
     return n * factorial(n - 1)
 
 print(factorial(5))
 print(factorial(3))</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">120
-6</pre>
-    <p>إزاي اشتغل factorial(3)؟ بينادي factorial(2)، اللي بينادي factorial(1)، واللي بيرجع 1. وبعدين النتايج ترجع لفوق: 1 × 2 × 3 = 6. النداءات بتتراكم في الذاكرة وترجع بالعكس.</p>
-    <h3 class="sub">مثال تاني: عد تنازلي</h3>
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">120
+6</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>مثال تاني: عد تنازلي</b></div><div class="lcard-body">    <p>إزاي اشتغل factorial(3)؟ بينادي factorial(2)، اللي بينادي factorial(1)، واللي بيرجع 1. وبعدين النتايج ترجع لفوق: 1 × 2 × 3 = 6. النداءات بتتراكم في الذاكرة وترجع بالعكس.</p>
     <p>الشكل ده بيوضح الترتيب: بنطبع الأول، وبعدين ننادي على الرقم اللي بعده. لو عكست السطرين، الطباعة تطلع بالعكس — جرّبها.</p>
-    <pre class="snippet" dir="ltr"><code>def countdown(n):
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>def countdown(n):
     if n == 0:
         print("انطلق!")
         return
@@ -106,23 +105,22 @@ print(factorial(3))</code></pre>
     countdown(n - 1)
 
 countdown(3)</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">3
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">3
 2
 1
-انطلق!</pre>
-    <h3 class="sub">مجموع قائمة</h3>
-    <p>أي قائمة تنفع تتقسم لأول عنصر + باقي القائمة. الحالة الأساسية: قائمة فاضية مجموعها صفر. ده بيشتغل مع أي طول، بس بطيء مع القوائم الكبيرة.</p>
-    <pre class="snippet" dir="ltr"><code>def total(numbers):
+انطلق!</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>مجموع قائمة</b></div><div class="lcard-body">    <p>أي قائمة تنفع تتقسم لأول عنصر + باقي القائمة. الحالة الأساسية: قائمة فاضية مجموعها صفر. ده بيشتغل مع أي طول، بس بطيء مع القوائم الكبيرة.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>def total(numbers):
     if not numbers:
         return 0
     return numbers[0] + total(numbers[1:])
 
 print(total([1, 2, 3, 4]))</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">10</pre>
-    <h3 class="sub">العودية مش دايمًا الحل الأحسن</h3>
-    <p>العودية أنيقة في المسائل اللي بتتقسم لنفسها (شجرة، بحث ثنائي، مسائل رياضية)، لكن في بايثون كل نداء بياخد مكان في الذاكرة، وفيه حد أقصى للعمق. لو محتاج سرعة أو قوائم كبيرة، الحلقة غالبًا أفضل.</p>
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">10</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>العودية مش دايمًا الحل الأحسن</b></div><div class="lcard-body">    <p>العودية أنيقة في المسائل اللي بتتقسم لنفسها (شجرة، بحث ثنائي، مسائل رياضية)، لكن في بايثون كل نداء بياخد مكان في الذاكرة، وفيه حد أقصى للعمق. لو محتاج سرعة أو قوائم كبيرة، الحلقة غالبًا أفضل.</p>
     <h3 class="sub">إيه اللي اتعلمناه</h3>
     <ul class="body-list">
       <li>كل دالة عودية محتاجة حالة أساسية توقف النداء.</li>
@@ -144,16 +142,17 @@ print(total([1, 2, 3, 4]))</code></pre>
       <li>اكتب دالة عودية بتجمع أرقام رقم واحد (مثال: 1234 ← 10).</li>
       <li>جرّب factorial(1000) وشوف الخطأ، وبعدين اكتبها بحلقة.</li>
     </ul>
-  </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>حدّد الحالة الأساسية اللي بتوقف النداء.</li>
     <li>حدّد إزاي المشكلة بتصغر في كل نداء.</li>
     <li>اكتب النداء العودي على النسخة الأصغر.</li>
     <li>رجّع النتيجة بـ return، متنساهاش.</li>
     <li>جرّب بأرقام صغيرة، وتابع النداءات واحدة واحدة.</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تنسى الحالة الأساسية أو تنسى return قبل النداء العودي، فتطلع RecursionError أو None.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تنسى الحالة الأساسية أو تنسى return قبل النداء العودي، فتطلع RecursionError أو None.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="25">

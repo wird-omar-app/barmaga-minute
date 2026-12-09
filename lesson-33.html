@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="33" data-total="35">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -81,41 +81,36 @@
   <div id="lesson-body">
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">المشروع بيكبر لما يتقسم على ملفات، ومكتبات بايثون بتتثبت بـ pip جوه بيئة افتراضية عشان مشاريعك ما تتداخلش. ده المستوى اللي بيحوّلك من كاتب سكربتات لصاحب مشروع.</p></div>
-
-    <section class="read">
-      <p>لحد دلوقتي كل حاجة في ملف واحد. لما المشروع يكبر، الملف الواحد بيبقى صعب: بتدور على دالة نص ساعة، وأي تعديل بيخاطر بحاجة تانية. الحل تقسيم: ملف للحسابات، ملف للطباعة، وملف رئيسي بيشغّل.</p>
-      <pre class="snippet" dir="ltr"><code># calc.py
+  <section class="read">
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الشرح</b></div><div class="lcard-body"><p>لحد دلوقتي كل حاجة في ملف واحد. لما المشروع يكبر، الملف الواحد بيبقى صعب: بتدور على دالة نص ساعة، وأي تعديل بيخاطر بحاجة تانية. الحل تقسيم: ملف للحسابات، ملف للطباعة، وملف رئيسي بيشغّل.</p></div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code># calc.py
 def total(prices):
     return sum(prices)
 
 # main.py
 from calc import total
 
-print(total([10, 20, 30]))</code></pre>
-      <p>from calc import total معناه: من الملف calc.py هات الدالة total. الملفات لازم تكون في نفس المجلد (أو في مسار بايثون).</p>
-      <h3 class="sub">pip: المكتبات</h3>
-      <p>بايثون جاي بمكتبة قياسية كبيرة، لكن فيه مكتبات بره بيستعملها الناس كل يوم. pip بيجيبها من الإنترنت:</p>
-      <pre class="snippet" dir="ltr"><code>pip install requests</code></pre>
-      <p>وبعدها import requests في الكود. لو المكتبة مش متثبتة هتلاقي ModuleNotFoundError، ومعناها إنها مش موجودة على الجهاز مش إن الكود غلط.</p>
-      <h3 class="sub">venv: بيئة افتراضية لكل مشروع</h3>
-      <p>لو ثبّتت كل المكتبات في نفس المكان، مشروع قديم ممكن يتكسر لما مشروع جديد يحتاج نسخة أحدث من نفس المكتبة. البيئة الافتراضية بتعزل كل مشروع:</p>
-      <pre class="snippet" dir="ltr"><code>python -m venv .venv
+print(total([10, 20, 30]))</code></pre></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>pip: المكتبات</b></div><div class="lcard-body"><p>from calc import total معناه: من الملف calc.py هات الدالة total. الملفات لازم تكون في نفس المجلد (أو في مسار بايثون).</p><p>بايثون جاي بمكتبة قياسية كبيرة، لكن فيه مكتبات بره بيستعملها الناس كل يوم. pip بيجيبها من الإنترنت:</p></div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>pip install requests</code></pre></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>venv: بيئة افتراضية لكل مشروع</b></div><div class="lcard-body"><p>وبعدها import requests في الكود. لو المكتبة مش متثبتة هتلاقي ModuleNotFoundError، ومعناها إنها مش موجودة على الجهاز مش إن الكود غلط.</p><p>لو ثبّتت كل المكتبات في نفس المكان، مشروع قديم ممكن يتكسر لما مشروع جديد يحتاج نسخة أحدث من نفس المكتبة. البيئة الافتراضية بتعزل كل مشروع:</p></div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>python -m venv .venv
 # ويندوز
 .venv\Scripts\activate
 # ماك ولينكس
 source .venv/bin/activate
-pip install requests</code></pre>
-      <p>وانت جوه البيئة، أي pip install بيروح للمشروع ده بس. وملف requirements.txt بيسجّل المكتبات عشان أي حد تاني يثبتها بأمر واحد: pip install -r requirements.txt.</p>
-    </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+pip install requests</code></pre></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الشرح</b></div><div class="lcard-body"><p>وانت جوه البيئة، أي pip install بيروح للمشروع ده بس. وملف requirements.txt بيسجّل المكتبات عشان أي حد تاني يثبتها بأمر واحد: pip install -r requirements.txt.</p></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>قسّم المشروع: ملف لكل مسؤولية</li>
     <li>استورد الدوال بـ from ملف import دالة</li>
     <li>اتأكد إن الملفات في نفس المجلد</li>
     <li>اعمل venv لكل مشروع وفعّلها</li>
     <li>ثبّت المكتبات بـ pip وسجّلها في requirements.txt</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تسمّي ملفك زي مكتبة جاهزة (زي random.py) فيحصل تعارض في الاستيراد. سمّي ملفاتك بأسماء خاصة بمشروعك.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تسمّي ملفك زي مكتبة جاهزة (زي random.py) فيحصل تعارض في الاستيراد. سمّي ملفاتك بأسماء خاصة بمشروعك.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="33">

@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-course="data" data-lesson="106" data-total="14">
 <script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -58,23 +58,13 @@
   <div id="lesson-body">
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">بيانات وسخة ١: قيم مفقودة وتكرارات وأنواع غلط</h1></div><p class="panel-body">الملفات الحقيقية مش مرتبة. فيها خلايا فاضية، وصفوف مكررة، وأرقام متخزنة كنص. المستوى ده أول نص الشغل: التنظيف.</p></div>
-    <section class="read">
-      <p>أي حد بيقولك «البيانات جاهزة» غالبًا قصده إنها اتصدّرت. الشغل الحقيقي إنك تعرف إيه اللي ناقص فيها، وتوثّق كل صف شيلته وليه.</p>
-
-      <h3 class="sub">القيم المفقودة</h3>
-      <p>الفاضي ممكن يعني حاجات مختلفة: صفر حقيقي، أو «مش موجود»، أو «مش معروف»، أو غلطة في التصدير. القرار بيفرق:</p>
-      <ul class="body-list">
+  <section class="read">
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>القيم المفقودة</b></div><div class="lcard-body"><p>أي حد بيقولك «البيانات جاهزة» غالبًا قصده إنها اتصدّرت. الشغل الحقيقي إنك تعرف إيه اللي ناقص فيها، وتوثّق كل صف شيلته وليه.</p><p>الفاضي ممكن يعني حاجات مختلفة: صفر حقيقي، أو «مش موجود»، أو «مش معروف»، أو غلطة في التصدير. القرار بيفرق:</p><ul class="body-list">
         <li>شيل الصف لو العمود المفقود أساسي للسؤال (زي الكمية في حساب الإجمالي).</li>
         <li>عوّض بقيمة منطقية لو المفقود نادر ومش مؤثر، واذكر ده في التقرير.</li>
         <li>سيبها فاضية وحسب المتوسط على الموجود بس، وقل إن ده اللي عملته.</li>
-      </ul>
-
-      <h3 class="sub">التكرارات</h3>
-      <p>فيه تكرار حرفي (نفس الصف بالظبط) وتكرار منطقي (نفس العميل باسم مكتوب بشكل مختلف). التاني أخطر لأنه مش بيبان. الحل: مفتاح مركب (اسم + تاريخ + مبلغ) بدل الاعتماد على عمود واحد.</p>
-
-      <h3 class="sub">الأنواع الغلط</h3>
-      <p>أرقام متخزنة كنص («١٢٣» أو «1,200»)، تواريخ كنص، مسافات زيادة، وحروف عربية بأشكال مختلفة. الحل: strip لكل نص، وتحويل بـ try/except بدل int() على الطاير، وإحصاء اللي فشل تحويله بدل ما البرنامج يقع.</p>
-<pre class="snippet" dir="ltr"><code>rows = [
+      </ul><h3 class="sub">التكرارات</h3><p>فيه تكرار حرفي (نفس الصف بالظبط) وتكرار منطقي (نفس العميل باسم مكتوب بشكل مختلف). التاني أخطر لأنه مش بيبان. الحل: مفتاح مركب (اسم + تاريخ + مبلغ) بدل الاعتماد على عمود واحد.</p><h3 class="sub">الأنواع الغلط</h3><p>أرقام متخزنة كنص («١٢٣» أو «1,200»)، تواريخ كنص، مسافات زيادة، وحروف عربية بأشكال مختلفة. الحل: strip لكل نص، وتحويل بـ try/except بدل int() على الطاير، وإحصاء اللي فشل تحويله بدل ما البرنامج يقع.</p></div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>rows = [
     {&quot;name&quot;: &quot; قلم &quot;, &quot;price&quot;: &quot;5&quot;, &quot;qty&quot;: &quot;3&quot;},
     {&quot;name&quot;: &quot;كراسة&quot;, &quot;price&quot;: &quot;15&quot;, &quot;qty&quot;: &quot;&quot;},
     {&quot;name&quot;: &quot;قلم&quot;, &quot;price&quot;: &quot;5&quot;, &quot;qty&quot;: &quot;3&quot;},
@@ -103,22 +93,18 @@ for r in rows:
 
 print(&quot;نضيف:&quot;, len(clean))
 print(&quot;اتخطى:&quot;, skipped)
-print(clean)</code></pre>
-      <p class="m-note">الناتج: <code dir="ltr">نضيف: 1 · اتخطى: 3 · [{&#x27;name&#x27;: &#x27;قلم&#x27;, &#x27;price&#x27;: 5, &#x27;qty&#x27;: 3}]</code></p>
-      <p>لاحظ إن الكود بيعدّ اللي اتخطى، مش بيسيبه في السكوت. الرقم ده هو اللي هيكتبه في التقرير، وهو اللي بيخلي التحليل صادق.</p>
-
-      <h3 class="sub">قاعدة التوثيق</h3>
-      <p>قبل أي تحليل، اكتب في أول التقرير: عدد الصفوف الأصلي، وعدد اللي اتشال، وليه. لو محدش يقدر يعيد نفس الخطوات من ملفك، التحليل مش قابل للتحقق.</p>
-    </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+print(clean)</code></pre></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>قاعدة التوثيق</b></div><div class="lcard-body"><p class="m-note">الناتج: <code dir="ltr">نضيف: 1 · اتخطى: 3 · [{&#x27;name&#x27;: &#x27;قلم&#x27;, &#x27;price&#x27;: 5, &#x27;qty&#x27;: 3}]</code></p><p>لاحظ إن الكود بيعدّ اللي اتخطى، مش بيسيبه في السكوت. الرقم ده هو اللي هيكتبه في التقرير، وهو اللي بيخلي التحليل صادق.</p><p>قبل أي تحليل، اكتب في أول التقرير: عدد الصفوف الأصلي، وعدد اللي اتشال، وليه. لو محدش يقدر يعيد نفس الخطوات من ملفك، التحليل مش قابل للتحقق.</p></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>شوف الفاضي في كل عمود وقرر: شيل ولا عوّض ولا سيب</li>
     <li>strip لكل نص، وشيل الصفوف اللي مالهاش مفتاح</li>
     <li>اعمل مفتاح مركب وشيل التكرار المنطقي</li>
     <li>حوّل الأنواع بـ try/except وعدّ اللي فشل</li>
     <li>اكتب في التقرير: الأصل كام، اتشال كام، وليه</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: int(cell) على طول، فالبرنامج يقع على أول خلية فاضية. وغلطة تانية: تشيل التكرار بـ set على الصف كله، فتضيع صفوف مختلفة فعلاً بس متشابهة في الأعمدة اللي بصّيت عليها.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: int(cell) على طول، فالبرنامج يقع على أول خلية فاضية. وغلطة تانية: تشيل التكرار بـ set على الصف كله، فتضيع صفوف مختلفة فعلاً بس متشابهة في الأعمدة اللي بصّيت عليها.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="106">

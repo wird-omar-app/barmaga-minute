@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-course="data" data-lesson="107" data-total="14">
 <script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -58,12 +58,9 @@
   <div id="lesson-body">
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">بيانات وسخة ٢: تواريخ ونصوص مبعوجة، وقائمة تنظيف كاملة</h1></div><p class="panel-body">التواريخ أكتر حاجة بتكسر التحليل، وبعدها الأرقام المتخزنة كنص. المستوى ده بيخليك تنضّفهم بقواعد ثابتة مش بالتجربة والخطأ.</p></div>
-    <section class="read">
-      <p>ملف جاي من نظام تاني بيحط التواريخ بأشكال مختلفة، والأرقام أحيانًا كنص فيه فواصل ورموز عملة. لو مشيت على كده، التجميع الشهري هيطلع غلط من غير ما تاخد بالك.</p>
-
-      <h3 class="sub">التواريخ: وحّد الأول، بعدين جمّع</h3>
-      <p>القاعدة: حوّل كل تاريخ لصيغة واحدة (سنة-شهر-يوم) قبل أي تجميع. لو الصيغة يوم/شهر/سنة، افصل بـ split واعكس الترتيب. وبعد كده خد السنة والشهر بس لو المطلوب تجميع شهري.</p>
-<pre class="snippet" dir="ltr"><code>raw = [&quot;2026-03-05&quot;, &quot;2026-03-07&quot;, &quot;05/03/2026&quot;, &quot;2026-04-01&quot;, &quot;2026-04-03&quot;]
+  <section class="read">
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>التواريخ: وحّد الأول، بعدين جمّع</b></div><div class="lcard-body"><p>ملف جاي من نظام تاني بيحط التواريخ بأشكال مختلفة، والأرقام أحيانًا كنص فيه فواصل ورموز عملة. لو مشيت على كده، التجميع الشهري هيطلع غلط من غير ما تاخد بالك.</p><p>القاعدة: حوّل كل تاريخ لصيغة واحدة (سنة-شهر-يوم) قبل أي تجميع. لو الصيغة يوم/شهر/سنة، افصل بـ split واعكس الترتيب. وبعد كده خد السنة والشهر بس لو المطلوب تجميع شهري.</p></div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>raw = [&quot;2026-03-05&quot;, &quot;2026-03-07&quot;, &quot;05/03/2026&quot;, &quot;2026-04-01&quot;, &quot;2026-04-03&quot;]
 
 def month_of(s):
     if &quot;/&quot; in s:
@@ -77,13 +74,9 @@ for r in raw:
     counts[key] = counts.get(key, 0) + 1
 
 for k in sorted(counts):
-    print(k, counts[k])</code></pre>
-      <p class="m-note">الناتج: <code dir="ltr">2026-03 3 · 2026-04 2</code></p>
-      <p>لاحظ إن «05/03/2026» اتجمّع مع مارس زي «2026-03-05» بالظبط. من غير التوحيد ده كان هيقع في شهر لوحده أو يطلع غلط.</p>
-
-      <h3 class="sub">الأرقام المتخزنة كنص</h3>
-      <p>«٤٥٠٠ ج.م» مش رقم. لازم تشيل رمز العملة، وتشيل الفواصل، وتحوّل الأرقام العربية للاتينية، وبعدين تحوّل بـ try/except وتعدّ اللي فشل.</p>
-<pre class="snippet" dir="ltr"><code>prices = [&quot;٤٥٠٠ ج.م&quot;, &quot;1,200&quot;, &quot; 3,400 ج.م &quot;, &quot;غير متاح&quot;]
+    print(k, counts[k])</code></pre></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الأرقام المتخزنة كنص</b></div><div class="lcard-body"><p class="m-note">الناتج: <code dir="ltr">2026-03 3 · 2026-04 2</code></p><p>لاحظ إن «05/03/2026» اتجمّع مع مارس زي «2026-03-05» بالظبط. من غير التوحيد ده كان هيقع في شهر لوحده أو يطلع غلط.</p><p>«٤٥٠٠ ج.م» مش رقم. لازم تشيل رمز العملة، وتشيل الفواصل، وتحوّل الأرقام العربية للاتينية، وبعدين تحوّل بـ try/except وتعدّ اللي فشل.</p></div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>prices = [&quot;٤٥٠٠ ج.م&quot;, &quot;1,200&quot;, &quot; 3,400 ج.م &quot;, &quot;غير متاح&quot;]
 clean = []
 failed = 0
 for p in prices:
@@ -94,28 +87,25 @@ for p in prices:
     except ValueError:
         failed = failed + 1
 print(clean)
-print(&quot;فشل:&quot;, failed)</code></pre>
-      <p class="m-note">الناتج: <code dir="ltr">[4500, 1200, 3400] · فشل: 1</code></p>
-      <h3 class="sub">قائمة التنظيف اللي تعملها كل مرة</h3>
-      <ul class="body-list">
+print(&quot;فشل:&quot;, failed)</code></pre></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>قائمة التنظيف اللي تعملها كل مرة</b></div><div class="lcard-body"><p class="m-note">الناتج: <code dir="ltr">[4500, 1200, 3400] · فشل: 1</code></p><ul class="body-list">
         <li>strip لكل عمود نصي، وتوحيد الهمزات والتاء المربوطة لو الأسماء مكتوبة بأشكال مختلفة.</li>
         <li>الأرقام: شيل العملة والفواصل، وحوّل الأرقام العربية، واستخدم try/except.</li>
         <li>التواريخ: صيغة واحدة، ونوع date مش نص.</li>
         <li>الفاضي: قرار موثّق لكل عمود (شيل، عوّض، سيب).</li>
         <li>التكرار: مفتاح مركب، مش عمود واحد.</li>
         <li>الأعمدة الزيادة والمسافات في أسماء الأعمدة: نضّفها قبل ما تكتب أي كود.</li>
-      </ul>
-      <p>ولو الملف بيتحدث كل شهر، متعملهاش يدوي كل مرة: اكتب نفس الخطوات في سكربت أو في Power Query، وخليها تتكرر لوحدها.</p>
-    </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+      </ul><p>ولو الملف بيتحدث كل شهر، متعملهاش يدوي كل مرة: اكتب نفس الخطوات في سكربت أو في Power Query، وخليها تتكرر لوحدها.</p></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>وحّد صيغة التاريخ قبل أي تجميع</li>
     <li>شيل رموز العملة والفواصل، وحوّل الأرقام العربية</li>
     <li>حوّل بـ try/except وعدّ الفشل</li>
     <li>نضّف أسماء الأعمدة والمسافات</li>
     <li>وثّق القواعد في سطر واحد يتكرر كل شهر</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تفترض إن التاريخ يوم/شهر/سنة. «03/05/2026» ممكن تكون ٣ مايو أو ٥ مارس. اسأل مصدر البيانات أو اشتغل على عمود فيه الوقت لو موجود.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تفترض إن التاريخ يوم/شهر/سنة. «03/05/2026» ممكن تكون ٣ مايو أو ٥ مارس. اسأل مصدر البيانات أو اشتغل على عمود فيه الوقت لو موجود.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="107">

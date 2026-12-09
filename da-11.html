@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-course="data" data-lesson="111" data-total="14">
 <script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -58,18 +58,15 @@
   <div id="lesson-body">
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">بايثون للتحليل: pandas — ونفس العملية ببايثون عادي</h1></div><p class="panel-body">pandas هي أداة بايثون لتحليل البيانات. المستوى ده بيوريك أهم خمس دوال، وبيقارنها بالكود العادي عشان تفهم إنها مش سحر.</p></div>
-    <section class="read">
-      <p>pandas بتشتغل على جدول اسمه DataFrame: صفوف وأعمدة بأسماء، وعليها دوال جاهزة للتنظيف والتجميع والربط. المحرّر هنا مش بيشغّل pandas، فالشرح بيعرض الكود، والتمرين بيعمل نفس العملية ببايثون عادي عشان تشوف المنطق.</p>
-
-      <h3 class="sub">أهم خمس دوال</h3>
-      <ul class="body-list">
+  <section class="read">
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>أهم خمس دوال</b></div><div class="lcard-body"><p>pandas بتشتغل على جدول اسمه DataFrame: صفوف وأعمدة بأسماء، وعليها دوال جاهزة للتنظيف والتجميع والربط. المحرّر هنا مش بيشغّل pandas، فالشرح بيعرض الكود، والتمرين بيعمل نفس العملية ببايثون عادي عشان تشوف المنطق.</p><ul class="body-list">
         <li>read_csv: يقرا الملف لجدول.</li>
         <li>head و shape و dtypes: أول حاجة تشوفها في أي ملف.</li>
         <li>groupby: نفس GROUP BY في SQL.</li>
         <li>merge: نفس JOIN.</li>
         <li>to_numeric و dropna و drop_duplicates: التنظيف الأساسي.</li>
-      </ul>
-<pre class="snippet" dir="ltr"><code>import pandas as pd
+      </ul></div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>import pandas as pd
 
 df = pd.read_csv(&quot;sales.csv&quot;)
 
@@ -94,10 +91,9 @@ print(share)
 
 # JOIN
 customers = pd.read_csv(&quot;customers.csv&quot;)
-merged = df.merge(customers, on=&quot;customer_id&quot;, how=&quot;left&quot;)</code></pre>
-      <h3 class="sub">نفس العملية بدون pandas</h3>
-      <p>لو فهمت الشكل ده، pandas بقت اختصار مش لغز:</p>
-<pre class="snippet" dir="ltr"><code>sales = [
+merged = df.merge(customers, on=&quot;customer_id&quot;, how=&quot;left&quot;)</code></pre></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>نفس العملية بدون pandas</b></div><div class="lcard-body"><p>لو فهمت الشكل ده، pandas بقت اختصار مش لغز:</p></div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>sales = [
     {&quot;branch&quot;: &quot;المعادي&quot;, &quot;price&quot;: 5, &quot;qty&quot;: 3},
     {&quot;branch&quot;: &quot;مدينة نصر&quot;, &quot;price&quot;: 5, &quot;qty&quot;: 2},
     {&quot;branch&quot;: &quot;المعادي&quot;, &quot;price&quot;: 15, &quot;qty&quot;: 1},
@@ -111,25 +107,23 @@ for r in sales:
 
 total = sum(totals.values())
 for b in sorted(totals, key=lambda k: -totals[k]):
-    print(b, totals[b], round(totals[b] / total * 100, 1))</code></pre>
-      <p class="m-note">الناتج: <code dir="ltr">المعادي 30 75.0 · مدينة نصر 10 25.0</code></p>
-      <h3 class="sub">نصايح من أول يوم</h3>
-      <ul class="body-list">
+    print(b, totals[b], round(totals[b] / total * 100, 1))</code></pre></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>نصايح من أول يوم</b></div><div class="lcard-body"><p class="m-note">الناتج: <code dir="ltr">المعادي 30 75.0 · مدينة نصر 10 25.0</code></p><ul class="body-list">
         <li>شغّل head و dtypes قبل أي تحليل. أغلب الأخطاء أنواع غلط أو مسافات في الأسماء.</li>
         <li>errors="coerce" في to_numeric بيحوّل الغلط لـ NaN بدل ما يرمي استثناء — وبعدها dropna بقرار واعٍ.</li>
         <li>groupby بيرجع Series؛ لو عايز جدول استخدم reset_index.</li>
         <li>اتأكد من التكرار في المفتاح قبل merge، وإلا الصفوف هتتضاعف.</li>
-      </ul>
-    </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+      </ul></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>read_csv ثم head و shape و dtypes</li>
     <li>نضّف: strip، to_numeric، dropna، drop_duplicates</li>
     <li>groupby للتجميع و sort_values للترتيب</li>
     <li>احسب النسبة بقسمة على sum</li>
     <li>merge للربط بعد التأكد من المفتاح</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تحسب على عمود نص لأنه اتقرا كـ object. dtypes الأول، وبعدها to_numeric، وبعدها أي حساب.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تحسب على عمود نص لأنه اتقرا كـ object. dtypes الأول، وبعدها to_numeric، وبعدها أي حساب.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="111">

@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="13" data-total="35">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -82,37 +82,35 @@
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">الدوال اللي كتبتها لحد دلوقتي بتاخد عدد ثابت من الباراميترز. لكن في شغل حقيقي، ساعات الدالة بتاخد قيمة أو عشرة، وساعات قيم بأسماء. بايثون فيها طريقة تستقبل بيها أي عدد من القيم، وفيها طريقة تكتب بيها دوال صغيرة في سطر واحد.</p></div>
   <section class="read">
-    <h3 class="sub">args*: أي عدد من القيم</h3>
-    <p>نجمة قبل اسم الباراميتر معناها: لمّ كل القيم الزيادة في توبل. فالدالة بتشتغل مع قيمة، مع عشرة، ومع صفر كمان.</p>
-    <div class="code-label"><span>&lt;/&gt;</span>مثال عملي</div>
-    <pre class="snippet" dir="ltr"><code>def total(*nums):
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>args*: أي عدد من القيم</b></div><div class="lcard-body">    <p>نجمة قبل اسم الباراميتر معناها: لمّ كل القيم الزيادة في توبل. فالدالة بتشتغل مع قيمة، مع عشرة، ومع صفر كمان.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>def total(*nums):
     return sum(nums)
 print(total(1, 2, 3))
 print(total())</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">6
-0</pre>
-    <p>sum بتجمع أي توبل أرقام، ولو التوبل فاضي بترجع صفر. لاحظ إن الدالة اشتغلت في الحالتين من غير أي تعديل.</p>
-    <h3 class="sub">kwargs**: قيم بأسماء</h3>
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">6
+0</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>kwargs**: قيم بأسماء</b></div><div class="lcard-body">    <p>sum بتجمع أي توبل أرقام، ولو التوبل فاضي بترجع صفر. لاحظ إن الدالة اشتغلت في الحالتين من غير أي تعديل.</p>
     <p>نجمتين معناها: لمّ أي قيم جاية باسمها في قاموس. ده مفيد لما الدالة بتاخد إعدادات اختيارية كتير، ومش عايز تحدد باراميتر لكل واحدة.</p>
-    <pre class="snippet" dir="ltr"><code>def show(**info):
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>def show(**info):
     for k, v in info.items():
         print(k, v)
 show(name="عمر", city="القاهرة")</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">name عمر
-city القاهرة</pre>
-    <h3 class="sub">lambda: دالة في سطر</h3>
-    <p>لو الدالة بتعمل تعبير واحد بس وبترجعه، تقدر تكتبها بـ lambda من غير def ولا return. أشهر استخدام ليها إنك تمرّرها كدالة لدالة تانية، زي key في sorted.</p>
-    <pre class="snippet" dir="ltr"><code>add = lambda a, b: a + b
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">name عمر
+city القاهرة</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>lambda: دالة في سطر</b></div><div class="lcard-body">    <p>لو الدالة بتعمل تعبير واحد بس وبترجعه، تقدر تكتبها بـ lambda من غير def ولا return. أشهر استخدام ليها إنك تمرّرها كدالة لدالة تانية، زي key في sorted.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>add = lambda a, b: a + b
 print(add(3, 4))
 words = ["ccc", "a", "bb"]
 print(sorted(words, key=len))</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">7
-['a', 'bb', 'ccc']</pre>
-    <p>sorted رتّبت القائمة حسب الطول لأننا قولنا key=len. ولو حبيت ترتّب حسب حاجة مخصصة، ينفع lambda كـ key.</p>
-    <h3 class="sub">إمتى تستخدم أنهي واحد؟</h3>
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">7
+['a', 'bb', 'ccc']</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>إمتى تستخدم أنهي واحد؟</b></div><div class="lcard-body">    <p>sorted رتّبت القائمة حسب الطول لأننا قولنا key=len. ولو حبيت ترتّب حسب حاجة مخصصة، ينفع lambda كـ key.</p>
     <ul class="body-list">
       <li>args*: لما عدد القيم مش معروف، أو عايز دالة تجميع.</li>
       <li>kwargs**: لما الإعدادات اختيارية وكتير.</li>
@@ -125,15 +123,16 @@ print(sorted(words, key=len))</code></pre>
       <li>استخدام lambda لمنطق طويل، فالكود يبقى غير مقروء.</li>
       <li>نسيان إن args* بترجع توبل، فتعدّلها من غير ما تحوّلها لقائمة.</li>
     </ul>
-  </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>حدد إذا كانت الدالة بتاخد عدد متغيّر من القيم ولا أسماء.</li>
     <li>استخدم * للقيم و ** للأسماء.</li>
     <li>لو التعبير سطر واحد ومحتاج تمرّره لدالة، استخدم lambda.</li>
     <li>جرّب الدالة بأعداد وقيم مختلفة قبل ما تسلّم.</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تعكس الترتيب بين args* و kwargs** في تعريف الدالة، أو تستخدم lambda لمنطق طويل فتخسر القراءة.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تعكس الترتيب بين args* و kwargs** في تعريف الدالة، أو تستخدم lambda لمنطق طويل فتخسر القراءة.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="13">

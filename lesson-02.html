@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="2" data-total="35">
 <script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -82,18 +82,16 @@
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">لو كل مرة عايز تطبع اسمك تكتبه من الأول، هتتعب بسرعة. المتغير ده اسم بتخزّن فيه قيمة، وبعدها بتستخدم الاسم بدل القيمة. زي ما بتكتب على درج «أدوات» وتحط فيه مفك، وبعدها تقول «هات من درج أدوات» من غير ما تشرح كل مرة إيه اللي جواه.</p></div>
   <section class="read">
-    <h3 class="sub">إزاي تعمل متغير؟</h3>
-    <p>الطريقة سطر واحد: الاسم، وبعده علامة =، وبعدها القيمة. علامة = في بايثون مش معناها «يساوي» زي الرياضيات، معناها «خُد القيمة اللي على اليمين وحطها في الاسم اللي على الشمال».</p>
-    <div class="code-label"><span>&lt;/&gt;</span>مثال عملي</div>
-    <pre class="snippet" dir="ltr"><code>name = "عمر"
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>إزاي تعمل متغير؟</b></div><div class="lcard-body">    <p>الطريقة سطر واحد: الاسم، وبعده علامة =، وبعدها القيمة. علامة = في بايثون مش معناها «يساوي» زي الرياضيات، معناها «خُد القيمة اللي على اليمين وحطها في الاسم اللي على الشمال».</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>name = "عمر"
 age = 39
 print(name)
 print(age)</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">عمر
-39</pre>
-    <p>بعد السطرين الأولانيين، name بقت شايلة "عمر"، وage بقت شايلة 39. لما كتبت print(name) بايثون جاب القيمة اللي جوه الاسم وطبعها. لو غيّرت القيمة بعد كده، الاسم بيشيل الجديدة، والقديمة بتضيع.</p>
-    <h3 class="sub">أنواع البيانات الأساسية</h3>
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">عمر
+39</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>أنواع البيانات الأساسية</b></div><div class="lcard-body">    <p>بعد السطرين الأولانيين، name بقت شايلة "عمر"، وage بقت شايلة 39. لما كتبت print(name) بايثون جاب القيمة اللي جوه الاسم وطبعها. لو غيّرت القيمة بعد كده، الاسم بيشيل الجديدة، والقديمة بتضيع.</p>
     <ul class="body-list">
       <li>النص (str): أي حاجة بين تنصيص، زي "عمر" أو "أهلاً" أو "123" (ده نص مش رقم).</li>
       <li>العدد الصحيح (int): أرقام من غير فاصلة، زي 39 أو -5 أو 0.</li>
@@ -101,17 +99,17 @@ print(age)</code></pre>
       <li>الصح والخطأ (bool): قيمتين بس، True أو False، وبتبدأ بحرف كبير.</li>
     </ul>
     <p>تقدر تسأل بايثون «ده نوعه إيه؟» بدالة type، وهي بترد عليك بنوع القيمة. جرّب:</p>
-    <pre class="snippet" dir="ltr"><code>price = 120.5
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>price = 120.5
 in_stock = True
 print(type(price))
 print(type(in_stock))
 print(price * 2)</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">&lt;class 'float'&gt;
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">&lt;class 'float'&gt;
 &lt;class 'bool'&gt;
-241.0</pre>
-    <p>لاحظ إن 120.5 * 2 طلع 241.0، يعني الناتج عشري حتى لو الرقم صحيح، لأن بايثون بيفضل يحافظ على نوع العملية. ودي حاجة مهمة في الحسابات المالية مثلًا.</p>
-    <h3 class="sub">قواعد تسمية المتغيرات</h3>
+241.0</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>قواعد تسمية المتغيرات</b></div><div class="lcard-body">    <p>لاحظ إن 120.5 * 2 طلع 241.0، يعني الناتج عشري حتى لو الرقم صحيح، لأن بايثون بيفضل يحافظ على نوع العملية. ودي حاجة مهمة في الحسابات المالية مثلًا.</p>
     <ul class="body-list">
       <li>الاسم يبدأ بحرف أو شرطة سفلية، مش برقم: user1 صح، و1user غلط.</li>
       <li>ممنوع مسافات: استخدم الشرطة السفلية user_name بدل user name.</li>
@@ -121,29 +119,31 @@ print(price * 2)</code></pre>
     </ul>
     <h3 class="sub">الخطأ اللي بيوقف كل مبتدئ: النوع</h3>
     <p>لو جيت تجمع نص ورقم، بايثون مش هيعرف يعمل إيه وهيرفض. جرّب الكود ده وشوف بنفسك:</p>
-    <pre class="snippet bad" dir="ltr"><code>age = "39"
+</div></section>
+  <section class="lcard cc bad"><div class="lcard-head"><span class="lc-ic">⚠️</span><b>الخطأ المتوقع</b></div><div class="lcard-body"><pre class="snippet bad" dir="ltr"><code>age = "39"
 print(age + 1)</code></pre>
-    <div class="out-label">الخطأ المتوقع</div>
-    <pre class="out" dir="ltr">TypeError: can only concatenate str (not "int") to str</pre>
-    <p>السبب إن "39" دي نص، مش رقم، لأنها بين تنصيص. الحل إنك تحوّل النوع: int("39") بقت رقم 39، وstr(39) بقت نص "39". التحويل ده هتحتاجه كل يوم، خصوصًا لما تقرأ بيانات من المستخدم، لأن أي حاجة بياخدها البرنامج من الشاشة بترجع نص حتى لو كتب أرقام.</p>
-    <pre class="snippet" dir="ltr"><code>age = "39"
+<div class="lcard-sub"><span class="ls-head">الخطأ المتوقع</span><pre class="out err" dir="ltr">TypeError: can only concatenate str (not "int") to str</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الشرح</b></div><div class="lcard-body">    <p>السبب إن "39" دي نص، مش رقم، لأنها بين تنصيص. الحل إنك تحوّل النوع: int("39") بقت رقم 39، وstr(39) بقت نص "39". التحويل ده هتحتاجه كل يوم، خصوصًا لما تقرأ بيانات من المستخدم، لأن أي حاجة بياخدها البرنامج من الشاشة بترجع نص حتى لو كتب أرقام.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>age = "39"
 print(int(age) + 1)
 print("سنك " + age + " سنة")</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">40
-سنك 39 سنة</pre>
-    <h3 class="sub">أسماء كويسة = كود تفهمه بعد شهر</h3>
-    <p>المتغير اللي اسمه x مش هيقولك حاجة بعد أسبوع، لكن total_price أو user_age بيشرح نفسه. الكود بيتقرأ أكتر بكتير مما بيتكتب، فاكتبه للي هيقرأه بعدين، وهو انت.</p>
-  </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">40
+سنك 39 سنة</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>أسماء كويسة = كود تفهمه بعد شهر</b></div><div class="lcard-body">    <p>المتغير اللي اسمه x مش هيقولك حاجة بعد أسبوع، لكن total_price أو user_age بيشرح نفسه. الكود بيتقرأ أكتر بكتير مما بيتكتب، فاكتبه للي هيقرأه بعدين، وهو انت.</p>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>اختار اسم واضح للمتغير بحروف صغيرة.</li>
     <li>اكتب = وبعدها القيمة.</li>
     <li>لو القيمة نص، حطها بين تنصيص.</li>
     <li>استخدم الاسم في print أو في أي حساب بعد كده.</li>
     <li>لو هتجمع نص ورقم، حوّل النوع الأول بـ int أو str.</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تنسى إن الأرقام اللي بين تنصيص هي نص. "39" + 1 بيرجع TypeError، والحل int("39") + 1.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تنسى إن الأرقام اللي بين تنصيص هي نص. "39" + 1 بيرجع TypeError، والحل int("39") + 1.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="2">

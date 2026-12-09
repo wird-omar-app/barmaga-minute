@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="18" data-total="35">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -82,33 +82,31 @@
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">أغلب المشاكل في البرامج الحقيقية مش في الحساب، هي في النصوص اللي جاية من المستخدم: مسافة زيادة، حرف غلط، إيميل من غير @. الأدوات دي بتخلّيك تنضّف وتتحقق قبل ما تكمّل، وده بيمنع أخطاء غريبة بعدين.</p></div>
   <section class="read">
-    <h3 class="sub">الاستبدال والبحث</h3>
-    <p>replace بترجع نص جديد بعد الاستبدال (وهي مش بتغيّر الأصل). startswith و endswith بيرجعوا True أو False، و count بتعدّ الظهور.</p>
-    <div class="code-label"><span>&lt;/&gt;</span>مثال عملي</div>
-    <pre class="snippet" dir="ltr"><code>print("hello world".replace("world", "عالم"))
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الاستبدال والبحث</b></div><div class="lcard-body">    <p>replace بترجع نص جديد بعد الاستبدال (وهي مش بتغيّر الأصل). startswith و endswith بيرجعوا True أو False، و count بتعدّ الظهور.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>print("hello world".replace("world", "عالم"))
 print("test@mail.com".endswith(".com"))
 print("a-b-c".count("-"))</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">hello عالم
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">hello عالم
 True
-2</pre>
-    <h3 class="sub">التحقق: أرقام ولا حروف؟</h3>
-    <p>isdigit بترجع True لو النص كله أرقام. ودي أهم فحص قبل int()، لأن int("4a") بيرمي ValueError. و zfill بتضيف أصفار على الشمال لحد الطول المطلوب، ودي بتستخدمها في أرقام الفواتير والكروت.</p>
-    <pre class="snippet" dir="ltr"><code>print("42".isdigit(), "4a".isdigit())
+2</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>التحقق: أرقام ولا حروف؟</b></div><div class="lcard-body">    <p>isdigit بترجع True لو النص كله أرقام. ودي أهم فحص قبل int()، لأن int("4a") بيرمي ValueError. و zfill بتضيف أصفار على الشمال لحد الطول المطلوب، ودي بتستخدمها في أرقام الفواتير والكروت.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>print("42".isdigit(), "4a".isdigit())
 print("7".zfill(3))</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">True False
-007</pre>
-    <h3 class="sub">مثال حقيقي: التحقق من رقم موبايل</h3>
-    <p>قاعدة بسيطة: اختبر الشكل قبل ما تحوّل أو تحفظ. الرقم المصري ١١ رقم وبيبدأ بـ 01، والفحص ده سطرين.</p>
-    <pre class="snippet" dir="ltr"><code>phone = "01012345678"
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">True False
+007</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>مثال حقيقي: التحقق من رقم موبايل</b></div><div class="lcard-body">    <p>قاعدة بسيطة: اختبر الشكل قبل ما تحوّل أو تحفظ. الرقم المصري ١١ رقم وبيبدأ بـ 01، والفحص ده سطرين.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>phone = "01012345678"
 print(phone.isdigit(), len(phone) == 11)
 print(phone.startswith("01"))</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">True True
-True</pre>
-    <h3 class="sub">أدوات تانية بتستحق تعرفها</h3>
-    <ul class="body-list">
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">True True
+True</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>أدوات تانية بتستحق تعرفها</b></div><div class="lcard-body">    <ul class="body-list">
       <li>upper و lower لتغيير حالة الحروف (للإنجليزي).</li>
       <li>title و capitalize لأول حرف كبير.</li>
       <li>find بترجع مكان أول ظهور أو -1 لو مش موجودة (مش بترمي خطأ زي index).</li>
@@ -120,16 +118,17 @@ True</pre>
       <li>تستخدم int() على مدخل من غير isdigit، فبيرمي ValueError.</li>
       <li>تنسى إن len بتحسب المسافات كحروف.</li>
     </ul>
-  </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>نضّف المدخل بـ strip الأول.</li>
     <li>اختبر الشكل بـ isdigit أو startswith.</li>
     <li>استبدل أو قسّم بـ replace و split لو محتاج.</li>
     <li>حوّل النوع بعد ما تتأكد إنه سليم.</li>
     <li>اطبع رسالة واضحة لو التحقق فشل.</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: int(input) من غير فحص، أو استخدام replace من غير إسناد الناتج لمتغير.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: int(input) من غير فحص، أو استخدام replace من غير إسناد الناتج لمتغير.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="18">

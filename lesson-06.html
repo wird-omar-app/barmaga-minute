@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-lesson="6" data-total="35">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -82,35 +82,34 @@
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">لحد دلوقتي كل متغير بيشيل قيمة واحدة. القائمة بتشيل مجموعة قيم في مكان واحد وبترتيب. بدل ما تعمل name1 و name2 و name3، بتعمل قائمة واحدة فيها التلاتة، وتوصل لأي واحد منهم برقم مكانه.</p></div>
   <section class="read">
-    <h3 class="sub">إنشاء قائمة والوصول لعناصرها</h3>
-    <p>القائمة بتتكتب بين قوسين مربعين [ ] والعناصر بينهم فاصلة. الترقيم في بايثون يبدأ من صفر، مش من واحد: أول عنصر مكانه 0.</p>
-    <div class="code-label"><span>&lt;/&gt;</span>مثال عملي</div>
-    <pre class="snippet" dir="ltr"><code>fruits = ["تفاح", "موز", "عنب"]
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>إنشاء قائمة والوصول لعناصرها</b></div><div class="lcard-body">    <p>القائمة بتتكتب بين قوسين مربعين [ ] والعناصر بينهم فاصلة. الترقيم في بايثون يبدأ من صفر، مش من واحد: أول عنصر مكانه 0.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>fruits = ["تفاح", "موز", "عنب"]
 print(fruits[0])
 print(fruits[2])
 print(len(fruits))</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">تفاح
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">تفاح
 عنب
-3</pre>
-    <p>fruits[0] طلع «تفاح» لأن الترقيم من صفر، و len رجعت 3 لأن عندنا تلات عناصر. لو طلبت مكان مش موجود، زي fruits[5]، بايثون بيرجع IndexError وبيقولك إن المكان بره النطاق.</p>
-    <h3 class="sub">الفهرس السالب وآخر عنصر</h3>
+3</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الفهرس السالب وآخر عنصر</b></div><div class="lcard-body">    <p>fruits[0] طلع «تفاح» لأن الترقيم من صفر، و len رجعت 3 لأن عندنا تلات عناصر. لو طلبت مكان مش موجود، زي fruits[5]، بايثون بيرجع IndexError وبيقولك إن المكان بره النطاق.</p>
     <p>فيه طريقة أسهل للعنصر الأخير: -1. والسالب بيتحرك من الآخر للاول: -2 هو اللي قبل الأخير. دي بتنفع لما متعرفش طول القائمة بالظبط.</p>
-    <pre class="snippet" dir="ltr"><code>fruits = ["تفاح", "موز", "عنب"]
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>fruits = ["تفاح", "موز", "عنب"]
 print(fruits[-1])
 print(fruits[-2])</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">عنب
-موز</pre>
-    <h3 class="sub">تعديل القائمة: إضافة وحذف</h3>
-    <ul class="body-list">
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">عنب
+موز</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>تعديل القائمة: إضافة وحذف</b></div><div class="lcard-body">    <ul class="body-list">
       <li>append: تضيف عنصر في آخر القائمة.</li>
       <li>insert: تضيف عنصر في مكان معيّن، insert(1, "مانجا") تحطه تاني.</li>
       <li>remove: تحذف أول عنصر بالقيمة دي.</li>
       <li>pop: تحذف العنصر الأخير وبترجعهولك، فتقدر تخزنه.</li>
       <li>sort: ترتّب القائمة نفسها (بتغيّرها فعلًا).</li>
     </ul>
-    <pre class="snippet" dir="ltr"><code>fruits = ["تفاح", "موز"]
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>fruits = ["تفاح", "موز"]
 fruits.append("عنب")
 fruits.insert(0, "مانجا")
 print(fruits)
@@ -118,44 +117,44 @@ fruits.remove("موز")
 print(fruits)
 print(fruits.pop())
 print(fruits)</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">['مانجا', 'تفاح', 'موز', 'عنب']
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">['مانجا', 'تفاح', 'موز', 'عنب']
 ['مانجا', 'تفاح', 'عنب']
 عنب
-['مانجا', 'تفاح']</pre>
-    <h3 class="sub">المرور على القائمة بحلقة</h3>
-    <p>أهم استخدام للقوائم إنك تلف عليها بـ for. السطر بسيط: for عنصر in القائمة. بايثون بيديك كل عنصر لوحده، من غير ما تحتاج ترقمهم بنفسك.</p>
-    <pre class="snippet" dir="ltr"><code>fruits = ["تفاح", "موز", "عنب"]
+['مانجا', 'تفاح']</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>المرور على القائمة بحلقة</b></div><div class="lcard-body">    <p>أهم استخدام للقوائم إنك تلف عليها بـ for. السطر بسيط: for عنصر in القائمة. بايثون بيديك كل عنصر لوحده، من غير ما تحتاج ترقمهم بنفسك.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>fruits = ["تفاح", "موز", "عنب"]
 for f in fruits:
     print("فاكهة:", f)</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">فاكهة: تفاح
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">فاكهة: تفاح
 فاكهة: موز
-فاكهة: عنب</pre>
-    <h3 class="sub">تقطيع القائمة (slice)</h3>
-    <p>الشريحة بتديك جزء من القائمة من غير ما تغيّر الأصل: fruits[0:2] بترجع أول عنصرين، وآخر رقم مستثنى زي range بالظبط. ولو سيبت الفراغ، بايثون يفهم من الأول أو للآخر.</p>
-    <pre class="snippet" dir="ltr"><code>nums = [10, 20, 30, 40, 50]
+فاكهة: عنب</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>تقطيع القائمة (slice)</b></div><div class="lcard-body">    <p>الشريحة بتديك جزء من القائمة من غير ما تغيّر الأصل: fruits[0:2] بترجع أول عنصرين، وآخر رقم مستثنى زي range بالظبط. ولو سيبت الفراغ، بايثون يفهم من الأول أو للآخر.</p>
+</div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>nums = [10, 20, 30, 40, 50]
 print(nums[0:2])
 print(nums[2:])
 print(nums[:2])
 print(nums[-2:])</code></pre>
-    <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr">[10, 20]
+<div class="lcard-sub"><span class="ls-head">النتيجة</span><pre class="out" dir="ltr">[10, 20]
 [30, 40, 50]
 [10, 20]
-[40, 50]</pre>
-    <h3 class="sub">غلطة شائعة: الترقيم من واحد</h3>
-    <p>أغلب المبتدئين بيفتكروا أول عنصر رقم ١، فيطلبوا fruits[1] ويستغربوا إنهم جابوا التاني. افتكر: أول عنصر 0، وآخر عنصر -1. ولو عندك شك، اطبع القائمة والطول قبل ما تكمل.</p>
-  </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+[40, 50]</pre></div>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>غلطة شائعة: الترقيم من واحد</b></div><div class="lcard-body">    <p>أغلب المبتدئين بيفتكروا أول عنصر رقم ١، فيطلبوا fruits[1] ويستغربوا إنهم جابوا التاني. افتكر: أول عنصر 0، وآخر عنصر -1. ولو عندك شك، اطبع القائمة والطول قبل ما تكمل.</p>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>اعمل القائمة بين [ ] وبين العناصر فاصلة.</li>
     <li>وصل للعنصر برقمه، وافتكر إن البداية صفر.</li>
     <li>استخدم append للإضافة و remove أو pop للحذف.</li>
     <li>لف على القائمة بـ for element in list.</li>
     <li>استخدم slice لو محتاج جزء منها بس.</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: تفتكر إن أول عنصر رقمه ١. وكمان fruits[1] بتجيب التاني، و fruits[-1] بتجيب الأخير.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تفتكر إن أول عنصر رقمه ١. وكمان fruits[1] بتجيب التاني، و fruits[-1] بتجيب الأخير.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="6">

@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body data-course="data" data-lesson="108" data-total="14">
 <script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -58,24 +58,9 @@
   <div id="lesson-body">
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">Excel المتقدم: Pivot و XLOOKUP و SUMIFS و Power Query</h1></div><p class="panel-body">Excel مش بديل عن التحليل، هو الأداة اللي ٩٠٪ من الشغل بيتعمل فيها. المستوى ده عن الأربعة اللي بيفرقوا فعلاً.</p></div>
-    <section class="read">
-      <p>أغلب الشركات بتشتغل على Excel. اللي بيفرق مش إنك تعرف تكتب معادلة، لكن إنك تعرف تجمّع وتفلتر وتجيب بيانات من جدول تاني بسرعة، وتعيد نفس الشغل كل شهر من غير ما تبدأ من الصفر.</p>
-
-      <h3 class="sub">PivotTable: التجميع في ثانية</h3>
-      <p>حدّد الجدول، Insert ← PivotTable، وحط الفرع في Rows والصنف في Columns والمبلغ في Values. ده نفس GROUP BY في SQL ونفس القاموس في بايثون. تقدر تعمل PivotChart منه، وتفلتر بـ Slicer.</p>
-
-      <h3 class="sub">SUMIFS و COUNTIFS</h3>
-      <p>SUMIFS بيجمع بشرط أو أكتر: <code dir="ltr">SUMIFS(المبلغ, الفرع, "المعادي", الشهر, "مارس")</code>. وCOUNTIFS بيعدّ بنفس المنطق. الفكرة نفسها اللي في الكود تحت: فلترة ثم جمع.</p>
-
-      <h3 class="sub">XLOOKUP بدل VLOOKUP</h3>
-      <p>XLOOKUP بيجيب قيمة من جدول تاني بالاسم، وبيشتغل في الاتجاهين، وبيرجع رسالة لو مش لاقي: <code dir="ltr">XLOOKUP(A2, أسعار!A:A, أسعار!B:B, "مش موجود")</code>. أهم من المعادلة إنك تتأكد إن عمود الربط نضيف (مسافات وتكرار) قبل ما تستخدمه.</p>
-
-      <h3 class="sub">Power Query: التنظيف اللي بيتكرر لوحده</h3>
-      <p>Data ← Get Data، نضّف مرة واحدة (شيل أعمدة، غيّر أنواع، استبدل قيم)، والخطوات بتتسجل. الشهر الجاي بتعمل Refresh وكل حاجة بتتنفذ تاني. ده اللي بيحوّل التنظيف اليدوي لسكربت.</p>
-
-      <h3 class="sub">نفس الشغل بالكود</h3>
-      <p>عشان تشوف إن اللي بتعمله في Excel له مقابل منطقي، ده نفس التجميع والجمع الشرطي في بايثون:</p>
-<pre class="snippet" dir="ltr"><code>sales = [
+  <section class="read">
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>PivotTable: التجميع في ثانية</b></div><div class="lcard-body"><p>أغلب الشركات بتشتغل على Excel. اللي بيفرق مش إنك تعرف تكتب معادلة، لكن إنك تعرف تجمّع وتفلتر وتجيب بيانات من جدول تاني بسرعة، وتعيد نفس الشغل كل شهر من غير ما تبدأ من الصفر.</p><p>حدّد الجدول، Insert ← PivotTable، وحط الفرع في Rows والصنف في Columns والمبلغ في Values. ده نفس GROUP BY في SQL ونفس القاموس في بايثون. تقدر تعمل PivotChart منه، وتفلتر بـ Slicer.</p><h3 class="sub">SUMIFS و COUNTIFS</h3><p>SUMIFS بيجمع بشرط أو أكتر: <code dir="ltr">SUMIFS(المبلغ, الفرع, "المعادي", الشهر, "مارس")</code>. وCOUNTIFS بيعدّ بنفس المنطق. الفكرة نفسها اللي في الكود تحت: فلترة ثم جمع.</p><h3 class="sub">XLOOKUP بدل VLOOKUP</h3><p>XLOOKUP بيجيب قيمة من جدول تاني بالاسم، وبيشتغل في الاتجاهين، وبيرجع رسالة لو مش لاقي: <code dir="ltr">XLOOKUP(A2, أسعار!A:A, أسعار!B:B, "مش موجود")</code>. أهم من المعادلة إنك تتأكد إن عمود الربط نضيف (مسافات وتكرار) قبل ما تستخدمه.</p><h3 class="sub">Power Query: التنظيف اللي بيتكرر لوحده</h3><p>Data ← Get Data، نضّف مرة واحدة (شيل أعمدة، غيّر أنواع، استبدل قيم)، والخطوات بتتسجل. الشهر الجاي بتعمل Refresh وكل حاجة بتتنفذ تاني. ده اللي بيحوّل التنظيف اليدوي لسكربت.</p><h3 class="sub">نفس الشغل بالكود</h3><p>عشان تشوف إن اللي بتعمله في Excel له مقابل منطقي، ده نفس التجميع والجمع الشرطي في بايثون:</p></div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>sales = [
     (&quot;المعادي&quot;, &quot;قلم&quot;, 5, 3),
     (&quot;المعادي&quot;, &quot;كراسة&quot;, 15, 1),
     (&quot;مدينة نصر&quot;, &quot;قلم&quot;, 5, 2),
@@ -94,19 +79,18 @@ print(sorted(tot.items(), key=lambda kv: -kv[1]))
 
 # زي COUNTIFS: عدد صفوف القلم في المعادي
 n = sum(1 for b, item, p, q in sales if b == &quot;المعادي&quot; and item == &quot;قلم&quot;)
-print(&quot;صفوف القلم في المعادي:&quot;, n)</code></pre>
-      <p class="m-note">الناتج: <code dir="ltr">المعادي: 50 · [(&#x27;قلم&#x27;, 45), (&#x27;كراسة&#x27;, 15)] · صفوف القلم في المعادي: 2</code></p>
-      <p>لو فهمت الشكل ده، Pivot و SUMIFS بقوا مجرد أزرار لنفس الفكرة: تجميع حسب مفتاح، وجمع بشرط.</p>
-    </section>
-  <h2 class="sec">الخطوات</h2>
-  <ol class="steps">
+print(&quot;صفوف القلم في المعادي:&quot;, n)</code></pre></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الشرح</b></div><div class="lcard-body"><p class="m-note">الناتج: <code dir="ltr">المعادي: 50 · [(&#x27;قلم&#x27;, 45), (&#x27;كراسة&#x27;, 15)] · صفوف القلم في المعادي: 2</code></p><p>لو فهمت الشكل ده، Pivot و SUMIFS بقوا مجرد أزرار لنفس الفكرة: تجميع حسب مفتاح، وجمع بشرط.</p></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>نضّف أسماء الأعمدة والأنواع قبل أي حاجة</li>
     <li>PivotTable للتجميع السريع، وSlicer للفلترة</li>
     <li>SUMIFS/COUNTIFS للجمع والعدّ بشرط</li>
     <li>XLOOKUP للربط بين جدولين بعمود مفتاح نضيف</li>
     <li>Power Query للتنظيف المتكرر بدل اليدوي</li>
-  </ol>
-  <div class="mistake"><b>الغلطة الشائعة:</b> أشهر غلطة: VLOOKUP على عمود فيه مسافات أو تكرار، فترجع قيمة غلط في صمت. نضّف عمود المفتاح وتأكد إنه فريد قبل الربط.</div>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: VLOOKUP على عمود فيه مسافات أو تكرار، فترجع قيمة غلط في صمت. نضّف عمود المفتاح وتأكد إنه فريد قبل الربط.</p></div></div></section>
+  </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="108">
