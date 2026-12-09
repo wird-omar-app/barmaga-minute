@@ -164,6 +164,9 @@ def hub_page():
     p.append(HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/',
                          header=da_site_header(0), lesson=0, total=TOTAL, need=0))
     p.append('  <h1>تحليل البيانات من الصفر</h1>\n')
+    p.append(build.ld(build.ld_course('data', 'تحليل البيانات من الصفر',
+        'كورس تحليل بيانات بالعربي المصري من الصفر: الإحصاء اللي قبل الكود، بيانات حقيقية فيها نقص وتكرار، Excel و SQL و Power BI وبايثون، ومن الرسم للتوصية.',
+        'data.html', TOTAL)) + '\n')
     p.append('  <p class="lede">الكورس ده بيعلّمك تجاوب سؤال بقرار: الإحصاء اللي ورا كل رقم قبل ما تحسبه، بيانات حقيقية فيها نقص وتكرار مش نماذج مرتبة، اختيار الرسم وقراءته مش رسمه بس، وأدوات السوق: Excel و SQL و Power BI مع بايثون.</p>\n')
     p.append('  <div class="lesson-wrap">\n  <div class="lesson-main">\n')
     p.append('  <div class="m-note">كل مستوى: شرح مكتوب، محرّر تجرّب فيه، تمارين، كود فيه غلط تصلّحه، تتبّع كود، وواجب بيتصحّح قبل الكويز.</div>\n')
@@ -237,3 +240,27 @@ print('da-certificate.html ok')
 
 open(OUT + 'da-hints.js', 'w', encoding='utf-8').write(HINTS_JS)
 print('da-hints.js ok')
+
+# sitemap.xml: every page the build actually produced, so it can never drift
+import glob, datetime
+_lastmod = datetime.date.today().isoformat()
+_prio = {'index.html': '1.0', 'courses.html': '0.9', 'lessons.html': '0.9', 'data.html': '0.9',
+         'exam.html': '0.6', 'da-exam.html': '0.6',
+         'leaderboard.html': '0.4', 'certificate.html': '0.3', 'da-certificate.html': '0.3',
+         'privacy.html': '0.3'}
+def _rank(f):
+    if f == 'index.html': return (0, f)
+    if f in ('courses.html', 'lessons.html', 'data.html'): return (1, f)
+    if f.startswith('lesson-'): return (2, f)
+    if f.startswith('da-') and f[3:5].isdigit(): return (3, f)
+    return (4, f)
+_pages = sorted((os.path.basename(f) for f in glob.glob(OUT + '*.html')), key=_rank)
+_rows = []
+for f in _pages:
+    _rows.append('  <url><loc>%s%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>'
+                 % (build.SITE_URL, f, _lastmod, _prio.get(f, '0.7')))
+open(OUT + 'sitemap.xml', 'w', encoding='utf-8').write(
+    '<?xml version="1.0" encoding="UTF-8"?>\n'
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + '\n'.join(_rows) + '\n</urlset>\n')
+print('sitemap.xml ok', len(_rows), 'urls')

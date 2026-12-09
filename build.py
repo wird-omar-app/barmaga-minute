@@ -262,12 +262,43 @@ def courses_strip():
     return ('    <p class="more-courses">\u0639\u0644\u0649 \u0627\u0644\u0645\u0648\u0642\u0639 \u0643\u0645\u0627\u0646: ' + soon +
             ' \u2014 <a href="courses.html">\u0634\u0648\u0641 \u0643\u0644 \u0627\u0644\u0643\u0648\u0631\u0633\u0627\u062a</a></p>')
 
+SITE_URL = 'https://wird-omar-app.github.io/barmaga-minute/'
+
+def ld(obj):
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, separators=(',', ':')) + '</script>\n'
+
+def ld_course(cid, name, desc, page, levels):
+    return {"@context": "https://schema.org", "@type": "Course",
+            "name": name, "description": desc,
+            "url": SITE_URL + page,
+            "inLanguage": "ar",
+            "isAccessibleForFree": True,
+            "provider": {"@type": "Organization", "name": "\u0628\u0631\u0645\u062c\u0629 \u0641\u064a \u062f\u0642\u064a\u0642\u0629",
+                          "url": SITE_URL},
+            "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online"},
+            "offers": {"@type": "Offer", "category": "Free", "price": 0,
+                        "priceCurrency": "EGP", "availability": "https://schema.org/InStock",
+                        "url": SITE_URL + page}}
+
+def ld_site():
+    return {"@context": "https://schema.org", "@type": "WebSite",
+            "name": "\u0628\u0631\u0645\u062c\u0629 \u0641\u064a \u062f\u0642\u064a\u0642\u0629", "url": SITE_URL, "inLanguage": "ar",
+            "publisher": {"@type": "Organization", "name": "\u0628\u0631\u0645\u062c\u0629 \u0641\u064a \u062f\u0642\u064a\u0642\u0629", "url": SITE_URL}}
+
 def courses_page():
     title = '\u0627\u0644\u0643\u0648\u0631\u0633\u0627\u062a \u2014 \u0628\u0631\u0645\u062c \u0641\u064a \u062f\u0642\u064a\u0642\u0629'
     desc = '\u0643\u0644 \u0627\u0644\u0643\u0648\u0631\u0633\u0627\u062a \u0639\u0644\u0649 \u0627\u0644\u0645\u0648\u0642\u0639\u060c \u0648\u0627\u0644\u062f\u0631\u0648\u0633 \u0628\u062a\u0631\u062a\u064a\u0628\u0647\u0627.'
     parts = [HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/', header=site_header(0, back='<a class="back" href="index.html" aria-label="\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629">&#8592;</a>'), lesson=0, total=len(LESSONS), need=0)]
     parts.append('  <section class="hero small">\n    <p class="kick">\u0643\u0648\u0631\u0633\u0627\u062a \u0645\u062c\u0627\u0646\u064a\u0629 \u00b7 \u0628\u0627\u0644\u0645\u0635\u0631\u064a</p>\n    <h1>\u0627\u0644\u0643\u0648\u0631\u0633\u0627\u062a</h1>\n')
     parts.append('    <p class="lede">\u0643\u0644 \u0643\u0648\u0631\u0633 \u0628\u062a\u0631\u062a\u064a\u0628\u0647: \u062f\u0631\u0633 \u0648\u0631\u0627 \u062f\u0631\u0633\u060c \u0648\u0645\u0634 \u0628\u064a\u0641\u062a\u062d \u0627\u0644\u062f\u0631\u0633 \u0627\u0644\u0644\u064a \u0628\u0639\u062f\u0647 \u063a\u064a\u0631 \u0644\u0645\u0627 \u062a\u062e\u0644\u0651\u0635 \u0627\u0644\u0644\u064a \u0642\u0628\u0644\u0647 \u0648\u062a\u0639\u062f\u0651\u064a \u0643\u0648\u064a\u0632\u0647. \u0643\u0644 \u062f\u0631\u0633 \u062f\u0642\u064a\u0642\u0629\u060c \u0648\u0645\u062c\u0627\u0646\u064a \u062a\u0645\u0627\u0645\u064b\u0627.</p>\n  </section>\n')
+    parts.append(ld({"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "item": ld_course('python', '\u0628\u0627\u064a\u062b\u0648\u0646 \u0645\u0646 \u0627\u0644\u0635\u0641\u0631',
+            '\u0643\u0648\u0631\u0633 \u0628\u0627\u064a\u062b\u0648\u0646 \u0628\u0627\u0644\u0639\u0631\u0628\u064a \u0627\u0644\u0645\u0635\u0631\u064a \u0645\u0646 \u0627\u0644\u0635\u0641\u0631: %s \u0645\u0633\u062a\u0648\u0649\u060c \u0643\u0644 \u0645\u0633\u062a\u0648\u0649 \u0641\u064a\u0647 \u0641\u064a\u062f\u064a\u0648 \u0648\u0634\u0631\u062d \u0648\u062a\u062f\u0631\u064a\u0628\u0627\u062a \u0648\u0648\u0627\u062c\u0628 \u0648\u0643\u0648\u064a\u0632.' % num(len(LESSONS)),
+            'lessons.html', len(LESSONS))},
+        {"@type": "ListItem", "position": 2, "item": ld_course('data', '\u062a\u062d\u0644\u064a\u0644 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0645\u0646 \u0627\u0644\u0635\u0641\u0631',
+            '\u0643\u0648\u0631\u0633 \u062a\u062d\u0644\u064a\u0644 \u0628\u064a\u0627\u0646\u0627\u062a \u0645\u0646 \u0627\u0644\u0635\u0641\u0631: \u0627\u0644\u0625\u062d\u0635\u0627\u0621 \u0648\u0627\u0644\u062a\u0646\u0638\u064a\u0641 \u0648 Excel \u0648 SQL \u0648 Power BI \u0648\u0628\u0627\u064a\u062b\u0648\u0646.',
+            'data.html', 14)},
+    ]}) + '\n')
     parts.append(hh_cards_html())
     parts.append(TAIL())
     return ''.join(parts)
@@ -571,6 +602,7 @@ def home_page():
     n_lessons = len(LESSONS) + n_da
     art = 'assets/art/'
     parts = [HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/', header=site_header(0), lesson=0, total=len(LESSONS), need=0)]
+    parts.append(ld(ld_site()) + '\n')
     parts.append('''  <section class="hh-hero">
     <div class="hh-art"><img src="''' + art + '''hero-laptop.svg" alt="لابتوب على الشاشة شعار بايثون" width="360" height="240"></div>
     <div class="hh-copy">
@@ -649,6 +681,9 @@ def lessons_page():
     parts.append('  </section>\n')
     parts.append('  <ol class="lessons-list">\n%s\n  </ol>\n' % lessons_list_html())
     parts.append('  <div class="exam-cta">\n    <h2 class="sec">بعد الـ%s مستوى</h2>\n    <p class="lede">امتحان نهائي ٢٠ سؤال على الكورس كله. النجاح ١٥ من ٢٠، وبعدها شهادة باسمك.</p>\n    <a class="btn primary" href="exam.html">الامتحان النهائي</a>\n  </div>\n' % num(len(LESSONS)))
+    parts.append(ld(ld_course('python', '\u0628\u0627\u064a\u062b\u0648\u0646 \u0645\u0646 \u0627\u0644\u0635\u0641\u0631',
+        '\u0643\u0648\u0631\u0633 \u0628\u0627\u064a\u062b\u0648\u0646 \u0628\u0627\u0644\u0639\u0631\u0628\u064a \u0627\u0644\u0645\u0635\u0631\u064a \u0645\u0646 \u0627\u0644\u0635\u0641\u0631: %s \u0645\u0633\u062a\u0648\u0649\u060c \u0643\u0644 \u0645\u0633\u062a\u0648\u0649 \u0641\u064a\u0647 \u0641\u064a\u062f\u064a\u0648 \u0648\u0634\u0631\u062d \u0648\u062a\u062f\u0631\u064a\u0628\u0627\u062a \u0648\u0648\u0627\u062c\u0628 \u0648\u0643\u0648\u064a\u0632.' % num(len(LESSONS)),
+        'lessons.html', len(LESSONS))) + '\n')
     parts.append(TAIL())
     return ''.join(parts)
 
@@ -697,6 +732,10 @@ print('privacy.html ok')
 
 open(OUT + 'courses.html', 'w', encoding='utf-8').write(courses_page())
 print('courses.html ok')
+
+open(OUT + 'robots.txt', 'w', encoding='utf-8').write(
+    'User-agent: *\nAllow: /\n\nSitemap: ' + SITE_URL + 'sitemap.xml\n')
+print('robots.txt ok')
 
 def exam_header():
     seal = ('<a class="seal" href="index.html" aria-label="\u0628\u0631\u0645\u062c\u0629 \u0641\u064a \u062f\u0642\u064a\u0642\u0629 \u2014 \u0627\u0644\u0635\u0641\u062d\u0629 \u0627\u0644\u0623\u0648\u0644\u0649">'
