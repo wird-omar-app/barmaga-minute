@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحليل البيانات — المستوى ٤: Git ١: كوميت لكل فكرة</title>
+<meta name="description" content="مستوى ٤ في بناء الخبرات: Git ١ — كوميت لكل فكرة، رسالة بتقول ليه، قراءة الـdiff، والفروع، وليه الكوميتات الصغيرة بتلاقي الغلط.">
+<meta name="theme-color" content="#f6f7f9">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تحليل البيانات — المستوى ٤: Git ١: كوميت لكل فكرة">
+<meta property="og:description" content="مستوى ٤ في بناء الخبرات: Git ١ — كوميت لكل فكرة، رسالة بتقول ليه، قراءة الـdiff، والفروع، وليه الكوميتات الصغيرة بتلاقي الغلط.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=40">
+</head>
+<body data-course="exp" data-lesson="204" data-total="5">
+<script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="site">
+  <div class="bar">
+    <a class="back" href="exp.html" aria-label="كل المستويات">&#8592;</a>
+    <a class="seal" href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى">
+      <img src="logo.jpg" alt="شعار برمجة في دقيقة" width="42" height="42">
+      <span class="wm"><b>برمجة <i>في</i> دقيقة</b><small>by Omar Hani</small></span>
+    </a>
+    <nav class="nav"><a class="nav-pill on" href="index.html"><span class="ni">🏠</span>الرئيسية</a><a class="nav-pill" href="courses.html"><span class="ni">🎓</span>الكورسات</a><a class="nav-pill" href="lessons.html"><span class="ni">📚</span>الدروس</a><a class="nav-pill" href="mailto:omarhani.python@gmail.com"><span class="ni">💬</span>تواصل معنا</a></nav>
+    <span class="spacer"></span>
+    <button class="user-chip" id="authBtn" type="button"><span class="uc-av">👤</span><span class="uc-tx"><small>أهلاً بك</small><b id="authName">دخول بجوجل</b><img class="uc-crown" src="assets/art/crown.svg" alt="" width="18" height="14"></span></button>
+    <details class="drawer"><summary class="burger" aria-label="كل الدروس">☰</summary><nav class="drawer-panel">        <a href="exp-01.html" data-lesson="201"><span class="n">١</span><span>من متفرج لصانع</span></a>
+        <a href="exp-02.html" data-lesson="202"><span class="n">٢</span><span>الطرفية</span></a>
+        <a href="exp-03.html" data-lesson="203"><span class="n">٣</span><span>خطة المشروع</span></a>
+        <a href="exp-04.html" class="on" data-lesson="204"><span class="n">٤</span><span>Git ١</span></a>
+        <a href="exp-05.html" data-lesson="205"><span class="n">٥</span><span>Git ٢</span></a>
+        <a href="exp.html"><span class="n">☰</span><span>كل المستويات</span></a>
+        <a href="exp-exam.html"><span class="n">🏁</span><span>الامتحان النهائي</span></a></nav></details>
+  </div>
+</header>
+<main>
+  <div class="course-card"><span class="cc-logo">📊</span><div class="cc-body"><b>بناء الخبرات</b><span class="cc-badge">متاح الآن ✓</span><div class="cc-prog"><span id="ccFill"></span></div><div class="cc-meta"><span id="ccCount">المستوى ٤ من ٥</span><span class="cc-chart">▮▮▮</span></div></div></div>
+  <div class="crumb"><a class="bc" href="courses.html"><span class="bc-home">🏠</span><span>الكورسات</span><span class="bc-sep">‹</span><span>بناء الخبرات</span><span class="bc-sep">‹</span><span class="bc-cur">المستوى ٤</span></a><span class="pill done" id="donePill" hidden></span></div>
+  <div class="lesson-wrap">
+  <div class="lesson-main">
+  <div id="gate" class="gate" hidden><p>المستوى ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الشرح والمحرّرين والواجب بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
+  <div class="m-note">المستوى ده شرح مكتوب ومحرّر كود، من غير فيديو لسه.</div>
+  <div class="tabs" id="lessonTabs" hidden><button class="tab is-active" type="button" data-tab="sharh"><span class="ti">📖</span>شرح المستوى</button><button class="tab" type="button" data-tab="code"><span class="ti">&lt;/&gt;</span>الكود</button><button class="tab" type="button" data-tab="quiz"><span class="ti">?</span>اختبر فهمك</button></div>
+  <div id="lesson-body">
+  <div class="tabpanel is-active" data-tab="sharh">
+    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">Git ١: كوميت لكل فكرة</h1></div><p class="panel-body">Git مش للحفظ، Git للتفكير. كل كوميت فكرة واحدة — ولما المشروع يبوظ، الكوميتات الصغيرة هي اللي بتلاقي الغلط.</p></div>
+  <section class="read">
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الكوميت = فكرة واحدة</b></div><div class="lcard-body"><p>Git مش أداة حفظ — Git أداة تفكير. كل كوميت هو لحظة قلبت فيها صفحة وقلت: «من هنا الحالة دي صح». لما المشروع يكبر، الكوميتات الصغيرة هي اللي هتخليك تلاقي الغلط في دقايق بدل أيام.</p><p>القاعدة اللي بتفرق: الكوميت بيعمل حاجة واحدة بس. لو رسالة الكوميت فيها «و» كتير، يبقى إنت بتحط حاجتين مع بعض. الكوميت الصغير بيخليك ترجّع فكرة لوحدها من غير ما تلمس شغل تاني، وبيخلي اللي بيراجع كودك يفهم.</p><p>والرسالة بتقول <b>ليه</b> مش إيه. «إصلاح» مش رسالة. «تجاهل الصفوف الفاضية قبل التجميع عشان الإجمالي ما يتضخمش» رسالة.</p><h3 class="sub">قبل الكوميت: اقرا الـdiff</h3><p><code dir="ltr">git status</code> بيقولك إيه اللي اتغير، و<code dir="ltr">git diff</code> بيوريك السطور بالتفصيل. الخطوة دي بتكشف حاجات بتتسرب من غير ما تقصد: ملف تجربة، مفتاح API، أو تعديل مش بتاعك. اللي بتعمله في ثانية، بيوفر عليك مراجعة محرجة.</p></div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>git status
+git diff
+git add main.py
+git commit -m "تجاهل الصفوف الفاضية قبل التجميع"</code></pre></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الكوميتات الصغيرة بتلاقي الغلط لوحدها</b></div><div class="lcard-body"><p>تخيل إن عندك ٤ كوميتات والمشروع بقى غلط في الآخر. لو الكوميتات كبيرة، مش عارف الغلط دخل فين. لو صغيرة، بتقدر تختبر نص الطريق وتقلّم البحث. الكود في المحرّر بيعمل ده بالظبط: بحث ثنائي على الكوميتات عشان يلاقي أول كوميت بايظ — بفحص ٢ بدل ٤.</p><p>ده اللي بيخلي <code dir="ltr">git bisect</code> أداة تشخيص حقيقية مش أمر غريب: بيقسّم تاريخ الكوميتات لنص ويختبر، وفي ٤-٥ خطوات بيوصل للكوميت اللي كسر الحاجة في مشروع فيه مئات.</p><h3 class="sub">فرع لكل ميزة</h3><p>لو بتجرب حاجة مش متأكد منها، اعمل فرع: <code dir="ltr">git checkout -b trial</code>. لو التجربة نجحت ادمجه، ولو فشلت امسح الفرع من غير ما تلمس الشغل الشغال. الفروع مجانية، والخوف من التجربة هو اللي غالي.</p><p>المشروع بتاعك بقى عنده تاريخ: كوميت لكل فكرة، ورسالة بتقول ليه، وتاريخ تقدر ترجّع منه أي حاجة.</p></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
+    <li>اقرا git status و git diff قبل أي كوميت.</li>
+    <li>اعمل كوميت لفكرة واحدة، والرسالة تقول ليه.</li>
+    <li>استخدم فرع لأي تجربة مش متأكد منها.</li>
+    <li>لو حاجة بوظت، ابحث بالكوميتات مش بالتخمين.</li>
+    <li>متحطش ملفات تجربة أو مفاتيح في الكوميت.</li>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: كوميت واحد كبير في آخر اليوم اسمه «شغل النهاردة». لما يحصل غلط، مش هتعرف ترجّع إيه، والمراجعة بتبقى مستحيلة.</p></div></div></section>
+  </section>
+  </div>
+  <div class="tabpanel" data-tab="code">
+  <section class="editor" data-lesson="204">
+    <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">commits = [
+    ("c1", "قراءة الملف", True),
+    ("c2", "تحويل الصفوف لأرقام", True),
+    ("c3", "جمع الإجمالي لكل فئة", False),
+    ("c4", "طباعة الملخص", False),
+]
+
+lo, hi = 0, len(commits) - 1
+checks = 0
+while lo &lt; hi:
+    mid = (lo + hi) // 2
+    checks += 1
+    if commits[mid][2]:
+        lo = mid + 1
+    else:
+        hi = mid
+
+print("أول كوميت بايظ:", commits[lo][0], "-", commits[lo][1])
+print("عدد اللي فحصته:", checks)</textarea>
+    <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
+    <div class="status" aria-live="polite"></div>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr" aria-live="polite">أول كوميت بايظ: c3 - جمع الإجمالي لكل فئة
+عدد اللي فحصته: 2</pre>
+  </section>
+  </div>
+  <div class="tabpanel" data-tab="quiz">
+    <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>
+  <section class="exercise" data-lesson="204">
+    <h2>تمرين</h2>
+    <p>ضيف كوميت خامس ("تنسيق الطباعة", True) على القايمة، وشوف البحث بيحتاج كام فحص دلوقتي.</p>
+    <section class="editor ex" data-lesson="204">
+      <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
+      <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
+      <div class="row"><button class="btn primary run" type="button">شغّل</button></div>
+      <div class="status" aria-live="polite"></div>
+      <div class="out-label">الناتج</div>
+      <pre class="out" dir="ltr" aria-live="polite"></pre>
+    </section>
+    <div class="row"><button class="btn submit primary" type="button">إرسال</button><button class="btn hints" type="button">تلميحات</button></div>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="hint" aria-live="polite"></div>
+  </section>
+  <section class="quiz" data-lesson="204">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <ol class="q-list">
+      <li class="q" data-a="1">
+        <p class="q-t">إيه أحسن كوميت؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q204-0" value="0"><span>كوميت واحد كبير آخر اليوم</span></label>
+          <label><input type="radio" name="q204-0" value="1"><span>كوميت لكل فكرة، رسالته بتقول ليه</span></label>
+          <label><input type="radio" name="q204-0" value="2"><span>كوميت كل ما تحفظ الملف</span></label>
+        </div>
+        <p class="q-why" hidden>الكوميت بفكرة واحدة بيخليك ترجّع وتفهم وتراجع. الكبير بيخليك تدوّر في الضلمة.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">قبل الكوميت، أهم أمر تشغّله إيه؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q204-1" value="0"><span>git push</span></label>
+          <label><input type="radio" name="q204-1" value="1"><span>git diff (و git status)</span></label>
+          <label><input type="radio" name="q204-1" value="2"><span>git log</span></label>
+        </div>
+        <p class="q-why" hidden>الـdiff بيوريك اللي هيدخل فعلًا — بيمنع ملفات التجربة والمفاتيح من إنها تتسرب.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">عايز تجرب حاجة مش متأكد إنها هتنجح. تعمل إيه؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q204-2" value="0"><span>تجرب على الفرع الأساسي وتصلّح لو بوظت</span></label>
+          <label><input type="radio" name="q204-2" value="1"><span>تعمل فرع للتجربة</span></label>
+          <label><input type="radio" name="q204-2" value="2"><span>تعمل نسخة من المجلد باسم copy</span></label>
+        </div>
+        <p class="q-why" hidden>الفرع هو النسخة الآمنة اللي بتتجرب فيها. لو نجحت تدمج، لو فشلت تمسحه.</p>
+      </li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
+  </div>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="exp-03.html"><small>المستوى اللي فات</small>خطة المشروع</a>
+    <a class="next" href="exp-05.html"><small>المستوى الجاي</small>Git ٢</a>
+  </nav>
+  </div>
+  <aside class="side" id="side">
+    <div class="side-card">
+      <div class="side-head"><b>بناء الخبرات</b><small>٥ مستوى · شرح ومحرّر وواجب وكويز</small></div>
+      <div class="side-bar"><span id="sideFill"></span></div>
+      <div class="side-count" id="sideCount">المستوى ٤ من ٥</div>
+      <nav class="side-list">
+        <a href="exp-01.html" data-lesson="201"><span class="sn">١</span><span class="st">من متفرج لصانع</span></a>
+        <a href="exp-02.html" data-lesson="202"><span class="sn">٢</span><span class="st">الطرفية</span></a>
+        <a href="exp-03.html" data-lesson="203"><span class="sn">٣</span><span class="st">خطة المشروع</span></a>
+        <a href="exp-04.html" class="on" data-lesson="204"><span class="sn">٤</span><span class="st">Git ١</span></a>
+        <a href="exp-05.html" data-lesson="205"><span class="sn">٥</span><span class="st">Git ٢</span></a>
+        <a class="side-exam" href="exp-exam.html"><span class="sn">🏁</span><span class="st">الامتحان النهائي</span></a>
+      </nav>
+    </div>
+  </aside>
+  </div>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في مستوى؟ ابعت إيميل، وهنرد عليك.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+    </div>
+  </section>
+</main>
+<footer class="sig"><div class="sig-in"><span class="sig-name">OMAR HANI</span><span class="sig-tag">تعلم .. طور نفسك .. حقق أحلامك</span><span class="sig-bars"><i></i><i></i><i></i></span></div><div class="sig-links"><a href="privacy.html">سياسة الخصوصية</a></div></footer>
+</div>
+<script src="config.js?v=3"></script>
+<script src="exp-hints.js?v=12e34964"></script>
+<script src="video-gate.js?v=2"></script>
+<script src="auth.js?v=15"></script>
+<script src="checks.js?v=5"></script>
+<script src="app.js?v=9"></script>
+<script src="exp-data.js?v=2369725b"></script>
+<script src="coursework.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحليل البيانات — المستوى ٥: Git ٢: الدمج والتعارض والرجوع</title>
+<meta name="description" content="مستوى ٥ في بناء الخبرات: Git ٢ — الفروع، الدمج، حل التعارض بقرار مكتوب، revert مقابل reset، وstash.">
+<meta name="theme-color" content="#f6f7f9">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تحليل البيانات — المستوى ٥: Git ٢: الدمج والتعارض والرجوع">
+<meta property="og:description" content="مستوى ٥ في بناء الخبرات: Git ٢ — الفروع، الدمج، حل التعارض بقرار مكتوب، revert مقابل reset، وstash.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=40">
+</head>
+<body data-course="exp" data-lesson="205" data-total="5">
+<script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="site">
+  <div class="bar">
+    <a class="back" href="exp.html" aria-label="كل المستويات">&#8592;</a>
+    <a class="seal" href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى">
+      <img src="logo.jpg" alt="شعار برمجة في دقيقة" width="42" height="42">
+      <span class="wm"><b>برمجة <i>في</i> دقيقة</b><small>by Omar Hani</small></span>
+    </a>
+    <nav class="nav"><a class="nav-pill on" href="index.html"><span class="ni">🏠</span>الرئيسية</a><a class="nav-pill" href="courses.html"><span class="ni">🎓</span>الكورسات</a><a class="nav-pill" href="lessons.html"><span class="ni">📚</span>الدروس</a><a class="nav-pill" href="mailto:omarhani.python@gmail.com"><span class="ni">💬</span>تواصل معنا</a></nav>
+    <span class="spacer"></span>
+    <button class="user-chip" id="authBtn" type="button"><span class="uc-av">👤</span><span class="uc-tx"><small>أهلاً بك</small><b id="authName">دخول بجوجل</b><img class="uc-crown" src="assets/art/crown.svg" alt="" width="18" height="14"></span></button>
+    <details class="drawer"><summary class="burger" aria-label="كل الدروس">☰</summary><nav class="drawer-panel">        <a href="exp-01.html" data-lesson="201"><span class="n">١</span><span>من متفرج لصانع</span></a>
+        <a href="exp-02.html" data-lesson="202"><span class="n">٢</span><span>الطرفية</span></a>
+        <a href="exp-03.html" data-lesson="203"><span class="n">٣</span><span>خطة المشروع</span></a>
+        <a href="exp-04.html" data-lesson="204"><span class="n">٤</span><span>Git ١</span></a>
+        <a href="exp-05.html" class="on" data-lesson="205"><span class="n">٥</span><span>Git ٢</span></a>
+        <a href="exp.html"><span class="n">☰</span><span>كل المستويات</span></a>
+        <a href="exp-exam.html"><span class="n">🏁</span><span>الامتحان النهائي</span></a></nav></details>
+  </div>
+</header>
+<main>
+  <div class="course-card"><span class="cc-logo">📊</span><div class="cc-body"><b>بناء الخبرات</b><span class="cc-badge">متاح الآن ✓</span><div class="cc-prog"><span id="ccFill"></span></div><div class="cc-meta"><span id="ccCount">المستوى ٥ من ٥</span><span class="cc-chart">▮▮▮</span></div></div></div>
+  <div class="crumb"><a class="bc" href="courses.html"><span class="bc-home">🏠</span><span>الكورسات</span><span class="bc-sep">‹</span><span>بناء الخبرات</span><span class="bc-sep">‹</span><span class="bc-cur">المستوى ٥</span></a><span class="pill done" id="donePill" hidden></span></div>
+  <div class="lesson-wrap">
+  <div class="lesson-main">
+  <div id="gate" class="gate" hidden><p>المستوى ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الشرح والمحرّرين والواجب بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
+  <div class="m-note">المستوى ده شرح مكتوب ومحرّر كود، من غير فيديو لسه.</div>
+  <div class="tabs" id="lessonTabs" hidden><button class="tab is-active" type="button" data-tab="sharh"><span class="ti">📖</span>شرح المستوى</button><button class="tab" type="button" data-tab="code"><span class="ti">&lt;/&gt;</span>الكود</button><button class="tab" type="button" data-tab="quiz"><span class="ti">?</span>اختبر فهمك</button></div>
+  <div id="lesson-body">
+  <div class="tabpanel is-active" data-tab="sharh">
+    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">Git ٢: الدمج والتعارض والرجوع</h1></div><p class="panel-body">التعارض مش غلط، ده Git بيطلب قرارك. المستوى ده بيخليك تدمج وترجّع بأمان بدل ما تخاف تلمس التاريخ.</p></div>
+  <section class="read">
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>إيه اللي بيعمل تعارض بالظبط</b></div><div class="lcard-body"><p>التعارض في Git مش غلط — ده Git بيقولك «فيه اتنين عدّلوا نفس السطر، وأنا مش هقرر مكانك». اللي بيخاف من التعارض بيعمل كوميتات كبيرة عشان يتجنبه، وده بيخلي المشكلة أكبر مش أصغر.</p><p>التعارض بيحصل لما نفس السطور تتغير في فرعين مختلفين. لو فرعين عدّلوا حاجات مختلفة، Git بيدمج لوحده. لو نفس المكان، بيوقف ويسيب علامات ويستنى قرارك. في الكود في المحرّر، التعارض هو المفتاح اللي اتغيّر في النسختين بقيمتين مختلفتين — وده اللي بيتحسب في السطر الأول من الناتج.</p><h3 class="sub">قرارك إنت، مش Git</h3><p>الحل مش «اختار أي واحدة». الحل إنك تقرر بقاعدة: مين الأحدث؟ مين الأصح؟ ولا الاتنين؟ والقرار ده بتكتبه في الكوميت عشان اللي بعدك يفهم ليه. في المثال: «أكل» اتغيّر عندي لـ١٥٠ وعند الزميل لـ١٣٠، والقرار إن نسخة الزميل أحدث — فبتاخد ١٣٠، والإجمالي بقى ٣٧٠ مش ٣٩٠.</p><h3 class="sub">الرجوع بأمان: revert قبل reset</h3><p><code dir="ltr">git revert</code> بيعمل كوميت جديد بيلغي اللي قبله — فالتاريخ بيفضل موجود واللي شغال معاك مش بيتلخبط. <code dir="ltr">git reset --hard</code> بيمسح، ولو استخدمته على تاريخ مشترك بتعمل مشكلة لناس تانية. القاعدة: على تاريخ مشترك استخدم revert، وعلى شغل لسه ما طلعش، reset آمن.</p></div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>git checkout -b fix-total
+# ... تعديل ...
+git commit -m "تصحيح الإجمالي"
+git checkout main
+git merge fix-total        # ممكن تعارض — حلّه وكمّل
+git revert &lt;commit&gt;        # إلغاء كوميت من غير مسح التاريخ</code></pre></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>stash: تسيب الشغل في نصه بأمان</b></div><div class="lcard-body"><p>لسه بتشتغل وعايز تسحب تحديثات؟ <code dir="ltr">git stash</code> بيشيل تعديلاتك مؤقتًا، و<code dir="ltr">git stash pop</code> بيرجّعها. أحسن من كوميت ناقص، وأحسن بكتير من إنك تمسح شغلك.</p><p>المشروع بقى بيشتغل مع ناس: فروع، دمج، تعارضات بتتحل بقرار مكتوب، ورجوع آمن.</p></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
+    <li>اعمل فرع لكل تعديل، وارجع للفرع الأساسي قبل الدمج.</li>
+    <li>اقرا التعارض وافهم السطور المتعارضة قبل ما تحل.</li>
+    <li>قرّر بقاعدة واكتبها في رسالة الكوميت.</li>
+    <li>على تاريخ مشترك: revert مش reset.</li>
+    <li>استخدم stash لما تحتاج تسيب الشغل في نصه.</li>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تحل التعارض بـ«خد نسختي أنا» على طول. ده بيرجّع شغل الزميل لورا من غير ما حد ياخد باله — والحل الصح إنك تقرا القيمتين وتقرر.</p></div></div></section>
+  </section>
+  </div>
+  <div class="tabpanel" data-tab="code">
+  <section class="editor" data-lesson="205">
+    <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">base = {"أكل": 120, "مواصلات": 40}
+mine = {"أكل": 150, "مواصلات": 40}
+theirs = {"أكل": 130, "انترنت": 200}
+
+conflict = [k for k in mine if k in theirs and mine[k] != theirs[k]]
+print("تعارض:", conflict)
+
+merged = dict(base)
+merged.update(mine)
+merged.update(theirs)
+print(merged)
+print("الإجمالي:", sum(merged.values()))</textarea>
+    <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
+    <div class="status" aria-live="polite"></div>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr" aria-live="polite">تعارض: ['أكل']
+{'أكل': 130, 'مواصلات': 40, 'انترنت': 200}
+الإجمالي: 370</pre>
+  </section>
+  </div>
+  <div class="tabpanel" data-tab="quiz">
+    <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>
+  <section class="exercise" data-lesson="205">
+    <h2>تمرين</h2>
+    <p>لو الزميل عدّل «أكل» لـ١٢٠ (نفس قيمة الأساس) وإنت لسه على ١٥٠، اطبع التعارض والإجمالي بعد الدمج.</p>
+    <section class="editor ex" data-lesson="205">
+      <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
+      <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
+      <div class="row"><button class="btn primary run" type="button">شغّل</button></div>
+      <div class="status" aria-live="polite"></div>
+      <div class="out-label">الناتج</div>
+      <pre class="out" dir="ltr" aria-live="polite"></pre>
+    </section>
+    <div class="row"><button class="btn submit primary" type="button">إرسال</button><button class="btn hints" type="button">تلميحات</button></div>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="hint" aria-live="polite"></div>
+  </section>
+  <section class="quiz" data-lesson="205">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <ol class="q-list">
+      <li class="q" data-a="0">
+        <p class="q-t">إيه اللي بيعمل تعارض؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q205-0" value="0"><span>نفس السطور تتغير في فرعين مختلفين</span></label>
+          <label><input type="radio" name="q205-0" value="1"><span>أي دمج بين فرعين</span></label>
+          <label><input type="radio" name="q205-0" value="2"><span>أي كوميت جديد</span></label>
+        </div>
+        <p class="q-why" hidden>التعارض بيحصل على نفس المكان. التغييرات في أماكن مختلفة بتتدمج لوحدها.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">على تاريخ مشترك (ناس شغالة عليه)، إزاي ترجّع كوميت؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q205-1" value="0"><span>git reset --hard</span></label>
+          <label><input type="radio" name="q205-1" value="1"><span>git revert</span></label>
+          <label><input type="radio" name="q205-1" value="2"><span>تمسح الفرع</span></label>
+        </div>
+        <p class="q-why" hidden>revert بيعمل كوميت جديد بيلغي القديم، فالتاريخ بيفضل والناس مش بتتلخبط. reset بيمسح تاريخ مشترك.</p>
+      </li>
+      <li class="q" data-a="0">
+        <p class="q-t">بتشتغل وعايز تسحب تحديثات من غير ما تعمل كوميت ناقص. تعمل إيه؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q205-2" value="0"><span>git stash</span></label>
+          <label><input type="radio" name="q205-2" value="1"><span>git reset</span></label>
+          <label><input type="radio" name="q205-2" value="2"><span>تحفظ نسخة في ملف تاني</span></label>
+        </div>
+        <p class="q-why" hidden>stash بيشيل تعديلاتك مؤقتًا ويرجّعها بـ pop بعد ما تخلص السحب.</p>
+      </li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
+  </div>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="exp-04.html"><small>المستوى اللي فات</small>Git ١</a>
+    <a class="next" href="exp-exam.html"><small>بعد الكورس</small>الامتحان النهائي</a>
+  </nav>
+  </div>
+  <aside class="side" id="side">
+    <div class="side-card">
+      <div class="side-head"><b>بناء الخبرات</b><small>٥ مستوى · شرح ومحرّر وواجب وكويز</small></div>
+      <div class="side-bar"><span id="sideFill"></span></div>
+      <div class="side-count" id="sideCount">المستوى ٥ من ٥</div>
+      <nav class="side-list">
+        <a href="exp-01.html" data-lesson="201"><span class="sn">١</span><span class="st">من متفرج لصانع</span></a>
+        <a href="exp-02.html" data-lesson="202"><span class="sn">٢</span><span class="st">الطرفية</span></a>
+        <a href="exp-03.html" data-lesson="203"><span class="sn">٣</span><span class="st">خطة المشروع</span></a>
+        <a href="exp-04.html" data-lesson="204"><span class="sn">٤</span><span class="st">Git ١</span></a>
+        <a href="exp-05.html" class="on" data-lesson="205"><span class="sn">٥</span><span class="st">Git ٢</span></a>
+        <a class="side-exam" href="exp-exam.html"><span class="sn">🏁</span><span class="st">الامتحان النهائي</span></a>
+      </nav>
+    </div>
+  </aside>
+  </div>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في مستوى؟ ابعت إيميل، وهنرد عليك.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+    </div>
+  </section>
+</main>
+<footer class="sig"><div class="sig-in"><span class="sig-name">OMAR HANI</span><span class="sig-tag">تعلم .. طور نفسك .. حقق أحلامك</span><span class="sig-bars"><i></i><i></i><i></i></span></div><div class="sig-links"><a href="privacy.html">سياسة الخصوصية</a></div></footer>
+</div>
+<script src="config.js?v=3"></script>
+<script src="exp-hints.js?v=12e34964"></script>
+<script src="video-gate.js?v=2"></script>
+<script src="auth.js?v=15"></script>
+<script src="checks.js?v=5"></script>
+<script src="app.js?v=9"></script>
+<script src="exp-data.js?v=2369725b"></script>
+<script src="coursework.js?v=2"></script>
+</body>
+</html>
