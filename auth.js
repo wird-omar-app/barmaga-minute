@@ -116,6 +116,15 @@
     return authUser().then(function (u) {
       if (!u) return { saved: false };
       return ensureProfile(u).then(function () {
+        /* النقاط بتتحسب في السيرفر. لو الدالة لسه مش موجودة، بنرجع للطريقة القديمة. */
+        return rest('rpc/bm_record_lesson', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_lesson: lesson })
+        }).then(function (d) {
+          if (d && d.saved) return { saved: true, duplicate: !!d.duplicate, points: d.points || 0 };
+          throw new Error('rpc-empty');
+        }).catch(function () {
         return rest('bm_progress?select=lesson&lesson=eq.' + lesson).then(function (rows) {
           if (rows && rows.length) return { saved: true, duplicate: true, points: 0 };
           return rest('bm_progress', {
@@ -124,11 +133,19 @@
             body: JSON.stringify([{ user_id: u.id, lesson: lesson, points: C.pointsPerLesson }])
           }).then(function () { return { saved: true, duplicate: false, points: C.pointsPerLesson }; });
         });
+        });
       });
     }).catch(function (e) { return { saved: false, error: String((e && e.message) || e) }; });
   }
   function leaderboard() {
-    return rest('bm_leaderboard?select=display_name,points,lessons&order=points.desc,display_name.asc&limit=100').catch(function () { return null; });
+    /* الاسم الأول + النقاط بس، واللي مش عامل opt-in مش بيظهر. */
+    return rest('rpc/bm_leaderboard_data', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_limit: 100 })
+    }).catch(function () {
+      return rest('bm_leaderboard?select=display_name,points,lessons&order=points.desc,display_name.asc&limit=100');
+    }).catch(function () { return null; });
   }
   function toast(msg) {
     var t = document.createElement('div');

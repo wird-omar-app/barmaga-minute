@@ -1,0 +1,58 @@
+# -*- coding: utf-8 -*-
+"""يحط Content-Security-Policy meta في كل صفحات HTML اللي لسه مافيهاش.
+بيتشغّل آخر حاجة في سلسلة البناء، وبيشتغل أكتر من مرة بأمان (idempotent)."""
+import glob
+import os
+import re
+
+OUT = os.environ.get('BM_OUT', '/tmp/bm/').rstrip('/') + '/'
+
+CSP = (
+    "default-src 'self'; "
+    "script-src 'self' 'unsafe-inline' https://accounts.google.com https://accounts.google.com/gsi/client; "
+    "connect-src 'self' https://qvsyozhqpjgipdcqisux.supabase.co wss://qvsyozhqpjgipdcqisux.supabase.co https://accounts.google.com; "
+    "img-src 'self' data: blob: https:; "
+    "style-src 'self' 'unsafe-inline'; "
+    "font-src 'self' data:; "
+    "frame-src https://accounts.google.com https://qvsyozhqpjgipdcqisux.supabase.co; "
+    "base-uri 'self'; "
+    "form-action 'self'; "
+    "object-src 'none'"
+)
+
+TAG = '<meta http-equiv="Content-Security-Policy" content="%s">\n' % CSP
+
+# bump cache-busting version for scripts that changed in this batch
+BUMPS = {'auth.js': 23}
+
+changed = 0
+skipped = 0
+bumped = [0]
+for path in sorted(glob.glob(OUT + '*.html')):
+    with open(path, encoding='utf-8') as f:
+        s = f.read()
+    if 'Content-Security-Policy' in s:
+        before = s
+        for asset, ver in BUMPS.items():
+            s = re.sub(re.escape(asset) + r'\?v=\d+', asset + '?v=' + str(ver), s)
+        if s != before:
+            with open(path, 'w', encoding='utf-8') as f:
+                f.write(s)
+            bumped[0] += 1
+        skipped += 1
+        continue
+    m = re.search(r'<meta charset="utf-8">\s*\n', s)
+    if m:
+        s = s[:m.end()] + TAG + s[m.end():]
+    else:
+        m = re.search(r'<head[^>]*>\s*\n', s)
+        if not m:
+            continue
+        s = s[:m.end()] + TAG + s[m.end():]
+    for asset, ver in BUMPS.items():
+        s = re.sub(re.escape(asset) + r'\?v=\d+', asset + '?v=' + str(ver), s)
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(s)
+    changed += 1
+
+print('csp: %d pages tagged, %d already had it, %d re-bumped' % (changed, skipped, bumped[0]))

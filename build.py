@@ -20,7 +20,7 @@ def num(n):
 def esc(s):
     return html.escape(s, quote=False)
 
-STAMP = '2026-12-09p'
+STAMP = '2026-12-09q'
 try:
     open(OUT + 'version.txt', 'w', encoding='utf-8').write(STAMP + '\n')
 except Exception:
