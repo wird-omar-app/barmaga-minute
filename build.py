@@ -40,7 +40,7 @@ HEAD = """<!doctype html>
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=47">
+<link rel="stylesheet" href="style.css?v=48">
 <link rel="stylesheet" href="mock.css?v=11">
 </head>
 <body data-lesson="{lesson}" data-total="{total}">
@@ -227,16 +227,18 @@ def lesson_header(n):
     back = '<a class="back" href="lessons.html" aria-label="كل الدروس">&#8592;</a>'
     return site_header(n, back=back)
 
+MENU_HTML = '\n'.join([
+    '        <a href="index.html"><span class="n">\U0001F3E0</span><span>\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629</span></a>',
+    '        <a href="courses.html"><span class="n">\U0001F393</span><span>\u0627\u0644\u0643\u0648\u0631\u0633\u0627\u062a</span></a>',
+    '        <a href="my-courses.html"><span class="n">\U0001F4DA</span><span>\u062f\u0631\u0648\u0633\u064a</span></a>',
+    '        <a href="favorites.html"><span class="n">\u2605</span><span>\u0627\u0644\u0645\u0641\u0636\u0644\u0629</span></a>',
+    '        <a href="settings.html"><span class="n">\u2699\ufe0f</span><span>\u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a</span></a>',
+])
+
 def menu_html(cur):
-    # mobile drawer: top-level navigation only. The full level list lives in the side card,
-    # so repeating all levels here duplicated it on phones.
-    out = [
-        '        <a href="courses.html"><span class="n">🎓</span><span>الكورسات</span></a>',
-        '        <a href="my-courses.html"><span class="n">📚</span><span>دروسي</span></a>',
-        '        <a href="exam.html"><span class="n">🏁</span><span>الامتحان النهائي</span></a>',
-        '        <a href="leaderboard.html"><span class="n">★</span><span>الأوائل</span></a>',
-    ]
-    return '\n'.join(out)
+    # the top menu and the bottom tab bar carry the same five destinations, in the same order
+    return MENU_HTML
+
 
 def track_html():
     rows = []

@@ -35,15 +35,7 @@ def vid_tail(extra=''):
 
 
 def vid_menu(cur):
-    # mobile drawer: top-level navigation only. The full level list lives in the side card,
-    # so repeating all levels here duplicated it on phones.
-    out = [
-        '        <a href="courses.html"><span class="n">🎓</span><span>الكورسات</span></a>',
-        '        <a href="my-courses.html"><span class="n">📚</span><span>دروسي</span></a>',
-        '        <a href="video.html"><span class="n">☰</span><span>كل المستويات</span></a>',
-        '        <a href="vid-exam.html"><span class="n">🏁</span><span>الامتحان النهائي</span></a>',
-    ]
-    return '\n'.join(out)
+    return build.MENU_HTML
 
 
 def vid_header(n, back_href='video.html'):
@@ -53,7 +45,7 @@ def vid_header(n, back_href='video.html'):
 
 def vid_side(n):
     out = ['  <aside class="side" id="side">\n    <div class="side-card">\n']
-    out.append('      <div class="side-head"><b>%s</b><small>%s مستوى · شرح ومحرّر ومعاينة وكويز</small></div>\n' % (COURSE, num(TOTAL)))
+    out.append('      <div class="side-head"><b>%s</b><small>%s مستوى · شرح وخطوات تطبيق وكويز</small></div>\n' % (COURSE, num(TOTAL)))
     out.append('      <div class="side-bar"><span id="sideFill"></span></div>\n')
     out.append('      <div class="side-count" id="sideCount">المستوى %s من %s</div>\n' % (disp(n), num(TOTAL)))
     out.append('      <nav class="side-list">\n')

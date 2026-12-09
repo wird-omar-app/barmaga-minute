@@ -69,6 +69,7 @@
       });
     }).then(function (d) {
       setSession({ access_token: d.access_token, refresh_token: d.refresh_token, expires_at: Date.now() + ((d.expires_in || 3600) * 1000) });
+      try { sessionStorage.setItem('bm_just_signed_in', '1'); } catch (e) {}
       location.reload();
     });
   }
@@ -428,6 +429,12 @@
     parseHash();
     authUser().then(function (u) {
       paintHeader(u);
+      try {
+        if (u && sessionStorage.getItem('bm_just_signed_in') === '1') {
+          sessionStorage.removeItem('bm_just_signed_in');
+          toast('تم تسجيل الدخول ✓ أهلاً ' + displayName(u));
+        }
+      } catch (e) {}
       if (u) loadProfile().then(function (p) {
         paintGreet(p, u);
         if (!p || !p.first_name) maybeProfileModal(u, p);

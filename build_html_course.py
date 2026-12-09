@@ -35,15 +35,7 @@ def ht_tail(extra=''):
 
 
 def ht_menu(cur):
-    # mobile drawer: top-level navigation only. The full level list lives in the side card,
-    # so repeating all levels here duplicated it on phones.
-    out = [
-        '        <a href="courses.html"><span class="n">🎓</span><span>الكورسات</span></a>',
-        '        <a href="my-courses.html"><span class="n">📚</span><span>دروسي</span></a>',
-        '        <a href="html.html"><span class="n">☰</span><span>كل المستويات</span></a>',
-        '        <a href="ht-exam.html"><span class="n">🏁</span><span>الامتحان النهائي</span></a>',
-    ]
-    return '\n'.join(out)
+    return build.MENU_HTML
 
 
 def ht_header(n, back_href='html.html'):

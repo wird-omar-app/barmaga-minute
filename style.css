@@ -106,7 +106,7 @@ table.board td.rank{color:var(--yellow);font-variant-numeric:tabular-nums;width:
 table.board td.pts{font-weight:700;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
 table.board td.nm{word-break:break-word}
 .empty{background:var(--card2);border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--muted);font-size:.93rem;margin-top:12px}
-.toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;max-width:92vw;width:max-content;background:#12301c;border:1px solid rgba(63,185,80,.5);color:#b7f7c8;padding:10px 16px;border-radius:999px;font-size:.88rem;z-index:50;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none}
+.toast{position:fixed;inset-inline:0;bottom:calc(96px + env(safe-area-inset-bottom));margin:auto;max-width:92vw;width:max-content;background:#12301c;border:1px solid rgba(63,185,80,.5);color:#b7f7c8;padding:10px 16px;border-radius:999px;font-size:.88rem;z-index:90;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none}
 .toast.show{opacity:1;transform:translateY(0)}
 .locked #lesson-body{display:none}
 .locked #gate{display:block}
