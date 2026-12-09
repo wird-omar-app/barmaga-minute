@@ -88,7 +88,17 @@ def da_page(L):
              % (COURSE, num(disp(n))))
     p.append('  <div class="lesson-wrap">\n  <div class="lesson-main">\n')
     p.append('  <div id="gate" class="gate" hidden><p>المستوى ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الشرح والمحرّرين والواجب بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>\n')
-    p.append('  <div class="m-note" style="opacity:1">المستوى ده شرح مكتوب ومحرّر كود، من غير فيديو لسه.</div>\n')
+    marked = OUT + 'media/ep%d-marked.mp4' % n
+    clean = OUT + 'media/ep%d.mp4' % n
+    if os.path.exists(clean) or os.path.exists(marked):
+        src = 'media/ep%d-marked.mp4' % n if os.path.exists(marked) else 'media/ep%d.mp4' % n
+        poster = (' poster="media/ep%d.jpg"' % n) if os.path.exists(OUT + 'media/ep%d.jpg' % n) else ''
+        p.append('  <div class="player"><div class="video"><video controls playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture oncontextmenu="return false"%s src="%s" aria-label="%s"></video><span class="vwm" aria-hidden="true">برمجة في دقيقة | Omar Hani</span><button class="play-big" type="button" aria-label="تشغيل الفيديو"><span>▶</span></button><span class="hd">HD</span></div></div>\n' % (poster, src, esc(L['title'])))
+        if os.path.exists(marked):
+            p.append('  <div class="dl"><a class="btn" href="media/ep%d-marked.mp4" download="barmaga-fi-daqiqa-ep%d.mp4">⬇️ حمّل الفيديو (عليه علامة القناة)</a></div>\n' % (n, n))
+            p.append('  <div class="dl-note">النسخة اللي بتتحمّل عليها علامة «برمجة في دقيقة».</div>\n')
+    else:
+        p.append('  <div class="m-note" style="opacity:1">المستوى ده شرح مكتوب ومحرّر كود، من غير فيديو لسه.</div>\n')
     p.append('  <div class="tabs" id="lessonTabs" hidden><button class="tab is-active" type="button" data-tab="sharh"><span class="ti">📖</span>شرح المستوى</button><button class="tab" type="button" data-tab="code"><span class="ti">&lt;/&gt;</span>الكود</button><button class="tab" type="button" data-tab="quiz"><span class="ti">?</span>اختبر فهمك</button></div>\n')
     p.append('  <div id="lesson-body">\n  <div class="tabpanel is-active" data-tab="sharh">\n')
     p.append('    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">%s</h1></div>' % esc(L['title']))

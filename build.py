@@ -69,7 +69,7 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 </div></nav>
 <script src="config.js?v=3"></script>
 <script src="hints.js?v=4"></script>
-<script src="video-gate.js?v=7"></script>
+<script src="video-gate.js?v=8"></script>
 <script src="auth.js?v=21"></script>
 <script src="checks.js?v=5"></script>
 <script src="app.js?v=10"></script>
@@ -184,6 +184,9 @@ def write_video_gate():
         for i in range(1, 31):
             if os.path.exists(OUT + 'media/%s-%02d.mp4' % (pre, i)):
                 levels.append(base + i)
+    for i in range(1, 17):
+        if os.path.exists(OUT + 'media/ep%d.mp4' % (200 + i)):
+            levels.append(200 + i)
     txt = 'window.BM_VIDEO_LEVELS = ' + json.dumps(levels) + ';\n' + VIDEO_GATE_JS
     open(OUT + 'video-gate.js', 'w', encoding='utf-8').write(txt)
     print('video-gate.js ok', levels)
