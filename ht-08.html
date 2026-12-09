@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HTML وCSS — المستوى ٨: HTML الدلالي: header و main و footer</title>
-<meta name="description" content="مستوى ٨ في HTML وCSS: الوسوم الدلالية وترتيب الصفحة بالمعنى.">
+<title>HTML وCSS — المستوى ٨: HTML الدلالي: بنية مفهومة مش divs</title>
+<meta name="description" content="مستوى ٨ في HTML وCSS: العناصر الدلالية، الفرق بين section وarticle، ومعالم الصفحة لقارئ الشاشة.">
 <meta name="theme-color" content="#070b1f">
 <meta property="og:type" content="website">
-<meta property="og:title" content="HTML وCSS — المستوى ٨: HTML الدلالي: header و main و footer">
-<meta property="og:description" content="مستوى ٨ في HTML وCSS: الوسوم الدلالية وترتيب الصفحة بالمعنى.">
+<meta property="og:title" content="HTML وCSS — المستوى ٨: HTML الدلالي: بنية مفهومة مش divs">
+<meta property="og:description" content="مستوى ٨ في HTML وCSS: العناصر الدلالية، الفرق بين section وarticle، ومعالم الصفحة لقارئ الشاشة.">
 <meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
@@ -26,13 +26,13 @@
     <details class="drawer mk-menu"><summary class="burger" aria-label="القائمة">☰</summary><nav class="drawer-panel">        <a href="ht-01.html" data-lesson="301"><span class="n">١</span><span>أول صفحة</span></a>
         <a href="ht-02.html" data-lesson="302"><span class="n">٢</span><span>وسوم وسمات</span></a>
         <a href="ht-03.html" data-lesson="303"><span class="n">٣</span><span>عناوين ونصوص</span></a>
-        <a href="ht-04.html" data-lesson="304"><span class="n">٤</span><span>قوايم وروابط</span></a>
+        <a href="ht-04.html" data-lesson="304"><span class="n">٤</span><span>قوائم وروابط</span></a>
         <a href="ht-05.html" data-lesson="305"><span class="n">٥</span><span>صور</span></a>
         <a href="ht-06.html" data-lesson="306"><span class="n">٦</span><span>جداول</span></a>
         <a href="ht-07.html" data-lesson="307"><span class="n">٧</span><span>فورم</span></a>
         <a href="ht-08.html" class="on" data-lesson="308"><span class="n">٨</span><span>HTML دلالي</span></a>
         <a href="ht-09.html" data-lesson="309"><span class="n">٩</span><span>أول CSS</span></a>
-        <a href="ht-10.html" data-lesson="310"><span class="n">١٠</span><span>محددات</span></a>
+        <a href="ht-10.html" data-lesson="310"><span class="n">١٠</span><span>المحددات</span></a>
         <a href="ht-11.html" data-lesson="311"><span class="n">١١</span><span>الصندوق</span></a>
         <a href="ht-12.html" data-lesson="312"><span class="n">١٢</span><span>ترتيب واستجابة</span></a>
         <a href="html.html"><span class="n">☰</span><span>كل المستويات</span></a>
@@ -52,37 +52,61 @@
   <div class="tabs" id="lessonTabs" hidden><button class="tab is-active" type="button" data-tab="sharh"><span class="ti">📖</span>شرح المستوى</button><button class="tab" type="button" data-tab="code"><span class="ti">&lt;/&gt;</span>الكود</button><button class="tab" type="button" data-tab="quiz"><span class="ti">?</span>اختبر فهمك</button></div>
   <div id="lesson-body">
   <div class="tabpanel is-active" data-tab="sharh">
-    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">HTML الدلالي: header و main و footer</h1></div><p class="panel-body">الوسوم الدلالية بتقول للمتصفح إيه دور كل جزء. نفس الشكل، بس معنى أوضح لمحرك البحث وللقارئ.</p></div>
+    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">HTML الدلالي: بنية مفهومة مش divs</h1></div><p class="panel-body">لو الصفحة كلها div، هي شكل بس. العناصر الدلالية بتقول للقارئ ولمحرك البحث إيه وظيفة كل جزء.</p></div>
   <section class="read">
-  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>القاعدة</b></div><div class="lcard-body"><p>بدل ما كل حاجة تبقى <code>&lt;div&gt;</code>، فيه وسوم بتوصف الدور: <code>header</code>، <code>nav</code>، <code>main</code>، <code>section</code>، <code>article</code>، <code>aside</code>، <code>footer</code>.</p><ul class="body-list">
-        <li><code>main</code> واحد بس في الصفحة، وفيه المحتوى الأساسي.</li>
-        <li><code>article</code> لما الجزء ينفع يتنشر لوحده، و<code>section</code> لمجموعة ليها عنوان.</li>
-        <li><code>div</code> للحاجات اللي مالهاش معنى دلالي، زي حاوية للتصميم.</li>
-      </ul></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>العناصر الأساسية</b></div><div class="lcard-body"><p>تقدر تبني أي صفحة بـ<code>&lt;div&gt;</code> بس. هتبان حلوة، وهتشتغل. لكنها بتبقى بلا معنى: مفيش حاجة تقول للمتصفح ده الهيدر، ده المحتوى، ده التنقل. العناصر الدلالية بتحل ده من غير أي كود زيادة.</p><ul class="body-list">
+        <li><code>&lt;header&gt;</code> رأس الصفحة أو رأس قسم: الشعار والعنوان.</li>
+        <li><code>&lt;nav&gt;</code> مجموعة روابط التنقل الرئيسية.</li>
+        <li><code>&lt;main&gt;</code> المحتوى الأساسي، وواحد بس في الصفحة.</li>
+        <li><code>&lt;section&gt;</code> قسم ليه عنوان، و<code>&lt;article&gt;</code> محتوى مكتمل لوحده زي مقال أو بوست.</li>
+        <li><code>&lt;aside&gt;</code> محتوى جانبي مكمل، و<code>&lt;footer&gt;</code> أسفل الصفحة أو القسم.</li>
+      </ul><h3 class="sub">إزاي تقرر: section ولا article؟</h3><p>اسأل نفسك سؤال واحد: لو خدت الجزء ده لوحده وحطيته في مكان تاني، هيبقى مفهوم؟ لو أيوه، فهو <code>article</code>. لو محتاج السياق اللي حواليه، فهو <code>section</code>. الرقم ده هو الفرق العملي، والباقي تفاصيل.</p><h3 class="sub">ليه ده بيفرق فعلًا</h3><ul class="body-list">
+        <li>قارئ الشاشة بيبني قايمة معالم (landmarks) من العناصر دي، والمستخدم بينط بينها بدل ما يسمع الصفحة كلها.</li>
+        <li>وضع القارئ في المتصفحات بيستخدمها عشان يعرف فين المقال الأساسي ويسيب الباقي.</li>
+        <li>محرك البحث بيفهم الأهم من الأقل أهمية، وده بيساعد في ظهور الصفحة صح.</li>
+      </ul><h3 class="sub">متى تستخدم div</h3><p>الـ<code>div</code> مش شرير. استخدمه لما تحتاج غلاف للستايل بس ومفيش معنى دلالي يناسبه. القاعدة: متستخدمش div لمحتوى ليه عنصر بمعناه، واستخدمه لما يكون الغرض تخطيط بصري بحت.</p><h3 class="sub">ترتيب مقترح لصفحة كاملة</h3><p>header فيه nav، وبعده main فيه section أو article، وجنبهم aside، وآخر حاجة footer. الترتيب ده مش إلزامي، لكنه بيغطي أغلب الصفحات وبيخلي الشجرة واضحة.</p><h3 class="sub">قبل وبعد: نفس الصفحة</h3><p>خد صفحة كلها <code>div</code> بكلاسات زي box1 وbox2، وحوّلها لـheader وnav وmain وfooter. الشكل هيبقى نفسه بالظبط، لكن اللي اتغير إن الصفحة بقت مفهومة لأي أداة بتقراها، وده مكسب ببلاش.</p><p>وبعد التحويل، شغّل أداة الفحص في DevTools (تاب Lighthouse أو Accessibility) وشوف قايمة المعالم. لو لقيت أقسام من غير عناوين أو main متكرر، صلّحها على طول.</p><p>وأخيرًا: العناصر الدلالية مش بتغيّر الشكل لوحدها. لو عايز شكل معين هتحتاجه بـCSS برضه، فمتستناش إن header هيبقى شكل الهيدر لوحده.</p><p>ولو بتشتغل على صفحة فيها أكتر من قسم رئيسي، خلي كل قسم ليه عنوان h2. العنوان ده هو اللي بيظهر في قايمة المعالم، ومن غيره المستخدم بيلاقي أقسام من غير أسماء ومش عارف ينط فين.</p></div></section>
   <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
-    <li>لف المحتوى الأساسي في main</li>
-    <li>خلي المقال article</li>
-    <li>ضيف aside بملاحظة جانبية</li>
-    <li>شوف الـ outline في أدوات المطوّر</li>
+    <li>غيّر article لـsection وقارن إحساس البنية</li>
+    <li>ضيف nav تاني جوه footer</li>
+    <li>افتح DevTools وشوف شجرة العناصر</li>
+    <li>شيل main وخلي المحتوى جوه body مباشرة وشوف الفرق في قايمة المعالم</li>
+    <li>ضيف h2 لكل قسم، لأن القسم من غير عنوان بيلخبط الخريطة</li>
 </ol>
 </div></section>
-  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">كل حاجة div بتشتغل، بس بتضيع كل المعنى. الوسم الصح بيوفر عليك CSS كتير وبيوضّح الصفحة للجميع.</p></div></div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">قسم من غير عنوان بيبقى div بلبس جديد. العنصر الدلالي محتاج عنوان يوضحه، وإلا القارئ مش هيستفيد منه.</p></div></div></section>
   </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor ht-editor" data-lesson="308">
     <div class="card-head"><span>جرّب بنفسك</span><span>HTML و CSS</span></div>
     <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر HTML">&lt;header&gt;
-  &lt;h1&gt;مدونة صغيرة&lt;/h1&gt;
-  &lt;nav&gt;&lt;a href="#post"&gt;المقال&lt;/a&gt;&lt;/nav&gt;
+  &lt;h1&gt;مدونة عمر&lt;/h1&gt;
+  &lt;nav&gt;
+    &lt;a href="#a"&gt;المقالات&lt;/a&gt; · &lt;a href="#b"&gt;عنّي&lt;/a&gt;
+  &lt;/nav&gt;
 &lt;/header&gt;
+
 &lt;main&gt;
-  &lt;article id="post"&gt;
-    &lt;h2&gt;أول مقال&lt;/h2&gt;
-    &lt;p&gt;كتبت النهاردة عن تنظيم الملفات.&lt;/p&gt;
+  &lt;article&gt;
+    &lt;h2&gt;أول مقال ليا&lt;/h2&gt;
+    &lt;p&gt;كتبت المقال ده وأنا بتعلم HTML الدلالي.&lt;/p&gt;
+    &lt;p&gt;الفرق بين section وarticle بقى واضح بالنسبالي.&lt;/p&gt;
   &lt;/article&gt;
+
+  &lt;section&gt;
+    &lt;h2&gt;ملاحظات&lt;/h2&gt;
+    &lt;p&gt;هجرب أحوّل صفحتي القديمة لعناصر دلالية.&lt;/p&gt;
+  &lt;/section&gt;
 &lt;/main&gt;
-&lt;footer&gt;&lt;p&gt;© 2026&lt;/p&gt;&lt;/footer&gt;</textarea>
+
+&lt;aside&gt;
+  &lt;h2&gt;عن الكاتب&lt;/h2&gt;
+  &lt;p&gt;بتعلم ويب من الصفر.&lt;/p&gt;
+&lt;/aside&gt;
+
+&lt;footer&gt;
+  &lt;p&gt;© ٢٠٢٦ — كل الحقوق محفوظة.&lt;/p&gt;
+&lt;/footer&gt;</textarea>
     <div class="row"><button class="btn primary run" type="button">شغّل وشوف</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
     <div class="status" aria-live="polite"></div>
     <div class="out-label">المعاينة</div>
@@ -93,25 +117,43 @@
     <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>
   <section class="quiz" data-lesson="308">
     <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٢ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <p class="quiz-intro">٤ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
     <ol class="q-list">
-      <li class="q" data-a="0">
-        <p class="q-t">كام main في الصفحة؟</p>
+      <li class="q" data-a="1">
+        <p class="q-t">إيه الفرق العملي بين section وarticle؟</p>
         <div class="q-opts">
-          <label><input type="radio" name="q308-0" value="0"><span>واحد</span></label>
-          <label><input type="radio" name="q308-0" value="1"><span>اتنين</span></label>
-          <label><input type="radio" name="q308-0" value="2"><span>زي ما تحب</span></label>
+          <label><input type="radio" name="q308-0" value="0"><span>مفيش فرق</span></label>
+          <label><input type="radio" name="q308-0" value="1"><span>article محتوى مكتمل لوحده، وsection قسم محتاج سياقه</span></label>
+          <label><input type="radio" name="q308-0" value="2"><span>article للأرقام بس</span></label>
         </div>
-        <p class="q-why" hidden>main بيحتوي المحتوى الأساسي، وواحد بس عشان يفضل واضح إيه المهم في الصفحة.</p>
+        <p class="q-why" hidden>لو الجزء مفهوم لوحده في مكان تاني فهو article، ولو محتاج اللي حواليه فهو section.</p>
+      </li>
+      <li class="q" data-a="0">
+        <p class="q-t">كام عنصر main في الصفحة؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q308-1" value="0"><span>واحد</span></label>
+          <label><input type="radio" name="q308-1" value="1"><span>اتنين</span></label>
+          <label><input type="radio" name="q308-1" value="2"><span>زي ما تحب</span></label>
+        </div>
+        <p class="q-why" hidden>main بيحدد المحتوى الأساسي، وواحد بس في الصفحة.</p>
       </li>
       <li class="q" data-a="1">
-        <p class="q-t">إمتى تستخدم article؟</p>
+        <p class="q-t">إيه فايدة العناصر الدلالية لقارئ الشاشة؟</p>
         <div class="q-opts">
-          <label><input type="radio" name="q308-1" value="0"><span>لأي حاجة</span></label>
-          <label><input type="radio" name="q308-1" value="1"><span>لما الجزء ينفع يتنشر لوحده زي مقال</span></label>
-          <label><input type="radio" name="q308-1" value="2"><span>للتصميم بس</span></label>
+          <label><input type="radio" name="q308-2" value="0"><span>مفيش فايدة</span></label>
+          <label><input type="radio" name="q308-2" value="1"><span>بيبني منها قايمة معالم بينط بيها المستخدم</span></label>
+          <label><input type="radio" name="q308-2" value="2"><span>بتخلي الصفحة أسرع</span></label>
         </div>
-        <p class="q-why" hidden>article للمحتوى المستقل. section لمجموعة ليها عنوان، وdiv لحاوية بلا معنى دلالي.</p>
+        <p class="q-why" hidden>المعالم (landmarks) بتخلي المستخدم ينط بين الهيدر والتنقل والمحتوى بدل ما يسمع كل حاجة.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">إمتى تستخدم div؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q308-3" value="0"><span>لكل حاجة</span></label>
+          <label><input type="radio" name="q308-3" value="1"><span>لما تحتاج غلاف للستايل ومفيش عنصر بمعناه</span></label>
+          <label><input type="radio" name="q308-3" value="2"><span>متعملش div خالص</span></label>
+        </div>
+        <p class="q-why" hidden>div أداة تخطيط، بيستخدم لما مفيش عنصر دلالي مناسب.</p>
       </li>
     </ol>
     <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
@@ -133,13 +175,13 @@
         <a href="ht-01.html" data-lesson="301"><span class="sn">١</span><span class="st">أول صفحة</span></a>
         <a href="ht-02.html" data-lesson="302"><span class="sn">٢</span><span class="st">وسوم وسمات</span></a>
         <a href="ht-03.html" data-lesson="303"><span class="sn">٣</span><span class="st">عناوين ونصوص</span></a>
-        <a href="ht-04.html" data-lesson="304"><span class="sn">٤</span><span class="st">قوايم وروابط</span></a>
+        <a href="ht-04.html" data-lesson="304"><span class="sn">٤</span><span class="st">قوائم وروابط</span></a>
         <a href="ht-05.html" data-lesson="305"><span class="sn">٥</span><span class="st">صور</span></a>
         <a href="ht-06.html" data-lesson="306"><span class="sn">٦</span><span class="st">جداول</span></a>
         <a href="ht-07.html" data-lesson="307"><span class="sn">٧</span><span class="st">فورم</span></a>
         <a href="ht-08.html" class="on" data-lesson="308"><span class="sn">٨</span><span class="st">HTML دلالي</span></a>
         <a href="ht-09.html" data-lesson="309"><span class="sn">٩</span><span class="st">أول CSS</span></a>
-        <a href="ht-10.html" data-lesson="310"><span class="sn">١٠</span><span class="st">محددات</span></a>
+        <a href="ht-10.html" data-lesson="310"><span class="sn">١٠</span><span class="st">المحددات</span></a>
         <a href="ht-11.html" data-lesson="311"><span class="sn">١١</span><span class="st">الصندوق</span></a>
         <a href="ht-12.html" data-lesson="312"><span class="sn">١٢</span><span class="st">ترتيب واستجابة</span></a>
         <a class="side-exam" href="ht-exam.html"><span class="sn">🏁</span><span class="st">الامتحان النهائي</span></a>

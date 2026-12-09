@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HTML وCSS — المستوى ٦: الجداول: بيانات في صفوف وأعمدة</title>
-<meta name="description" content="مستوى ٦ في HTML وCSS: بنية الجدول، رأس الأعمدة، والعنوان.">
+<title>HTML وCSS — المستوى ٦: الجداول: بيانات ليها صفوف وأعمدة</title>
+<meta name="description" content="مستوى ٦ في HTML وCSS: بنية الجدول، th وscope، caption، وليه الجداول مش أداة ترتيب.">
 <meta name="theme-color" content="#070b1f">
 <meta property="og:type" content="website">
-<meta property="og:title" content="HTML وCSS — المستوى ٦: الجداول: بيانات في صفوف وأعمدة">
-<meta property="og:description" content="مستوى ٦ في HTML وCSS: بنية الجدول، رأس الأعمدة، والعنوان.">
+<meta property="og:title" content="HTML وCSS — المستوى ٦: الجداول: بيانات ليها صفوف وأعمدة">
+<meta property="og:description" content="مستوى ٦ في HTML وCSS: بنية الجدول، th وscope، caption، وليه الجداول مش أداة ترتيب.">
 <meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
@@ -26,13 +26,13 @@
     <details class="drawer mk-menu"><summary class="burger" aria-label="القائمة">☰</summary><nav class="drawer-panel">        <a href="ht-01.html" data-lesson="301"><span class="n">١</span><span>أول صفحة</span></a>
         <a href="ht-02.html" data-lesson="302"><span class="n">٢</span><span>وسوم وسمات</span></a>
         <a href="ht-03.html" data-lesson="303"><span class="n">٣</span><span>عناوين ونصوص</span></a>
-        <a href="ht-04.html" data-lesson="304"><span class="n">٤</span><span>قوايم وروابط</span></a>
+        <a href="ht-04.html" data-lesson="304"><span class="n">٤</span><span>قوائم وروابط</span></a>
         <a href="ht-05.html" data-lesson="305"><span class="n">٥</span><span>صور</span></a>
         <a href="ht-06.html" class="on" data-lesson="306"><span class="n">٦</span><span>جداول</span></a>
         <a href="ht-07.html" data-lesson="307"><span class="n">٧</span><span>فورم</span></a>
         <a href="ht-08.html" data-lesson="308"><span class="n">٨</span><span>HTML دلالي</span></a>
         <a href="ht-09.html" data-lesson="309"><span class="n">٩</span><span>أول CSS</span></a>
-        <a href="ht-10.html" data-lesson="310"><span class="n">١٠</span><span>محددات</span></a>
+        <a href="ht-10.html" data-lesson="310"><span class="n">١٠</span><span>المحددات</span></a>
         <a href="ht-11.html" data-lesson="311"><span class="n">١١</span><span>الصندوق</span></a>
         <a href="ht-12.html" data-lesson="312"><span class="n">١٢</span><span>ترتيب واستجابة</span></a>
         <a href="html.html"><span class="n">☰</span><span>كل المستويات</span></a>
@@ -52,34 +52,45 @@
   <div class="tabs" id="lessonTabs" hidden><button class="tab is-active" type="button" data-tab="sharh"><span class="ti">📖</span>شرح المستوى</button><button class="tab" type="button" data-tab="code"><span class="ti">&lt;/&gt;</span>الكود</button><button class="tab" type="button" data-tab="quiz"><span class="ti">?</span>اختبر فهمك</button></div>
   <div id="lesson-body">
   <div class="tabpanel is-active" data-tab="sharh">
-    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">الجداول: بيانات في صفوف وأعمدة</h1></div><p class="panel-body">الجدول للبيانات اللي ليها صفوف وأعمدة، مش لتصميم الصفحة. رأس الجدول هو اللي بيخلي القارئ يفهم كل عمود.</p></div>
+    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">الجداول: بيانات ليها صفوف وأعمدة</h1></div><p class="panel-body">الجدول للبيانات اللي ليها رأس وأعمدة، مش لترتيب الصفحة. والفرق ده هو اللي بيخليه مقروء على الموبايل.</p></div>
   <section class="read">
-  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>قواعد بتفرق</b></div><div class="lcard-body"><p>الجدول: <code>&lt;table&gt;</code> جواها <code>&lt;thead&gt;</code> للرأس و<code>&lt;tbody&gt;</code> للبيانات، وكل صف <code>&lt;tr&gt;</code>، وكل خلية <code>&lt;td&gt;</code> أو <code>&lt;th&gt;</code> لو رأس.</p><ul class="body-list">
-        <li>خلية الرأس <code>&lt;th scope="col"&gt;</code> بتقول للقارئ العمود ده بيمثل إيه.</li>
-        <li><code>&lt;caption&gt;</code> عنوان الجدول، وبيتقري قبل المحتوى.</li>
-        <li>متحطش جدول جوه جدول لترتيب الشكل؛ ده شغل CSS.</li>
-      </ul></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>أجزاء الجدول</b></div><div class="lcard-body"><p>الجدول أداة دقيقة: بيخلي العين تقارن قيم في نفس العمود بسرعة. لكنه كمان أضيق أدوات الترتيب، ولو استخدمته غلط بيكسر الصفحة على الموبايل ومع قارئ الشاشة.</p><ul class="body-list">
+        <li><code>&lt;table&gt;</code> الغلاف، وجواه <code>&lt;thead&gt;</code> للرأس و<code>&lt;tbody&gt;</code> للبيانات.</li>
+        <li><code>&lt;tr&gt;</code> صف، <code>&lt;th&gt;</code> خلية رأس، <code>&lt;td&gt;</code> خلية بيانات.</li>
+        <li><code>&lt;caption&gt;</code> عنوان الجدول، وبيتقري مع الجدول نفسه.</li>
+      </ul><h3 class="sub">إزاي قارئ الشاشة يعرف معنى كل خلية</h3><p>من غير ربط، القارئ بيقول "١٢٠" ويسكت. مع <code>&lt;th scope="col"&gt;</code> على خلية الرأس، بيقول "السعر: ١٢٠". الـ<code>scope</code> هو الفرق بين جدول مفهوم وجدول أرقام سايبة.</p><h3 class="sub">الجدول مش للترتيب</h3><p>زمان كانوا بيستخدموا الجداول لعمل أعمدة في الصفحة. دلوقتي ده مرفوض: على الموبايل الأعمدة بتضيق لحد ما المحتوى يبقى غير مقروء، وقارئ الشاشة بيعلن "جدول فيه صفين" لمحتوى مش جدول أصلًا. ترتيب الصفحة شغل CSS.</p><h3 class="sub">متى الجدول غلط أصلًا</h3><p>لو البيانات عمودين بس ومش بتتقارن، قايمة أنسب. ولو بتعرض كروت أو أزرار، استخدم عناصر عادية وحطها جنب بعض بـCSS. الجدول بيستاهل مكانه لما يكون فيه تقاطع حقيقي بين صفوف وأعمدة.</p><h3 class="sub">نصايح شكل سريعة</h3><ul class="body-list">
+        <li>الأرقام بتتصف يمين في جدول عربي، والنص يتصف يمين برضه، فمتخلطش الاتجاهات.</li>
+        <li>سيب الخلايا فاضية لو مفيش قيمة، ومتكتبش "لا يوجد" في كل سطر.</li>
+        <li>خلّي عدد الأعمدة ثابت في كل الصفوف، وإلا الجدول بيتلخبط.</li>
+      </ul><h3 class="sub">جدول بيتقري على الموبايل</h3><p>الجدول العريض على شاشة صغيرة بيطلع إما مضغوط أو بياخد الصفحة كلها في سكرول أفقي. الحل الأول إنك تقلّل الأعمدة لأهم حاجة بس، والحل التاني إنك تلف الجدول في حاوية بسكرول أفقي واضح، والحل التالت إنك تحوّل كل صف لكارت على الموبايل.</p><p>وفيه حاجة سهلة بتفرق: حط الأرقام في عمود واحد ورتبها بشكل موحد، لأن العين بتقارن الأعمدة عموديًا مش أفقيًا.</p><p>ولو الجدول طويل جدًا، عنوان الرأس بيفضل ثابت بـCSS، وده بيخلي القارئ عارف هو بيقرا إيه وهو نازل. الحاجات دي تفاصيل، لكنها اللي بتفرق بين جدول بيتقرا وجدول بيتعب.</p><p>ولو محتاج تعمل جدول فيه خلايا مدمجة، الوسمين rowspan وcolspan بيعملوا ده، بس استخدمهم بحساب: الدمج بيلخبط ربط الرأس بالخلايا، وبيقدر يخلي قارئ الشاشة يقول معلومة غلط. جرّب أبسط شكل الأول، ولو الدمج ضروري راجع الجدول بقارئ شاشة.</p></div></section>
   <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
-    <li>زوّد صف تالت</li>
-    <li>ضيف caption يوصف الجدول</li>
-    <li>غيّر خلية رأس لخلية بيانات</li>
-    <li>لو الأرقام كتير، فكّر: جدول فعلاً ولا قايمة؟</li>
+    <li>ضيف صف رابع بمصروف جديد</li>
+    <li>ضيف عمود رابع للتاريخ في الرأس وفي كل صف</li>
+    <li>شيل scope من th وقارن لما ترجع تحطه</li>
+    <li>غيّر caption لوصف أدق</li>
+    <li>جرّب تشيل tbody وخلي الصفوف جوه table مباشرة وشوف لو فيه فرق</li>
 </ol>
 </div></section>
-  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">استخدام الجداول لتقسيم الصفحة بيخلي الترتيب غلط على الموبايل وقارئ الشاشة. الجدول للبيانات بس.</p></div></div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">الجدول من غير رأس مفهوم شكليًا ومش مفهوم فعليًا. أي جدول بيانات لازم يكون فيه صف رأس واضح بـth.</p></div></div></section>
   </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor ht-editor" data-lesson="306">
     <div class="card-head"><span>جرّب بنفسك</span><span>HTML و CSS</span></div>
-    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر HTML">&lt;table&gt;
-  &lt;caption&gt;مصاريف الشهر&lt;/caption&gt;
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر HTML">&lt;h1&gt;مصاريف الشهر&lt;/h1&gt;
+&lt;table&gt;
+  &lt;caption&gt;مصاريفي في أول أسبوع&lt;/caption&gt;
   &lt;thead&gt;
-    &lt;tr&gt;&lt;th scope="col"&gt;البند&lt;/th&gt;&lt;th scope="col"&gt;المبلغ&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th scope="col"&gt;البند&lt;/th&gt;
+      &lt;th scope="col"&gt;المبلغ&lt;/th&gt;
+      &lt;th scope="col"&gt;ملاحظة&lt;/th&gt;
+    &lt;/tr&gt;
   &lt;/thead&gt;
   &lt;tbody&gt;
-    &lt;tr&gt;&lt;td&gt;مواصلات&lt;/td&gt;&lt;td&gt;450&lt;/td&gt;&lt;/tr&gt;
-    &lt;tr&gt;&lt;td&gt;أكل&lt;/td&gt;&lt;td&gt;1200&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;مواصلات&lt;/td&gt;&lt;td&gt;١٢٠&lt;/td&gt;&lt;td&gt;رايح جاي&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;أكل&lt;/td&gt;&lt;td&gt;٣٥٠&lt;/td&gt;&lt;td&gt;أسبوع كامل&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;كتب&lt;/td&gt;&lt;td&gt;٢٠٠&lt;/td&gt;&lt;td&gt;مرجع HTML&lt;/td&gt;&lt;/tr&gt;
   &lt;/tbody&gt;
 &lt;/table&gt;</textarea>
     <div class="row"><button class="btn primary run" type="button">شغّل وشوف</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
@@ -92,7 +103,7 @@
     <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>
   <section class="quiz" data-lesson="306">
     <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٢ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <p class="quiz-intro">٤ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
     <ol class="q-list">
       <li class="q" data-a="1">
         <p class="q-t">إيه اللي يخلي قارئ الشاشة يفهم معنى كل عمود؟</p>
@@ -111,6 +122,24 @@
           <label><input type="radio" name="q306-1" value="2"><span>أيوه على الموبايل بس</span></label>
         </div>
         <p class="q-why" hidden>الجداول للبيانات اللي ليها صفوف وأعمدة. التصميم بـCSS، وإلا الترتيب بيكسر على الموبايل وقارئ الشاشة.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">الصفوف في الجدول بتتكتب بوسم إيه؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q306-2" value="0"><span>td</span></label>
+          <label><input type="radio" name="q306-2" value="1"><span>tr</span></label>
+          <label><input type="radio" name="q306-2" value="2"><span>th</span></label>
+        </div>
+        <p class="q-why" hidden>tr الصف، وجواه td للبيانات أو th للرأس.</p>
+      </li>
+      <li class="q" data-a="0">
+        <p class="q-t">إيه أنسب مكان لعنوان الجدول؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q306-3" value="0"><span>caption جوه table</span></label>
+          <label><input type="radio" name="q306-3" value="1"><span>p فوق الجدول</span></label>
+          <label><input type="radio" name="q306-3" value="2"><span>title في الـhead</span></label>
+        </div>
+        <p class="q-why" hidden>caption بيربط العنوان بالجدول نفسه، وقارئ الشاشة بيقراه كجزء منه.</p>
       </li>
     </ol>
     <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
@@ -132,13 +161,13 @@
         <a href="ht-01.html" data-lesson="301"><span class="sn">١</span><span class="st">أول صفحة</span></a>
         <a href="ht-02.html" data-lesson="302"><span class="sn">٢</span><span class="st">وسوم وسمات</span></a>
         <a href="ht-03.html" data-lesson="303"><span class="sn">٣</span><span class="st">عناوين ونصوص</span></a>
-        <a href="ht-04.html" data-lesson="304"><span class="sn">٤</span><span class="st">قوايم وروابط</span></a>
+        <a href="ht-04.html" data-lesson="304"><span class="sn">٤</span><span class="st">قوائم وروابط</span></a>
         <a href="ht-05.html" data-lesson="305"><span class="sn">٥</span><span class="st">صور</span></a>
         <a href="ht-06.html" class="on" data-lesson="306"><span class="sn">٦</span><span class="st">جداول</span></a>
         <a href="ht-07.html" data-lesson="307"><span class="sn">٧</span><span class="st">فورم</span></a>
         <a href="ht-08.html" data-lesson="308"><span class="sn">٨</span><span class="st">HTML دلالي</span></a>
         <a href="ht-09.html" data-lesson="309"><span class="sn">٩</span><span class="st">أول CSS</span></a>
-        <a href="ht-10.html" data-lesson="310"><span class="sn">١٠</span><span class="st">محددات</span></a>
+        <a href="ht-10.html" data-lesson="310"><span class="sn">١٠</span><span class="st">المحددات</span></a>
         <a href="ht-11.html" data-lesson="311"><span class="sn">١١</span><span class="st">الصندوق</span></a>
         <a href="ht-12.html" data-lesson="312"><span class="sn">١٢</span><span class="st">ترتيب واستجابة</span></a>
         <a class="side-exam" href="ht-exam.html"><span class="sn">🏁</span><span class="st">الامتحان النهائي</span></a>

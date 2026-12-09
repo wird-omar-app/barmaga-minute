@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HTML وCSS — المستوى ٩: يعني إيه CSS؟ أول قاعدة</title>
-<meta name="description" content="مستوى ٩ في HTML وCSS: أول قاعدة CSS، وطرق توصيل الستايل بالصفحة.">
+<title>HTML وCSS — المستوى ٩: أول CSS: الشكل بيبدأ هنا</title>
+<meta name="description" content="مستوى ٩ في HTML وCSS: شكل قاعدة CSS، طرق الإضافة، الوراثة، التعاقب، وأول الخصائص.">
 <meta name="theme-color" content="#070b1f">
 <meta property="og:type" content="website">
-<meta property="og:title" content="HTML وCSS — المستوى ٩: يعني إيه CSS؟ أول قاعدة">
-<meta property="og:description" content="مستوى ٩ في HTML وCSS: أول قاعدة CSS، وطرق توصيل الستايل بالصفحة.">
+<meta property="og:title" content="HTML وCSS — المستوى ٩: أول CSS: الشكل بيبدأ هنا">
+<meta property="og:description" content="مستوى ٩ في HTML وCSS: شكل قاعدة CSS، طرق الإضافة، الوراثة، التعاقب، وأول الخصائص.">
 <meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
@@ -26,13 +26,13 @@
     <details class="drawer mk-menu"><summary class="burger" aria-label="القائمة">☰</summary><nav class="drawer-panel">        <a href="ht-01.html" data-lesson="301"><span class="n">١</span><span>أول صفحة</span></a>
         <a href="ht-02.html" data-lesson="302"><span class="n">٢</span><span>وسوم وسمات</span></a>
         <a href="ht-03.html" data-lesson="303"><span class="n">٣</span><span>عناوين ونصوص</span></a>
-        <a href="ht-04.html" data-lesson="304"><span class="n">٤</span><span>قوايم وروابط</span></a>
+        <a href="ht-04.html" data-lesson="304"><span class="n">٤</span><span>قوائم وروابط</span></a>
         <a href="ht-05.html" data-lesson="305"><span class="n">٥</span><span>صور</span></a>
         <a href="ht-06.html" data-lesson="306"><span class="n">٦</span><span>جداول</span></a>
         <a href="ht-07.html" data-lesson="307"><span class="n">٧</span><span>فورم</span></a>
         <a href="ht-08.html" data-lesson="308"><span class="n">٨</span><span>HTML دلالي</span></a>
         <a href="ht-09.html" class="on" data-lesson="309"><span class="n">٩</span><span>أول CSS</span></a>
-        <a href="ht-10.html" data-lesson="310"><span class="n">١٠</span><span>محددات</span></a>
+        <a href="ht-10.html" data-lesson="310"><span class="n">١٠</span><span>المحددات</span></a>
         <a href="ht-11.html" data-lesson="311"><span class="n">١١</span><span>الصندوق</span></a>
         <a href="ht-12.html" data-lesson="312"><span class="n">١٢</span><span>ترتيب واستجابة</span></a>
         <a href="html.html"><span class="n">☰</span><span>كل المستويات</span></a>
@@ -52,36 +52,50 @@
   <div class="tabs" id="lessonTabs" hidden><button class="tab is-active" type="button" data-tab="sharh"><span class="ti">📖</span>شرح المستوى</button><button class="tab" type="button" data-tab="code"><span class="ti">&lt;/&gt;</span>الكود</button><button class="tab" type="button" data-tab="quiz"><span class="ti">?</span>اختبر فهمك</button></div>
   <div id="lesson-body">
   <div class="tabpanel is-active" data-tab="sharh">
-    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">يعني إيه CSS؟ أول قاعدة</h1></div><p class="panel-body">HTML بيقول إيه المحتوى، وCSS بيقول شكله. أول قاعدة CSS بتحتاج حاجتين بس: تختار عنصر، وتقول يعمل إيه.</p></div>
+    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">أول CSS: الشكل بيبدأ هنا</h1></div><p class="panel-body">CSS هي اللي بتحوّل الهيكل لتصميم. القاعدة بسيطة: اختار عنصر، حدد خاصية، حط قيمة.</p></div>
   <section class="read">
-  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>إزاي توصل للصفحة؟</b></div><div class="lcard-body"><p>القاعدة: <code>selector { property: value; }</code>. مثال: <code>h1 { color: navy; }</code> يعني كل h1 لونه كحلي.</p><ul class="body-list">
-        <li>ملف خارجي: <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> جوه head — الطريقة الصح.</li>
-        <li>داخل الصفحة: <code>&lt;style&gt;</code> — للتجارب السريعة.</li>
-        <li>على العنصر نفسه: <code>style="..."</code> — للحالات الاستثنائية بس.</li>
-      </ul><p>الألوان بتتكتب باسمها أو بكود زي <code>#1e2a4a</code>. والخط بيتظبط بـ<code>font-family</code> و<code>font-size</code>.</p></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>شكل القاعدة</b></div><div class="lcard-body"><p>لحد دلوقتي كل اللي كتبناه بيوصف المعنى. CSS هي الطبقة اللي بتقول للمتصفح: العنصر ده لونه إيه، حجمه قد إيه، وفين مكانه. من غيرها كل الصفحات بتطلع بنفس الشكل الافتراضي.</p><p>القاعدة فيها محدد (selector) بين قوسين معرّفين، وجواهم تصريحات: خاصية وقيمة، وكل تصريح بينتهي بفاصلة منقوطة.</p><ul class="body-list">
+        <li><b>المحدد:</b> مين العناصر اللي هتتأثر، زي <code>p</code> أو <code>.intro</code>.</li>
+        <li><b>الخاصية:</b> إيه اللي بيتغير، زي <code>color</code> أو <code>font-size</code>.</li>
+        <li><b>القيمة:</b> التغيير نفسه، زي <code>#1b2a55</code> أو <code>18px</code>.</li>
+      </ul><h3 class="sub">تلات طرق لإضافة CSS</h3><ul class="body-list">
+        <li><b>ملف خارجي:</b> <code>&lt;link rel="stylesheet" href="style.css"&gt;</code>. الطريقة الصح في أي مشروع حقيقي.</li>
+        <li><b>جوه الصفحة:</b> وسم <code>&lt;style&gt;</code> في الـhead. مقبول لتجربة سريعة.</li>
+        <li><b>على العنصر:</b> <code>style="..."</code>. بيتجنب، لأنه بيصعّب التعديل وبيغلب أي ستايل تاني.</li>
+      </ul><h3 class="sub">الوراثة: ليه بعض الحاجات بتتوارث</h3><p>خصائص النص زي <code>color</code> و<code>font-family</code> بتتوارث من الأب للابن، فلو ظبطت الخط على body، كل النص بياخده. خصائص الصندوق زي <code>margin</code> و<code>border</code> مش بتتوارث، وده منطقي: كل عنصر ليه مساحته.</p><h3 class="sub">التعاقب: مين بيكسب</h3><p>لو أكتر من قاعدة بتنطبق على نفس العنصر، المتصفح بيحسب الأولوية: الستايل على العنصر أقوى، وبعده الـid، وبعده الـclass، وبعده اسم العنصر. لو الأولوية متساوية، اللي مكتوب بعدين بيكسب. وفيه <code>!important</code> بيقلب الترتيب، وهو آخر حل مش أول حل.</p><h3 class="sub">أول خصائص تفيدك</h3><p><code>color</code> للنص، <code>background</code> للخلفية، <code>font-size</code> للحجم، <code>font-weight</code> للتخانة، <code>line-height</code> لتباعد السطور، و<code>text-align</code> للمحاذاة. جرّب واحدة واحدة، وشوف الفرق بعينك، مش بالتخمين.</p><h3 class="sub">إزاي تعدّل من غير ما تخرب</h3><p>أول حاجة تعملها في أي صفحة: اضبط الأساس على body (الخط، الخلفية، اللون، تباعد السطور)، وبعدها اشتغل عنصر عنصر. لو بدأت بتفاصيل صغيرة، هتلاقي نفسك بتصلّح كل حاجة تانية بعدين.</p><p>وبعد كل تعديل، افتح DevTools وشوف القواعد اللي بتتطبق على العنصر في تاب Styles. المتصفح بيوريك القواعد المشطوبة واللي غلبها إيه، وده أسرع من التخمين بمراحل.</p><p>وفيه حاجة بتوفر وقت: خلي الملف مقسّم بتعليقات (أساس، هيدر، كروت، فورم). الملف اللي بيكبر من غير تقسيم بيبقى مستحيل التعديل بعد أسبوعين.</p><p>وحاجة صغيرة بتوفر وقت: خلي أسماء المتغيرات في CSS واضحة، واستخدم متغيرات CSS (custom properties) للألوان المتكررة. لما تغيّر اللون الأساسي في مكان واحد، كل الصفحة بتتغير معاه، وده أول خطوة في أي نظام تصميم.</p></div></section>
   <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
-    <li>غيّر لون h1</li>
-    <li>غيّر font-size في body</li>
-    <li>ضيف class جديد بخلفية تانية</li>
-    <li>جرّب تشيل قاعدة وشوف الفرق</li>
+    <li>غيّر لون h1 لقيمة hex تانية</li>
+    <li>زوّد كلاس note على فقرة تالتة</li>
+    <li>شيل line-height من body وشوف الفرق في القراية</li>
+    <li>حط style على عنصر واحد بلون، وقارن مع قاعدة في الستايل</li>
+    <li>غيّر font-family لخط تاني وشوف الفرق</li>
 </ol>
 </div></section>
-  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">النسيان في الفاصلة المنقوطة بيوقف القاعدة اللي بعدها. لو قاعدة مش شغالة، شوف السطر اللي قبلها الأول.</p></div></div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">الستايل على العنصر بيكسب أي قاعدة تانية، فلو غيّرت في ملف CSS ومش حاصل حاجة، دوّر على style مكتوب على العنصر نفسه.</p></div></div></section>
   </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor ht-editor" data-lesson="309">
     <div class="card-head"><span>جرّب بنفسك</span><span>HTML و CSS</span></div>
     <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر HTML">&lt;style&gt;
-  body { font-family: system-ui, sans-serif; line-height: 1.7; padding: 16px; }
-  h1 { color: #0b3d91; }
-  p { color: #333; }
-  .note { background: #fff6d6; padding: 8px; }
+  body {
+    font-family: system-ui, sans-serif;
+    background: #0d1330;
+    color: #eef3ff;
+    line-height: 1.8;
+    padding: 24px;
+  }
+  h1 { color: #7fd4ff; }
+  .note {
+    background: #1b2a55;
+    border-right: 4px solid #4cd7ff;
+    padding: 12px;
+  }
 &lt;/style&gt;
 
-&lt;h1&gt;أول صفحة متنسّقة&lt;/h1&gt;
-&lt;p&gt;الخط بقى مقروء، والسطور مبعدة عن بعض.&lt;/p&gt;
-&lt;p class="note"&gt;الفقرة دي ليها خلفية فاتحة لأنها class اسمه note.&lt;/p&gt;</textarea>
+&lt;h1&gt;عنوان بلون مختلف&lt;/h1&gt;
+&lt;p&gt;الفقرة دي بتاخد الخط واللون من body بالوراثة.&lt;/p&gt;
+&lt;p class="note"&gt;الفقرة دي ليها كلاس note فليها خلفية وحد جانبي.&lt;/p&gt;</textarea>
     <div class="row"><button class="btn primary run" type="button">شغّل وشوف</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
     <div class="status" aria-live="polite"></div>
     <div class="out-label">المعاينة</div>
@@ -92,25 +106,43 @@
     <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>
   <section class="quiz" data-lesson="309">
     <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٢ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <p class="quiz-intro">٤ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
     <ol class="q-list">
-      <li class="q" data-a="0">
-        <p class="q-t">إيه الطريقة الصح لتوصيل ملف CSS؟</p>
+      <li class="q" data-a="2">
+        <p class="q-t">إيه الطريقة الصح لإضافة CSS في مشروع حقيقي؟</p>
         <div class="q-opts">
-          <label><input type="radio" name="q309-0" value="0"><span>link جوه head</span></label>
-          <label><input type="radio" name="q309-0" value="1"><span>style على كل عنصر</span></label>
-          <label><input type="radio" name="q309-0" value="2"><span>جوه body في الآخر</span></label>
+          <label><input type="radio" name="q309-0" value="0"><span>style على العنصر</span></label>
+          <label><input type="radio" name="q309-0" value="1"><span>وسم style في كل صفحة</span></label>
+          <label><input type="radio" name="q309-0" value="2"><span>ملف خارجي بـlink</span></label>
         </div>
-        <p class="q-why" hidden>الملف الخارجي عبر link هو الأساس: بيتحفظ في الكاش وبيتستخدم في كل الصفحات.</p>
+        <p class="q-why" hidden>الملف الخارجي بيتحمّل مرة وبيتخزن، وبيتعدل في مكان واحد لكل الصفحات.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">شكل القاعدة الصح إيه؟</p>
+        <p class="q-t">خصائص زي color وfont-family بتتوارث؟</p>
         <div class="q-opts">
-          <label><input type="radio" name="q309-1" value="0"><span>selector { property: value; }</span></label>
-          <label><input type="radio" name="q309-1" value="1"><span>property { selector: value; }</span></label>
-          <label><input type="radio" name="q309-1" value="2"><span>selector = property: value</span></label>
+          <label><input type="radio" name="q309-1" value="0"><span>أيوه من الأب للابن</span></label>
+          <label><input type="radio" name="q309-1" value="1"><span>لأ خالص</span></label>
+          <label><input type="radio" name="q309-1" value="2"><span>لو فيه class بس</span></label>
         </div>
-        <p class="q-why" hidden>المحدد الأول، وبعده بين الأقواس الخاصية وقيمتها، وكل تصريح بينتهي بفاصلة منقوطة.</p>
+        <p class="q-why" hidden>خصائص النص بتتوارث، وخصائص الصندوق زي margin وborder لأ.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">لو قاعدتين بنفس الأولوية، مين بيكسب؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q309-2" value="0"><span>اللي مكتوبة الأول</span></label>
+          <label><input type="radio" name="q309-2" value="1"><span>اللي مكتوبة بعدين</span></label>
+          <label><input type="radio" name="q309-2" value="2"><span>اللي أقصر</span></label>
+        </div>
+        <p class="q-why" hidden>لو الوزن متساوي، الترتيب هو اللي بيحكم: الأخيرة بتغلب.</p>
+      </li>
+      <li class="q" data-a="0">
+        <p class="q-t">إيه أول خاصية تضبطها عشان النص يبقى مقروء؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q309-3" value="0"><span>line-height</span></label>
+          <label><input type="radio" name="q309-3" value="1"><span>text-shadow</span></label>
+          <label><input type="radio" name="q309-3" value="2"><span>letter-spacing</span></label>
+        </div>
+        <p class="q-why" hidden>تباعد السطور هو أهم حاجة لراحة القراية، وبعده حجم الخط.</p>
       </li>
     </ol>
     <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
@@ -120,7 +152,7 @@
   </div>
   <nav class="pager">
     <a class="prev" href="ht-08.html"><small>المستوى اللي فات</small>HTML دلالي</a>
-    <a class="next" href="ht-10.html"><small>المستوى الجاي</small>محددات</a>
+    <a class="next" href="ht-10.html"><small>المستوى الجاي</small>المحددات</a>
   </nav>
   </div>
   <aside class="side" id="side">
@@ -132,13 +164,13 @@
         <a href="ht-01.html" data-lesson="301"><span class="sn">١</span><span class="st">أول صفحة</span></a>
         <a href="ht-02.html" data-lesson="302"><span class="sn">٢</span><span class="st">وسوم وسمات</span></a>
         <a href="ht-03.html" data-lesson="303"><span class="sn">٣</span><span class="st">عناوين ونصوص</span></a>
-        <a href="ht-04.html" data-lesson="304"><span class="sn">٤</span><span class="st">قوايم وروابط</span></a>
+        <a href="ht-04.html" data-lesson="304"><span class="sn">٤</span><span class="st">قوائم وروابط</span></a>
         <a href="ht-05.html" data-lesson="305"><span class="sn">٥</span><span class="st">صور</span></a>
         <a href="ht-06.html" data-lesson="306"><span class="sn">٦</span><span class="st">جداول</span></a>
         <a href="ht-07.html" data-lesson="307"><span class="sn">٧</span><span class="st">فورم</span></a>
         <a href="ht-08.html" data-lesson="308"><span class="sn">٨</span><span class="st">HTML دلالي</span></a>
         <a href="ht-09.html" class="on" data-lesson="309"><span class="sn">٩</span><span class="st">أول CSS</span></a>
-        <a href="ht-10.html" data-lesson="310"><span class="sn">١٠</span><span class="st">محددات</span></a>
+        <a href="ht-10.html" data-lesson="310"><span class="sn">١٠</span><span class="st">المحددات</span></a>
         <a href="ht-11.html" data-lesson="311"><span class="sn">١١</span><span class="st">الصندوق</span></a>
         <a href="ht-12.html" data-lesson="312"><span class="sn">١٢</span><span class="st">ترتيب واستجابة</span></a>
         <a class="side-exam" href="ht-exam.html"><span class="sn">🏁</span><span class="st">الامتحان النهائي</span></a>

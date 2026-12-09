@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HTML وCSS — المستوى ٧: الفورم والمدخلات</title>
-<meta name="description" content="مستوى ٧ في HTML وCSS: الفورم، ربط label بالحقل، وأنواع المدخلات.">
+<title>HTML وCSS — المستوى ٧: الفورم: مدخلات المستخدم</title>
+<meta name="description" content="مستوى ٧ في HTML وCSS: بنية الفورم، label وfor، أنواع input، التحقق من غير JavaScript، وسعة name.">
 <meta name="theme-color" content="#070b1f">
 <meta property="og:type" content="website">
-<meta property="og:title" content="HTML وCSS — المستوى ٧: الفورم والمدخلات">
-<meta property="og:description" content="مستوى ٧ في HTML وCSS: الفورم، ربط label بالحقل، وأنواع المدخلات.">
+<meta property="og:title" content="HTML وCSS — المستوى ٧: الفورم: مدخلات المستخدم">
+<meta property="og:description" content="مستوى ٧ في HTML وCSS: بنية الفورم، label وfor، أنواع input، التحقق من غير JavaScript، وسعة name.">
 <meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
@@ -26,13 +26,13 @@
     <details class="drawer mk-menu"><summary class="burger" aria-label="القائمة">☰</summary><nav class="drawer-panel">        <a href="ht-01.html" data-lesson="301"><span class="n">١</span><span>أول صفحة</span></a>
         <a href="ht-02.html" data-lesson="302"><span class="n">٢</span><span>وسوم وسمات</span></a>
         <a href="ht-03.html" data-lesson="303"><span class="n">٣</span><span>عناوين ونصوص</span></a>
-        <a href="ht-04.html" data-lesson="304"><span class="n">٤</span><span>قوايم وروابط</span></a>
+        <a href="ht-04.html" data-lesson="304"><span class="n">٤</span><span>قوائم وروابط</span></a>
         <a href="ht-05.html" data-lesson="305"><span class="n">٥</span><span>صور</span></a>
         <a href="ht-06.html" data-lesson="306"><span class="n">٦</span><span>جداول</span></a>
         <a href="ht-07.html" class="on" data-lesson="307"><span class="n">٧</span><span>فورم</span></a>
         <a href="ht-08.html" data-lesson="308"><span class="n">٨</span><span>HTML دلالي</span></a>
         <a href="ht-09.html" data-lesson="309"><span class="n">٩</span><span>أول CSS</span></a>
-        <a href="ht-10.html" data-lesson="310"><span class="n">١٠</span><span>محددات</span></a>
+        <a href="ht-10.html" data-lesson="310"><span class="n">١٠</span><span>المحددات</span></a>
         <a href="ht-11.html" data-lesson="311"><span class="n">١١</span><span>الصندوق</span></a>
         <a href="ht-12.html" data-lesson="312"><span class="n">١٢</span><span>ترتيب واستجابة</span></a>
         <a href="html.html"><span class="n">☰</span><span>كل المستويات</span></a>
@@ -52,38 +52,47 @@
   <div class="tabs" id="lessonTabs" hidden><button class="tab is-active" type="button" data-tab="sharh"><span class="ti">📖</span>شرح المستوى</button><button class="tab" type="button" data-tab="code"><span class="ti">&lt;/&gt;</span>الكود</button><button class="tab" type="button" data-tab="quiz"><span class="ti">?</span>اختبر فهمك</button></div>
   <div id="lesson-body">
   <div class="tabpanel is-active" data-tab="sharh">
-    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">الفورم والمدخلات</h1></div><p class="panel-body">الفورم هو المكان اللي المستخدم بيكتب فيه. الـ label هو اللي بيخلي الكتابة ممكنة أصلًا للي بيستخدم الكيبورد أو قارئ الشاشة.</p></div>
+    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">الفورم: مدخلات المستخدم</h1></div><p class="panel-body">الفورم هو المكان اللي المستخدم بيكتب فيه. لو مش واضح ومربوط صح، البيانات بتوصل ناقصة أو غلط.</p></div>
   <section class="read">
-  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>ثلاث حاجات مش بتتنسى</b></div><div class="lcard-body"><p>الفورم <code>&lt;form&gt;</code> جواه <code>&lt;input&gt;</code> و<code>&lt;label&gt;</code> و<code>&lt;button&gt;</code>.</p><ul class="body-list">
-        <li>كل input ليه <code>id</code>، والـ label ليه <code>for</code> بنفس القيمة.</li>
-        <li><code>type</code> بيحدد نوع الإدخال: <code>text</code>، <code>email</code>، <code>number</code>، <code>password</code>.</li>
-        <li><code>required</code> بيمنع الإرسال الفاضي، و<code>placeholder</code> مثال بس مش بديل عن label.</li>
-      </ul></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>label: الربط اللي الناس بتنساه</b></div><div class="lcard-body"><p>كل حقل في الفورم ليه وظيفة: <code>&lt;input&gt;</code> لسطر واحد، <code>&lt;textarea&gt;</code> لنص طويل، <code>&lt;select&gt;</code> لاختيار من قايمة، و<code>&lt;button&gt;</code> للإرسال أو أي فعل.</p><p>الحقل من غير <code>label</code> بيسيب المستخدم يخمّن، وقارئ الشاشة بيقول "حقل نص" من غير اسم. الربط بيتم بطريقتين: <code>&lt;label for="email"&gt;</code> مع <code>id="email"</code> على الحقل، أو بلف الحقل جوه الـlabel. الأولى أنضف لو التصميم بيفصلهم.</p><h3 class="sub">أنواع input اللي بتفرق فعلًا</h3><ul class="body-list">
+        <li><code>type="email"</code> بيفتح لوحة مفاتيح فيها @ على الموبايل، وبيتحقق من الشكل قبل الإرسال.</li>
+        <li><code>type="tel"</code> لوحة أرقام، <code>type="number"</code> أرقام بأسهم، <code>type="date"</code> منتقي تاريخ.</li>
+        <li><code>type="password"</code> بيخفي الحروف، <code>type="checkbox"</code> اختيار متعدد، <code>type="radio"</code> اختيار واحد من مجموعة.</li>
+      </ul><p>اختيار النوع الصح بيوفر على المستخدم كتابة، وبيدي تحقق مجاني من المتصفح.</p><h3 class="sub">التحقق من غير JavaScript</h3><p>سمات زي <code>required</code> و<code>minlength</code> و<code>pattern</code> و<code>max</code> بتخلي المتصفح يرفض الإرسال ويشرح السبب. ده أول خط دفاع، ومش بديل عن التحقق في السيرفر، لأن أي حد يقدر يعدّل الصفحة من عندو.</p><h3 class="sub">name هو اللي بيتبعت</h3><p>الحقل من غير <code>name</code> مش بيتبعت مع الفورم أصلًا. الاسم ده هو المفتاح اللي السيرفر بيقرا بيه القيمة. غلطة شائعة: تحط id وتنسى name، وتستغرب إن البيانات مش واصلة.</p><h3 class="sub">أزرار وشكل الإرسال</h3><p>الزرار جوه الفورم بيرسل بشكل افتراضي، فلو عايز زرار عادي اكتب <code>type="button"</code>. و<code>type="submit"</code> هو اللي بيرسل. الفورم نفسه ليه <code>action</code> (الوجهة) و<code>method</code> (GET أو POST).</p><p>وفي حاجة مهمة في التجربة: لو حطيت <code>onsubmit="return false"</code> أو منعت الإرسال في JavaScript، الصفحة مش هتتنقل وهتشوف بياناتك، وده أسهل طريقة تتأكد إن الفورم شغال قبل ما توصله بسيرفر.</p><h3 class="sub">تجربة الفورم خطوة بخطوة</h3><p>اكتب فورم بسيط، وجرّب ترسله وهو فاضي. المتصفح هيوقفك ويقول لك الحقل المطلوب. بعدها املأ الإيميل بحاجة غلط زي "test" وشوف الرسالة بتتغير. التحقق ده بيحصل من غير أي سطر JavaScript، وده أول خط في أي فورم محترم.</p><p>بعد كده افتح DevTools، روح على تاب Network، واضغط إرسال. لو الفورم ليه action حقيقي هتشوف الطلب، وهتشوف الأسماء اللي بتروح للسيرفر. ده اللي بيوريك على الحقيقة إن الـname هو اللي بيتحرك مش الـid.</p><p>ولما تكبر، هتضيف تحقق في JavaScript وفي السيرفر. لكن الأساس اللي هيفضل شغال حتى لو الجافاسكربت اتقفل: عناصر صح، labels مربوطة، وسمات تحقق بسيطة.</p></div></section>
   <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
-    <li>اضغط على كلمة «اسمك» وشوف المؤشر بيروح فين</li>
-    <li>جرّب تبعت الفورم فاضي</li>
-    <li>غيّر type لـnumber وشوف الكيبورد على الموبايل</li>
-    <li>شيل label وشوف الفرق</li>
+    <li>جرّب ترسل والفورم فاضي وشوف رسالة المتصفح</li>
+    <li>شيل name من حقل وشوف الفرق في البيانات المرسلة</li>
+    <li>غيّر type بتاع الإيميل لـtext وقارن التحقق</li>
+    <li>ضيف checkbox لشروط الاستخدام بـrequired</li>
+    <li>غيّر placeholder لنص أوضح</li>
 </ol>
 </div></section>
-  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">placeholder مش label: بيختفي أول ما تكتب، واللي بيقرا بالسمع مش هيسمعه. الاتنين مش بدائل لبعض.</p></div></div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">الحقل من غير label مش بس مشكلة شكل، هو مشكلة فهم. والـplaceholder مش بديل عن label، لأنه بيختفي أول ما المستخدم يكتب.</p></div></div></section>
   </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor ht-editor" data-lesson="307">
     <div class="card-head"><span>جرّب بنفسك</span><span>HTML و CSS</span></div>
-    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر HTML">&lt;form&gt;
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر HTML">&lt;h1&gt;كلمني&lt;/h1&gt;
+&lt;form onsubmit="return false"&gt;
   &lt;p&gt;
-    &lt;label for="name"&gt;اسمك&lt;/label&gt;
-    &lt;input id="name" name="name" type="text" required&gt;
+    &lt;label for="name"&gt;اسمك&lt;/label&gt;&lt;br&gt;
+    &lt;input id="name" name="name" type="text" required placeholder="اكتب اسمك"&gt;
   &lt;/p&gt;
   &lt;p&gt;
-    &lt;label for="mail"&gt;إيميلك&lt;/label&gt;
-    &lt;input id="mail" name="mail" type="email" placeholder="you@example.com"&gt;
+    &lt;label for="mail"&gt;إيميلك&lt;/label&gt;&lt;br&gt;
+    &lt;input id="mail" name="email" type="email" required&gt;
   &lt;/p&gt;
   &lt;p&gt;
-    &lt;label for="msg"&gt;رسالتك&lt;/label&gt;
-    &lt;textarea id="msg" name="msg" rows="3"&gt;&lt;/textarea&gt;
+    &lt;label for="msg"&gt;رسالتك&lt;/label&gt;&lt;br&gt;
+    &lt;textarea id="msg" name="message" rows="4"&gt;&lt;/textarea&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;label for="topic"&gt;الموضوع&lt;/label&gt;
+    &lt;select id="topic" name="topic"&gt;
+      &lt;option&gt;سؤال&lt;/option&gt;
+      &lt;option&gt;اقتراح&lt;/option&gt;
+    &lt;/select&gt;
   &lt;/p&gt;
   &lt;button type="submit"&gt;ابعت&lt;/button&gt;
 &lt;/form&gt;</textarea>
@@ -97,7 +106,7 @@
     <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>
   <section class="quiz" data-lesson="307">
     <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٢ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <p class="quiz-intro">٤ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
     <ol class="q-list">
       <li class="q" data-a="1">
         <p class="q-t">إزاي تربط label بحقل الإدخال؟</p>
@@ -109,13 +118,31 @@
         <p class="q-why" hidden>for = id هو الربط الرسمي، وبيه الضغط على النص بينقل المؤشر للحقل.</p>
       </li>
       <li class="q" data-a="1">
-        <p class="q-t">placeholder يكفي بدل label؟</p>
+        <p class="q-t">الحقل من غير name بيتصرف إزاي مع الفورم؟</p>
         <div class="q-opts">
-          <label><input type="radio" name="q307-1" value="0"><span>أيوه</span></label>
-          <label><input type="radio" name="q307-1" value="1"><span>لأ، بيختفي أول ما تكتب ومش بيتقرا زيه</span></label>
-          <label><input type="radio" name="q307-1" value="2"><span>أيوه لو النص قصير</span></label>
+          <label><input type="radio" name="q307-1" value="0"><span>بيتبعت باسم id</span></label>
+          <label><input type="radio" name="q307-1" value="1"><span>مش بيتبعت خالص</span></label>
+          <label><input type="radio" name="q307-1" value="2"><span>بيتبعت باسم فاضي</span></label>
         </div>
-        <p class="q-why" hidden>الـplaceholder مثال مؤقت، والـlabel هو الاسم الدائم للحقل.</p>
+        <p class="q-why" hidden>name هو المفتاح اللي البيانات بتتبعت بيه. من غيره الحقل مش داخل الإرسال أصلًا.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">إيه فايدة required؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q307-2" value="0"><span>بيخلي الحقل مقروء بس</span></label>
+          <label><input type="radio" name="q307-2" value="1"><span>المتصفح بيرفض إرسال الفورم والحقل فاضي</span></label>
+          <label><input type="radio" name="q307-2" value="2"><span>بيخلي الحقل أرقام بس</span></label>
+        </div>
+        <p class="q-why" hidden>ده تحقق مجاني من المتصفح، ومش بديل عن التحقق في السيرفر.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">الزرار جوه الفورم بيعمل إيه لو مكتبتش type؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q307-3" value="0"><span>مبيعملش حاجة</span></label>
+          <label><input type="radio" name="q307-3" value="1"><span>بيرسل الفورم</span></label>
+          <label><input type="radio" name="q307-3" value="2"><span>بيمسح الحقول</span></label>
+        </div>
+        <p class="q-why" hidden>الافتراضي submit. لو عايز زرار عادي اكتب type="button".</p>
       </li>
     </ol>
     <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
@@ -137,13 +164,13 @@
         <a href="ht-01.html" data-lesson="301"><span class="sn">١</span><span class="st">أول صفحة</span></a>
         <a href="ht-02.html" data-lesson="302"><span class="sn">٢</span><span class="st">وسوم وسمات</span></a>
         <a href="ht-03.html" data-lesson="303"><span class="sn">٣</span><span class="st">عناوين ونصوص</span></a>
-        <a href="ht-04.html" data-lesson="304"><span class="sn">٤</span><span class="st">قوايم وروابط</span></a>
+        <a href="ht-04.html" data-lesson="304"><span class="sn">٤</span><span class="st">قوائم وروابط</span></a>
         <a href="ht-05.html" data-lesson="305"><span class="sn">٥</span><span class="st">صور</span></a>
         <a href="ht-06.html" data-lesson="306"><span class="sn">٦</span><span class="st">جداول</span></a>
         <a href="ht-07.html" class="on" data-lesson="307"><span class="sn">٧</span><span class="st">فورم</span></a>
         <a href="ht-08.html" data-lesson="308"><span class="sn">٨</span><span class="st">HTML دلالي</span></a>
         <a href="ht-09.html" data-lesson="309"><span class="sn">٩</span><span class="st">أول CSS</span></a>
-        <a href="ht-10.html" data-lesson="310"><span class="sn">١٠</span><span class="st">محددات</span></a>
+        <a href="ht-10.html" data-lesson="310"><span class="sn">١٠</span><span class="st">المحددات</span></a>
         <a href="ht-11.html" data-lesson="311"><span class="sn">١١</span><span class="st">الصندوق</span></a>
         <a href="ht-12.html" data-lesson="312"><span class="sn">١٢</span><span class="st">ترتيب واستجابة</span></a>
         <a class="side-exam" href="ht-exam.html"><span class="sn">🏁</span><span class="st">الامتحان النهائي</span></a>

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HTML وCSS — المستوى ١٢: Flexbox والاستجابة للموبايل</title>
-<meta name="description" content="مستوى ١٢ في HTML وCSS: Flexbox للترتيب، وmedia query للاستجابة على الموبايل.">
+<title>HTML وCSS — المستوى ١٢: الترتيب والاستجابة: flex وmedia queries</title>
+<meta name="description" content="مستوى ١٢ في HTML وCSS: flexbox الأساسي، flex-wrap، gap، media queries، وقواعد التصميم المتجاوب.">
 <meta name="theme-color" content="#070b1f">
 <meta property="og:type" content="website">
-<meta property="og:title" content="HTML وCSS — المستوى ١٢: Flexbox والاستجابة للموبايل">
-<meta property="og:description" content="مستوى ١٢ في HTML وCSS: Flexbox للترتيب، وmedia query للاستجابة على الموبايل.">
+<meta property="og:title" content="HTML وCSS — المستوى ١٢: الترتيب والاستجابة: flex وmedia queries">
+<meta property="og:description" content="مستوى ١٢ في HTML وCSS: flexbox الأساسي، flex-wrap، gap، media queries، وقواعد التصميم المتجاوب.">
 <meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
@@ -26,13 +26,13 @@
     <details class="drawer mk-menu"><summary class="burger" aria-label="القائمة">☰</summary><nav class="drawer-panel">        <a href="ht-01.html" data-lesson="301"><span class="n">١</span><span>أول صفحة</span></a>
         <a href="ht-02.html" data-lesson="302"><span class="n">٢</span><span>وسوم وسمات</span></a>
         <a href="ht-03.html" data-lesson="303"><span class="n">٣</span><span>عناوين ونصوص</span></a>
-        <a href="ht-04.html" data-lesson="304"><span class="n">٤</span><span>قوايم وروابط</span></a>
+        <a href="ht-04.html" data-lesson="304"><span class="n">٤</span><span>قوائم وروابط</span></a>
         <a href="ht-05.html" data-lesson="305"><span class="n">٥</span><span>صور</span></a>
         <a href="ht-06.html" data-lesson="306"><span class="n">٦</span><span>جداول</span></a>
         <a href="ht-07.html" data-lesson="307"><span class="n">٧</span><span>فورم</span></a>
         <a href="ht-08.html" data-lesson="308"><span class="n">٨</span><span>HTML دلالي</span></a>
         <a href="ht-09.html" data-lesson="309"><span class="n">٩</span><span>أول CSS</span></a>
-        <a href="ht-10.html" data-lesson="310"><span class="n">١٠</span><span>محددات</span></a>
+        <a href="ht-10.html" data-lesson="310"><span class="n">١٠</span><span>المحددات</span></a>
         <a href="ht-11.html" data-lesson="311"><span class="n">١١</span><span>الصندوق</span></a>
         <a href="ht-12.html" class="on" data-lesson="312"><span class="n">١٢</span><span>ترتيب واستجابة</span></a>
         <a href="html.html"><span class="n">☰</span><span>كل المستويات</span></a>
@@ -52,38 +52,54 @@
   <div class="tabs" id="lessonTabs" hidden><button class="tab is-active" type="button" data-tab="sharh"><span class="ti">📖</span>شرح المستوى</button><button class="tab" type="button" data-tab="code"><span class="ti">&lt;/&gt;</span>الكود</button><button class="tab" type="button" data-tab="quiz"><span class="ti">?</span>اختبر فهمك</button></div>
   <div id="lesson-body">
   <div class="tabpanel is-active" data-tab="sharh">
-    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">Flexbox والاستجابة للموبايل</h1></div><p class="panel-body">الصفحة بتتقري على موبايل ٣٦٠ بكسل وعلى شاشة كبيرة. Flexbox بيرتّب العناصر، وmedia query بيغيّر الترتيب على المقاسات الصغيرة.</p></div>
+    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">الترتيب والاستجابة: flex وmedia queries</h1></div><p class="panel-body">الصفحة بتتفتح على شاشة ٣٦٠ بكسل وعلى شاشة ١٤٤٠. التخطيط الصح هو اللي بيشتغل على الاتنين.</p></div>
   <section class="read">
-  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الاستجابة</b></div><div class="lcard-body"><p>على الأب: <code>display: flex</code> و<code>gap</code>، وعلى الأولاد <code>flex: 1</code> لو عايزهم يتقاسموا المسافة.</p><ul class="body-list">
-        <li><code>@media (max-width: 600px) { ... }</code> بيشتغل على الشاشات الصغيرة.</li>
-        <li>على الموبايل خلي الترتيب عمود: <code>flex-direction: column</code>.</li>
-        <li>اختبر دايمًا بعرض ٣٦٠ قبل ما تقول خلصت.</li>
-      </ul></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>flexbox في سطرين</b></div><div class="lcard-body"><p>قبل CSS كانوا بيرتبوا بـtables، ودلوقتي بنرتب بصناديق مرنة. أشهر أداة للترتيب في سطر واحد هي <code>flexbox</code>، وأهم قاعدة معاها إن الشكل الافتراضي للموبايل، وبعدين نوسّع للشاشات الكبيرة.</p><p>بتحط <code>display: flex</code> على الأب، وبعدها كل الأبناء بيترتبوا في صف. اللي بتتحكم فيه:</p><ul class="body-list">
+        <li><code>gap</code> المسافة بين العناصر، وده أنضف من الهوامش.</li>
+        <li><code>justify-content</code> التوزيع على المحور الأساسي: من الأول، في النص، بين العناصر.</li>
+        <li><code>align-items</code> المحاذاة على المحور التاني: فوق، في النص، تحت.</li>
+        <li><code>flex-wrap: wrap</code> بيخلي العناصر تنزل سطر جديد لما المساحة تخلص.</li>
+      </ul><h3 class="sub">الالتفاف بدل التصغير</h3><p>لو عندك ثلاث كروت وعرض الشاشة ضيق، من غير <code>flex-wrap</code> الكروت هتتصغّر لحد ما المحتوى يبقى غير مقروء. مع <code>wrap</code>، الكارت بينزل سطر لوحده ويفضل مقروء. ده الفرق العملي بين صفحة بتتكسر وصفحة بتتأقلم.</p><h3 class="sub">media query: نفس الصفحة بأشكال</h3><p>الـmedia query بتقول: لو الشاشة أعرض من كذا، طبّق الستايل ده. بتتكتب في آخر الملف بعد الستايل الأساسي، عشان اللي بعدين يكسب.</p><ul class="body-list">
+        <li>الأساس: تخطيط عمودي بسيط، مناسب للموبايل.</li>
+        <li>من ٦٠٠ بكسل: العناصر تبقى في صفين.</li>
+        <li>من ٩٠٠ بكسل: صف واحد فيه تلات عناصر.</li>
+      </ul><h3 class="sub">إزاي تجرب من غير ما تسيب المتصفح</h3><p>افتح DevTools واضغط على أيقونة الموبايل، وغيّر العرض بالسحب. جرّب ٣٢٠ و٣٦٠ و٧٦٨ و١٢٠٠. أي حاجة بتطلع برة الشاشة أو نص بيلزق في نص، صلّحها في نفس اللحظة مش بعدين.</p><h3 class="sub">قواعد ثابتة</h3><p>متحددش عرض ثابت لعنصر المفروض يتأقلم، استخدم <code>max-width</code> و<code>%</code>. وخلي الصور <code>max-width: 100%</code> عشان متطلعش برة الصندوق. والخطوط بـ<code>rem</code> عشان تكبر مع إعدادات المستخدم.</p><h3 class="sub">خطة عملية لصفحة متجاوبة</h3><p>ابدأ بعرض ٣٢٠ بكسل: كل حاجة فوق بعض، والخط مقروء، والزرار بحجم ينفع بالإصبع. بعد كده وسّع لحد ٧٠٠ بكسل وحوّل الأعمدة لصفين. بعدها ١٠٠٠ بكسل لصف واحد فيه تلات أعمدة. في كل مرحلة اسأل نفسك: إيه اللي بقى وحش دلوقتي؟</p><p>متكتبش مقاسات ثابتة للعناصر اللي المفروض تتأقلم، واستخدم <code>max-width</code> و<code>gap</code>. وخلي بالك من النص الطويل جوه الكروت: لو مش عارف يتقطع صح، الكارت هيبقى أعرض من الشاشة.</p><p>وأخيرًا جرّب على موبايل حقيقي لو تقدر. محاكي المتصفح قريب، لكن الإصبع والشمس والنت البطيء حاجات مفيش محاكي بيوصفها.</p></div></section>
   <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
-    <li>صغّر نافذة المتصفح وشوف الكروت بتترتب عمودي</li>
-    <li>غيّر gap</li>
-    <li>جرّب flex: 2 على كارت واحد</li>
-    <li>ضيف كارت رابع وشوف الترتيب</li>
+    <li>صغّر نافذة المعاينة وشوف الكروت بتنزل سطر</li>
+    <li>غيّر flex: 1 1 240px لـflex: 1 وشوف الفرق</li>
+    <li>غيّر justify-content لـcenter وقارن</li>
+    <li>زوّد media query تانية عند 1000 بكسل</li>
+    <li>شيل flex-wrap وشوف الكروت بتتصغّر إزاي</li>
 </ol>
 </div></section>
-  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">تصميم على شاشة كبيرة بس بيطلع مكسور على الموبايل. اختبر بعرض ٣٦٠ قبل التسليم، مش بعد الشكوى.</p></div></div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">تخطيط مصمم على شاشة كبيرة بس بيتكسر على الموبايل. ابدأ صغير ووسّع، لأن العكس بيخليك تحاول تقلّص حاجة مصممة لغرفة كبيرة.</p></div></div></section>
   </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor ht-editor" data-lesson="312">
     <div class="card-head"><span>جرّب بنفسك</span><span>HTML و CSS</span></div>
     <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر HTML">&lt;style&gt;
-  .row { display: flex; gap: 12px; }
-  .row &gt; div { flex: 1; padding: 14px; border: 1px solid #ccd; border-radius: 10px; background: #f7f9ff; }
-  @media (max-width: 600px) {
-    .row { flex-direction: column; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; background: #0d1330; color: #eef3ff; padding: 20px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .row &gt; div {
+    flex: 1 1 240px;
+    background: #16224a;
+    border: 1px solid #4cd7ff55;
+    border-radius: 12px;
+    padding: 14px;
+  }
+  @media (min-width: 700px) {
+    .row { gap: 20px; }
+    .row &gt; div { padding: 20px; }
   }
 &lt;/style&gt;
 
+&lt;h1&gt;كروت بتتأقلم&lt;/h1&gt;
 &lt;div class="row"&gt;
-  &lt;div&gt;كارت أول&lt;/div&gt;
-  &lt;div&gt;كارت تاني&lt;/div&gt;
-  &lt;div&gt;كارت تالت&lt;/div&gt;
+  &lt;div&gt;&lt;b&gt;كارت ١&lt;/b&gt;&lt;p&gt;بياخد مساحة متساوية.&lt;/p&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;b&gt;كارت ٢&lt;/b&gt;&lt;p&gt;وبينزل سطر لو المساحة ضاقت.&lt;/p&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;b&gt;كارت ٣&lt;/b&gt;&lt;p&gt;وجرّب تصغّر النافذة وتشوف.&lt;/p&gt;&lt;/div&gt;
 &lt;/div&gt;</textarea>
     <div class="row"><button class="btn primary run" type="button">شغّل وشوف</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
     <div class="status" aria-live="polite"></div>
@@ -95,25 +111,43 @@
     <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>
   <section class="quiz" data-lesson="312">
     <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٢ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <p class="quiz-intro">٤ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
     <ol class="q-list">
       <li class="q" data-a="0">
-        <p class="q-t">إزاي تخلي عناصر الأب تترتب في صف بـFlexbox؟</p>
+        <p class="q-t">إيه فايدة flex-wrap؟</p>
         <div class="q-opts">
-          <label><input type="radio" name="q312-0" value="0"><span>display: flex على الأب</span></label>
-          <label><input type="radio" name="q312-0" value="1"><span>display: flex على كل ولد</span></label>
-          <label><input type="radio" name="q312-0" value="2"><span>float: right</span></label>
+          <label><input type="radio" name="q312-0" value="0"><span>بيخلي العناصر تنزل سطر جديد لما المساحة تخلص</span></label>
+          <label><input type="radio" name="q312-0" value="1"><span>بيخلي العناصر تتصغّر</span></label>
+          <label><input type="radio" name="q312-0" value="2"><span>بيخفي الزيادة</span></label>
         </div>
-        <p class="q-why" hidden>flex بيتحط على الحاوية، والأولاد بيرتبوا جواها، وgap بتضبط المسافات.</p>
+        <p class="q-why" hidden>الالتفاف بيحافظ على مقروئية العناصر بدل ما تتصغّر لحد ما تبقى غير مقروءة.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">إيه أنسب بداية لتصميم متجاوب؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q312-1" value="0"><span>تصميم للشاشة الكبيرة وبعدين تصغّره</span></label>
+          <label><input type="radio" name="q312-1" value="1"><span>تصميم للموبايل وبعدين توسّعه</span></label>
+          <label><input type="radio" name="q312-1" value="2"><span>تصميمين منفصلين</span></label>
+        </div>
+        <p class="q-why" hidden>الموبايل أولًا بيخليك تبني الأساس بأقل مساحة، والتوسيع بيبقى إضافات بسيطة.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">إزاي تغيّر الترتيب على الموبايل بس؟</p>
+        <p class="q-t">إيه الفرق بين justify-content وalign-items؟</p>
         <div class="q-opts">
-          <label><input type="radio" name="q312-1" value="0"><span>media query بعرض أقصى</span></label>
-          <label><input type="radio" name="q312-1" value="1"><span>تحذف الـflex</span></label>
-          <label><input type="radio" name="q312-1" value="2"><span>تعمل صفحة تانية</span></label>
+          <label><input type="radio" name="q312-2" value="0"><span>justify للمحور الأساسي وalign للمحور التاني</span></label>
+          <label><input type="radio" name="q312-2" value="1"><span>العكس</span></label>
+          <label><input type="radio" name="q312-2" value="2"><span>زي بعض</span></label>
         </div>
-        <p class="q-why" hidden>@media (max-width: 600px) بيطبّق القواعد على الشاشات الصغيرة بس، والصفحة واحدة.</p>
+        <p class="q-why" hidden>في صف أفقي: justify بتوزّع أفقي وalign بتحاذي رأسي.</p>
+      </li>
+      <li class="q" data-a="0">
+        <p class="q-t">الصور بتطلع برة الصندوق على الموبايل. إيه الحل؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q312-3" value="0"><span>max-width: 100% على الصور</span></label>
+          <label><input type="radio" name="q312-3" value="1"><span>تصغير الصفحة</span></label>
+          <label><input type="radio" name="q312-3" value="2"><span>إخفاء الصور</span></label>
+        </div>
+        <p class="q-why" hidden>max-width: 100% بتخلي الصورة تتصغّر مع الصندوق من غير ما تتشوه.</p>
       </li>
     </ol>
     <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
@@ -135,13 +169,13 @@
         <a href="ht-01.html" data-lesson="301"><span class="sn">١</span><span class="st">أول صفحة</span></a>
         <a href="ht-02.html" data-lesson="302"><span class="sn">٢</span><span class="st">وسوم وسمات</span></a>
         <a href="ht-03.html" data-lesson="303"><span class="sn">٣</span><span class="st">عناوين ونصوص</span></a>
-        <a href="ht-04.html" data-lesson="304"><span class="sn">٤</span><span class="st">قوايم وروابط</span></a>
+        <a href="ht-04.html" data-lesson="304"><span class="sn">٤</span><span class="st">قوائم وروابط</span></a>
         <a href="ht-05.html" data-lesson="305"><span class="sn">٥</span><span class="st">صور</span></a>
         <a href="ht-06.html" data-lesson="306"><span class="sn">٦</span><span class="st">جداول</span></a>
         <a href="ht-07.html" data-lesson="307"><span class="sn">٧</span><span class="st">فورم</span></a>
         <a href="ht-08.html" data-lesson="308"><span class="sn">٨</span><span class="st">HTML دلالي</span></a>
         <a href="ht-09.html" data-lesson="309"><span class="sn">٩</span><span class="st">أول CSS</span></a>
-        <a href="ht-10.html" data-lesson="310"><span class="sn">١٠</span><span class="st">محددات</span></a>
+        <a href="ht-10.html" data-lesson="310"><span class="sn">١٠</span><span class="st">المحددات</span></a>
         <a href="ht-11.html" data-lesson="311"><span class="sn">١١</span><span class="st">الصندوق</span></a>
         <a href="ht-12.html" class="on" data-lesson="312"><span class="sn">١٢</span><span class="st">ترتيب واستجابة</span></a>
         <a class="side-exam" href="ht-exam.html"><span class="sn">🏁</span><span class="st">الامتحان النهائي</span></a>

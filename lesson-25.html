@@ -66,7 +66,7 @@
   </div>
 </header>
 <main>
-  <div class="lsn-row"><div class="lr-prog"><small>التقدم</small><span class="lr-bar"><i id="ccFill"></i></span><b id="ccPct">0%</b></div><div class="lr-mid"><button class="mk-fav lsn-fav" type="button" data-fav="lesson-25.html" data-kind="lesson" data-title="بايثون من الصفر - العودية: دالة بتنادي نفسها" aria-label="المفضلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button><b>بايثون من الصفر</b><span>العودية: دالة بتنادي نفسها</span></div><div class="lr-cnt"><small>الدرس</small><b id="ccCount"><i>25</i> / <em>35</em></b></div></div>
+  <div class="course-card"><img class="cc-logo" src="assets/python-logo.svg" alt="" width="46" height="46"><div class="cc-body"><b>بايثون من الصفر</b><span class="cc-badge">متاح الآن ✓</span><div class="cc-prog"><span id="ccFill"></span></div><div class="cc-meta"><span id="ccCount">الدرس ٢٥ من ٣٥</span><span class="cc-chart">▮▮▮</span></div></div></div>
   <div class="crumb"><a class="bc" href="courses.html"><span class="bc-home">🏠</span><span>الكورسات</span><span class="bc-sep">‹</span><span>بايثون من الصفر</span><span class="bc-sep">‹</span><span class="bc-cur">الدرس ٢٥</span></a><span class="pill done" id="donePill" hidden></span></div>
   <div class="lesson-wrap">
   <div class="lesson-main">
@@ -74,10 +74,10 @@
   <div class="player"><div class="video"><video controls playsinline preload="metadata" poster="media/ep25.jpg" src="media/ep25.mp4" aria-label="العودية: دالة بتنادي نفسها"></video><button class="play-big" type="button" aria-label="تشغيل الفيديو"><span>▶</span></button><span class="hd">HD</span></div><div class="player-cap"><h1 class="lesson-h1">العودية: دالة بتنادي نفسها</h1><p class="lesson-lede">العودية (recursion) يعني دالة بتنادي نفسها. الفكرة بسيطة: بدل ما تحل المشكلة كلها مرة واحدة، حل جزء صغير، وسيب الباقي لنفس الدالة على نسخة أصغر منها، لحد ما توصل لحالة صغيرة معروفة الجواب.</p></div></div>
   <div class="dl"><a class="btn" href="media/ep25-marked.mp4" download="barmaga-fi-daqiqa-ep25.mp4">⬇️ حمّل الفيديو (عليه علامة القناة)</a></div>
   <div class="dl-note">الفيديو اللي فوق من غير علامة، والنسخة اللي بتتحمّل عليها علامة «برمجة في دقيقة».</div>
-  <div class="tabs" id="lessonTabs" hidden><button class="tab" type="button" data-tab="code"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 7 3.500 12l5 5M15.500 7l5 5-5 5M13.500 5l-3 14" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><span>الكود</span></button><button class="tab is-active" type="button" data-tab="sharh"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4.3 8.7 4.2 12 6c3.3-1.8 6.5-1.7 9-.5V19c-2.500-1.200-5.700-1.100-9 .7-3.300-1.800-6.500-1.900-9-.7z"/></svg><span>شرح الدرس</span></button><button class="tab" type="button" data-tab="quiz"><span class="ti q" aria-hidden="true">?</span><span>اختبار الفهم</span></button></div>
+  <div class="tabs" id="lessonTabs" hidden><button class="tab is-active" type="button" data-tab="sharh"><span class="ti">📖</span>شرح الدرس</button><button class="tab" type="button" data-tab="code"><span class="ti">&lt;/&gt;</span>الكود</button><button class="tab" type="button" data-tab="quiz"><span class="ti">?</span>اختبر فهمك</button></div>
   <div id="lesson-body">
   <div class="tabpanel is-active" data-tab="sharh">
-    <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>شرح الدرس</b></div><p class="panel-body">العودية (recursion) يعني دالة بتنادي نفسها. الفكرة بسيطة: بدل ما تحل المشكلة كلها مرة واحدة، حل جزء صغير، وسيب الباقي لنفس الدالة على نسخة أصغر منها، لحد ما توصل لحالة صغيرة معروفة الجواب.</p></div>
+    <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>ماذا سنتعلم في هذا الدرس؟</b></div><p class="panel-body">العودية (recursion) يعني دالة بتنادي نفسها. الفكرة بسيطة: بدل ما تحل المشكلة كلها مرة واحدة، حل جزء صغير، وسيب الباقي لنفس الدالة على نسخة أصغر منها، لحد ما توصل لحالة صغيرة معروفة الجواب.</p></div>
   <section class="read">
   <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الحالة الأساسية: أهم سطر في الدالة</b></div><div class="lcard-body">    <p>كل دالة عودية لازم يكون فيها شرط بيوقف النداء. من غيره الدالة هتفضل تنادي نفسها للأبد. في المضروب، الحالة الأساسية هي n == 1 بترجع 1.</p>
 </div></section>
@@ -148,7 +148,7 @@ print(total([1, 2, 3, 4]))</code></pre>
     <li>جرّب بأرقام صغيرة، وتابع النداءات واحدة واحدة.</li>
 </ol>
 </div></section>
-  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">★</span><b>معلومة إضافية</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/mock/rocket.webp" alt="" width="64" height="64"><p class="tip-t">أشهر غلطة: تنسى الحالة الأساسية أو تنسى return قبل النداء العودي، فتطلع RecursionError أو None.</p></div></div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تنسى الحالة الأساسية أو تنسى return قبل النداء العودي، فتطلع RecursionError أو None.</p></div></div></section>
   </section>
   </div>
   <div class="tabpanel" data-tab="code">
@@ -222,8 +222,10 @@ print(factorial(3))</textarea>
   </section>
   </div>
   </div>
-  <nav class="pager mk-pager"><a class="next" href="lesson-26.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14l8-7zm8 0v14l8-7z"/></svg><span>الدرس التالي</span></a><button class="restart" type="button" data-restart><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6.500 12 11V8a5 5 0 1 1-5 5H5a7 7 0 1 0 7-8z"/></svg><span>إعادة الدرس</span></button></nav>
-<p class="mk-prev"><a href="lesson-24.html">‹ الدرس اللي فات: النصوص المتقدمة: split و join و strip</a></p>
+  <nav class="pager">
+    <a class="prev" href="lesson-24.html"><small>الدرس اللي فات</small>النصوص المتقدمة: split و join و strip</a>
+    <a class="next" href="lesson-26.html"><small>الدرس الجاي</small>الترتيب المتقدم: key و lambda</a>
+  </nav>
   </div>
   <aside class="side" id="side">
     <div class="side-card">
@@ -297,7 +299,6 @@ print(factorial(3))</textarea>
 <script src="path.js?v=1"></script>
 <script src="path-ui.js?v=1"></script>
 <script src="shell.js?v=3"></script>
-<script src="courses-ui.js?v=3"></script>
 <script src="course-data.js?v=4"></script>
 <script src="coursework.js?v=2"></script>
 </body>

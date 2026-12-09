@@ -26,13 +26,13 @@
     <details class="drawer mk-menu"><summary class="burger" aria-label="القائمة">☰</summary><nav class="drawer-panel">        <a href="ht-01.html" data-lesson="301"><span class="n">١</span><span>أول صفحة</span></a>
         <a href="ht-02.html" class="on" data-lesson="302"><span class="n">٢</span><span>وسوم وسمات</span></a>
         <a href="ht-03.html" data-lesson="303"><span class="n">٣</span><span>عناوين ونصوص</span></a>
-        <a href="ht-04.html" data-lesson="304"><span class="n">٤</span><span>قوايم وروابط</span></a>
+        <a href="ht-04.html" data-lesson="304"><span class="n">٤</span><span>قوائم وروابط</span></a>
         <a href="ht-05.html" data-lesson="305"><span class="n">٥</span><span>صور</span></a>
         <a href="ht-06.html" data-lesson="306"><span class="n">٦</span><span>جداول</span></a>
         <a href="ht-07.html" data-lesson="307"><span class="n">٧</span><span>فورم</span></a>
         <a href="ht-08.html" data-lesson="308"><span class="n">٨</span><span>HTML دلالي</span></a>
         <a href="ht-09.html" data-lesson="309"><span class="n">٩</span><span>أول CSS</span></a>
-        <a href="ht-10.html" data-lesson="310"><span class="n">١٠</span><span>محددات</span></a>
+        <a href="ht-10.html" data-lesson="310"><span class="n">١٠</span><span>المحددات</span></a>
         <a href="ht-11.html" data-lesson="311"><span class="n">١١</span><span>الصندوق</span></a>
         <a href="ht-12.html" data-lesson="312"><span class="n">١٢</span><span>ترتيب واستجابة</span></a>
         <a href="html.html"><span class="n">☰</span><span>كل المستويات</span></a>
@@ -54,19 +54,21 @@
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">الوسوم والسمات: الفرق اللي بيوقف كل حاجة</h1></div><p class="panel-body">الوسم بيقول نوع العنصر، والسمة بتقول تفاصيل عنه. لو خلطت بينهم، الصفحة بتشتغل غلط من غير ما تفهم ليه.</p></div>
   <section class="read">
-  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>سمات هتستخدمها كل يوم</b></div><div class="lcard-body"><p>السمة بتتكتب جوه وسم الفتح، وليها اسم وقيمة: <code>&lt;a href="https://example.com"&gt;</code>. الاسم هنا <code>href</code> والقيمة هي الرابط.</p><ul class="body-list">
-        <li><code>href</code> على الروابط، و<code>src</code> على الصور.</li>
-        <li><code>alt</code> وصف الصورة، و<code>lang</code> لغة الصفحة، و<code>dir</code> اتجاه النص.</li>
-        <li><code>class</code> و<code>id</code> للتعريف: الـ id واحد بس في الصفحة، والـ class بيتكرر.</li>
-      </ul><p>القيمة دايمًا بين علامتي تنصيص، والعربي بيكتب عادي جواها.</p></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>شكل السمة</b></div><div class="lcard-body"><p>الوسم لوحده بيقول للمتصفح: ده رابط. السمة بتقول له: الرابط ده رايح فين. الاتنين بيتكتبوا في نفس السطر، لكن وظيفتهم مختلفة تمامًا.</p><p>السمة بتتكتب جوه وسم الفتح، وليها اسم وقيمة: <code>&lt;a href="https://example.com"&gt;</code>. الاسم <code>href</code>، والقيمة الرابط، والقيمة دايمًا بين علامتي تنصيص. التنصيص مش رفاهية: لو القيمة فيها مسافة أو علامة زي <code>/</code> من غير تنصيص، المتصفح بيقطعها ويقرا جزء منها بس.</p><h3 class="sub">سمات هتستخدمها كل يوم</h3><ul class="body-list">
+        <li><code>href</code> على الروابط، و<code>src</code> على الصور والسكربتات.</li>
+        <li><code>alt</code> وصف الصورة، و<code>title</code> تلميح بيظهر لما تقف بالماوس.</li>
+        <li><code>lang</code> لغة العنصر لو اختلفت عن لغة الصفحة، و<code>dir</code> اتجاه النص.</li>
+        <li><code>class</code> و<code>id</code> للتعريف من CSS ومن JavaScript.</li>
+      </ul><h3 class="sub">id وclass: مش نفس الحاجة</h3><p>الـ<code>id</code> معرّف فريد: عنصر واحد بس في الصفحة كلها يقدر ياخده. بيفيد في النط لجوه الصفحة (الرابط <code>#name</code>) وفي الربط من JavaScript. الـ<code>class</code> بيتكرر على أي عدد من العناصر، وده اللي بتستخدمه في الستايل.</p><p>الخلط بينهم بيوجع بعدين: لو حطيت نفس الـid على عنصرين، الصفحة مش هترفض، بس أول واحد بس هو اللي هيتلاقى، والتاني هيتعامل كأنه مش موجود.</p><h3 class="sub">سمات بتحمل معنى من غير قيمة</h3><p>فيه سمات بتتحط من غير <code>= "..."</code> زي <code>required</code> و<code>disabled</code> و<code>checked</code> في الفورم. وجودها معناه "أيوه"، وغيابها معناه "لأ". كتابة <code>required="false"</code> غلطة شائعة: السمة موجودة، فالحقل إجباري برضه.</p><h3 class="sub">إزاي تكتشف سمة غلط</h3><p>المتصفح بيطنّش أي سمة مش فاهمها من غير ما يشتكي. عشان كده لو صورة مش ظاهرة أو رابط مش شغال، أول حاجة تتأكد منها: الاسم مكتوب صح؟ القيمة بين تنصيص؟ في مسافة زيادة جوه القيمة؟</p><h3 class="sub">قيم السمات اللي بتتقري إزاي</h3><p>القيمة في السمة بتتقري كنص، إلا لو السمة معرّفة إنها رقم أو رابط. عشان كده <code>width="200"</code> بتشتغل، و<code>width="200px"</code> بتتلغي في بعض الوسوم لأن px مش رقم. القاعدة: اكتب القيمة اللي الوسم نفسه بيفهمها، ولو مش متأكد ارجع للتوثيق بدل التخمين.</p><p>وفيه سمات بتحتاج قيمتين أو أكتر: <code>rel="noopener noreferrer"</code>، و<code>class="card big"</code>. القيم بتتفصل بمسافة، والمسافة الزيادة مش بتضر، لكن علامة التنصيص المفقودة بتضر جدًا.</p><p>لما تشتغل على صفحة جاهزة، افتح DevTools واقرا السمات على العناصر. ده أسرع طريقة تفهم ليه عنصر شكله كده، وأسرع طريقة تكشف سمة مكتوبة غلط مش ظاهرة في الشكل.</p></div></section>
   <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
-    <li>ضيف class اسمه note على فقرة</li>
-    <li>خلي الرابط يفتح في تاب جديد</li>
-    <li>غيّر alt لوصف حقيقي</li>
+    <li>ضيف class اسمه note على فقرة جديدة</li>
+    <li>خلي الرابط يفتح في تاب جديد، وزوّد rel="noopener" معاه</li>
+    <li>غيّر alt لوصف حقيقي للصورة</li>
     <li>جرّب تشيل علامة التنصيص من src وشوف المتصفح بيعمل إيه</li>
+    <li>حط نفس الـid على عنصرين وافتح الـConsole واكتب document.getElementById</li>
 </ol>
 </div></section>
-  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">السمة الغلط مش بتوقف الصفحة، بس بتتشال في صمت. لو صورة مش ظاهرة، شوف src الأول قبل أي حاجة.</p></div></div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">السمة الغلط مش بتوقف الصفحة، بس بتتشال في صمت. لو صورة مش ظاهرة، شوف src الأول قبل ما تشك في النت أو في المسار.</p></div></div></section>
   </section>
   </div>
   <div class="tabpanel" data-tab="code">
@@ -74,8 +76,9 @@
     <div class="card-head"><span>جرّب بنفسك</span><span>HTML و CSS</span></div>
     <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر HTML">&lt;h1 id="name"&gt;اسمي&lt;/h1&gt;
 &lt;p class="intro"&gt;باحب البرمجة وباحب أفهم الحاجة من أصلها.&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://developer.mozilla.org" target="_blank"&gt;مرجع MDN&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://picsum.photos/200/120" alt="صورة تجريبية" width="200"&gt;&lt;/p&gt;</textarea>
+&lt;p class="intro"&gt;الفقرة دي نفس الكلاس، فهتاخد نفس الستايل.&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://developer.mozilla.org" target="_blank" rel="noopener"&gt;مرجع MDN&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://picsum.photos/200/120" alt="صورة تجريبية" width="200" height="120"&gt;&lt;/p&gt;</textarea>
     <div class="row"><button class="btn primary run" type="button">شغّل وشوف</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
     <div class="status" aria-live="polite"></div>
     <div class="out-label">المعاينة</div>
@@ -86,7 +89,7 @@
     <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>
   <section class="quiz" data-lesson="302">
     <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٢ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <p class="quiz-intro">٤ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
     <ol class="q-list">
       <li class="q" data-a="0">
         <p class="q-t">السمة بتتكتب فين؟</p>
@@ -104,7 +107,25 @@
           <label><input type="radio" name="q302-1" value="1"><span>الـid واحد بس في الصفحة، والـclass بيتكرر</span></label>
           <label><input type="radio" name="q302-1" value="2"><span>الـclass واحد بس</span></label>
         </div>
-        <p class="q-why" hidden>الـid معرّف فريد، والـclass بتتشارك بين عناصر كتير.</p>
+        <p class="q-why" hidden>الـid معرّف فريد، والـclass بتتشارك بين عناصر كتير، وده اللي بيخليها أداة الستايل الأساسية.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">كتبت required="false" على حقل. الحقل يبقى إجباري ولا لأ؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q302-2" value="0"><span>لأ، لأن القيمة false</span></label>
+          <label><input type="radio" name="q302-2" value="1"><span>أيوه، مجرد وجود السمة معناه إجباري</span></label>
+          <label><input type="radio" name="q302-2" value="2"><span>المتصفح بيرفض الصفحة</span></label>
+        </div>
+        <p class="q-why" hidden>السمات المنطقية بتتحط من غير قيمة. وجودها معناه "أيوه"، وشيلها معناه "لأ".</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">لو نسيت علامتي التنصيص حوالين قيمة src وفيها مسافة، بيحصل إيه؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q302-3" value="0"><span>المتصفح يصلّحها لوحده</span></label>
+          <label><input type="radio" name="q302-3" value="1"><span>القيمة بتتقطع والمتصفح بيقرا جزء منها بس</span></label>
+          <label><input type="radio" name="q302-3" value="2"><span>الصفحة متفتحش</span></label>
+        </div>
+        <p class="q-why" hidden>التنصيص بيمنع تقطيع القيمة. من غيره المتصفح بياخد أول جزء لحد أول مسافة.</p>
       </li>
     </ol>
     <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
@@ -126,13 +147,13 @@
         <a href="ht-01.html" data-lesson="301"><span class="sn">١</span><span class="st">أول صفحة</span></a>
         <a href="ht-02.html" class="on" data-lesson="302"><span class="sn">٢</span><span class="st">وسوم وسمات</span></a>
         <a href="ht-03.html" data-lesson="303"><span class="sn">٣</span><span class="st">عناوين ونصوص</span></a>
-        <a href="ht-04.html" data-lesson="304"><span class="sn">٤</span><span class="st">قوايم وروابط</span></a>
+        <a href="ht-04.html" data-lesson="304"><span class="sn">٤</span><span class="st">قوائم وروابط</span></a>
         <a href="ht-05.html" data-lesson="305"><span class="sn">٥</span><span class="st">صور</span></a>
         <a href="ht-06.html" data-lesson="306"><span class="sn">٦</span><span class="st">جداول</span></a>
         <a href="ht-07.html" data-lesson="307"><span class="sn">٧</span><span class="st">فورم</span></a>
         <a href="ht-08.html" data-lesson="308"><span class="sn">٨</span><span class="st">HTML دلالي</span></a>
         <a href="ht-09.html" data-lesson="309"><span class="sn">٩</span><span class="st">أول CSS</span></a>
-        <a href="ht-10.html" data-lesson="310"><span class="sn">١٠</span><span class="st">محددات</span></a>
+        <a href="ht-10.html" data-lesson="310"><span class="sn">١٠</span><span class="st">المحددات</span></a>
         <a href="ht-11.html" data-lesson="311"><span class="sn">١١</span><span class="st">الصندوق</span></a>
         <a href="ht-12.html" data-lesson="312"><span class="sn">١٢</span><span class="st">ترتيب واستجابة</span></a>
         <a class="side-exam" href="ht-exam.html"><span class="sn">🏁</span><span class="st">الامتحان النهائي</span></a>

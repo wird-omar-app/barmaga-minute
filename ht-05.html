@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HTML وCSS — المستوى ٥: الصور والـ alt اللي بينقذ الصفحة</title>
-<meta name="description" content="مستوى ٥ في HTML وCSS: الصور، الـ alt الصح، وحجز المساحة قبل التحميل.">
+<title>HTML وCSS — المستوى ٥: الصور: alt والمقاسات والتحميل</title>
+<meta name="description" content="مستوى ٥ في HTML وCSS: وسم img، قواعد alt، width وheight، figure وfigcaption، وأشكال الملفات.">
 <meta name="theme-color" content="#070b1f">
 <meta property="og:type" content="website">
-<meta property="og:title" content="HTML وCSS — المستوى ٥: الصور والـ alt اللي بينقذ الصفحة">
-<meta property="og:description" content="مستوى ٥ في HTML وCSS: الصور، الـ alt الصح، وحجز المساحة قبل التحميل.">
+<meta property="og:title" content="HTML وCSS — المستوى ٥: الصور: alt والمقاسات والتحميل">
+<meta property="og:description" content="مستوى ٥ في HTML وCSS: وسم img، قواعد alt، width وheight، figure وfigcaption، وأشكال الملفات.">
 <meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
@@ -26,13 +26,13 @@
     <details class="drawer mk-menu"><summary class="burger" aria-label="القائمة">☰</summary><nav class="drawer-panel">        <a href="ht-01.html" data-lesson="301"><span class="n">١</span><span>أول صفحة</span></a>
         <a href="ht-02.html" data-lesson="302"><span class="n">٢</span><span>وسوم وسمات</span></a>
         <a href="ht-03.html" data-lesson="303"><span class="n">٣</span><span>عناوين ونصوص</span></a>
-        <a href="ht-04.html" data-lesson="304"><span class="n">٤</span><span>قوايم وروابط</span></a>
+        <a href="ht-04.html" data-lesson="304"><span class="n">٤</span><span>قوائم وروابط</span></a>
         <a href="ht-05.html" class="on" data-lesson="305"><span class="n">٥</span><span>صور</span></a>
         <a href="ht-06.html" data-lesson="306"><span class="n">٦</span><span>جداول</span></a>
         <a href="ht-07.html" data-lesson="307"><span class="n">٧</span><span>فورم</span></a>
         <a href="ht-08.html" data-lesson="308"><span class="n">٨</span><span>HTML دلالي</span></a>
         <a href="ht-09.html" data-lesson="309"><span class="n">٩</span><span>أول CSS</span></a>
-        <a href="ht-10.html" data-lesson="310"><span class="n">١٠</span><span>محددات</span></a>
+        <a href="ht-10.html" data-lesson="310"><span class="n">١٠</span><span>المحددات</span></a>
         <a href="ht-11.html" data-lesson="311"><span class="n">١١</span><span>الصندوق</span></a>
         <a href="ht-12.html" data-lesson="312"><span class="n">١٢</span><span>ترتيب واستجابة</span></a>
         <a href="html.html"><span class="n">☰</span><span>كل المستويات</span></a>
@@ -52,32 +52,39 @@
   <div class="tabs" id="lessonTabs" hidden><button class="tab is-active" type="button" data-tab="sharh"><span class="ti">📖</span>شرح المستوى</button><button class="tab" type="button" data-tab="code"><span class="ti">&lt;/&gt;</span>الكود</button><button class="tab" type="button" data-tab="quiz"><span class="ti">?</span>اختبر فهمك</button></div>
   <div id="lesson-body">
   <div class="tabpanel is-active" data-tab="sharh">
-    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">الصور والـ alt اللي بينقذ الصفحة</h1></div><p class="panel-body">الصورة بتحكي أسرع من النص، والـ alt هو اللي بيحكي عنها لما الصورة مش بتحمّل أو القارئ بيقرا بالسمع.</p></div>
+    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">الصور: alt والمقاسات والتحميل</h1></div><p class="panel-body">الصورة اللي من غير alt بتضيع على نص المستخدمين. والمقاسات الغلط بتخلي الصفحة تنط وانت بتقرا.</p></div>
   <section class="read">
-  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>alt بيتكتب إزاي؟</b></div><div class="lcard-body"><p><code>&lt;img&gt;</code> وسم بيقفل نفسه، ومحتاج <code>src</code> و<code>alt</code> على الأقل.</p><ul class="body-list">
-        <li>لو الصورة محتوى (رسم بياني، صورة منتج): اكتب وصف قصير يقول اللي فيها.</li>
-        <li>لو الصورة زينة بس: سيب <code>alt=""</code> فاضي، مش من غير alt.</li>
-        <li>متحطش «صورة لـ» في البداية، القارئ عارف إنها صورة.</li>
-      </ul><p>وفي <code>width</code> و<code>height</code> بيحجزان مساحة الصورة قبل ما تحمّل، فالصفحة مش بتنط وانت بتقرا.</p></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>alt مش رفاهية</b></div><div class="lcard-body"><p>الصورة بتتضاف بوسم واحد: <code>&lt;img src="..." alt="..."&gt;</code>. الوسم ده مش بيلف حاجة، وبياخد سماته كلها في السطر. البساطة دي بتخلي الغلط فيه واضح: نص الصورة، وصفها، ومقاسها.</p><p>الـ<code>alt</code> بيتقرا في تلات حالات: لما الصورة ما تحمّلش، لما حد بيستخدم قارئ شاشة، ولما محرك البحث بيحاول يفهم الصفحة. القاعدة:</p><ul class="body-list">
+        <li>صورة بتوصل معلومة؟ اكتب وصفها في جملة قصيرة: "رسم بياني لنمو المبيعات في ٢٠٢٦".</li>
+        <li>صورة زينة بس؟ سيب <code>alt=""</code> فاضي عشان القارئ يتخطاها. سيبان alt خالص غلط، لأن القارئ هيقرا اسم الملف.</li>
+        <li>صورة جواها نص؟ اكتب النص في alt، لأن الصورة مش بتتقري.</li>
+      </ul><h3 class="sub">width وheight: ليه بنكتبهم</h3><p>لما المتصفح يعرف المقاس قبل ما الصورة تتحمّل، بيحجز لها مساحة. من غير المقاسات، المحتوى بيتزحلق لما الصورة توصل، وده اللي بيخليك تضغط على حاجة وانت قاصد حاجة تانية. النسبة بين العرض والطول هي اللي بتحدد الشكل، فحافظ على نسبة الصورة الأصلية.</p><h3 class="sub">الصورة والعنوان اللي تحتها</h3><p>لو الصورة ليها تعليق، استخدم <code>&lt;figure&gt;</code> و<code>&lt;figcaption&gt;</code>. الشكل ده بيربط التعليق بالصورة، وقارئ الشاشة بيفهم إنهم حاجة واحدة.</p><h3 class="sub">أشكال الملفات والتحميل</h3><ul class="body-list">
+        <li>JPG للصور الفوتوغرافية، PNG للشفافية، SVG للأيقونات والرسومات، WebP أخف في الغالب.</li>
+        <li><code>loading="lazy"</code> بيأجل تحميل الصور اللي تحت الشاشة، مفيد في الصفحات الطويلة.</li>
+        <li>مسار الصورة نسبي لمكان ملف HTML. لو الصورة مش ظاهرة، افتح الـConsole واقرا المسار اللي المتصفح طلبه.</li>
+      </ul><h3 class="sub">الصور والأداء</h3><p>الصورة الكبيرة هي أغلب حجم أي صفحة. صورة ٤ ميجا بتخلي الصفحة تتأخر ثواني على النت الضعيف، وانت مش حاسس وانت بتشتغل على واي فاي سريع. اضغط الصورة، واختار المقاس المناسب للعرض الفعلي، ومتحمّلش صورة ٢٠٠٠ بكسل عشان تتعرض في مربع ٣٠٠.</p><p>وفي HTML فيه <code>srcset</code> لو عايز تدي المتصفح أكتر من مقاس ويختار الأنسب حسب الشاشة، وده مفيد في المعارض والصور الكبيرة.</p><p>ولو الصورة جزء من محتوى مهم، اسأل نفسك: ينفع أوصل نفس المعلومة بنص؟ الصورة اللي فيها أرقام مش بتتقري ولا بتترجم، والنص دايمًا أوضح وأخف.</p><p>وحاجة بتفرق في الشغل الحقيقي: سمّي ملفات الصور بأسماء معبرة. صورة اسمها team-photo.jpg أسهل في الصيانة من IMG_2938.jpg، ومحرك البحث بيقرا الاسم كمان. ولو الصورة جاية من كاميرا الموبايل، يتيمه قبل ما ترفعها، لأن حجمها ممكن يبقى عشر أضعاف اللي محتاجه.</p></div></section>
   <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
-    <li>غيّر alt لوصف أدق</li>
-    <li>جرّب src غلط وشوف النص اللي بيظهر</li>
-    <li>زوّد width و height وشوف الفرق</li>
-    <li>سيب alt فاضي لصورة زينة</li>
+    <li>غيّر alt لوصف حقيقي للصورة الأولى</li>
+    <li>غيّر المقاسات وخد بالك من نسبة العرض للطول</li>
+    <li>شيل alt من صورة الزينة واكتب alt="" بدله</li>
+    <li>شيل loading="lazy" وقارن في تاب Network</li>
+    <li>اكتب مسار صورة غلط عمدًا وشوف رسالة الخطأ</li>
 </ol>
 </div></section>
-  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">سيبان alt خالص أسوأ من alt فاضي: القارئ الصوتي بيقرا اسم الملف كله. القرار بين وصف أو فاضي، ومفيش حالة تالتة.</p></div></div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">الصورة من غير alt بتبقى ثقب في الصفحة للي بيستخدم قارئ شاشة. والزينة اللي من غير alt فاضي بتقرا اسم الملف، وده أسوأ من إنها تسكت.</p></div></div></section>
   </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor ht-editor" data-lesson="305">
     <div class="card-head"><span>جرّب بنفسك</span><span>HTML و CSS</span></div>
-    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر HTML">&lt;h1&gt;معرض صغير&lt;/h1&gt;
-&lt;img src="https://picsum.photos/id/1015/320/200" alt="نهر بين جبلين في يوم صافي" width="320" height="200"&gt;
-&lt;p&gt;صورة من رحلة، والوصف مكتوب للّي مش شايفها.&lt;/p&gt;
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر HTML">&lt;h1&gt;معرض بسيط&lt;/h1&gt;
+&lt;figure&gt;
+  &lt;img src="https://picsum.photos/320/200" alt="منظر طبيعي تجريبي" width="320" height="200" loading="lazy"&gt;
+  &lt;figcaption&gt;صورة تجريبية بشرح تحتها.&lt;/figcaption&gt;
+&lt;/figure&gt;
 
-&lt;img src="https://picsum.photos/id/1025/320/200" alt="" width="320" height="200"&gt;
-&lt;p&gt;الصورة اللي فوق زينة، فـ alt فاضي عن قصد.&lt;/p&gt;</textarea>
+&lt;p&gt;صورة زينة في آخر الصفحة:&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://picsum.photos/80/80" alt="" width="80" height="80"&gt;&lt;/p&gt;</textarea>
     <div class="row"><button class="btn primary run" type="button">شغّل وشوف</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
     <div class="status" aria-live="polite"></div>
     <div class="out-label">المعاينة</div>
@@ -88,7 +95,7 @@
     <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>
   <section class="quiz" data-lesson="305">
     <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٢ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <p class="quiz-intro">٤ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
     <ol class="q-list">
       <li class="q" data-a="1">
         <p class="q-t">صورة زينة بس. الـalt بتاعها إيه؟</p>
@@ -108,6 +115,24 @@
         </div>
         <p class="q-why" hidden>المقاسات بتحجز مساحة قبل التحميل، فالمحتوى مش بيتزحلق.</p>
       </li>
+      <li class="q" data-a="0">
+        <p class="q-t">إيه الوسم اللي بيربط تعليق بالصورة؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q305-2" value="0"><span>figcaption</span></label>
+          <label><input type="radio" name="q305-2" value="1"><span>caption</span></label>
+          <label><input type="radio" name="q305-2" value="2"><span>legend</span></label>
+        </div>
+        <p class="q-why" hidden>figure بتلف الصورة وfigcaption جواها للتعليق. caption بتاعة الجداول.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">إيه فايدة loading="lazy"؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q305-3" value="0"><span>بتسرّع الصورة نفسها</span></label>
+          <label><input type="radio" name="q305-3" value="1"><span>بتأجل تحميل الصور اللي لسه تحت الشاشة</span></label>
+          <label><input type="radio" name="q305-3" value="2"><span>بتخفي الصورة</span></label>
+        </div>
+        <p class="q-why" hidden>الصور البعيدة مش بتتحمّل غير لما تقرب للشاشة، فالصفحة تفتح أسرع.</p>
+      </li>
     </ol>
     <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
@@ -115,7 +140,7 @@
   </div>
   </div>
   <nav class="pager">
-    <a class="prev" href="ht-04.html"><small>المستوى اللي فات</small>قوايم وروابط</a>
+    <a class="prev" href="ht-04.html"><small>المستوى اللي فات</small>قوائم وروابط</a>
     <a class="next" href="ht-06.html"><small>المستوى الجاي</small>جداول</a>
   </nav>
   </div>
@@ -128,13 +153,13 @@
         <a href="ht-01.html" data-lesson="301"><span class="sn">١</span><span class="st">أول صفحة</span></a>
         <a href="ht-02.html" data-lesson="302"><span class="sn">٢</span><span class="st">وسوم وسمات</span></a>
         <a href="ht-03.html" data-lesson="303"><span class="sn">٣</span><span class="st">عناوين ونصوص</span></a>
-        <a href="ht-04.html" data-lesson="304"><span class="sn">٤</span><span class="st">قوايم وروابط</span></a>
+        <a href="ht-04.html" data-lesson="304"><span class="sn">٤</span><span class="st">قوائم وروابط</span></a>
         <a href="ht-05.html" class="on" data-lesson="305"><span class="sn">٥</span><span class="st">صور</span></a>
         <a href="ht-06.html" data-lesson="306"><span class="sn">٦</span><span class="st">جداول</span></a>
         <a href="ht-07.html" data-lesson="307"><span class="sn">٧</span><span class="st">فورم</span></a>
         <a href="ht-08.html" data-lesson="308"><span class="sn">٨</span><span class="st">HTML دلالي</span></a>
         <a href="ht-09.html" data-lesson="309"><span class="sn">٩</span><span class="st">أول CSS</span></a>
-        <a href="ht-10.html" data-lesson="310"><span class="sn">١٠</span><span class="st">محددات</span></a>
+        <a href="ht-10.html" data-lesson="310"><span class="sn">١٠</span><span class="st">المحددات</span></a>
         <a href="ht-11.html" data-lesson="311"><span class="sn">١١</span><span class="st">الصندوق</span></a>
         <a href="ht-12.html" data-lesson="312"><span class="sn">١٢</span><span class="st">ترتيب واستجابة</span></a>
         <a class="side-exam" href="ht-exam.html"><span class="sn">🏁</span><span class="st">الامتحان النهائي</span></a>

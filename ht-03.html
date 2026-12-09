@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HTML وCSS — المستوى ٣: العناوين والفقرات والنص</title>
-<meta name="description" content="مستوى ٣ في HTML وCSS: العناوين الستة، ترتيبها المنطقي، والفقرات والتأكيد.">
+<meta name="description" content="مستوى ٣ في HTML وCSS: العناوين من h1 لـh6، الفقرات، التأكيد بـstrong وem، والكيانات النصية.">
 <meta name="theme-color" content="#070b1f">
 <meta property="og:type" content="website">
 <meta property="og:title" content="HTML وCSS — المستوى ٣: العناوين والفقرات والنص">
-<meta property="og:description" content="مستوى ٣ في HTML وCSS: العناوين الستة، ترتيبها المنطقي، والفقرات والتأكيد.">
+<meta property="og:description" content="مستوى ٣ في HTML وCSS: العناوين من h1 لـh6، الفقرات، التأكيد بـstrong وem، والكيانات النصية.">
 <meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
@@ -26,13 +26,13 @@
     <details class="drawer mk-menu"><summary class="burger" aria-label="القائمة">☰</summary><nav class="drawer-panel">        <a href="ht-01.html" data-lesson="301"><span class="n">١</span><span>أول صفحة</span></a>
         <a href="ht-02.html" data-lesson="302"><span class="n">٢</span><span>وسوم وسمات</span></a>
         <a href="ht-03.html" class="on" data-lesson="303"><span class="n">٣</span><span>عناوين ونصوص</span></a>
-        <a href="ht-04.html" data-lesson="304"><span class="n">٤</span><span>قوايم وروابط</span></a>
+        <a href="ht-04.html" data-lesson="304"><span class="n">٤</span><span>قوائم وروابط</span></a>
         <a href="ht-05.html" data-lesson="305"><span class="n">٥</span><span>صور</span></a>
         <a href="ht-06.html" data-lesson="306"><span class="n">٦</span><span>جداول</span></a>
         <a href="ht-07.html" data-lesson="307"><span class="n">٧</span><span>فورم</span></a>
         <a href="ht-08.html" data-lesson="308"><span class="n">٨</span><span>HTML دلالي</span></a>
         <a href="ht-09.html" data-lesson="309"><span class="n">٩</span><span>أول CSS</span></a>
-        <a href="ht-10.html" data-lesson="310"><span class="n">١٠</span><span>محددات</span></a>
+        <a href="ht-10.html" data-lesson="310"><span class="n">١٠</span><span>المحددات</span></a>
         <a href="ht-11.html" data-lesson="311"><span class="n">١١</span><span>الصندوق</span></a>
         <a href="ht-12.html" data-lesson="312"><span class="n">١٢</span><span>ترتيب واستجابة</span></a>
         <a href="html.html"><span class="n">☰</span><span>كل المستويات</span></a>
@@ -54,31 +54,36 @@
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">العناوين والفقرات والنص</h1></div><p class="panel-body">الترتيب بالعناوين مش بالخط الكبير. العنوان بيقول للمتصفح ومحرك البحث ولقارئ الشاشة إيه أهمية كل جزء.</p></div>
   <section class="read">
-  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>مش عشان الحجم</b></div><div class="lcard-body"><p>فيه ست مستويات عناوين من <code>h1</code> لـ<code>h6</code>. القاعدة العملية: <code>h1</code> واحد في الصفحة، وبعده <code>h2</code> للأقسام، و<code>h3</code> للتفريعات جواها.</p><ul class="body-list">
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>ست درجات، واستخدام واحد صح</b></div><div class="lcard-body"><p>الصفحة اللي كل حاجة فيها بنفس الحجم بتتعب اللي بيقراها. العناوين هي اللي بتقسم المحتوى وتخلي العين تلاقي مكانها، وقارئ الشاشة بيستخدمها كخريطة بينط بيها بين الأقسام.</p><p>فيه عناوين من <code>h1</code> لـ<code>h6</code>. القاعدة العملية: <code>h1</code> واحد للصفحة، وبعده <code>h2</code> للأقسام الرئيسية، و<code>h3</code> للتفريعات اللي جوه القسم، وهكذا. متسيبش فجوة: انتقال من <code>h2</code> لـ<code>h4</code> بيكسر التسلسل ويخلي الخريطة غير مفهومة.</p><h3 class="sub">مش عشان الحجم</h3><ul class="body-list">
         <li>لو عايز نص كبير، الحجم بيتظبط بـCSS، مش باختيار <code>h4</code> بدل <code>h2</code>.</li>
-        <li>العناوين بتتقري بالترتيب، فالانتقال من <code>h2</code> لـ<code>h4</code> بيكسر التسلسل.</li>
-        <li>النص العادي في <code>&lt;p&gt;</code>، والتأكيد بـ<code>&lt;strong&gt;</code> (أهمية) أو <code>&lt;em&gt;</code> (تشديد).</li>
-      </ul></div></section>
+        <li>لو عايز نص صغير، متحوّلهوش لفقرة وتكبّر خطها، سيب الفقرة فقرة.</li>
+        <li>العنوان بيفضل عنوان حتى لو مخفي بالستايل، وقارئ الشاشة بيقراه.</li>
+      </ul><h3 class="sub">النص العادي والتأكيد</h3><p>الفقرة <code>&lt;p&gt;</code> هي وحدة النص الأساسية، وكل فقرة لوحدها. للتأكيد فيه وسطين: <code>&lt;strong&gt;</code> معناها "ده مهم" وبتطلع عريضة، و<code>&lt;em&gt;</code> معناها "شدّة في النطق" وبتطلع مائلة. الاتنين ليهم معنى، مش شكل بس، فمتحوّلش نص كامل لـstrong عشان يبان.</p><p>فيه كمان <code>&lt;br&gt;</code> لكسر سطر جوه نفس الفقرة (زي في عنوان أو قصيدة)، ومش بديل عن الفقرة الجديدة. و<code>&lt;hr&gt;</code> خط فاصل بين موضوعين.</p><h3 class="sub">حروف ليها معنى خاص</h3><p>علامة أصغر من وأكبر من هي نفسها اللي بتبني الوسوم، فلو عايز تكتبها كنص لازم تكتبها ككيان: <code>&amp;lt;</code> و<code>&amp;gt;</code>، وعلامة &amp; نفسها <code>&amp;amp;</code>. لو كتبتها عادي، المتصفح هيحاول يفتح وسم ومش هتلاقي اللي انت عايزه.</p><p>المسافات المتكررة بتتقلّص لواحدة، فاللي عايز مسافة كبيرة يستخدم CSS مش سطور فاضية.</p><h3 class="sub">تجربة عملية: نفس النص بهيكلين</h3><p>خد فقرة طويلة وحوّلها لعنوان وفقرة وقايمة. الشكل مش هيتغير كتير، لكن الصفحة بقت مفهومة: قارئ الشاشة هيعرف فيه كام قسم، ومحرك البحث هيفهم الموضوع، وانت هتلاقي نفسك بتقرا أسرع.</p><p>ولو جيت تعمل فهرس في أول المقال، العناوين اللي ظبطتها هي اللي هتبني منه الروابط. الهيكل الصح بيخدم شكل الصفحة وكمان تنقلها، وده اللي بيخلي الترتيب يستاهل الوقت.</p><p>حاجة تانية: العنوان مش جملة كاملة. خلّيه قصير ومباشر، وكل التفاصيل في الفقرة اللي تحته. العنوان الطويل بيدوّخ العين ومش بيبان كامل في نتايج البحث.</p></div></section>
   <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
-    <li>خلي h1 عنوان الصفحة الحقيقي</li>
-    <li>قسّم المحتوى لقسمين بـh2</li>
-    <li>استخدم strong لكلمة واحدة بس</li>
-    <li>افتح الصفحة بقارئ شاشة أو شوف الـ outline في أدوات المطوّر</li>
+    <li>غيّر h2 التاني لـh4 وشوف إزاي التسلسل بقى مكسور</li>
+    <li>ضيف فقرة تالتة تحت كل قسم</li>
+    <li>اكتب علامة أصغر من كنص باستخدام &amp;lt; وشوف الفرق</li>
+    <li>حاول تعمل كسر سطر جوه الفقرة بـbr وقارن مع فقرة جديدة</li>
+    <li>شغّل قارئ الشاشة أو أداة Accessibility في DevTools وشوف العناوين بتتقري إزاي</li>
 </ol>
 </div></section>
-  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">استخدام العناوين لتكبير الخط بيخرّب الترتيب المنطقي، واللي بيقرا بالسمع بيضيع. الحجم شغل CSS.</p></div></div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">اختيار درجة عنوان على أساس الحجم بيكسر الترتيب. لو الشكل مش عاجبك، غيّره بـCSS، مش بدرجة عنوان غلط.</p></div></div></section>
   </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor ht-editor" data-lesson="303">
     <div class="card-head"><span>جرّب بنفسك</span><span>HTML و CSS</span></div>
-    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر HTML">&lt;h1&gt;دليل المبتدئ&lt;/h1&gt;
-&lt;h2&gt;ليه بنتعلم HTML؟&lt;/h2&gt;
-&lt;p&gt;لأنها اللغة اللي المتصفح بيفهمها، وكل حاجة بعدها بتتبني عليها.&lt;/p&gt;
-&lt;h2&gt;إيه أول حاجة أتعلمها؟&lt;/h2&gt;
-&lt;p&gt;الوسوم الأساسية، وبعدها &lt;strong&gt;الترتيب&lt;/strong&gt;، وبعدها الشكل.&lt;/p&gt;
-&lt;h3&gt;تمرين سريع&lt;/h3&gt;
-&lt;p&gt;اكتب فقرة فيها كلمة &lt;em&gt;مهمة&lt;/em&gt; بتشديد.&lt;/p&gt;</textarea>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر HTML">&lt;h1&gt;دليل المذاكرة عندي&lt;/h1&gt;
+&lt;p&gt;ده ملخص اللي بتعلمته في أول تلات مستويات.&lt;/p&gt;
+
+&lt;h2&gt;إيه اللي فهمته&lt;/h2&gt;
+&lt;p&gt;الوسم بيوصف المعنى، و&lt;strong&gt;الستايل شغل تاني خالص&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;الفقرة لازم تكون &lt;em&gt;فكرة واحدة&lt;/em&gt;، مش خمس أفكار مكبوسة.&lt;/p&gt;
+
+&lt;h2&gt;إيه اللي لسه محتاج أتمرن عليه&lt;/h2&gt;
+&lt;p&gt;العناوين المتداخلة، والفرق بين strong وem.&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;آخر تحديث: النهاردة.&lt;/p&gt;</textarea>
     <div class="row"><button class="btn primary run" type="button">شغّل وشوف</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
     <div class="status" aria-live="polite"></div>
     <div class="out-label">المعاينة</div>
@@ -89,7 +94,7 @@
     <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>
   <section class="quiz" data-lesson="303">
     <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٢ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <p class="quiz-intro">٤ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
     <ol class="q-list">
       <li class="q" data-a="0">
         <p class="q-t">كام h1 المفروض يكون في الصفحة؟</p>
@@ -109,6 +114,24 @@
         </div>
         <p class="q-why" hidden>الحجم شغل CSS. اختيار عنوان بدرجة غلط بيكسر الترتيب المنطقي للصفحة.</p>
       </li>
+      <li class="q" data-a="1">
+        <p class="q-t">إيه الفرق بين strong وem؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q303-2" value="0"><span>مفيش فرق، الاتنين بيكبروا الخط</span></label>
+          <label><input type="radio" name="q303-2" value="1"><span>strong أهمية، وem تشديد في النطق</span></label>
+          <label><input type="radio" name="q303-2" value="2"><span>strong للأرقام بس</span></label>
+        </div>
+        <p class="q-why" hidden>الاتنين ليهم معنى دلالي مش شكل بس: strong لأهمية المحتوى، وem لشدّة النطق.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">عايز تكتب علامة أصغر من كنص عادي. تكتبها إزاي؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q303-3" value="0"><span>&lt;</span></label>
+          <label><input type="radio" name="q303-3" value="1"><span>&amp;lt;</span></label>
+          <label><input type="radio" name="q303-3" value="2"><span>&lt;&lt;</span></label>
+        </div>
+        <p class="q-why" hidden>العلامة نفسها بتبني الوسوم، فبتتكتب ككيان &amp;lt; عشان تتعرض كنص.</p>
+      </li>
     </ol>
     <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
@@ -117,7 +140,7 @@
   </div>
   <nav class="pager">
     <a class="prev" href="ht-02.html"><small>المستوى اللي فات</small>وسوم وسمات</a>
-    <a class="next" href="ht-04.html"><small>المستوى الجاي</small>قوايم وروابط</a>
+    <a class="next" href="ht-04.html"><small>المستوى الجاي</small>قوائم وروابط</a>
   </nav>
   </div>
   <aside class="side" id="side">
@@ -129,13 +152,13 @@
         <a href="ht-01.html" data-lesson="301"><span class="sn">١</span><span class="st">أول صفحة</span></a>
         <a href="ht-02.html" data-lesson="302"><span class="sn">٢</span><span class="st">وسوم وسمات</span></a>
         <a href="ht-03.html" class="on" data-lesson="303"><span class="sn">٣</span><span class="st">عناوين ونصوص</span></a>
-        <a href="ht-04.html" data-lesson="304"><span class="sn">٤</span><span class="st">قوايم وروابط</span></a>
+        <a href="ht-04.html" data-lesson="304"><span class="sn">٤</span><span class="st">قوائم وروابط</span></a>
         <a href="ht-05.html" data-lesson="305"><span class="sn">٥</span><span class="st">صور</span></a>
         <a href="ht-06.html" data-lesson="306"><span class="sn">٦</span><span class="st">جداول</span></a>
         <a href="ht-07.html" data-lesson="307"><span class="sn">٧</span><span class="st">فورم</span></a>
         <a href="ht-08.html" data-lesson="308"><span class="sn">٨</span><span class="st">HTML دلالي</span></a>
         <a href="ht-09.html" data-lesson="309"><span class="sn">٩</span><span class="st">أول CSS</span></a>
-        <a href="ht-10.html" data-lesson="310"><span class="sn">١٠</span><span class="st">محددات</span></a>
+        <a href="ht-10.html" data-lesson="310"><span class="sn">١٠</span><span class="st">المحددات</span></a>
         <a href="ht-11.html" data-lesson="311"><span class="sn">١١</span><span class="st">الصندوق</span></a>
         <a href="ht-12.html" data-lesson="312"><span class="sn">١٢</span><span class="st">ترتيب واستجابة</span></a>
         <a class="side-exam" href="ht-exam.html"><span class="sn">🏁</span><span class="st">الامتحان النهائي</span></a>

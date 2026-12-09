@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HTML وCSS — المستوى ١١: الصندوق: padding و border و margin</title>
-<meta name="description" content="مستوى ١١ في HTML وCSS: صندوق العنصر، الحشو والحدود والهوامش، وbox-sizing.">
+<title>HTML وCSS — المستوى ١١: صندوق العنصر: margin وpadding وbox-sizing</title>
+<meta name="description" content="مستوى ١١ في HTML وCSS: طبقات الصندوق، الفرق بين padding وmargin، box-sizing، انهيار الهوامش، ووحدات المقاس.">
 <meta name="theme-color" content="#070b1f">
 <meta property="og:type" content="website">
-<meta property="og:title" content="HTML وCSS — المستوى ١١: الصندوق: padding و border و margin">
-<meta property="og:description" content="مستوى ١١ في HTML وCSS: صندوق العنصر، الحشو والحدود والهوامش، وbox-sizing.">
+<meta property="og:title" content="HTML وCSS — المستوى ١١: صندوق العنصر: margin وpadding وbox-sizing">
+<meta property="og:description" content="مستوى ١١ في HTML وCSS: طبقات الصندوق، الفرق بين padding وmargin، box-sizing، انهيار الهوامش، ووحدات المقاس.">
 <meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
@@ -26,13 +26,13 @@
     <details class="drawer mk-menu"><summary class="burger" aria-label="القائمة">☰</summary><nav class="drawer-panel">        <a href="ht-01.html" data-lesson="301"><span class="n">١</span><span>أول صفحة</span></a>
         <a href="ht-02.html" data-lesson="302"><span class="n">٢</span><span>وسوم وسمات</span></a>
         <a href="ht-03.html" data-lesson="303"><span class="n">٣</span><span>عناوين ونصوص</span></a>
-        <a href="ht-04.html" data-lesson="304"><span class="n">٤</span><span>قوايم وروابط</span></a>
+        <a href="ht-04.html" data-lesson="304"><span class="n">٤</span><span>قوائم وروابط</span></a>
         <a href="ht-05.html" data-lesson="305"><span class="n">٥</span><span>صور</span></a>
         <a href="ht-06.html" data-lesson="306"><span class="n">٦</span><span>جداول</span></a>
         <a href="ht-07.html" data-lesson="307"><span class="n">٧</span><span>فورم</span></a>
         <a href="ht-08.html" data-lesson="308"><span class="n">٨</span><span>HTML دلالي</span></a>
         <a href="ht-09.html" data-lesson="309"><span class="n">٩</span><span>أول CSS</span></a>
-        <a href="ht-10.html" data-lesson="310"><span class="n">١٠</span><span>محددات</span></a>
+        <a href="ht-10.html" data-lesson="310"><span class="n">١٠</span><span>المحددات</span></a>
         <a href="ht-11.html" class="on" data-lesson="311"><span class="n">١١</span><span>الصندوق</span></a>
         <a href="ht-12.html" data-lesson="312"><span class="n">١٢</span><span>ترتيب واستجابة</span></a>
         <a href="html.html"><span class="n">☰</span><span>كل المستويات</span></a>
@@ -52,21 +52,26 @@
   <div class="tabs" id="lessonTabs" hidden><button class="tab is-active" type="button" data-tab="sharh"><span class="ti">📖</span>شرح المستوى</button><button class="tab" type="button" data-tab="code"><span class="ti">&lt;/&gt;</span>الكود</button><button class="tab" type="button" data-tab="quiz"><span class="ti">?</span>اختبر فهمك</button></div>
   <div id="lesson-body">
   <div class="tabpanel is-active" data-tab="sharh">
-    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">الصندوق: padding و border و margin</h1></div><p class="panel-body">كل عنصر مستطيل. الفرق بين padding وmargin هو أكتر حاجة بتوقف شكل الصفحة، وده اللي بيتحل مرة واحدة للأبد.</p></div>
+    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">صندوق العنصر: margin وpadding وbox-sizing</h1></div><p class="panel-body">كل عنصر في الصفحة صندوق. لو مش فاهم الصندوق، العرض والمسافات هتطلع بأرقام مش متوقعة.</p></div>
   <section class="read">
-  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>حاجات بتفرق</b></div><div class="lcard-body"><p>من جوه لبره: المحتوى، ثم <code>padding</code> (حشو جوه الحدود)، ثم <code>border</code>، ثم <code>margin</code> (مسافة بره العنصر).</p><ul class="body-list">
-        <li><code>box-sizing: border-box</code> بيخلي <code>width</code> تشمل الحشو والحدود، وده اللي بيمنع المفاجآت.</li>
-        <li><code>margin: 0 auto</code> بيوسّط عنصر ليه عرض ثابت.</li>
-        <li>الهوامش الرأسية بين عنصرين بتتداخل، فمش بتتجمع.</li>
-      </ul></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الفرق بين padding وmargin</b></div><div class="lcard-body"><p>المتصفح بيشوف كل عنصر كصندوق فيه أربع طبقات من جوه لبرة: المحتوى، والحشو (padding)، والحد (border)، والهامش (margin). كل مشكلة مسافات في الدنيا بترجع لطبقة من الأربعة دول.</p><ul class="body-list">
+        <li><b>padding</b> جوه الصندوق: مسافة بين المحتوى والحد. لو حطيت خلفية، الحشو بياخد نفس اللون.</li>
+        <li><b>margin</b> برة الصندوق: مسافة بينه وبين العناصر التانية، ومش بياخد لون الخلفية.</li>
+        <li>الحد <b>border</b> بينهم، وليه سماكة ولون وشكل.</li>
+      </ul><h3 class="sub">مشكلة العرض اللي بتلخبط الكل</h3><p>بشكل افتراضي، لو عرض الصندوق ٣٠٠ بكسل وحشوه ٢٠ وحدوده ٢، العرض الكلي بيبقى ٣٤٤. يعني لما تحدد ٥٠٪ للعنصر وتحط له حشو، بيتعدى النص المخصص ويطلع برة الشاشة. الحل سطر واحد: <code>box-sizing: border-box</code>، بيخلي العرض يشمل الحشو والحد.</p><p>الحل ده بيتحط مرة واحدة على كل العناصر في أول ملف الستايل، وبعدها الأرقام بتفضل زي ما انت حسبتها.</p><h3 class="sub">الهامش بيتصادم</h3><p>لما يكون فيه عنصرين فوق بعض وكل واحد ليه هامش، المتصفح بياخد الأكبر مش المجموع. الظاهرة دي اسمها انهيار الهوامش (margin collapse)، وهي سبب مسافات أقل من المتوقع. الحل: استخدم <code>gap</code> في التخطيطات، أو حشو على الأب بدل هوامش على الأبناء.</p><h3 class="sub">وحدات المقاس</h3><ul class="body-list">
+        <li><code>px</code> ثابت ومناسب للحدود والتفاصيل الدقيقة.</li>
+        <li><code>rem</code> نسبي لحجم خط الصفحة، وبيكبر مع إعدادات المستخدم، فاستخدمه في الخطوط والمسافات الكبيرة.</li>
+        <li><code>%</code> نسبي لعرض الأب، و<code>vw</code> لعرض الشاشة.</li>
+      </ul><h3 class="sub">حاجات شكل سريعة</h3><p><code>border-radius</code> بيدوّر الزوايا، <code>max-width</code> بيمنع الصندوق إنه يبقى أعرض من اللازم، و<code>box-shadow</code> بيدي عمق. الثلاثة دول هما اللي بيفرقوا بين صندوق عادي وكارت شكله محترم.</p><h3 class="sub">تمرين على الأرقام</h3><p>صندوق عرضه ٣٠٠، حشوه ٢٠، حدوده ٢، وهامشه ١٦. من غير <code>border-box</code> العرض الكلي ٣٠٠ + ٤٠ + ٤ = ٣٤٤، والمسافة اللي فوقه ١٦. مع <code>border-box</code> العرض الكلي ٣٠٠ والمحتوى جواه ٢٥٦. الفرق ده هو سبب أغلب المفاجآت في التخطيط.</p><p>جرّب تحط صندوقين جنب بعض بعرض ٥٠٪ لكل واحد مع حشو، وشوف هل بينزلوا سطر. الحل: <code>box-sizing: border-box</code>، أو <code>flex</code> مع <code>gap</code> بدل الهوامش.</p><p>ولو المسافات مش زي ما تتوقع، افتح DevTools واقف على العنصر: المتصفح بيرسم الصندوق بالألوان (محتوى، حشو، حد، هامش). الصورة دي بتحل مشكلة المسافات في ثانية.</p></div></section>
   <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
-    <li>غيّر padding وشوف الفرق عن margin</li>
-    <li>شيل box-sizing وشوف العرض بيتغير إزاي</li>
-    <li>غيّر عرض الصندوق لـ100%</li>
-    <li>لاحظ المسافة بين الصندوقين</li>
+    <li>غيّر padding لـ٤٠ وقارن</li>
+    <li>شيل box-sizing: border-box وشوف العرض بيتغير إزاي</li>
+    <li>جرّب border-radius مختلف</li>
+    <li>غيّر width لـ50% وشوف الفرق على شاشة ضيقة</li>
+    <li>شيل max-width وخلي width 100% وقارن</li>
 </ol>
 </div></section>
-  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">الخلط بين padding وmargin بيخلي التصميم يتزحلق. الحشو بيكبّر المساحة الداخلية، والهامش بيبعد العنصر عن اللي حواليه.</p></div></div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">من غير box-sizing: border-box، أي عرض بتحسبه هيزيد بالحشو والحدود. أول سطرين في أي ملف CSS بتحل المشكلة دي مرة واحدة.</p></div></div></section>
   </section>
   </div>
   <div class="tabpanel" data-tab="code">
@@ -74,18 +79,27 @@
     <div class="card-head"><span>جرّب بنفسك</span><span>HTML و CSS</span></div>
     <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر HTML">&lt;style&gt;
   * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; background: #0d1330; color: #eef3ff; padding: 20px; }
   .box {
-    width: 260px; padding: 16px; border: 2px solid #0b3d91;
-    margin: 0 auto 20px; border-radius: 12px; background: #f4f7ff;
+    width: 100%;
+    max-width: 320px;
+    padding: 20px;
+    border: 2px solid #4cd7ff;
+    margin: 16px 0;
+    border-radius: 12px;
+    background: #16224a;
   }
-  .inner { padding: 8px; background: #fff; border: 1px dashed #99a; }
+  .box.tight { padding: 0; }
 &lt;/style&gt;
 
 &lt;div class="box"&gt;
-  &lt;p&gt;الحشو جوه الحدود، والمسافة بره.&lt;/p&gt;
-  &lt;div class="inner"&gt;صندوق جوه صندوق&lt;/div&gt;
+  &lt;b&gt;صندوق بحشو ٢٠&lt;/b&gt;
+  &lt;p&gt;المحتوى بعيد عن الحد بمقدار الحشو.&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class="box"&gt;صندوق تاني بنفس المقاسات.&lt;/div&gt;</textarea>
+&lt;div class="box tight"&gt;
+  &lt;b&gt;نفس الصندوق بحشو صفر&lt;/b&gt;
+  &lt;p&gt;المحتوى لازق في الحد.&lt;/p&gt;
+&lt;/div&gt;</textarea>
     <div class="row"><button class="btn primary run" type="button">شغّل وشوف</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
     <div class="status" aria-live="polite"></div>
     <div class="out-label">المعاينة</div>
@@ -96,25 +110,43 @@
     <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>
   <section class="quiz" data-lesson="311">
     <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٢ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <p class="quiz-intro">٤ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
     <ol class="q-list">
-      <li class="q" data-a="1">
-        <p class="q-t">الفرق بين padding وmargin إيه؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">إيه الفرق بين padding وmargin؟</p>
         <div class="q-opts">
-          <label><input type="radio" name="q311-0" value="0"><span>مفيش فرق</span></label>
-          <label><input type="radio" name="q311-0" value="1"><span>padding جوه الحدود، وmargin مسافة بره العنصر</span></label>
-          <label><input type="radio" name="q311-0" value="2"><span>margin جوه وpadding بره</span></label>
+          <label><input type="radio" name="q311-0" value="0"><span>padding جوه الصندوق وmargin برة</span></label>
+          <label><input type="radio" name="q311-0" value="1"><span>العكس</span></label>
+          <label><input type="radio" name="q311-0" value="2"><span>مفيش فرق</span></label>
         </div>
-        <p class="q-why" hidden>الحشو بيكبّر المساحة الداخلية، والهامش بيبعد العنصر عن اللي حواليه.</p>
+        <p class="q-why" hidden>الحشو جوه وخد لون الخلفية، والهامش برة وبيفصل بين العناصر.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">box-sizing: border-box بيعمل إيه؟</p>
+        <p class="q-t">ليه بنكتب box-sizing: border-box؟</p>
         <div class="q-opts">
-          <label><input type="radio" name="q311-1" value="0"><span>بيخلي width تشمل الحشو والحدود</span></label>
-          <label><input type="radio" name="q311-1" value="1"><span>بيشيل الحدود</span></label>
-          <label><input type="radio" name="q311-1" value="2"><span>بيوسّط العنصر</span></label>
+          <label><input type="radio" name="q311-1" value="0"><span>عشان العرض يشمل الحشو والحدود</span></label>
+          <label><input type="radio" name="q311-1" value="1"><span>عشان الحدود تختفي</span></label>
+          <label><input type="radio" name="q311-1" value="2"><span>عشان الهوامش تتشال</span></label>
         </div>
-        <p class="q-why" hidden>بيمنع إن العنصر يبقى أعرض من اللي حددته لما تضيف padding وborder.</p>
+        <p class="q-why" hidden>كده العرض اللي بتحدده هو العرض الكلي، والأرقام تبقى متوقعة.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">عنصرين فوق بعض، كل واحد ليه margin 20px. المسافة بينهم كام؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q311-2" value="0"><span>٤٠</span></label>
+          <label><input type="radio" name="q311-2" value="1"><span>٢٠</span></label>
+          <label><input type="radio" name="q311-2" value="2"><span>١٠</span></label>
+        </div>
+        <p class="q-why" hidden>الهوامش بتتصادم والمتصفح بياخد الأكبر، مش المجموع.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">إيه أنسب وحدة لحجم الخط؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q311-3" value="0"><span>px</span></label>
+          <label><input type="radio" name="q311-3" value="1"><span>rem</span></label>
+          <label><input type="radio" name="q311-3" value="2"><span>cm</span></label>
+        </div>
+        <p class="q-why" hidden>rem بيكبر مع إعدادات المستخدم، فالنص بيفضل مقروء للي محتاج خط أكبر.</p>
       </li>
     </ol>
     <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
@@ -123,7 +155,7 @@
   </div>
   </div>
   <nav class="pager">
-    <a class="prev" href="ht-10.html"><small>المستوى اللي فات</small>محددات</a>
+    <a class="prev" href="ht-10.html"><small>المستوى اللي فات</small>المحددات</a>
     <a class="next" href="ht-12.html"><small>المستوى الجاي</small>ترتيب واستجابة</a>
   </nav>
   </div>
@@ -136,13 +168,13 @@
         <a href="ht-01.html" data-lesson="301"><span class="sn">١</span><span class="st">أول صفحة</span></a>
         <a href="ht-02.html" data-lesson="302"><span class="sn">٢</span><span class="st">وسوم وسمات</span></a>
         <a href="ht-03.html" data-lesson="303"><span class="sn">٣</span><span class="st">عناوين ونصوص</span></a>
-        <a href="ht-04.html" data-lesson="304"><span class="sn">٤</span><span class="st">قوايم وروابط</span></a>
+        <a href="ht-04.html" data-lesson="304"><span class="sn">٤</span><span class="st">قوائم وروابط</span></a>
         <a href="ht-05.html" data-lesson="305"><span class="sn">٥</span><span class="st">صور</span></a>
         <a href="ht-06.html" data-lesson="306"><span class="sn">٦</span><span class="st">جداول</span></a>
         <a href="ht-07.html" data-lesson="307"><span class="sn">٧</span><span class="st">فورم</span></a>
         <a href="ht-08.html" data-lesson="308"><span class="sn">٨</span><span class="st">HTML دلالي</span></a>
         <a href="ht-09.html" data-lesson="309"><span class="sn">٩</span><span class="st">أول CSS</span></a>
-        <a href="ht-10.html" data-lesson="310"><span class="sn">١٠</span><span class="st">محددات</span></a>
+        <a href="ht-10.html" data-lesson="310"><span class="sn">١٠</span><span class="st">المحددات</span></a>
         <a href="ht-11.html" class="on" data-lesson="311"><span class="sn">١١</span><span class="st">الصندوق</span></a>
         <a href="ht-12.html" data-lesson="312"><span class="sn">١٢</span><span class="st">ترتيب واستجابة</span></a>
         <a class="side-exam" href="ht-exam.html"><span class="sn">🏁</span><span class="st">الامتحان النهائي</span></a>

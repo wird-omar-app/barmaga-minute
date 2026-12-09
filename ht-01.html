@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HTML وCSS — المستوى ١: يعني إيه HTML؟ وأول صفحة ليك</title>
-<meta name="description" content="مستوى ١ في HTML وCSS: يعني إيه HTML، الوسوم اللي بتفتح وتقفل، وهيكل الصفحة الأول.">
+<meta name="description" content="مستوى ١ في HTML وCSS: يعني إيه HTML، إزاي المتصفح بيقرا الملف، الوسوم اللي بتفتح وتقفل، وهيكل الصفحة الأول.">
 <meta name="theme-color" content="#070b1f">
 <meta property="og:type" content="website">
 <meta property="og:title" content="HTML وCSS — المستوى ١: يعني إيه HTML؟ وأول صفحة ليك">
-<meta property="og:description" content="مستوى ١ في HTML وCSS: يعني إيه HTML، الوسوم اللي بتفتح وتقفل، وهيكل الصفحة الأول.">
+<meta property="og:description" content="مستوى ١ في HTML وCSS: يعني إيه HTML، إزاي المتصفح بيقرا الملف، الوسوم اللي بتفتح وتقفل، وهيكل الصفحة الأول.">
 <meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
@@ -26,13 +26,13 @@
     <details class="drawer mk-menu"><summary class="burger" aria-label="القائمة">☰</summary><nav class="drawer-panel">        <a href="ht-01.html" class="on" data-lesson="301"><span class="n">١</span><span>أول صفحة</span></a>
         <a href="ht-02.html" data-lesson="302"><span class="n">٢</span><span>وسوم وسمات</span></a>
         <a href="ht-03.html" data-lesson="303"><span class="n">٣</span><span>عناوين ونصوص</span></a>
-        <a href="ht-04.html" data-lesson="304"><span class="n">٤</span><span>قوايم وروابط</span></a>
+        <a href="ht-04.html" data-lesson="304"><span class="n">٤</span><span>قوائم وروابط</span></a>
         <a href="ht-05.html" data-lesson="305"><span class="n">٥</span><span>صور</span></a>
         <a href="ht-06.html" data-lesson="306"><span class="n">٦</span><span>جداول</span></a>
         <a href="ht-07.html" data-lesson="307"><span class="n">٧</span><span>فورم</span></a>
         <a href="ht-08.html" data-lesson="308"><span class="n">٨</span><span>HTML دلالي</span></a>
         <a href="ht-09.html" data-lesson="309"><span class="n">٩</span><span>أول CSS</span></a>
-        <a href="ht-10.html" data-lesson="310"><span class="n">١٠</span><span>محددات</span></a>
+        <a href="ht-10.html" data-lesson="310"><span class="n">١٠</span><span>المحددات</span></a>
         <a href="ht-11.html" data-lesson="311"><span class="n">١١</span><span>الصندوق</span></a>
         <a href="ht-12.html" data-lesson="312"><span class="n">١٢</span><span>ترتيب واستجابة</span></a>
         <a href="html.html"><span class="n">☰</span><span>كل المستويات</span></a>
@@ -54,19 +54,26 @@
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">يعني إيه HTML؟ وأول صفحة ليك</h1></div><p class="panel-body">HTML هي الهيكل: بتقول للمتصفح إيه العنوان، إيه الفقرة، إيه الصورة. من غيرها المتصفح مش شايف غير نص مسطّح.</p></div>
   <section class="read">
-  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الوسم بيفتح ويقفل</b></div><div class="lcard-body"><p>الصفحة اللي بتفتحها في أي موقع هي ملف نصّي. المتصفح بيقراه سطر سطر ويبني منه شجرة عناصر، وبعدين بيرسمها. اللي بيقول للمتصفح معنى كل جزء هو الوسوم (tags).</p><ul class="body-list">
-        <li><code>&lt;p&gt;</code> بيفتح فقرة، و<code>&lt;/p&gt;</code> بيقفلها، واللي بينهم هو المحتوى.</li>
-        <li>في وسوم بتقفل نفسها زي <code>&lt;img&gt;</code> و<code>&lt;br&gt;</code>.</li>
-        <li>الوسوم بتتقري بالمعنى، والمتصفح بيرسمها على حسب المعنى ده، مش على حسب الشكل اللي انت شايفه.</li>
-      </ul><h3 class="sub">الهيكل اللي كل صفحة بتبدأ بيه</h3><p>كل صفحة ليها <code>&lt;html&gt;</code>، وجواها <code>&lt;head&gt;</code> فيه معلومات مش بتترسم (زي العنوان اللي بيبان في تاب المتصفح)، و<code>&lt;body&gt;</code> فيه اللي الناس بتشوفه.</p></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>المتصفح بيعمل إيه بالملف</b></div><div class="lcard-body"><p>أي صفحة ويب بتفتحها، من أول صفحة بحث لحد أضخم موقع، هي في الأصل ملف نصّي فيه وسوم. المتصفح بيقرا الملف، بيبني منه شجرة عناصر اسمها DOM، وبعدين بيرسم الشجرة على الشاشة. يعني اللي بتكتبه هو اللي المتصفح بيفهمه بالظبط، مفيش سحر في النص.</p><p>الرحلة أربع خطوات بتتكرر مع كل صفحة:</p><ul class="body-list">
+        <li><b>التحميل:</b> المتصفح بيجيب ملف HTML من السيرفر، ومعاه ملفات CSS وJavaScript لو الصفحة بتستدعيهم.</li>
+        <li><b>التحليل:</b> بيقرا الوسوم سطر سطر ويحوّلها لعناصر. لو لقى وسم مفتوح ومتقفلش، بيحاول يخمّن ويصلّح، وده اللي بيخلي الصفحة تطلع مش زي ما توقعت.</li>
+        <li><b>الشجرة:</b> العناصر بتترتب في شجرة أب وابن: الصفحة فيها body، وbody فيها عنوان وفقرة وصورة.</li>
+        <li><b>الرسم:</b> بعد ما الشجرة تخلص، بيبدأ يرسم. عشان كده الصفحة ممكن تبان جزء جزء وهي بتفتح.</li>
+      </ul><h3 class="sub">الوسم بيفتح ويقفل</h3><p>الوسم (tag) هو الكلمة اللي بين علامتي أصغر من وأكبر من. أغلب الوسوم ليها فتح وقفل: <code>&lt;p&gt;</code> بيفتح فقرة و<code>&lt;/p&gt;</code> بيقفلها، واللي بينهم هو المحتوى. فيه وسوم بتقفل نفسها زي <code>&lt;img&gt;</code> و<code>&lt;br&gt;</code> لأنها مش بتشيل محتوى جواها.</p><p>مهم تفهم إن الوسم بيوصف <b>المعنى</b> مش <b>الشكل</b>. <code>&lt;h1&gt;</code> معناه ده أهم عنوان في الصفحة، مش معناه خط كبير. الشكل شغل CSS، والفرق ده هو اللي بيفصل كورس HTML عن كورس التصميم.</p><h3 class="sub">الهيكل اللي كل صفحة بتبدأ بيه</h3><ul class="body-list">
+        <li><code>&lt;!DOCTYPE html&gt;</code> أول سطر، بيقول للمتصفح: ده HTML حديث، اتعامل معاه على الأساس ده.</li>
+        <li><code>&lt;html&gt;</code> الغلاف اللي بيشيل كل حاجة.</li>
+        <li><code>&lt;head&gt;</code> معلومات عن الصفحة مش بتترسم: العنوان اللي في تاب المتصفح، ترميز الحروف، ملفات الستايل.</li>
+        <li><code>&lt;body&gt;</code> كل اللي الناس بتشوفه.</li>
+      </ul><h3 class="sub">ليه <code>lang</code> و<code>dir</code> مهمين عندنا</h3><p>عندنا الصفحة عربي، فبنكتب <code>lang="ar"</code> و<code>dir="rtl"</code>. الأولى بتقول للمتصفح ومحرك البحث وقارئ الشاشة اللغة، والتانية بتقلب اتجاه الصفحة: النص يبدأ من اليمين، والعلامات الترقيمية تتحط في مكانها الصح. من غير <code>dir="rtl"</code> هتلاقي النقط والفاصلة في آخر السطر العربي طالعة في أول السطر، وده أشهر إحساس إن الصفحة مش مضبوطة.</p><p>لو نسيت <code>&lt;meta charset="utf-8"&gt;</code>، الحروف العربية ممكن تطلع علامات غريبة، لأن المتصفح مش عارف بأي ترميز يقرا الملف.</p><h3 class="sub">مثال كامل من الأول للآخر</h3><p>خد الصفحة دي وشوف كل سطر بيعمل إيه: <code>&lt;!DOCTYPE html&gt;</code> بيعرّف النوع، و<code>&lt;html lang="ar" dir="rtl"&gt;</code> بيقول اللغة والاتجاه، والـ<code>head</code> فيه العنوان والترميز، والـ<code>body</code> فيه عنوان وفقرة. لو فتحت الصفحة دي وضغطت Ctrl+U هتشوف نفس النص اللي كتبته، لأن المتصفح مش بيغيّر الملف، هو بس بيرسمه.</p><p>جرّب كمان تفتح نفس الصفحة على الموبايل من غير أي CSS: هتلاقيها مقروءة. ده مش صدفة، ده لأن الهيكل الدلالي بيمشي لوحده من غير تصميم. وده اللي بيخلي الترتيب الصح في الأول أهم من أي شكل.</p><p>حاجة أخيرة في المستوى ده: لو الصفحة طلعت بيضاء تمامًا، مش معناها إن كودك غلط. ممكن تكون كتبت النص جوه الـhead بدل الـbody، أو نسيت تقفل وسم فابتلع الباقي. ابدأ دايمًا من أول سطر وشوف فين الشجرة اختلفت.</p></div></section>
   <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
     <li>غيّر النص اللي جوا &lt;h1&gt; واكتب اسمك</li>
-    <li>زوّد فقرة تانية تحت الأولى</li>
-    <li>افتح أدوات المطوّر (F12) وشوف العناصر</li>
-    <li>شيل وسم الإغلاق &lt;/p&gt; وشوف إيه اللي بيحصل</li>
+    <li>زوّد فقرة تانية تحت الأولى فيها جملة عنك</li>
+    <li>افتح أدوات المطوّر (F12) وروح على تاب Elements وشوف الشجرة اللي المتصفح بناها</li>
+    <li>شيل وسم الإغلاق &lt;/p&gt; من الفقرة التانية وشوف المتصفح بيعمل إيه</li>
+    <li>شيل dir="rtl" من وسم html وقارن اتجاه النص</li>
 </ol>
 </div></section>
-  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">نسيان وسم الإغلاق مش بيوقف الصفحة، بس بيلخبط الترتيب جواها. لو حاجة ظهرت في مكان غلط، أول حاجة تشوفها: وسم مفتوح ومتقفلش.</p></div></div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">نسيان وسم الإغلاق مش بيوقف الصفحة، بس بيلخبط الترتيب جواها. لو حاجة ظهرت في مكان غلط، أول حاجة تدوّر عليها: وسم مفتوح ومتقفلش.</p></div></div></section>
   </section>
   </div>
   <div class="tabpanel" data-tab="code">
@@ -93,7 +100,7 @@
     <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>
   <section class="quiz" data-lesson="301">
     <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٢ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <p class="quiz-intro">٤ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
     <ol class="q-list">
       <li class="q" data-a="1">
         <p class="q-t">إيه وظيفة وسم الإغلاق زي &lt;/p&gt;؟</p>
@@ -112,6 +119,24 @@
           <label><input type="radio" name="q301-1" value="2"><span>جوه title</span></label>
         </div>
         <p class="q-why" hidden>head فيه معلومات عن الصفحة، وbody فيه اللي بيترسم على الشاشة.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">ليه بنكتب dir="rtl" على وسم html؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q301-2" value="0"><span>عشان الخط يبقى عربي</span></label>
+          <label><input type="radio" name="q301-2" value="1"><span>عشان اتجاه الصفحة يبدأ من اليمين والترقيم يتحط في مكانه الصح</span></label>
+          <label><input type="radio" name="q301-2" value="2"><span>عشان الصفحة تفتح أسرع</span></label>
+        </div>
+        <p class="q-why" hidden>dir بتقلب اتجاه النص والترتيب. من غيرها النقط والفاصلة في آخر السطر العربي بتروح أول السطر.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">إيه أول سطر في صفحة HTML حديثة؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q301-3" value="0"><span>&lt;html&gt;</span></label>
+          <label><input type="radio" name="q301-3" value="1"><span>&lt;!DOCTYPE html&gt;</span></label>
+          <label><input type="radio" name="q301-3" value="2"><span>&lt;head&gt;</span></label>
+        </div>
+        <p class="q-why" hidden>الـDOCTYPE بيقول للمتصفح يتعامل مع الصفحة كـHTML حديث، قبل أي وسم تاني.</p>
       </li>
     </ol>
     <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
@@ -132,13 +157,13 @@
         <a href="ht-01.html" class="on" data-lesson="301"><span class="sn">١</span><span class="st">أول صفحة</span></a>
         <a href="ht-02.html" data-lesson="302"><span class="sn">٢</span><span class="st">وسوم وسمات</span></a>
         <a href="ht-03.html" data-lesson="303"><span class="sn">٣</span><span class="st">عناوين ونصوص</span></a>
-        <a href="ht-04.html" data-lesson="304"><span class="sn">٤</span><span class="st">قوايم وروابط</span></a>
+        <a href="ht-04.html" data-lesson="304"><span class="sn">٤</span><span class="st">قوائم وروابط</span></a>
         <a href="ht-05.html" data-lesson="305"><span class="sn">٥</span><span class="st">صور</span></a>
         <a href="ht-06.html" data-lesson="306"><span class="sn">٦</span><span class="st">جداول</span></a>
         <a href="ht-07.html" data-lesson="307"><span class="sn">٧</span><span class="st">فورم</span></a>
         <a href="ht-08.html" data-lesson="308"><span class="sn">٨</span><span class="st">HTML دلالي</span></a>
         <a href="ht-09.html" data-lesson="309"><span class="sn">٩</span><span class="st">أول CSS</span></a>
-        <a href="ht-10.html" data-lesson="310"><span class="sn">١٠</span><span class="st">محددات</span></a>
+        <a href="ht-10.html" data-lesson="310"><span class="sn">١٠</span><span class="st">المحددات</span></a>
         <a href="ht-11.html" data-lesson="311"><span class="sn">١١</span><span class="st">الصندوق</span></a>
         <a href="ht-12.html" data-lesson="312"><span class="sn">١٢</span><span class="st">ترتيب واستجابة</span></a>
         <a class="side-exam" href="ht-exam.html"><span class="sn">🏁</span><span class="st">الامتحان النهائي</span></a>

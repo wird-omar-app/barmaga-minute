@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HTML وCSS — المستوى ١٠: المحددات: توصل للعنصر الصح</title>
-<meta name="description" content="مستوى ١٠ في HTML وCSS: محددات العنصر والـclass والـid، والأولوية بينهم.">
+<title>HTML وCSS — المستوى ١٠: المحددات والأولوية</title>
+<meta name="description" content="مستوى ١٠ في HTML وCSS: أنواع المحددات، حساب الأولوية، ليه الكلاس أفضل من id، وخطر !important.">
 <meta name="theme-color" content="#070b1f">
 <meta property="og:type" content="website">
-<meta property="og:title" content="HTML وCSS — المستوى ١٠: المحددات: توصل للعنصر الصح">
-<meta property="og:description" content="مستوى ١٠ في HTML وCSS: محددات العنصر والـclass والـid، والأولوية بينهم.">
+<meta property="og:title" content="HTML وCSS — المستوى ١٠: المحددات والأولوية">
+<meta property="og:description" content="مستوى ١٠ في HTML وCSS: أنواع المحددات، حساب الأولوية، ليه الكلاس أفضل من id، وخطر !important.">
 <meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
@@ -26,13 +26,13 @@
     <details class="drawer mk-menu"><summary class="burger" aria-label="القائمة">☰</summary><nav class="drawer-panel">        <a href="ht-01.html" data-lesson="301"><span class="n">١</span><span>أول صفحة</span></a>
         <a href="ht-02.html" data-lesson="302"><span class="n">٢</span><span>وسوم وسمات</span></a>
         <a href="ht-03.html" data-lesson="303"><span class="n">٣</span><span>عناوين ونصوص</span></a>
-        <a href="ht-04.html" data-lesson="304"><span class="n">٤</span><span>قوايم وروابط</span></a>
+        <a href="ht-04.html" data-lesson="304"><span class="n">٤</span><span>قوائم وروابط</span></a>
         <a href="ht-05.html" data-lesson="305"><span class="n">٥</span><span>صور</span></a>
         <a href="ht-06.html" data-lesson="306"><span class="n">٦</span><span>جداول</span></a>
         <a href="ht-07.html" data-lesson="307"><span class="n">٧</span><span>فورم</span></a>
         <a href="ht-08.html" data-lesson="308"><span class="n">٨</span><span>HTML دلالي</span></a>
         <a href="ht-09.html" data-lesson="309"><span class="n">٩</span><span>أول CSS</span></a>
-        <a href="ht-10.html" class="on" data-lesson="310"><span class="n">١٠</span><span>محددات</span></a>
+        <a href="ht-10.html" class="on" data-lesson="310"><span class="n">١٠</span><span>المحددات</span></a>
         <a href="ht-11.html" data-lesson="311"><span class="n">١١</span><span>الصندوق</span></a>
         <a href="ht-12.html" data-lesson="312"><span class="n">١٢</span><span>ترتيب واستجابة</span></a>
         <a href="html.html"><span class="n">☰</span><span>كل المستويات</span></a>
@@ -52,42 +52,46 @@
   <div class="tabs" id="lessonTabs" hidden><button class="tab is-active" type="button" data-tab="sharh"><span class="ti">📖</span>شرح المستوى</button><button class="tab" type="button" data-tab="code"><span class="ti">&lt;/&gt;</span>الكود</button><button class="tab" type="button" data-tab="quiz"><span class="ti">?</span>اختبر فهمك</button></div>
   <div id="lesson-body">
   <div class="tabpanel is-active" data-tab="sharh">
-    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">المحددات: توصل للعنصر الصح</h1></div><p class="panel-body">نفس الشكل بيتكرر في الصفحة، والـ class هو اللي بيفرّق بينهم. المحدد الغلط بيلوّن حاجة مش مقصودة.</p></div>
+    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">المحددات والأولوية</h1></div><p class="panel-body">المحدد هو اللي بيحدد مين هيتأثر. دقته بتفرق بين ستايل بينطبق على حاجة واحدة وستايل بيلخبط الصفحة كلها.</p></div>
   <section class="read">
-  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الأولوية</b></div><div class="lcard-body"><p>فيه أربع محددات بتستخدمهم كل يوم: العنصر (<code>p</code>)، الـ class (<code>.note</code>)، الـ id (<code>#title</code>)، والنسب (<code>article p</code>).</p><ul class="body-list">
-        <li>id أقوى من class، والـ class أقوى من اسم العنصر.</li>
-        <li>القاعدة الأقرب للأسفل في نفس المستوى هي اللي بتفوز.</li>
-        <li>متحاولش تكسب بالتعقيد؛ خليك على class واحدة واضحة.</li>
-      </ul><p>والحالة بتتكتب بـ<code>:hover</code> زي <code>a:hover { text-decoration: underline; }</code>.</p></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>أنواع المحددات</b></div><div class="lcard-body"><p>كتابة <code>p { color: red }</code> بتلوّن كل الفقرات. لو عايز فقرة واحدة بس، محتاج محدد أدق. القوة هنا إنك تقدر توصل لأي عنصر بالظبط من غير ما تلمس الـHTML.</p><ul class="body-list">
+        <li><b>اسم العنصر:</b> <code>p</code> — كل الفقرات.</li>
+        <li><b>الكلاس:</b> <code>.note</code> — كل عنصر عليه الكلاس ده، وده أكتر محدد هتستخدمه.</li>
+        <li><b>الـid:</b> <code>#name</code> — عنصر واحد بس، وقوته عالية فمتكترش منه.</li>
+        <li><b>التداخل:</b> <code>.card p</code> — الفقرات اللي جوه عنصر عليه الكلاس card.</li>
+        <li><b>السمة:</b> <code>a[target="_blank"]</code> — عناصر ليها سمة معينة.</li>
+        <li><b>الحالة:</b> <code>a:hover</code> — لما الماوس ييجي عليه، و<code>:focus</code> لما الحقل يبقى مختار.</li>
+      </ul><h3 class="sub">الأولوية بالأرقام</h3><p>المتصفح بيحسب وزن لكل قاعدة: الـid بوزن أعلى من الكلاس، والكلاس أعلى من اسم العنصر. فـ<code>#x</code> بتغلب <code>.y</code>، و<code>.y</code> بتغلب <code>div</code>، مهما كان ترتيب الكتابة. لو الأوزان متساوية، اللي بعدين بيكسب.</p><h3 class="sub">ليه الكلاسات أفضل من الـid</h3><p>الكلاس بيتكرر، فبتقدر تدي نفس الشكل لعشرين عنصر بسطر واحد. والـid قوته عالية لدرجة إن تعديله بعدين بيحتاج قواعد أقوى، فبتلاقي نفسك بتزوّد تعقيد بدل ما تبسّط. القاعدة العملية: id للربط من JavaScript وللنط، والكلاسات للستايل.</p><h3 class="sub">!important: آخر باب</h3><p>لو حطيت <code>!important</code>، القاعدة دي بتغلب كل حاجة. المشكلة إنها بتغلب اللي بعدها كمان، فبتخلي التصحيح مستحيل من غير ما تحط !important تاني. استخدمها لو بتعمل تجاوز مؤقت في مكتبة خارجية، وارجع شيلها.</p><h3 class="sub">نصيحة تسمية</h3><p>سمّي الكلاس بمعناه مش بشكله: <code>.warning</code> أحسن من <code>.red-text</code>، لأن اللون ممكن يتغير والاسم يفضل غلط. وده كمان اللي بيخلي الستايل قابل للتعديل بعد شهور.</p><h3 class="sub">حالة عملية: كارت فيه تحذير</h3><p>تخيل كارت فيه عنوان وفقرة عادية وفقرة تحذير. لو لوّنت كل الفقرات بلون واحد، التحذير هيضيع. الحل مش !important، الحل محدد أدق: <code>.card p</code> للعادي و<code>.card .warn</code> للتحذير. القاعدة الأدق بتكسب من غير معارك.</p><p>ولو لقيت نفسك بتكتب <code>.card .warn span b</code>، ده مؤشر إن الـHTML محتاج كلاس أوضح، مش إن الـCSS محتاج محدد أطول. المحددات الطويلة علامة على هيكل ضعيف.</p><p>وحاول تخلي كل كلاس له وظيفة واحدة. الكلاس اللي بيعمل تلات حاجات بيبقى صعب تعرف أثره لما تعدل، وبيتكرر في كل صفحة بأشكال مختلفة.</p></div></section>
   <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
-    <li>زوّد كارت تالت بنفس الـclass</li>
-    <li>غيّر لون .tag</li>
-    <li>جرّب تحدد h2 لوحده من غير .card</li>
-    <li>قف بالماوس على الرابط</li>
+    <li>ضيف كلاس تاني على فقرة التحذير وشوف الأولوية</li>
+    <li>جرّب تحط id على الكارت وتلوّنه من قاعدة id</li>
+    <li>شيل ::after من قاعدة الرابط وقارن</li>
+    <li>غيّر .card p لـ.card &gt; p وشوف الفرق مع فقرة متداخلة</li>
+    <li>جرّب تحط !important على قاعدة عامة وشوف إزاي بيلخبط الباقي</li>
 </ol>
 </div></section>
-  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">محدد زي p بيلوّن كل الفقرات في الصفحة، وممكن يخرّب حاجة في مكان تاني. الـ class بتحصر التأثير في اللي انت عايزه.</p></div></div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">قاعدة عامة بتحاول تغلب قاعدة أدق من غير ما تفهم الأولوية = ستايل بيشتغل مرة ومش بيشتغل مرة. اقرا الوزن الأول، وبعدين عدّل.</p></div></div></section>
   </section>
   </div>
   <div class="tabpanel" data-tab="code">
   <section class="editor ht-editor" data-lesson="310">
     <div class="card-head"><span>جرّب بنفسك</span><span>HTML و CSS</span></div>
     <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر HTML">&lt;style&gt;
-  .card { border: 1px solid #ccd; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
-  .card h2 { margin: 0 0 6px; font-size: 18px; }
-  .card .tag { color: #0b3d91; font-weight: 700; }
-  a:hover { color: #c0392b; }
+  body { font-family: system-ui, sans-serif; padding: 20px; background: #0d1330; color: #eef3ff; }
+  p { color: #c9d6f5; }
+  .card { background: #1b2a55; padding: 14px; border-radius: 12px; margin-bottom: 12px; }
+  .card p { color: #ffffff; }
+  .card .warn { color: #ffd166; font-weight: 700; }
+  a:hover { color: #4cd7ff; }
+  a[target="_blank"]::after { content: " ↗"; }
 &lt;/style&gt;
 
 &lt;div class="card"&gt;
-  &lt;h2&gt;كارت أول&lt;/h2&gt;
-  &lt;p&gt;&lt;span class="tag"&gt;وسم&lt;/span&gt; جوه فقرة.&lt;/p&gt;
+  &lt;p&gt;فقرة جوه كارت، لونها أبيض من قاعدة .card p&lt;/p&gt;
+  &lt;p class="warn"&gt;وفقرة تحذير بلون مختلف من قاعدة أدق.&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class="card"&gt;
-  &lt;h2&gt;كارت تاني&lt;/h2&gt;
-  &lt;p&gt;نفس الشكل، نفس الـ class.&lt;/p&gt;
-&lt;/div&gt;
-&lt;p&gt;&lt;a href="#"&gt;رابط بيتغير لونه لما تقف عليه&lt;/a&gt;&lt;/p&gt;</textarea>
+&lt;p&gt;فقرة برة الكارت، لونها من قاعدة p العامة.&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://developer.mozilla.org" target="_blank"&gt;رابط خارجي&lt;/a&gt;&lt;/p&gt;</textarea>
     <div class="row"><button class="btn primary run" type="button">شغّل وشوف</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
     <div class="status" aria-live="polite"></div>
     <div class="out-label">المعاينة</div>
@@ -98,25 +102,43 @@
     <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>
   <section class="quiz" data-lesson="310">
     <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٢ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <p class="quiz-intro">٤ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
     <ol class="q-list">
       <li class="q" data-a="0">
-        <p class="q-t">مين الأقوى: id ولا class؟</p>
+        <p class="q-t">مين أقوى: قاعدة بالكلاس ولا قاعدة باسم العنصر؟</p>
         <div class="q-opts">
-          <label><input type="radio" name="q310-0" value="0"><span>id</span></label>
-          <label><input type="radio" name="q310-0" value="1"><span>class</span></label>
+          <label><input type="radio" name="q310-0" value="0"><span>الكلاس</span></label>
+          <label><input type="radio" name="q310-0" value="1"><span>اسم العنصر</span></label>
           <label><input type="radio" name="q310-0" value="2"><span>زي بعض</span></label>
         </div>
-        <p class="q-why" hidden>الأولوية: id ثم class ثم اسم العنصر. وده سبب إن الـid بيلخبط لما تكثر منه.</p>
+        <p class="q-why" hidden>الكلاس وزنه أعلى من اسم العنصر، مهما كان ترتيب الكتابة.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">ليه الكلاسات أفضل من الـid في الستايل؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q310-1" value="0"><span>أسرع في التحميل</span></label>
+          <label><input type="radio" name="q310-1" value="1"><span>بتتكرر فبتغطي عناصر كتير من غير تكرار كود</span></label>
+          <label><input type="radio" name="q310-1" value="2"><span>الـid مش بيشتغل في CSS</span></label>
+        </div>
+        <p class="q-why" hidden>الكلاس بيتكرر، وقوة الـid العالية بتخلي التعديل بعدين محتاج قواعد أقوى.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">إزاي تغيّر شكل الرابط لما تقف عليه؟</p>
+        <p class="q-t">إيه أثر !important؟</p>
         <div class="q-opts">
-          <label><input type="radio" name="q310-1" value="0"><span>a:hover</span></label>
-          <label><input type="radio" name="q310-1" value="1"><span>a:active بس</span></label>
-          <label><input type="radio" name="q310-1" value="2"><span>a.click</span></label>
+          <label><input type="radio" name="q310-2" value="0"><span>بيغلب القواعد التانية وبيصعّب التعديل بعدين</span></label>
+          <label><input type="radio" name="q310-2" value="1"><span>بيخلي القاعدة تطبق على عنصر واحد</span></label>
+          <label><input type="radio" name="q310-2" value="2"><span>مفيش أثر</span></label>
         </div>
-        <p class="q-why" hidden>hover هي حالة الوقوف بالماوس، وبتتكتب بعد المحدد بنقطتين.</p>
+        <p class="q-why" hidden>بتغلب حتى القواعد اللي بعدها، فبتضطر تزوّد !important تاني عشان تتجاوزها.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">المحدد .card p بيأثر على إيه؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q310-3" value="0"><span>كل الفقرات</span></label>
+          <label><input type="radio" name="q310-3" value="1"><span>الفقرات اللي جوه عنصر عليه class="card"</span></label>
+          <label><input type="radio" name="q310-3" value="2"><span>الكارت نفسه</span></label>
+        </div>
+        <p class="q-why" hidden>التداخل معناه: العنصر التاني جوه الأول.</p>
       </li>
     </ol>
     <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
@@ -138,13 +160,13 @@
         <a href="ht-01.html" data-lesson="301"><span class="sn">١</span><span class="st">أول صفحة</span></a>
         <a href="ht-02.html" data-lesson="302"><span class="sn">٢</span><span class="st">وسوم وسمات</span></a>
         <a href="ht-03.html" data-lesson="303"><span class="sn">٣</span><span class="st">عناوين ونصوص</span></a>
-        <a href="ht-04.html" data-lesson="304"><span class="sn">٤</span><span class="st">قوايم وروابط</span></a>
+        <a href="ht-04.html" data-lesson="304"><span class="sn">٤</span><span class="st">قوائم وروابط</span></a>
         <a href="ht-05.html" data-lesson="305"><span class="sn">٥</span><span class="st">صور</span></a>
         <a href="ht-06.html" data-lesson="306"><span class="sn">٦</span><span class="st">جداول</span></a>
         <a href="ht-07.html" data-lesson="307"><span class="sn">٧</span><span class="st">فورم</span></a>
         <a href="ht-08.html" data-lesson="308"><span class="sn">٨</span><span class="st">HTML دلالي</span></a>
         <a href="ht-09.html" data-lesson="309"><span class="sn">٩</span><span class="st">أول CSS</span></a>
-        <a href="ht-10.html" class="on" data-lesson="310"><span class="sn">١٠</span><span class="st">محددات</span></a>
+        <a href="ht-10.html" class="on" data-lesson="310"><span class="sn">١٠</span><span class="st">المحددات</span></a>
         <a href="ht-11.html" data-lesson="311"><span class="sn">١١</span><span class="st">الصندوق</span></a>
         <a href="ht-12.html" data-lesson="312"><span class="sn">١٢</span><span class="st">ترتيب واستجابة</span></a>
         <a class="side-exam" href="ht-exam.html"><span class="sn">🏁</span><span class="st">الامتحان النهائي</span></a>
