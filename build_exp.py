@@ -52,13 +52,14 @@ def da_header(n):
     return build.SITE_HEADER.format(back=back, nav=build.nav_html(None), menu=da_menu(n))
 
 def da_menu(cur):
-    out = []
-    for L in EXP_LESSONS:
-        cls = ' class="on"' if L['n'] == cur else ''
-        out.append('        <a href="%s"%s data-lesson="%d"><span class="n">%s</span><span>%s</span></a>'
-                   % (L['file'], cls, L['n'], disp(L['n']), esc(L['short'])))
-    out.append('        <a href="exp.html"><span class="n">☰</span><span>كل المستويات</span></a>')
-    out.append('        <a href="exp-submit.html"><span class="n">📤</span><span>تسليم المشروع النهائي</span></a>')
+    # mobile drawer: top-level navigation only. The full level list lives in the side card,
+    # so repeating all levels here duplicated it on phones.
+    out = [
+        '        <a href="courses.html"><span class="n">🎓</span><span>الكورسات</span></a>',
+        '        <a href="my-courses.html"><span class="n">📚</span><span>دروسي</span></a>',
+        '        <a href="exp.html"><span class="n">☰</span><span>كل المستويات</span></a>',
+        '        <a href="exp-submit.html"><span class="n">📤</span><span>تسليم المشروع</span></a>',
+    ]
     return '\n'.join(out)
 
 def da_site_header(cur, back_href='exp.html'):
