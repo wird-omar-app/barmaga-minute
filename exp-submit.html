@@ -53,14 +53,22 @@
   <div class="crumb"><span class="pill">بناء الخبرات</span><span>تسليم المشروع النهائي</span><a class="pill to-side" href="#side">كل المستويات</a></div>
   <h1>تسليم المشروع النهائي</h1>
   <p class="lede">ارفع ملف البايثون اللي كتبته وملفات CSV اللي اشتغلت عليها. التقييم بيبدأ بالكود — هو الأثقل — وبعدها بيبص على جودة البيانات والنتيجة اللي طلعت. بيرجع لك هنا على نفس الصفحة.</p>
+  <style>
+.frow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 2px}
+.fhide{position:absolute;inline-size:1px;block-size:1px;opacity:0;pointer-events:none}
+.fbtn{display:inline-block;background:rgba(120,200,255,.14);border:1px solid rgba(120,200,255,.4);color:#cfe9ff;border-radius:10px;padding:9px 14px;font-size:.9rem;cursor:pointer}
+.fbtn:hover{background:rgba(120,200,255,.24)}
+.fname{color:#a6b3d6;font-size:.85rem;direction:ltr;unicode-bidi:plaintext}
+.m-note{opacity:1!important}
+</style>
   <div class="m-note">لازم تسجل دخول بجوجل عشان التسليم يتسجل باسمك وتشوف درجتك.</div>
   <section class="editor">
     <div class="card-head"><span>التسليم</span><span>‎.py + CSV</span></div>
     <form id="subForm">
       <p class="dl-note">ملف البايثون (.py) — إلزامي، وهو أهم حاجة في التقييم.</p>
-      <input id="subPy" type="file" accept=".py,text/x-python" required>
+      <div class="frow"><input id="subPy" class="fhide" type="file" accept=".py,text/x-python" required><label class="fbtn" for="subPy">اختار ملف .py</label><span class="fname" id="subPyName">مفيش ملف مختار</span></div>
       <p class="dl-note">ملفات CSV — واحد على الأقل، وحتى ٥ ملفات (كل ملف ٥ ميجا كحد أقصى).</p>
-      <input id="subCsv" type="file" accept=".csv,text/csv" multiple required>
+      <div class="frow"><input id="subCsv" class="fhide" type="file" accept=".csv,text/csv" multiple required><label class="fbtn" for="subCsv">اختار ملفات CSV</label><span class="fname" id="subCsvName">مفيش ملفات مختارة</span></div>
       <p class="dl-note">ملاحظة اختيارية: قول بتفكر إزاي وإيه اللي مش عاجبك في النتيجة.</p>
       <textarea id="subNote" class="code" dir="rtl" placeholder="ملاحظة (اختياري)"></textarea>
       <div class="row"><button class="btn primary" id="subGo" type="submit">سلّم المشروع</button></div>
@@ -78,6 +86,6 @@
 <script src="auth.js?v=15"></script>
 <script src="checks.js?v=5"></script>
 <script src="app.js?v=9"></script>
-<script src="exp-submit.js?v=1"></script>
+<script src="exp-submit.js?v=2"></script>
 </body>
 </html>
