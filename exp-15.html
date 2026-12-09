@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحليل البيانات — المستوى ١٥: الشغل مع الفريق: PR ومراجعة كود</title>
+<meta name="description" content="مستوى ١٥ في بناء الخبرات: الشغل مع الفريق — PR صغير، وصف واضح، مراجعة كود مفيدة، وتقبّل التعديل.">
+<meta name="theme-color" content="#f6f7f9">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تحليل البيانات — المستوى ١٥: الشغل مع الفريق: PR ومراجعة كود">
+<meta property="og:description" content="مستوى ١٥ في بناء الخبرات: الشغل مع الفريق — PR صغير، وصف واضح، مراجعة كود مفيدة، وتقبّل التعديل.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=40">
+</head>
+<body data-course="exp" data-lesson="215" data-total="15">
+<script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="site">
+  <div class="bar">
+    <a class="back" href="exp.html" aria-label="كل المستويات">&#8592;</a>
+    <a class="seal" href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى">
+      <img src="logo.jpg" alt="شعار برمجة في دقيقة" width="42" height="42">
+      <span class="wm"><b>برمجة <i>في</i> دقيقة</b><small>by Omar Hani</small></span>
+    </a>
+    <nav class="nav"><a class="nav-pill on" href="index.html"><span class="ni">🏠</span>الرئيسية</a><a class="nav-pill" href="courses.html"><span class="ni">🎓</span>الكورسات</a><a class="nav-pill" href="lessons.html"><span class="ni">📚</span>الدروس</a><a class="nav-pill" href="mailto:omarhani.python@gmail.com"><span class="ni">💬</span>تواصل معنا</a></nav>
+    <span class="spacer"></span>
+    <button class="user-chip" id="authBtn" type="button"><span class="uc-av">👤</span><span class="uc-tx"><small>أهلاً بك</small><b id="authName">دخول بجوجل</b><img class="uc-crown" src="assets/art/crown.svg" alt="" width="18" height="14"></span></button>
+    <details class="drawer"><summary class="burger" aria-label="كل الدروس">☰</summary><nav class="drawer-panel">        <a href="exp-01.html" data-lesson="201"><span class="n">١</span><span>من متفرج لصانع</span></a>
+        <a href="exp-02.html" data-lesson="202"><span class="n">٢</span><span>الطرفية</span></a>
+        <a href="exp-03.html" data-lesson="203"><span class="n">٣</span><span>خطة المشروع</span></a>
+        <a href="exp-04.html" data-lesson="204"><span class="n">٤</span><span>Git ١</span></a>
+        <a href="exp-05.html" data-lesson="205"><span class="n">٥</span><span>Git ٢</span></a>
+        <a href="exp-06.html" data-lesson="206"><span class="n">٦</span><span>تقرا كود غيرك</span></a>
+        <a href="exp-07.html" data-lesson="207"><span class="n">٧</span><span>التوثيق والـ API</span></a>
+        <a href="exp-08.html" data-lesson="208"><span class="n">٨</span><span>تنظيم المشروع</span></a>
+        <a href="exp-09.html" data-lesson="209"><span class="n">٩</span><span>التصحيح</span></a>
+        <a href="exp-10.html" data-lesson="210"><span class="n">١٠</span><span>الاختبارات</span></a>
+        <a href="exp-11.html" data-lesson="211"><span class="n">١١</span><span>قواعد البيانات</span></a>
+        <a href="exp-12.html" data-lesson="212"><span class="n">١٢</span><span>طبقات و API</span></a>
+        <a href="exp-13.html" data-lesson="213"><span class="n">١٣</span><span>النشر</span></a>
+        <a href="exp-14.html" data-lesson="214"><span class="n">١٤</span><span>المراقبة</span></a>
+        <a href="exp-15.html" class="on" data-lesson="215"><span class="n">١٥</span><span>الشغل مع الفريق</span></a>
+        <a href="exp.html"><span class="n">☰</span><span>كل المستويات</span></a>
+        <a href="exp-exam.html"><span class="n">🏁</span><span>الامتحان النهائي</span></a></nav></details>
+  </div>
+</header>
+<main>
+  <div class="course-card"><span class="cc-logo">📊</span><div class="cc-body"><b>بناء الخبرات</b><span class="cc-badge">متاح الآن ✓</span><div class="cc-prog"><span id="ccFill"></span></div><div class="cc-meta"><span id="ccCount">المستوى ١٥ من ١٥</span><span class="cc-chart">▮▮▮</span></div></div></div>
+  <div class="crumb"><a class="bc" href="courses.html"><span class="bc-home">🏠</span><span>الكورسات</span><span class="bc-sep">‹</span><span>بناء الخبرات</span><span class="bc-sep">‹</span><span class="bc-cur">المستوى ١٥</span></a><span class="pill done" id="donePill" hidden></span></div>
+  <div class="lesson-wrap">
+  <div class="lesson-main">
+  <div id="gate" class="gate" hidden><p>المستوى ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الشرح والمحرّرين والواجب بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
+  <div class="m-note">المستوى ده شرح مكتوب ومحرّر كود، من غير فيديو لسه.</div>
+  <div class="tabs" id="lessonTabs" hidden><button class="tab is-active" type="button" data-tab="sharh"><span class="ti">📖</span>شرح المستوى</button><button class="tab" type="button" data-tab="code"><span class="ti">&lt;/&gt;</span>الكود</button><button class="tab" type="button" data-tab="quiz"><span class="ti">?</span>اختبر فهمك</button></div>
+  <div id="lesson-body">
+  <div class="tabpanel is-active" data-tab="sharh">
+    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">الشغل مع الفريق: PR ومراجعة كود</h1></div><p class="panel-body">الشغل مع الناس مش مهارة اجتماعية — طريقة: تغييرات صغيرة، وصف واضح، وتعليقات على الكود مش على الشخص.</p></div>
+  <section class="read">
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الـPR الصغير بيتراجع فعلًا</b></div><div class="lcard-body"><p>أول ما تشتغل مع حد تاني، الكود بيبقى محادثة. والفرق بين فريق بيشتغل وفريق بيتخانق مش المهارة — الطريقة: تغييرات صغيرة، وصف واضح، وتعليقات على الكود مش على الشخص.</p><p>PR فيه ٤٠٠ سطر بياخد مراجعة سطحية أو مفيش، وPR فيه ٦٠ سطر بياخد مراجعة حقيقية. القاعدة العملية: PR لحاجة واحدة، أقل من ٢٠٠ سطر، ولو كبر قسّمه. في الكود في المحرّر فحص لحجم التغيير: بيعدّ الإضافات والحذف وبيقولك التغيير مناسب ولا يحتاج تقسيم.</p></div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>git checkout -b add-month-filter
+# ... شغل ...
+git commit -m "فلترة بالشهر في الملخص"
+git push -u origin add-month-filter
+# افتح PR: إيه، ليه، وإزاي تتأكد</code></pre></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>وصف الـPR في تلات سطور</b></div><div class="lcard-body"><p>إيه اللي اتغيّر، ليه، وإزاي المراجع يتأكد. «إصلاحات» مش وصف. «الملخص بقى يفلتر بالشهر، عشان الشهر اللي فات كان بيتحسب مع الحالي» وصف. لو محتاج صورة أو خطوات تجربة، حطها.</p><h3 class="sub">تعليق المراجعة المفيد</h3><p>التعليق الحلو بيقول المشكلة والسبب والبديل: «الدالة دي بتقرا الملف جوه الحلقة — لو الملف كبير ده هيكون بطيء. ينفع نقراه مرة برة؟». التعليق الضعيف «ده غلط» أو «مش عاجبني» بيخلي صاحبه يدوّر في الضلمة.</p><p>وإنت اللي بتتراجع: خد التعليق كسؤال، وجاوب بالكود أو بالسبب. لو مش فاهم، اسأل — ده مش ضعف، ده الشغل نفسه.</p><h3 class="sub">الكود مش إنت</h3><p>أصعب حاجة في الشغل الجماعي إنك تفرّق بين «كودي محتاج تعديل» و«أنا وحش». الكود بيتحسّن بالمراجعة، وإنت بتتحسّن بيها كمان. الفرق ده هو اللي بيخلي الفريق يكبر بدل ما يخاف.</p><p>المشروع بقى شغل جماعي: تغييرات صغيرة، وصف واضح، ومراجعة بتعلّم.</p></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
+    <li>فرع لكل مهمة، وPR لحاجة واحدة.</li>
+    <li>خلّي الـPR أقل من ٢٠٠ سطر وقسّمه لو كبر.</li>
+    <li>اكتب: إيه، ليه، وإزاي تتأكد.</li>
+    <li>في المراجعة: المشكلة والسبب والبديل.</li>
+    <li>خد التعليق كسؤال، وجاوب بالكود أو بالسبب.</li>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تفتح PR فيه شغل أسبوع كله مع بعض. المراجعة بتبقى سطحية، والغلط بيدخل، واللي بيراجع بيحس إنه بيقرا رواية.</p></div></div></section>
+  </section>
+  </div>
+  <div class="tabpanel" data-tab="code">
+  <section class="editor" data-lesson="215">
+    <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">diff = [
+    ("main.py", 12, 3),
+    ("logic.py", 40, 0),
+    ("README.md", 5, 1),
+]
+
+files = len(diff)
+added = sum(a for _, a, _ in diff)
+removed = sum(r for _, _, r in diff)
+print("ملفات:", files, "إضافات:", added, "حذف:", removed)
+
+big = [f for f, a, r in diff if a + r &gt; 30]
+print("مراجعة تقيلة:", big if big else "مفيش")
+print("حجم مناسب؟", "أيوه" if added + removed &lt;= 200 and len(big) &lt;= 1 else "لأ — قسّم الـPR")</textarea>
+    <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
+    <div class="status" aria-live="polite"></div>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr" aria-live="polite">ملفات: 3 إضافات: 57 حذف: 4
+مراجعة تقيلة: ['logic.py']
+حجم مناسب؟ أيوه</pre>
+  </section>
+  </div>
+  <div class="tabpanel" data-tab="quiz">
+    <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>
+  <section class="exercise" data-lesson="215">
+    <h2>تمرين</h2>
+    <p>ضيف ملف ("tests.py", 25, 0) للقايمة، واطبع الحجم والمراجعة التقيلة والحكم.</p>
+    <section class="editor ex" data-lesson="215">
+      <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
+      <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
+      <div class="row"><button class="btn primary run" type="button">شغّل</button></div>
+      <div class="status" aria-live="polite"></div>
+      <div class="out-label">الناتج</div>
+      <pre class="out" dir="ltr" aria-live="polite"></pre>
+    </section>
+    <div class="row"><button class="btn submit primary" type="button">إرسال</button><button class="btn hints" type="button">تلميحات</button></div>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="hint" aria-live="polite"></div>
+  </section>
+  <section class="quiz" data-lesson="215">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <ol class="q-list">
+      <li class="q" data-a="0">
+        <p class="q-t">إيه أحسن حجم لـPR؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q215-0" value="0"><span>حاجة واحدة، أقل من ٢٠٠ سطر</span></label>
+          <label><input type="radio" name="q215-0" value="1"><span>كل شغل الأسبوع</span></label>
+          <label><input type="radio" name="q215-0" value="2"><span>أكبر من ٥٠٠ سطر عشان يخلص</span></label>
+        </div>
+        <p class="q-why" hidden>الصغير بيتراجع بجد. الكبير بياخد موافقة شكلية والغلط بيدخل.</p>
+      </li>
+      <li class="q" data-a="0">
+        <p class="q-t">وصف الـPR لازم يقول إيه؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q215-1" value="0"><span>إيه، ليه، وإزاي تتأكد</span></label>
+          <label><input type="radio" name="q215-1" value="1"><span>اسمك</span></label>
+          <label><input type="radio" name="q215-1" value="2"><span>عدد الملفات بس</span></label>
+        </div>
+        <p class="q-why" hidden>التلاتة دول بيخلوا المراجع يفهم من غير ما يسأل، وبيخلوا التاريخ مفيد بعد شهور.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">أحسن شكل لتعليق مراجعة؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q215-2" value="0"><span>«ده غلط»</span></label>
+          <label><input type="radio" name="q215-2" value="1"><span>المشكلة + السبب + بديل مقترح</span></label>
+          <label><input type="radio" name="q215-2" value="2"><span>تعدّل إنت في السر</span></label>
+        </div>
+        <p class="q-why" hidden>المشكلة والسبب والبديل بيخلوا صاحب الكود يتعلم ويصلّح بسرعة.</p>
+      </li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
+  </div>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="exp-14.html"><small>المستوى اللي فات</small>المراقبة</a>
+    <a class="next" href="exp-exam.html"><small>بعد الكورس</small>الامتحان النهائي</a>
+  </nav>
+  </div>
+  <aside class="side" id="side">
+    <div class="side-card">
+      <div class="side-head"><b>بناء الخبرات</b><small>١٥ مستوى · شرح ومحرّر وواجب وكويز</small></div>
+      <div class="side-bar"><span id="sideFill"></span></div>
+      <div class="side-count" id="sideCount">المستوى ١٥ من ١٥</div>
+      <nav class="side-list">
+        <a href="exp-01.html" data-lesson="201"><span class="sn">١</span><span class="st">من متفرج لصانع</span></a>
+        <a href="exp-02.html" data-lesson="202"><span class="sn">٢</span><span class="st">الطرفية</span></a>
+        <a href="exp-03.html" data-lesson="203"><span class="sn">٣</span><span class="st">خطة المشروع</span></a>
+        <a href="exp-04.html" data-lesson="204"><span class="sn">٤</span><span class="st">Git ١</span></a>
+        <a href="exp-05.html" data-lesson="205"><span class="sn">٥</span><span class="st">Git ٢</span></a>
+        <a href="exp-06.html" data-lesson="206"><span class="sn">٦</span><span class="st">تقرا كود غيرك</span></a>
+        <a href="exp-07.html" data-lesson="207"><span class="sn">٧</span><span class="st">التوثيق والـ API</span></a>
+        <a href="exp-08.html" data-lesson="208"><span class="sn">٨</span><span class="st">تنظيم المشروع</span></a>
+        <a href="exp-09.html" data-lesson="209"><span class="sn">٩</span><span class="st">التصحيح</span></a>
+        <a href="exp-10.html" data-lesson="210"><span class="sn">١٠</span><span class="st">الاختبارات</span></a>
+        <a href="exp-11.html" data-lesson="211"><span class="sn">١١</span><span class="st">قواعد البيانات</span></a>
+        <a href="exp-12.html" data-lesson="212"><span class="sn">١٢</span><span class="st">طبقات و API</span></a>
+        <a href="exp-13.html" data-lesson="213"><span class="sn">١٣</span><span class="st">النشر</span></a>
+        <a href="exp-14.html" data-lesson="214"><span class="sn">١٤</span><span class="st">المراقبة</span></a>
+        <a href="exp-15.html" class="on" data-lesson="215"><span class="sn">١٥</span><span class="st">الشغل مع الفريق</span></a>
+        <a class="side-exam" href="exp-exam.html"><span class="sn">🏁</span><span class="st">الامتحان النهائي</span></a>
+      </nav>
+    </div>
+  </aside>
+  </div>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في مستوى؟ ابعت إيميل، وهنرد عليك.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+    </div>
+  </section>
+</main>
+<footer class="sig"><div class="sig-in"><span class="sig-name">OMAR HANI</span><span class="sig-tag">تعلم .. طور نفسك .. حقق أحلامك</span><span class="sig-bars"><i></i><i></i><i></i></span></div><div class="sig-links"><a href="privacy.html">سياسة الخصوصية</a></div></footer>
+</div>
+<script src="config.js?v=3"></script>
+<script src="exp-hints.js?v=3ee25be4"></script>
+<script src="video-gate.js?v=2"></script>
+<script src="auth.js?v=15"></script>
+<script src="checks.js?v=5"></script>
+<script src="app.js?v=9"></script>
+<script src="exp-data.js?v=b9f43c30"></script>
+<script src="coursework.js?v=2"></script>
+</body>
+</html>
