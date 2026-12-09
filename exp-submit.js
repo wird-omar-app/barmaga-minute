@@ -128,11 +128,25 @@
     });
   }
 
+  /* الزائر اللي مش داخل بيشوف رسالة الدخول على طول، مش فورم بيقع عند التسليم */
+  function gateNotice() {
+    if (tok()) return;
+    var btn = $('#subGo');
+    if (btn) { btn.disabled = true; btn.setAttribute('aria-disabled', 'true'); }
+    say('bad', 'لازم تسجل دخول بجوجل الأول عشان التسليم يتسجل باسمك، وترجع تشوف الدرجة والتقييم هنا. ' +
+      '<button type="button" class="btn g" id="subSignIn">دخول بجوجل</button>');
+    var b = document.getElementById('subSignIn');
+    if (b) b.addEventListener('click', function () {
+      if (window.BM_auth && window.BM_auth.signIn) window.BM_auth.signIn();
+    });
+  }
+
   function boot() {
     var f = $('#subForm');
     if (f) f.addEventListener('submit', submit);
     fileLabel('subPy', 'مفيش ملف مختار');
     fileLabel('subCsv', 'مفيش ملفات مختارة');
+    gateNotice();
     loadMine();
   }
   if (document.readyState === 'complete') boot();
