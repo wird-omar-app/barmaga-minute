@@ -247,7 +247,10 @@ def _rank(f):
     if f.startswith('lesson-'): return (2, f)
     if f.startswith('da-') and f[3:5].isdigit(): return (3, f)
     return (4, f)
-_skip = lambda f: f.startswith('_') or f.endswith('_tpl.html')  # قوالب، مش صفحات
+_private = {'profile.html','settings.html','favorites.html','my-courses.html','leaderboard.html',
+            'certificate.html','art-certificate.html','da-certificate.html','ht-certificate.html',
+            'sec-certificate.html','vid-certificate.html'}  # صفحات فيها بيانات ناس، مش للفهرسة
+_skip = lambda f: f.startswith('_') or f.endswith('_tpl.html') or f in _private
 _pages = sorted((os.path.basename(f) for f in glob.glob(OUT + '*.html') if not _skip(os.path.basename(f))), key=_rank)
 _rows = []
 for f in _pages:

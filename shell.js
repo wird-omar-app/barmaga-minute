@@ -9,9 +9,9 @@
     fetch('version.txt', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
       t = (t || '').trim();
       if (!t || t === have) return;
-      var last = +(sessionStorage.getItem('bmReloadAt') || 0);
-      if (Date.now() - last < 30000) return;
-      sessionStorage.setItem('bmReloadAt', String(Date.now()));
+      /* نسخة واحدة = ريفريش واحد. لو النسخة دي اتجابت خلاص منعيدهاش، ولو الفيتش فشل الصفحة بتفضل زي ما هي */
+      if (sessionStorage.getItem('bmReloadFor') === t) return;
+      sessionStorage.setItem('bmReloadFor', t);
       location.replace(location.pathname + '?z=' + Date.now() + (location.search ? '&' + location.search.slice(1) : '') + (location.hash || ''));
     }).catch(function () {});
   } catch (e) {}

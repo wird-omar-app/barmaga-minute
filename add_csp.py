@@ -26,6 +26,9 @@ TAG = '<meta http-equiv="Content-Security-Policy" content="%s">\n' % CSP
 BUMPS = {'auth.js': 29, 'shell.js': 4}
 
 BASE = 'https://wird-omar-app.github.io/barmaga-minute/'
+NOINDEX = {'profile.html','settings.html','favorites.html','my-courses.html','leaderboard.html',
+           'certificate.html','art-certificate.html','da-certificate.html','ht-certificate.html',
+           'sec-certificate.html','vid-certificate.html'}
 
 changed = 0
 skipped = 0
@@ -34,6 +37,14 @@ canon = 0
 for path in sorted(glob.glob(OUT + '*.html')):
     with open(path, encoding='utf-8') as f:
         s = f.read()
+    # صفحات فيها بيانات ناس: ممنوع تظهر في البحث
+    if os.path.basename(path) in NOINDEX and 'name="robots"' not in s:
+        _tag = '<meta name="robots" content="noindex, follow">\n'
+        _m = re.search(r'<meta charset="utf-8">\s*\n', s) or re.search(r'<head[^>]*>\s*\n', s)
+        if _m:
+            s = s[:_m.end()] + _tag + s[_m.end():]
+            with open(path, 'w', encoding='utf-8') as f:
+                f.write(s)
     # canonical: صفحة واحدة لكل عنوان، وindex.html بيرجع للجذر
     if not re.search(r'<link[^>]+rel=["\']canonical["\']', s) and not os.path.basename(path).endswith('_tpl.html'):
         name = os.path.basename(path)
