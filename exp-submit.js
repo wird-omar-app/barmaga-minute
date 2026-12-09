@@ -118,9 +118,21 @@
     }).catch(function () { box.innerHTML = '<p class="dl-note">مش قادرين نجيب تسليماتك دلوقتي.</p>'; });
   }
 
+  function fileLabel(id, empty) {
+    var el = document.getElementById(id);
+    var nm = document.getElementById(id + 'Name');
+    if (!el || !nm) return;
+    el.addEventListener('change', function () {
+      var fs = Array.prototype.slice.call(el.files || []);
+      nm.textContent = fs.length ? fs.map(function (f) { return f.name; }).join(' · ') : empty;
+    });
+  }
+
   function boot() {
     var f = $('#subForm');
     if (f) f.addEventListener('submit', submit);
+    fileLabel('subPy', 'مفيش ملف مختار');
+    fileLabel('subCsv', 'مفيش ملفات مختارة');
     loadMine();
   }
   if (document.readyState === 'complete') boot();

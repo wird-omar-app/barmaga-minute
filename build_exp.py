@@ -95,7 +95,7 @@ def da_page(L):
              % (COURSE, num(disp(n))))
     p.append('  <div class="lesson-wrap">\n  <div class="lesson-main">\n')
     p.append('  <div id="gate" class="gate" hidden><p>المستوى ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الشرح والمحرّرين والواجب بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>\n')
-    p.append('  <div class="m-note">المستوى ده شرح مكتوب ومحرّر كود، من غير فيديو لسه.</div>\n')
+    p.append('  <div class="m-note" style="opacity:1">المستوى ده شرح مكتوب ومحرّر كود، من غير فيديو لسه.</div>\n')
     p.append('  <div class="tabs" id="lessonTabs" hidden><button class="tab is-active" type="button" data-tab="sharh"><span class="ti">📖</span>شرح المستوى</button><button class="tab" type="button" data-tab="code"><span class="ti">&lt;/&gt;</span>الكود</button><button class="tab" type="button" data-tab="quiz"><span class="ti">?</span>اختبر فهمك</button></div>\n')
     p.append('  <div id="lesson-body">\n  <div class="tabpanel is-active" data-tab="sharh">\n')
     p.append('    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">%s</h1></div>' % esc(L['title']))
@@ -171,7 +171,7 @@ def hub_page():
     p.append('  <h1>تحليل البيانات من الصفر</h1>\n')
     p.append('  <p class="lede">الكورس ده بيعلّمك تجاوب سؤال بقرار: الإحصاء اللي ورا كل رقم قبل ما تحسبه، بيانات حقيقية فيها نقص وتكرار مش نماذج مرتبة، اختيار الرسم وقراءته مش رسمه بس، وأدوات السوق: Excel و SQL و Power BI مع بايثون.</p>\n')
     p.append('  <div class="lesson-wrap">\n  <div class="lesson-main">\n')
-    p.append('  <div class="m-note">كل مستوى: شرح مكتوب، محرّر تجرّب فيه، تمارين، كود فيه غلط تصلّحه، تتبّع كود، وواجب بيتصحّح قبل الكويز.</div>\n')
+    p.append('  <div class="m-note" style="opacity:1">كل مستوى: شرح مكتوب، محرّر تجرّب فيه، تمارين، كود فيه غلط تصلّحه، تتبّع كود، وواجب بيتصحّح قبل الكويز.</div>\n')
     p.append('  <ul class="lessons-list">\n')
     for L in EXP_LESSONS:
         p.append('    <li><a href="%s" data-lesson="%d"><span class="ln">%s</span><span class="lt"><b>%s</b><small>مستوى %s · %s</small></span><span class="lgo">ابدأ المستوى</span></a></li>\n'
@@ -208,14 +208,15 @@ def submit_page():
     p.append('  <div class="crumb"><span class="pill">%s</span><span>تسليم المشروع النهائي</span><a class="pill to-side" href="#side">كل المستويات</a></div>\n' % COURSE)
     p.append('  <h1>تسليم المشروع النهائي</h1>\n')
     p.append('  <p class="lede">ارفع ملف البايثون اللي كتبته وملفات CSV اللي اشتغلت عليها. التقييم بيبدأ بالكود — هو الأثقل — وبعدها بيبص على جودة البيانات والنتيجة اللي طلعت. بيرجع لك هنا على نفس الصفحة.</p>\n')
+    p.append('  <style>\n.frow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 2px}\n.fhide{position:absolute;inline-size:1px;block-size:1px;opacity:0;pointer-events:none}\n.fbtn{display:inline-block;background:rgba(120,200,255,.14);border:1px solid rgba(120,200,255,.4);color:#cfe9ff;border-radius:10px;padding:9px 14px;font-size:.9rem;cursor:pointer}\n.fbtn:hover{background:rgba(120,200,255,.24)}\n.fname{color:#a6b3d6;font-size:.85rem;direction:ltr;unicode-bidi:plaintext}\n.m-note{opacity:1!important}\n</style>\n')
     p.append('  <div class="m-note">لازم تسجل دخول بجوجل عشان التسليم يتسجل باسمك وتشوف درجتك.</div>\n')
     p.append('''  <section class="editor">
     <div class="card-head"><span>التسليم</span><span>‎.py + CSV</span></div>
     <form id="subForm">
       <p class="dl-note">ملف البايثون (.py) — إلزامي، وهو أهم حاجة في التقييم.</p>
-      <input id="subPy" type="file" accept=".py,text/x-python" required>
+      <div class="frow"><input id="subPy" class="fhide" type="file" accept=".py,text/x-python" required><label class="fbtn" for="subPy">اختار ملف .py</label><span class="fname" id="subPyName">مفيش ملف مختار</span></div>
       <p class="dl-note">ملفات CSV — واحد على الأقل، وحتى ٥ ملفات (كل ملف ٥ ميجا كحد أقصى).</p>
-      <input id="subCsv" type="file" accept=".csv,text/csv" multiple required>
+      <div class="frow"><input id="subCsv" class="fhide" type="file" accept=".csv,text/csv" multiple required><label class="fbtn" for="subCsv">اختار ملفات CSV</label><span class="fname" id="subCsvName">مفيش ملفات مختارة</span></div>
       <p class="dl-note">ملاحظة اختيارية: قول بتفكر إزاي وإيه اللي مش عاجبك في النتيجة.</p>
       <textarea id="subNote" class="code" dir="rtl" placeholder="ملاحظة (اختياري)"></textarea>
       <div class="row"><button class="btn primary" id="subGo" type="submit">سلّم المشروع</button></div>
@@ -224,7 +225,7 @@ def submit_page():
   </section>
 ''')
     p.append('  <h2 class="sec">تسليماتك</h2>\n  <div id="subList"><p class="dl-note">بنشوف تسليماتك…</p></div>\n')
-    p.append(da_tail('<script src="exp-submit.js?v=1"></script>\n'))
+    p.append(da_tail('<script src="exp-submit.js?v=2"></script>\n'))
     return ''.join(p)
 
 open(OUT + 'exp-submit.html', 'w', encoding='utf-8').write(submit_page())
