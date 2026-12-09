@@ -153,7 +153,7 @@ def hub_page():
     p.append('  </ul>\n')
     p.append('''  <div class="exam-cta">
     <h2 class="sec">بعد الـ%s مستوى</h2>
-    <p class="lede">امتحان نهائي ١٢ سؤال على الكورس كله. النجاح ٩ من ١٢، وبعدها شهادة باسمك.</p>
+    <p class="lede">امتحان نهائي ٢٠ سؤال على الكورس كله. النجاح ١٥ من ٢٠، وبعدها شهادة باسمك.</p>
     <a class="btn primary" href="ht-exam.html">الامتحان النهائي</a>
   </div>
 ''' % num(TOTAL))
@@ -190,7 +190,7 @@ def exam_js():
     head = src[:src.index('  var BANK = [')]
     tail = src[src.index('  ];', src.index('  var BANK = [')) + len('  ];'):]
     head = head.replace("/* الامتحان النهائي — كورس تحليل البيانات من الصفر */", "/* الامتحان النهائي — كورس HTML وCSS */")
-    head = head.replace('var N = 20;', 'var N = 12;').replace('var PASS = 15;', 'var PASS = 9;')
+    head = head.replace('var N = 20;', 'var N = 20;').replace('var PASS = 15;', 'var PASS = 15;')
     head = head.replace('var EXAM_LESSON = 199;', 'var EXAM_LESSON = %d;' % EXAM)
     head = head.replace('var LEVELS = 30;', 'var LEVELS = %d;' % TOTAL)
     head = head.replace('var FIRST = 101;', 'var FIRST = %d;' % FIRST)

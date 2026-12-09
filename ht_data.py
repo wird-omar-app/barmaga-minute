@@ -8,6 +8,11 @@ Content is split in two files to keep each one readable.
 
 from ht_data_a import LESSONS_A
 from ht_data_b import LESSONS_B
+from ht_data_c import LESSONS_C
+from ht_data_d import LESSONS_D
+from ht_data_e import LESSONS_E
+from ht_quiz_more import QUIZ_MORE
+from ht_extra3 import EXTRA3
 from ht_extra import EXTRA
 from ht_extra2 import EXTRA2
 
@@ -15,10 +20,10 @@ COURSE = 'HTML وCSS'
 FIRST = 301
 EXAM = 399
 
-HT_LESSONS = LESSONS_A + LESSONS_B
+HT_LESSONS = LESSONS_A + LESSONS_B + LESSONS_C + LESSONS_D + LESSONS_E
 
 for _l in HT_LESSONS:
-    for _src in (EXTRA, EXTRA2):
+    for _src in (EXTRA, EXTRA2, EXTRA3):
         _x = _src.get(_l['n'])
         if _x:
             _l['body_html'] = _l['body_html'].replace('    </section>', _x + '    </section>', 1)
@@ -198,4 +203,7 @@ HT_QUIZ = {
           ['max-width: 100% على الصور', 'تصغير الصفحة', 'إخفاء الصور'], 0,
           'max-width: 100% بتخلي الصورة تتصغّر مع الصندوق من غير ما تتشوه.'),
     ],
+
 }
+
+HT_QUIZ.update(QUIZ_MORE)
