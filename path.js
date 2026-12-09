@@ -6,7 +6,7 @@
   window.BM_PATH = {
     order: ['python', 'exp'],
     courses: {
-      python: { id: 'python', name: 'بايثون من الصفر', start: 'index.html', levels: 35, examLesson: 99, after: null },
+      python: { id: 'python', name: 'بايثون من الصفر', start: 'lesson-01.html', levels: 35, examLesson: 99, after: null },
       exp: { id: 'exp', name: 'بناء الخبرات', start: 'exp.html', levels: 16, examLesson: 299, after: 'python' }
     },
     /* مسارات مفتوحة بالتوازي، مش على خط الترتيب */

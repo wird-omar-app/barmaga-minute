@@ -826,7 +826,7 @@ def home_page():
         n_da = len(da_data.DA_LESSONS)
     except Exception:
         n_da = 0
-    n_lessons = len(LESSONS) + n_da
+    n_lessons = len(LESSONS) + n_da + 16 + 30 * 4  # python + data + exp + (html, security, art, video)
     art = 'assets/art/'
     parts = [HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/', header=site_header(0), lesson=0, total=len(LESSONS), need=0)]
     parts.append(ld(ld_site()) + '\n')
@@ -882,7 +882,7 @@ def home_page():
   <nav class="hh-nav" aria-label="تنقل سريع">
     <a class="on" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></a>
     <a href="courses.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h6a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H5zm14 0h-4a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h4z"/></svg><span>كورسات</span></a>
-    <a href="lessons.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8l6 4-6 4z"/></svg><span>دروسي</span></a>
+    <a href="my-courses.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8l6 4-6 4z"/></svg><span>دروسي</span></a>
     <a href="certificate.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 14l-1 7 5-3 5 3-1-7z"/></svg><span>شهاداتي</span></a>
     <button type="button" data-auth><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0z"/></svg><span>حسابي</span></button>
   </nav>
