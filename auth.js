@@ -28,12 +28,45 @@
       });
     });
   }
+  /* تجديد الجلسة: التوكن بيعيش ساعة، وكان الموقع مابي جددهوش، فأول ما ينتهي
+     كان بيرجع لشكل «مش مسجل» والجلسة لسه متخزنة. دلوقتي بنجدد بالـrefresh_token
+     قبل ما نقول للمستخدم إنه خرج. */
+  function refreshSession() {
+    var s = getSession();
+    if (!s || !s.refresh_token) return Promise.resolve(null);
+    return fetch(C.supabaseUrl + '/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST',
+      headers: { 'apikey': C.supabaseKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh_token: s.refresh_token })
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        if (!r.ok) { clearSession(); return null; }
+        var d = JSON.parse(t);
+        setSession({ access_token: d.access_token, refresh_token: d.refresh_token || s.refresh_token, expires_at: Date.now() + ((d.expires_in || 3600) * 1000) });
+        return d;
+      });
+    }).catch(function () { return null; });
+  }
   function authUser() {
     var s = getSession();
     if (!s) return Promise.resolve(null);
-    return fetch(C.supabaseUrl + '/auth/v1/user', { headers: headers() })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .catch(function () { return null; });
+    var expired = s.expires_at && Date.now() > (s.expires_at - 60000);
+    var first = expired ? refreshSession().then(function (d) { return d ? d.user : null; }) : Promise.resolve(null);
+    return first.then(function (u0) {
+      if (u0) return u0;
+      return fetch(C.supabaseUrl + '/auth/v1/user', { headers: headers() })
+        .then(function (r) {
+          if (r.ok) return r.json();
+          if (r.status === 401 || r.status === 403) {
+            return refreshSession().then(function (d) {
+              if (!d) return null;
+              return fetch(C.supabaseUrl + '/auth/v1/user', { headers: headers() }).then(function (r2) { return r2.ok ? r2.json() : null; }).catch(function () { return null; });
+            });
+          }
+          return null;
+        })
+        .catch(function () { return null; });
+    });
   }
   function displayName(u) {
     var m = (u && u.user_metadata) || {};
@@ -455,6 +488,7 @@
     parseHash();
     authUser().then(function (u) {
       paintHeader(u);
+      if (!u && getSession()) toast('\u0627\u0644\u062c\u0644\u0633\u0629 \u062e\u0644\u0635\u062a. \u0627\u0636\u063a\u0637 \u00ab\u062f\u062e\u0648\u0644 \u0628\u062c\u0648\u062c\u0644\u00bb \u062a\u0627\u0646\u064a.');
       try {
         if (u && sessionStorage.getItem('bm_just_signed_in') === '1') {
           sessionStorage.removeItem('bm_just_signed_in');

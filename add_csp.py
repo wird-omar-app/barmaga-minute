@@ -23,7 +23,7 @@ CSP = (
 TAG = '<meta http-equiv="Content-Security-Policy" content="%s">\n' % CSP
 
 # bump cache-busting version for scripts that changed in this batch
-BUMPS = {'auth.js': 26}
+BUMPS = {'auth.js': 27}
 
 changed = 0
 skipped = 0
