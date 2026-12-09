@@ -8,14 +8,18 @@ import re
 
 from art_data_a import LESSONS_A
 from art_data_b import LESSONS_B
+from art_data_c import LESSONS_C
+from art_data_d import LESSONS_D
 from art_extra import EXTRA
 from art_extra2 import EXTRA2
+from art_quiz_more import QUIZ_MORE
+from art_extra3 import EXTRA3
 
 COURSE = 'الرسم الرقمي'
 FIRST = 501
 EXAM = 599
 
-ART_LESSONS = LESSONS_A + LESSONS_B
+ART_LESSONS = LESSONS_A + LESSONS_B + LESSONS_C + LESSONS_D
 
 
 def _steps(v):
@@ -34,7 +38,7 @@ def _steps(v):
 for _l in ART_LESSONS:
     _l['steps'] = _steps(_l['code'])
     _l['code'] = str(_l['code']).strip()
-    for _src in (EXTRA, EXTRA2):
+    for _src in (EXTRA, EXTRA2, EXTRA3):
         _x = _src.get(_l['n'])
         if _x:
             _l['body_html'] = _l['body_html'].replace('    </section>', _x + '    </section>', 1)
@@ -214,3 +218,5 @@ ART_QUIZ = {
           'المقارنة بتوريك تقدمك، والملاحظات بتمنعك تعيد نفس الأخطاء.'),
     ],
 }
+
+ART_QUIZ.update(QUIZ_MORE)
