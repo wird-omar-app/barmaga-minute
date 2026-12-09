@@ -585,5 +585,5 @@
       });
     };
   }
-  window.BM_auth = { leaderboard: leaderboard, getSession: getSession, signIn: signIn, signOut: signOut, authUser: authUser, loadProgress: loadProgress, profile: loadProfile, save: saveProgress, toast: toast };
+  window.BM_auth = { leaderboard: leaderboard, getSession: getSession, signIn: signIn, signOut: signOut, authUser: authUser, loadProgress: loadProgress, profile: loadProfile, save: saveProgress, toast: toast, rpc: rest };
 })();

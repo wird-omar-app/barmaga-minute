@@ -174,30 +174,22 @@ def exam_page():
     p.append('  <p class="dl-note" id="examNote" hidden></p>\n')
     p.append('  <div id="exam-body"><p class="dl-note">بيحمّل الامتحان…</p></div>\n')
     p.append('  <p class="dl-note" id="examCert" hidden><a class="btn primary" href="vid-certificate.html">افتح شهادتك 🎓</a></p>\n')
-    p.append(vid_tail('<script src="vid-exam.js?v=1"></script>\n'))
+    p.append(vid_tail('<script src="vid-exam.js?v=2"></script>\n'))
     return ''.join(p)
 
 
 def exam_js():
-    bank = []
-    for n in sorted(VID_QUIZ):
-        for q in VID_QUIZ[n]:
-            bank.append(q)
-    src = open(os.path.join(SRC, 'da-exam.js'), encoding='utf-8').read()
-    head = src[:src.index('  var BANK = [')]
-    tail = src[src.index('  ];', src.index('  var BANK = [')) + len('  ];'):]
-    head = head.replace("/* الامتحان النهائي — كورس تحليل البيانات من الصفر */", "/* الامتحان النهائي — كورس مونتاج الفيديو */")
-    head = head.replace('var N = 20;', 'var N = 20;').replace('var PASS = 15;', 'var PASS = 15;')
-    head = head.replace('var EXAM_LESSON = 199;', 'var EXAM_LESSON = %d;' % EXAM)
-    head = head.replace('var LEVELS = 30;', 'var LEVELS = %d;' % TOTAL)
-    head = head.replace('var FIRST = 101;', 'var FIRST = %d;' % FIRST)
-    tail = tail.replace("var d = first - 100; var link = 'da-' + (d < 10 ? '0' + d : d) + '.html';",
-                        "var d = first - 600; var link = 'vid-' + (d < 10 ? '0' + d : d) + '.html';")
-    tail = tail.replace('امتحان تحليل البيانات', 'امتحان مونتاج الفيديو')
-    tail = tail.replace('روح للمستوى ', 'روح للمستوى ')
-    tail = tail.replace('(first - 100)', '(first - 600)')
-    body = '  var BANK = ' + json.dumps(bank, ensure_ascii=False, indent=2).replace('\n', '\n  ') + ';'
-    return head + body + tail
+    js = open(os.path.join(SRC, 'da-exam.js'), encoding='utf-8').read()
+    js = js.replace("/* الامتحان النهائي — كورس تحليل البيانات من الصفر */", "/* الامتحان النهائي — كورس مونتاج الفيديو */")
+    js = js.replace("var COURSE_ID = 'data';", "var COURSE_ID = 'video';")
+    js = js.replace('var EXAM_LESSON = 199;', 'var EXAM_LESSON = %d;' % EXAM)
+    js = js.replace('var LEVELS = 30;', 'var LEVELS = %d;' % TOTAL)
+    js = js.replace('var FIRST = 101;', 'var FIRST = %d;' % FIRST)
+    js = js.replace("var d = first - 100; var link = 'da-' + (d < 10 ? '0' + d : d) + '.html';",
+                    "var d = first - 600; var link = 'vid-' + (d < 10 ? '0' + d : d) + '.html';")
+    js = js.replace('امتحان تحليل البيانات', 'امتحان مونتاج الفيديو')
+    js = js.replace('(first - 100)', '(first - 600)')
+    return js
 
 
 os.makedirs(OUT, exist_ok=True)

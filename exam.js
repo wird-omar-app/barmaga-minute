@@ -4,36 +4,10 @@
   var N = 20;          /* عدد الأسئلة في المحاولة */
   var PASS = 15;       /* النجاح من ٢٠ */
   var EXAM_LESSON = 99;
+  var COURSE_ID = 'python';
   var LEVELS = 35;
 
-  var BANK = [
-    { q: 'ناتج print("5" + "3") إيه؟', opts: ['53', '8', 'خطأ'], a: 0, why: 'النص + النص بيلزقهم، فبيطلع "53". لو عايز 8 لازم تحوّلهم لأرقام الأول.' },
-    { q: 'قيمة 7 // 2 إيه؟', opts: ['3.5', '3', '4'], a: 1, why: '// قسمة صحيحة: بتاخد الجزء الصحيح من القسمة، فبتطلع 3.' },
-    { q: 'len("بايثون") بتساوي كام؟', opts: ['5', '6', '7'], a: 1, why: 'بايثون = ٦ حروف، و len بترجع عدد الحروف.' },
-    { q: 'القائمة x = [10, 20, 30]. قيمة x[1] إيه؟', opts: ['10', '20', '30'], a: 1, why: 'الفهرسة بتبدأ من صفر، فالعنصر رقم ١ هو التاني = 20.' },
-    { q: 'إزاي تضيف عنصر في آخر قائمة؟', opts: ['append', 'add', 'push'], a: 0, why: 'append بتضيف عنصر واحد في آخر القائمة.' },
-    { q: 'القاموس في بايثون بيمثّل إيه؟', opts: ['قائمة مرتبة بأرقام', 'أزواج مفتاح وقيمة', 'مجموعة أرقام بدون تكرار'], a: 1, why: 'القاموس مفاتيح وقيم، والوصول بيبقى بالمفتاح مش بالموضع.' },
-    { q: 'في if / elif / else، لو الشرط الأول اتحقق، الباقي بيتنفّذ؟', opts: ['أيوه كله', 'لأ، بيتخطى', 'بيتنفّذ آخر شرط بس'], a: 1, why: 'أول شرط يتحقق بيتنفّذ، وباقي الفروع بتتخطى.' },
-    { q: 'range(3) بيولّد إيه؟', opts: ['1, 2, 3', '0, 1, 2', '0, 1, 2, 3'], a: 1, why: 'range بيبدأ من صفر افتراضيًا وبيقف قبل الرقم اللي انت بتحطه.' },
-    { q: 'إزاي دالة ترجّع قيمة؟', opts: ['print', 'return', 'def'], a: 1, why: 'return بترجع القيمة للّي بينادي الدالة. print بتطبع بس ومش بترجع حاجة.' },
-    { q: 'try / except بيعمل إيه؟', opts: ['بيمنع الأخطاء من الحدوث', 'بيمسك الخطأ ويكمّل بدل ما البرنامج يقف', 'بيصلّح الكود لوحده'], a: 1, why: 'except بتمسك الخطأ وتتعامل معاه، فالبرنامج يكمّل بدل ما يقف.' },
-    { q: 'f"{2 + 3}" بيطبع إيه؟', opts: ['2 + 3', '5', 'خطأ'], a: 1, why: 'الـ f-string بتحسب اللي جوه الأقواس وتطبع الناتج = 5.' },
-    { q: 'التوبل (1, 2, 3) ينفع تعدّل فيه؟', opts: ['أيوه زي القائمة', 'لأ، التوبل ثابت', 'أيوه بس بالـ append'], a: 1, why: 'التوبل غير قابل للتعديل بعد الإنشاء، وده اللي بيفرقه عن القائمة.' },
-    { q: 'len(set([1, 1, 2, 3, 3])) بتساوي كام؟', opts: ['5', '3', '2'], a: 1, why: 'set بيشيل التكرار، فبيفضل {1, 2, 3} وطوله 3.' },
-    { q: 'enumerate بيرجع إيه في كل لفة؟', opts: ['العنصر بس', 'الرقم والعنصر مع بعض', 'طول القائمة'], a: 1, why: 'enumerate بيرجع (الموضع، العنصر) فتقدر تستخدم الاتنين في نفس الحلقة.' },
-    { q: 'list(zip([1, 2], ["a", "b"])) بتطلع إيه؟', opts: ['[(1, "a"), (2, "b")]', '[1, 2, "a", "b"]', '[("a", 1), ("b", 2)]'], a: 0, why: 'zip بتضم عناصر القوائم بالترتيب في tuples.' },
-    { q: 'lambda إيه بالظبط؟', opts: ['دالة صغيرة بدون اسم', 'متغير ثابت', 'نوع من الحلقات'], a: 0, why: 'lambda بتكتب دالة قصيرة في سطر، مفيدة مع sorted و key.' },
-    { q: 'import math بعدين math.sqrt(16) بيطلع إيه؟', opts: ['4', '4.0', '8'], a: 1, why: 'math.sqrt بترجع float دايمًا، فبتطلع 4.0.' },
-    { q: '__init__ بتشتغل إمتى؟', opts: ['عند إنشاء كائن جديد', 'لما تطبع الكائن', 'لما تحذف الكائن'], a: 0, why: '__init__ هي المُهيّئ اللي بيشتغل مع إنشاء الكائن وبيحدد بياناته.' },
-    { q: 'class Student(Person) معناها إيه؟', opts: ['Student بيورث من Person', 'Person بيورث من Student', 'الاتنين نفس الكلاس'], a: 0, why: 'الكلاس اللي بين القوسين هو الأب، فStudent بيورث من Person.' },
-    { q: 'الفرق بين sorted(x) و x.sort()؟', opts: ['مفيش فرق', 'sorted بترجع قائمة جديدة، و sort بترتب في مكانها وبترجع None', 'sort أسرع دايمًا'], a: 1, why: 'sorted بترجع قائمة جديدة، و sort بتعدّل القائمة نفسها وبترجع None.' },
-    { q: 'key في sorted بتحدد إيه؟', opts: ['شكل الطباعة', 'القيمة اللي عليها الترتيب', 'عدد العناصر'], a: 1, why: 'key دالة بترجع القيمة اللي بايثون بتقارن بيها أثناء الترتيب.' },
-    { q: '"a,b,c".split(",") بتطلع إيه؟', opts: ['["a,b,c"]', '["a", "b", "c"]', '"abc"'], a: 1, why: 'split بتقسم النص عند الفاصل وترجع قائمة.' },
-    { q: '" ".join([1, 2, 3]) بتعمل إيه؟', opts: ['بتطبع 1 2 3', 'TypeError لأن العناصر أرقام', 'بتحوّل الأرقام لنصوص لوحدها'], a: 1, why: 'join بتشتغل على النصوص بس، فلازم تحوّل الأرقام بـ str الأول.' },
-    { q: 'أي دالة عودية محتاجة إيه عشان توقف؟', opts: ['حالة أساسية', 'حلقة for', 'متغير عام'], a: 0, why: 'الحالة الأساسية هي اللي بتوقف النداء، ومن غيرها بيطلع RecursionError.' },
-    { q: '[x * 2 for x in [1, 2, 3]] بتطلع إيه؟', opts: ['[1, 2, 3]', '[2, 4, 6]', '[1, 4, 9]'], a: 1, why: 'قائمة الفهم بتضرب كل عنصر في ٢، فبتطلع [2, 4, 6].' },
-    { q: 'لو عندك بيانات لازم تفضل موجودة بعد ما البرنامج يقفل، تحفظها فين؟', opts: ['في متغير عام', 'في ملف أو قاعدة بيانات', 'في print'], a: 1, why: 'المتغيرات بتضيع لما البرنامج يقفل. الحفظ بيحتاج ملف (زي JSON) أو قاعدة بيانات.' }
-  ];
+  /* bank moved to DB - grading on server */
 
   var state = { items: [], picked: {}, passed: false, done: [] };
 
@@ -68,12 +42,22 @@
   }
 
   function build() {
-    var pool = shuffle(BANK.slice()).slice(0, N);
-    state.items = pool.map(function (q) {
-      var opts = q.opts.map(function (text, i) { return { text: text, ok: i === q.a }; });
-      shuffle(opts);
-      return { q: q.q, why: q.why, code: codeOf(q.q), opts: opts };
-    });
+    var host = $('#exam-body');
+    if (host) host.innerHTML = '<p class="ex-note" id="exLoading">بنحمّل الأسئلة…</p>';
+    window.BM_auth.rpc('rpc/bm_exam_start', { method: 'POST', body: JSON.stringify({ p_course: COURSE_ID, p_n: N }) })
+      .then(function (d) {
+        state.attempt = d.attempt;
+        state.items = (d.questions || []).map(function (q) {
+          return { id: q.id, q: q.q, code: q.code || codeOf(q.q), opts: (q.opts || []).map(function (t) { return { text: t }; }) };
+        });
+        renderQuiz();
+      })
+      .catch(function () {
+        if (host) host.innerHTML = '<p class="feedback show bad">مش قادرين نحمّل الامتحان دلوقتي. حدّث الصفحة وجرّب تاني.</p>';
+      });
+  }
+
+  function renderQuiz() {
     state.picked = {};
     state.passed = false;
     var body = $('#exam-body');
@@ -94,7 +78,7 @@
         out.push('<label><input type="radio" name="ex' + qi + '" value="' + oi + '" data-q="' + qi + '"><span class="opt-b">' + letters[oi] + '</span><span class="opt-t">' + esc(o.text) + '</span></label>');
       });
       out.push('</div>');
-      out.push('<p class="q-why" hidden>' + esc(it.why) + '</p>');
+      out.push('<p class="q-why" hidden>' + '' + '</p>');
       out.push('</li>');
     });
     out.push('</ol>');
@@ -113,43 +97,60 @@
   function grade() {
     var fb = $('#examFb');
     var answered = Object.keys(state.picked).length;
-    if (answered < N) {
+    var totalQ = state.items.length || N;
+    if (answered < totalQ) {
       fb.className = 'feedback show bad';
-      fb.textContent = 'جاوب على كل الأسئلة الأول (' + arNum(answered) + ' من ' + arNum(N) + ').';
+      fb.textContent = 'جاوب على كل الأسئلة الأول (' + arNum(answered) + ' من ' + arNum(totalQ) + ').';
       return;
     }
-    var right = 0;
+    var answers = {};
+    state.items.forEach(function (it, i) {
+      if (state.picked[i] !== undefined) answers[it.id] = +state.picked[i];
+    });
+    var btn = $('#examSubmit');
+    if (btn) { btn.disabled = true; btn.textContent = 'بيتصحح…'; }
+    window.BM_auth.rpc('rpc/bm_exam_grade', { method: 'POST', body: JSON.stringify({ p_attempt: state.attempt, p_answers: answers, p_exam_lesson: EXAM_LESSON, p_pass: PASS }) })
+      .then(function (res) { showResult(res, fb); })
+      .catch(function () {
+        fb.className = 'feedback show bad';
+        fb.textContent = 'حصلت مشكلة في تصحيح الامتحان. جرّب تبعته تاني.';
+        if (btn) { btn.disabled = false; btn.textContent = 'إرسال الإجابة'; }
+      });
+  }
+
+  function showResult(res, fb) {
+    var right = res.right || 0;
+    var byId = {};
+    (res.detail || []).forEach(function (d) { byId[d.id] = d; });
     var lis = document.querySelectorAll('#examQuiz .q');
     Array.prototype.forEach.call(lis, function (li) {
       var i = +li.getAttribute('data-i');
       var it = state.items[i];
-      var picked = state.picked[i];
-      var ok = it.opts[picked] && it.opts[picked].ok;
+      var d = byId[it.id];
+      var ok = !!(d && d.ok);
       li.classList.remove('ok', 'bad');
       li.classList.add(ok ? 'ok' : 'bad');
       var why = li.querySelector('.q-why');
-      if (why) why.hidden = false;
-      if (ok) right++;
+      if (why) {
+        if (d && d.why) why.textContent = d.why;
+        why.hidden = false;
+      }
     });
     var sc = document.getElementById('exScore');
     if (sc) sc.textContent = arNum(right) + ' نقطة';
-    var passed = right >= PASS;
+    var passed = !!res.passed;
     fb.className = 'feedback show ' + (passed ? 'ok' : 'bad');
     fb.innerHTML = 'نتيجتك: <b>' + arNum(right) + ' من ' + arNum(N) + '</b>. ' +
       (passed ? 'مبروك، نجحت في الامتحان النهائي! 🎉' : 'محتاج ' + arNum(PASS) + ' صح عشان تنجح. شوف التفسير تحت كل سؤال، وجرّب تاني — المحاولات مفتوحة.');
-    $('#examRetry').hidden = false;
-    $('#examSubmit').disabled = passed;
+    var retry = $('#examRetry');
+    if (retry) retry.hidden = false;
+    var sub = $('#examSubmit');
+    if (sub) { sub.disabled = passed; sub.textContent = 'إرسال الإجابة'; }
     if (passed) {
       state.passed = true;
-      window.BM_auth.authUser().then(function (u) {
-        if (!u) return;
-        window.BM_auth.save(EXAM_LESSON).then(function (r) {
-          var cert = document.getElementById('examCert');
-          if (cert) cert.hidden = false;
-          if (r && r.saved && !r.duplicate) window.BM_auth.toast('الامتحان اتسجل في حسابك، والشهادة اتفتحت.');
-          else if (r && r.duplicate) window.BM_auth.toast('الامتحان مسجل عندك قبل كده، والشهادة مفتوحة.');
-        });
-      });
+      var cert = document.getElementById('examCert');
+      if (cert) cert.hidden = false;
+      if (window.BM_auth && window.BM_auth.toast) window.BM_auth.toast('الامتحان اتسجل في حسابك، والشهادة اتفتحت.');
     }
   }
 
