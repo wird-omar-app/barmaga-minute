@@ -255,16 +255,27 @@
   }
 
   /* ---------- boot ---------- */
+  /* كل خطوة معزولة: قالب ناقصه بلوك (زي صفحات الخبرات) مايقدرش يوقّع
+     تسجيل الدخول معاه. تسجيل الدخول بيتظبط الأول، وأي خطأ بيظهر في الكونسول. */
+  function step(name, fn) {
+    try { fn(); } catch (e) { console.error('[bm] ' + name + ' failed', e); }
+  }
   function boot() {
-    initBackground();
-    Array.prototype.forEach.call(document.querySelectorAll('.editor'), initEditor);
-    Array.prototype.forEach.call(document.querySelectorAll('.exercise'), function (el) {
-      initExercise(el, +el.getAttribute('data-lesson'));
+    step('auth', function () { if (window.BM_initAuth) window.BM_initAuth(); });
+    step('background', initBackground);
+    step('editor', function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.editor'), initEditor);
     });
-    Array.prototype.forEach.call(document.querySelectorAll('.quiz'), function (el) {
-      initQuiz(el);
+    step('exercise', function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.exercise'), function (el) {
+        initExercise(el, +el.getAttribute('data-lesson'));
+      });
     });
-    if (window.BM_initAuth) window.BM_initAuth();
+    step('quiz', function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.quiz'), function (el) {
+        initQuiz(el);
+      });
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

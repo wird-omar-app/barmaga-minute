@@ -138,23 +138,47 @@
     setTimeout(function () { t.className = 'toast'; }, 3200);
     setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 3800);
   }
+  var currentUser = null;
+  function onSignInClick(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (currentUser) signOut(); else signIn();
+  }
+  /* الأزرار بتتظبط هنا على طول، مش مستنية نتيجة فحص الجلسة.
+     لو الفحص علّق في الشبكة أو رمى، الضغطة لسه بتوصل لـ signIn. */
+  function wireSignIn() {
+    ['authBtn', 'gateSignIn'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el || el.getAttribute('data-bm-wired') === '1') return;
+      el.setAttribute('data-bm-wired', '1');
+      el.addEventListener('click', onSignInClick);
+    });
+  }
+  window.BM_wireSignIn = wireSignIn;
   function paintHeader(u) {
+    currentUser = u || null;
     var b = document.getElementById('authBtn');
     var nm = document.getElementById('authName');
-    if (!b) return;
-    if (u) {
-      if (nm) nm.textContent = displayName(u); else b.textContent = displayName(u);
-      b.classList.add('me');
-      b.title = 'خروج';
-      b.onclick = signOut;
-    } else {
-      if (nm) nm.textContent = 'دخول بجوجل'; else b.textContent = 'دخول بجوجل';
-      b.onclick = signIn;
+    if (b) {
+      if (u) {
+        if (nm) nm.textContent = displayName(u); else b.textContent = displayName(u);
+        b.classList.add('me');
+        b.title = 'خروج';
+      } else {
+        if (nm) nm.textContent = 'دخول بجوجل'; else b.textContent = 'دخول بجوجل';
+        b.classList.remove('me');
+        b.title = 'دخول بجوجل';
+      }
     }
-    var g = document.getElementById('gateSignIn');
-    if (g) g.onclick = signIn;
+    wireSignIn();
   }
   function arNum(n) { return String(n).replace(/[0-9]/g, function (d) { return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d]; }); }
+  /* مدى أرقام دروس كل كورس: بايثون 0-100، تحليل البيانات 101-200، بناء الخبرات 201-300.
+     من غير حالة الخبرات، دروسها (201-216) كانت بتقع من فلتر التقدم وتظهر كأنها مش متسجلة. */
+  function courseRange(course) {
+    if (course === 'data') return [101, 200];
+    if (course === 'exp') return [201, 300];
+    return [0, 100];
+  }
   function stripLocked() {
     document.documentElement.classList.add('locked');
     Array.prototype.forEach.call(document.querySelectorAll('.video video'), function (v) {
@@ -274,7 +298,7 @@
       pill.className = 'pill done';
     }
   }
-  window.BM_initAuth = function () {
+  function initAuthInner() {
     parseHash();
     authUser().then(function (u) {
       paintHeader(u);
@@ -284,14 +308,16 @@
       });
       var lesson = parseInt(document.body.getAttribute('data-lesson') || '0', 10);
       var course = document.body.getAttribute('data-course') || 'python';
-      var firstOfCourse = course === 'data' ? 101 : 1;
+      var range = courseRange(course);
+      var firstOfCourse = course === 'data' ? 101 : (course === 'exp' ? 201 : 1);
       var mine = function (rows) {
         return (rows || []).filter(function (r) {
           var n = parseInt(r.lesson, 10) || 0;
-          return course === 'data' ? n >= 101 : n < 101;
+          return n >= range[0] && n <= range[1];
         });
       };
-      var gated = lesson >= (course === 'data' ? 101 : (C.gateFromLesson || 99));
+      /* بناء الخبرات مفتوح زي بايثون: المحتوى ظاهر من غير دخول، والدخول للتقدم والاختبار والتسليم. */
+      var gated = course === 'exp' ? false : (lesson >= (course === 'data' ? 101 : (C.gateFromLesson || 99)));
       if (gated && !u) { stripLocked(); return; }
       if (gated && u) {
         loadProgress().then(function (rows) {
@@ -311,8 +337,18 @@
       }
       unlock();
       if (u) loadProgress().then(function (rows) { markProgress(mine(rows), lesson); });
+    }, function (err) {
+      console.error('[bm] session check failed', err);
+      paintHeader(null);
     });
+  }
+  /* الأزرار الأول، وأي خطأ هنا بيبان في الكونسول بدل ما يعدي في صمت */
+  window.BM_initAuth = function () {
+    wireSignIn();
+    try { initAuthInner(); } catch (e) { console.error('[bm] BM_initAuth failed', e); wireSignIn(); }
   };
+  wireSignIn();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wireSignIn);
   window.BM_onSolved = function (lesson) {
     authUser().then(function (u) {
       if (!u) { toast('صح! سجّل دخولك بجوجل عشان النقاط تتحفظ.'); return; }
