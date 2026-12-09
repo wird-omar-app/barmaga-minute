@@ -55,7 +55,7 @@ def settings_page():
       '<p class="mk-dim" id="privNote" hidden></p>'
       '<hr class="mk-hr">'
       '<h3>حذف بياناتي</h3>'
-      '<p class="mk-dim">بيمسح تقدمك ونقاطك وواجباتك وبيانات حسابك من الموقع نهائي. مش هيترجع.</p>'
+      '<p class="mk-dim">بيمسح تقدمك ونقاطك وواجباتك ومحاولات الامتحانات والشهادات وبيانات ملفك من الموقع نهائي، ومش هيترجع. حساب الدخول بجوجل نفسه بيفضل موجود، ولو دخلت بيه تاني هتبدأ من الأول.</p>'
       '<button class="mk-btn danger" id="delData" type="button">احذف بياناتي</button>'
       '<div class="feedback" id="privFeedback" hidden></div></section>\n'
       '<button class="mk-out" id="sOut" type="button" hidden>تسجيل الخروج</button>\n</div>\n')
