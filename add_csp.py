@@ -12,11 +12,11 @@ CSP = (
     "script-src 'self' 'unsafe-inline' https://accounts.google.com https://accounts.google.com/gsi/client; "
     "connect-src 'self' https://qvsyozhqpjgipdcqisux.supabase.co wss://qvsyozhqpjgipdcqisux.supabase.co https://accounts.google.com; "
     "img-src 'self' data: blob: https:; "
-    "style-src 'self' 'unsafe-inline'; "
-    "font-src 'self' data:; "
+    "style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.googleapis.com; "
+    "font-src 'self' data: https://fonts.gstatic.com; "
     "frame-src https://accounts.google.com https://qvsyozhqpjgipdcqisux.supabase.co; "
     "base-uri 'self'; "
-    "form-action 'self'; "
+    "form-action 'self' https://accounts.google.com; "
     "object-src 'none'"
 )
 
