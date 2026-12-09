@@ -254,7 +254,8 @@ def _rank(f):
     if f.startswith('lesson-'): return (2, f)
     if f.startswith('da-') and f[3:5].isdigit(): return (3, f)
     return (4, f)
-_pages = sorted((os.path.basename(f) for f in glob.glob(OUT + '*.html')), key=_rank)
+_skip = lambda f: f.startswith('_') or f.endswith('_tpl.html')  # قوالب، مش صفحات
+_pages = sorted((os.path.basename(f) for f in glob.glob(OUT + '*.html') if not _skip(os.path.basename(f))), key=_rank)
 _rows = []
 for f in _pages:
     _rows.append('  <url><loc>%s%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>'
