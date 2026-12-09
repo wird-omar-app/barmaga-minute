@@ -7,6 +7,10 @@ import re
 
 from sec_data_a import LESSONS_A
 from sec_data_b import LESSONS_B
+from sec_data_c import LESSONS_C
+from sec_data_d import LESSONS_D
+from sec_quiz_more import QUIZ_MORE
+from sec_extra3 import EXTRA3
 from sec_extra import EXTRA
 from sec_extra2 import EXTRA2
 
@@ -14,7 +18,7 @@ COURSE = 'الأمن السيبراني'
 FIRST = 401
 EXAM = 499
 
-SEC_LESSONS = LESSONS_A + LESSONS_B
+SEC_LESSONS = LESSONS_A + LESSONS_B + LESSONS_C + LESSONS_D
 
 def _steps(v):
     if isinstance(v, list):
@@ -38,7 +42,7 @@ for _l in SEC_LESSONS:
     _l['mistake'] = _mistake_txt
     _l['ex'] = _ex_txt
     _l['code'] = _apply.strip()
-    for _src in (EXTRA, EXTRA2):
+    for _src in (EXTRA, EXTRA2, EXTRA3):
         _x = _src.get(_l['n'])
         if _x:
             _l['body_html'] = _l['body_html'].replace('    </section>', _x + '    </section>', 1)
@@ -218,3 +222,5 @@ SEC_QUIZ = {
           'الملف المكشوف ومشاركة الأكواد بيفتحوا الباب اللي انت قفلته بالخطة.'),
     ],
 }
+
+SEC_QUIZ.update(QUIZ_MORE)
