@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحليل البيانات — المستوى ٢: الطرفية: تشغّل مشروعك من مكانه</title>
+<meta name="description" content="مستوى ٢ في بناء الخبرات: الطرفية — المسارات، تشغيل البرنامج بالوسائط، الأخطاء الشائعة، وتوجيه الناتج لملف.">
+<meta name="theme-color" content="#f6f7f9">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تحليل البيانات — المستوى ٢: الطرفية: تشغّل مشروعك من مكانه">
+<meta property="og:description" content="مستوى ٢ في بناء الخبرات: الطرفية — المسارات، تشغيل البرنامج بالوسائط، الأخطاء الشائعة، وتوجيه الناتج لملف.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=40">
+</head>
+<body data-course="exp" data-lesson="202" data-total="3">
+<script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="site">
+  <div class="bar">
+    <a class="back" href="exp.html" aria-label="كل المستويات">&#8592;</a>
+    <a class="seal" href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى">
+      <img src="logo.jpg" alt="شعار برمجة في دقيقة" width="42" height="42">
+      <span class="wm"><b>برمجة <i>في</i> دقيقة</b><small>by Omar Hani</small></span>
+    </a>
+    <nav class="nav"><a class="nav-pill on" href="index.html"><span class="ni">🏠</span>الرئيسية</a><a class="nav-pill" href="courses.html"><span class="ni">🎓</span>الكورسات</a><a class="nav-pill" href="lessons.html"><span class="ni">📚</span>الدروس</a><a class="nav-pill" href="mailto:omarhani.python@gmail.com"><span class="ni">💬</span>تواصل معنا</a></nav>
+    <span class="spacer"></span>
+    <button class="user-chip" id="authBtn" type="button"><span class="uc-av">👤</span><span class="uc-tx"><small>أهلاً بك</small><b id="authName">دخول بجوجل</b><img class="uc-crown" src="assets/art/crown.svg" alt="" width="18" height="14"></span></button>
+    <details class="drawer"><summary class="burger" aria-label="كل الدروس">☰</summary><nav class="drawer-panel">        <a href="exp-01.html" data-lesson="201"><span class="n">١</span><span>من متفرج لصانع</span></a>
+        <a href="exp-02.html" class="on" data-lesson="202"><span class="n">٢</span><span>الطرفية</span></a>
+        <a href="exp-03.html" data-lesson="203"><span class="n">٣</span><span>خطة المشروع</span></a>
+        <a href="exp.html"><span class="n">☰</span><span>كل المستويات</span></a>
+        <a href="exp-exam.html"><span class="n">🏁</span><span>الامتحان النهائي</span></a></nav></details>
+  </div>
+</header>
+<main>
+  <div class="course-card"><span class="cc-logo">📊</span><div class="cc-body"><b>بناء الخبرات</b><span class="cc-badge">متاح الآن ✓</span><div class="cc-prog"><span id="ccFill"></span></div><div class="cc-meta"><span id="ccCount">المستوى ٢ من ٣</span><span class="cc-chart">▮▮▮</span></div></div></div>
+  <div class="crumb"><a class="bc" href="courses.html"><span class="bc-home">🏠</span><span>الكورسات</span><span class="bc-sep">‹</span><span>بناء الخبرات</span><span class="bc-sep">‹</span><span class="bc-cur">المستوى ٢</span></a><span class="pill done" id="donePill" hidden></span></div>
+  <div class="lesson-wrap">
+  <div class="lesson-main">
+  <div id="gate" class="gate" hidden><p>المستوى ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الشرح والمحرّرين والواجب بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
+  <div class="m-note">المستوى ده شرح مكتوب ومحرّر كود، من غير فيديو لسه.</div>
+  <div class="tabs" id="lessonTabs" hidden><button class="tab is-active" type="button" data-tab="sharh"><span class="ti">📖</span>شرح المستوى</button><button class="tab" type="button" data-tab="code"><span class="ti">&lt;/&gt;</span>الكود</button><button class="tab" type="button" data-tab="quiz"><span class="ti">?</span>اختبر فهمك</button></div>
+  <div id="lesson-body">
+  <div class="tabpanel is-active" data-tab="sharh">
+    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">الطرفية: تشغّل مشروعك من مكانه</h1></div><p class="panel-body">المشروع مش بيعيش في محرّر. عشان تشغّله بإعدادات، وتسجّل ناتجه، وتلاقي ملفاتك — محتاج الطرفية، ومن غير خوف.</p></div>
+  <section class="read">
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>إنت فين؟</b></div><div class="lcard-body"><p>الطرفية هي أول أداة بتحس فيها إنك شغال على حاجة حقيقية. مش لازم تحفظ أوامر كتير — محتاج تفهم تلات حاجات: إنت واقف فين، البرنامج بتاعك فين، والأمر اللي بيكلمهم إزاي. الباقي هتيجي عليه بالبحث كل مرة من غير حرج.</p><p>الطرفية دايمًا شغالة جوّه مجلد. <code dir="ltr">pwd</code> بيقولك المجلد ده، <code dir="ltr">ls</code> بيعرض اللي جوّه، و<code dir="ltr">cd اسم_المجلد</code> بينقلك. في مسارين: مسار كامل بيبدأ من الروت (<code dir="ltr">/home/omar/masareef</code>) ومسار نسبي من مكانك (<code dir="ltr">../data</code>). أول ما تلخبط، اكتب <code dir="ltr">pwd</code> و<code dir="ltr">ls</code> وارجع من الأول — ده أسرع من التخمين.</p></div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>cd ~/projects
+mkdir masareef
+cd masareef
+pwd          # /home/omar/projects/masareef
+ls -la       # مفيش حاجة لسه</code></pre></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>شغّل برنامجك من مكانه</b></div><div class="lcard-body"><p>عشان تشغّل ملف بايثون: <code dir="ltr">python3 main.py</code>. ولو عايز تدّي البرنامج معلومة من برّه (زي اسم الملف أو الشهر)، بتكتبها بعده: <code dir="ltr">python3 main.py --month 3</code>. دي اسمها الوسائط (arguments)، وبرنامجك بيقراها من <code dir="ltr">sys.argv</code>.</p><p>المهارة الحقيقية هنا إن برنامجك يبقى عنده «إعدادات افتراضية»: لو المستخدم مكتبش الشهر، يشتغل على كل الشهور بدل ما يقع. شوف الكود في المحرّر — بيلف على الوسائط ويحطها في قاموس، وبعدها بياخد القيم بـ get مع قيمة افتراضية.</p><h3 class="sub">تلات أخطاء هتشوفها كل يوم</h3><ul class="body-list">
+        <li><b dir="ltr">command not found</b> — الاسم غلط أو البرنامج مش متثبت. اتأكد من الاسم الأول.</li>
+        <li><b dir="ltr">No such file or directory</b> — المسار مش من مكانك الحالي. <code dir="ltr">ls</code> بيحل ٩٠٪ من الحالات.</li>
+        <li><b dir="ltr">Permission denied</b> — الملف مش قابل للتنفيذ أو محتاج صلاحية أعلى. متبدأش بـ sudo على طول.</li>
+      </ul><h3 class="sub">خلّي البرنامج يكتب في ملف</h3><p><code dir="ltr">&gt;</code> بيحوّل الناتج لملف (وبيمسح اللي كان فيه)، و<code dir="ltr">&gt;&gt;</code> بيضيف على الآخر. و<code dir="ltr">|</code> بيوصّل ناتج برنامج لبرنامج تاني. ده اللي بيخليك تسجّل نتيجة كل تشغيل بدل ما تنسخ من الشاشة.</p></div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>python3 main.py --month 3 &gt; report.txt
+python3 main.py --month 4 &gt;&gt; report.txt
+cat report.txt</code></pre></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الشرح</b></div><div class="lcard-body"><p>المشروع بتاعك بقى بيتشغّل من الطرفية بإعدادات، وبيحفظ ناتجه في ملف — وده أول شكل «برنامج حقيقي» بدل سكربت بتعدّل فيه كل مرة.</p></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
+    <li>اتأكد إنت فين: pwd و ls قبل أي أمر.</li>
+    <li>شغّل ملفك: python3 main.py.</li>
+    <li>مرّر إعدادات: python3 main.py --month 3.</li>
+    <li>خُد قيمة افتراضية بـ opts.get("month", "كل الشهور").</li>
+    <li>سجّل الناتج في ملف بـ &gt; أو &gt;&gt;.</li>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تشغّل python3 main.py وإنت في مجلد تاني، فتاخد No such file. الحل مش سطر طويل بالمسار — الحل cd للمجلد الصح الأول.</p></div></div></section>
+  </section>
+  </div>
+  <div class="tabpanel" data-tab="code">
+  <section class="editor" data-lesson="202">
+    <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">args = ["main.py", "--month", "3", "--top", "2"]
+opts = {}
+i = 1
+while i &lt; len(args):
+    if args[i].startswith("--"):
+        opts[args[i][2:]] = args[i + 1] if i + 1 &lt; len(args) else ""
+        i += 2
+    else:
+        i += 1
+
+print(opts)
+print("الشهر:", opts.get("month", "كل الشهور"))
+print("أعلى كام فئة:", opts.get("top", "الكل"))
+print("الملف:", opts.get("file", "masareef.csv"))</textarea>
+    <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
+    <div class="status" aria-live="polite"></div>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr" aria-live="polite">{'month': '3', 'top': '2'}
+الشهر: 3
+أعلى كام فئة: 2
+الملف: masareef.csv</pre>
+  </section>
+  </div>
+  <div class="tabpanel" data-tab="quiz">
+    <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>
+  <section class="exercise" data-lesson="202">
+    <h2>تمرين</h2>
+    <p>عندك الوسائط: ["main.py", "--month", "12", "--top", "3", "--file", "december.csv"]. اطبع اسم الملف والشهر اللي البرنامج هيشتغل عليهم.</p>
+    <section class="editor ex" data-lesson="202">
+      <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
+      <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
+      <div class="row"><button class="btn primary run" type="button">شغّل</button></div>
+      <div class="status" aria-live="polite"></div>
+      <div class="out-label">الناتج</div>
+      <pre class="out" dir="ltr" aria-live="polite"></pre>
+    </section>
+    <div class="row"><button class="btn submit primary" type="button">إرسال</button><button class="btn hints" type="button">تلميحات</button></div>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="hint" aria-live="polite"></div>
+  </section>
+  <section class="quiz" data-lesson="202">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <ol class="q-list">
+      <li class="q" data-a="1">
+        <p class="q-t">إنت في مجلد وبتشغّل ملف في مجلد تاني وطلع No such file. أول حاجة تعملها؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q202-0" value="0"><span>تكتب المسار الكامل من الروت على طول</span></label>
+          <label><input type="radio" name="q202-0" value="1"><span>تكتب pwd و ls وتتأكد إنت فين</span></label>
+          <label><input type="radio" name="q202-0" value="2"><span>تعيد تشغيل الجهاز</span></label>
+        </div>
+        <p class="q-why" hidden>٩٠٪ من الأخطاء دي مسار غلط. pwd و ls بيحلوها في ثانية قبل أي تخمين.</p>
+      </li>
+      <li class="q" data-a="0">
+        <p class="q-t">الفرق بين &gt; و &gt;&gt; إيه؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q202-1" value="0"><span>&gt; بيمسح الملف ويكتب من الأول، و &gt;&gt; بيضيف على آخره</span></label>
+          <label><input type="radio" name="q202-1" value="1"><span>مفيش فرق</span></label>
+          <label><input type="radio" name="q202-1" value="2"><span>&gt; للقراءة و &gt;&gt; للكتابة</span></label>
+        </div>
+        <p class="q-why" hidden>&gt; بيستبدل المحتوى، و &gt;&gt; بيضيف. لو عايز تجمع نتايج كذا تشغيل في ملف، استخدم &gt;&gt;.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">المستخدم مكتبش --month. إيه أحسن سلوك لبرنامجك؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q202-2" value="0"><span>يقف ويطلب من المستخدم يدخل الشهر</span></label>
+          <label><input type="radio" name="q202-2" value="1"><span>يشتغل بقيمة افتراضية (كل الشهور) ويكمّل</span></label>
+          <label><input type="radio" name="q202-2" value="2"><span>يطبع خطأ</span></label>
+        </div>
+        <p class="q-why" hidden>القيمة الافتراضية بتخلي البرنامج ينفع من غير إعدادات، والإعدادات بتضيّق النتيجة لما تحتاجها.</p>
+      </li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
+  </div>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="exp-01.html"><small>المستوى اللي فات</small>من متفرج لصانع</a>
+    <a class="next" href="exp-03.html"><small>المستوى الجاي</small>خطة المشروع</a>
+  </nav>
+  </div>
+  <aside class="side" id="side">
+    <div class="side-card">
+      <div class="side-head"><b>بناء الخبرات</b><small>٣ مستوى · شرح ومحرّر وواجب وكويز</small></div>
+      <div class="side-bar"><span id="sideFill"></span></div>
+      <div class="side-count" id="sideCount">المستوى ٢ من ٣</div>
+      <nav class="side-list">
+        <a href="exp-01.html" data-lesson="201"><span class="sn">١</span><span class="st">من متفرج لصانع</span></a>
+        <a href="exp-02.html" class="on" data-lesson="202"><span class="sn">٢</span><span class="st">الطرفية</span></a>
+        <a href="exp-03.html" data-lesson="203"><span class="sn">٣</span><span class="st">خطة المشروع</span></a>
+        <a class="side-exam" href="exp-exam.html"><span class="sn">🏁</span><span class="st">الامتحان النهائي</span></a>
+      </nav>
+    </div>
+  </aside>
+  </div>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في مستوى؟ ابعت إيميل، وهنرد عليك.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+    </div>
+  </section>
+</main>
+<footer class="sig"><div class="sig-in"><span class="sig-name">OMAR HANI</span><span class="sig-tag">تعلم .. طور نفسك .. حقق أحلامك</span><span class="sig-bars"><i></i><i></i><i></i></span></div><div class="sig-links"><a href="privacy.html">سياسة الخصوصية</a></div></footer>
+</div>
+<script src="config.js?v=3"></script>
+<script src="exp-hints.js?v=e212452e"></script>
+<script src="video-gate.js?v=2"></script>
+<script src="auth.js?v=15"></script>
+<script src="checks.js?v=5"></script>
+<script src="app.js?v=9"></script>
+<script src="exp-data.js?v=6906a013"></script>
+<script src="coursework.js?v=2"></script>
+</body>
+</html>
