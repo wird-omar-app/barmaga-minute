@@ -59,32 +59,52 @@
     });
   }
 
+  function codeOf(q) {
+    var m = String(q).match(/(print\([^)]*\)|len\([^)]*\)|range\([^)]*\)|sorted\([^)]*\)|list\(zip\([^)]*\)\)|math\.sqrt\([^)]*\)|import math|[A-Za-z_][A-Za-z0-9_]*\.sort\(\)|"[^"]*"\.split\([^)]*\)|" "\.join\([^)]*\)|\[x \* 2 for[^\]]*\]|groupby\([^)]*\)|SUMIFS\([^)]*\)|XLOOKUP\([^)]*\))/);
+    return m ? m[0] : '';
+  }
+  function updProg() {
+    var n = Object.keys(state.picked).length;
+    var qn = document.getElementById('exQn');
+    var bar = document.getElementById('exBar');
+    if (qn) qn.textContent = arNum(n);
+    if (bar) bar.style.width = Math.round(n / N * 100) + '%';
+  }
+
   function build() {
     var pool = shuffle(BANK.slice()).slice(0, N);
     state.items = pool.map(function (q) {
       var opts = q.opts.map(function (text, i) { return { text: text, ok: i === q.a }; });
       shuffle(opts);
-      return { q: q.q, why: q.why, opts: opts };
+      return { q: q.q, why: q.why, code: codeOf(q.q), opts: opts };
     });
     state.picked = {};
     state.passed = false;
     var body = $('#exam-body');
-    var out = ['<section class="quiz" id="examQuiz">'];
-    out.push('<p class="quiz-intro">' + arNum(N) + ' سؤال. محتاج ' + arNum(PASS) + ' صح عشان تنجح. مفيش وقت، وتقدر تعيده كتير.</p>');
-    out.push('<ol class="q-list">');
+    var out = ['<section class="quiz ex" id="examQuiz">'];
+    out.push('<div class="ex-top">');
+    out.push('<div class="score-chip"><img src="assets/art/trophy.svg" alt="" width="26" height="26"><span><small>النتيجة الحالية</small><b id="exScore">' + arNum(0) + ' نقطة</b></span></div>');
+    out.push('<div class="ex-prog"><div class="ex-prog-row"><span class="ex-count">السؤال <b id="exQn">' + arNum(0) + '</b> / ' + arNum(N) + '</span><span class="ex-hint">أجب على جميع الأسئلة</span></div><div class="ex-bar"><i id="exBar"></i></div></div>');
+    out.push('</div>');
+    out.push('<p class="ex-note">' + arNum(N) + ' سؤال. محتاج ' + arNum(PASS) + ' صح عشان تنجح. الامتحان من غير وقت، وتقدر تعيده كتير.</p>');
+    out.push('<ol class="q-list ex-list">');
+    var letters = ['A', 'B', 'C', 'D', 'E', 'F'];
     state.items.forEach(function (it, qi) {
-      out.push('<li class="q" data-i="' + qi + '">');
-      out.push('<p class="q-t">' + arNum(qi + 1) + '. ' + esc(it.q) + '</p>');
-      out.push('<div class="q-opts">');
+      out.push('<li class="q ex-q" data-i="' + qi + '">');
+      out.push('<div class="ex-qhead"><span>السؤال ' + arNum(qi + 1) + '</span></div>');
+      out.push('<p class="q-t">' + esc(it.q) + '</p>');
+      if (it.code) out.push('<pre class="ex-code" dir="ltr"><span class="ex-ln">1</span><code>' + esc(it.code) + '</code></pre>');
+      out.push('<div class="q-opts ex-opts">');
       it.opts.forEach(function (o, oi) {
-        out.push('<label><input type="radio" name="ex' + qi + '" value="' + oi + '" data-q="' + qi + '"><span>' + esc(o.text) + '</span></label>');
+        out.push('<label><input type="radio" name="ex' + qi + '" value="' + oi + '" data-q="' + qi + '"><span class="opt-b">' + letters[oi] + '</span><span class="opt-t">' + esc(o.text) + '</span></label>');
       });
       out.push('</div>');
       out.push('<p class="q-why" hidden>' + esc(it.why) + '</p>');
       out.push('</li>');
     });
     out.push('</ol>');
-    out.push('<div class="row"><button class="btn primary" id="examSubmit" type="button">صحّح الامتحان</button><button class="btn ghost" id="examRetry" type="button" hidden>جرّب تاني</button></div>');
+    out.push('<div class="ex-tip"><img src="assets/art/robot.svg" alt="" width="96" height="105"><div><b>تذكر دائمًا</b><p>الممارسة تصنع الفرق.. أنت على الطريق الصحيح!</p></div></div>');
+    out.push('<div class="ex-actions"><button class="ex-btn ghost" id="examRetry" type="button">إعادة الاختبار</button><button class="ex-btn go" id="examSubmit" type="button">إرسال الإجابة</button></div>');
     out.push('<div class="feedback" id="examFb" aria-live="polite"></div>');
     out.push('</section>');
     body.innerHTML = out.join('');
@@ -116,6 +136,8 @@
       if (why) why.hidden = false;
       if (ok) right++;
     });
+    var sc = document.getElementById('exScore');
+    if (sc) sc.textContent = arNum(right) + ' نقطة';
     var passed = right >= PASS;
     fb.className = 'feedback show ' + (passed ? 'ok' : 'bad');
     fb.innerHTML = 'نتيجتك: <b>' + arNum(right) + ' من ' + arNum(N) + '</b>. ' +
@@ -185,7 +207,7 @@
   var bodyEl = document.getElementById('exam-body');
   if (bodyEl) bodyEl.addEventListener('change', function (e) {
     var t = e.target;
-    if (t && t.type === 'radio') state.picked[t.getAttribute('data-q')] = +t.value;
+    if (t && t.type === 'radio') { state.picked[t.getAttribute('data-q')] = +t.value; updProg(); }
   });
 
   function boot() { if (window.BM_auth) start(); }

@@ -755,8 +755,8 @@ body:not(.home) .cc-logo{order:2}
 body:not(.home) .read pre.snippet{padding-bottom:32px;position:relative}
 body:not(.home) .copy-btn{top:auto;bottom:6px;right:auto;left:6px}
 @media(max-width:999px){
-  body:not(.home) .q-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  body:not(.home) .q-opts label{margin:0}
+  body:not(.home) .q-opts:not(.ex-opts){display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  body:not(.home) .q-opts:not(.ex-opts) label{margin:0}
 }
 
 /* ---------- v5: contents panel on the right (RTL start), content on the left ---------- */
@@ -875,3 +875,57 @@ body .uc-crown{display:none}
   body.home .bar{max-width:1120px}
   body.home .bar .nav-pill{white-space:nowrap}
 }
+
+/* ===== quiz / exam screen (mock: الاختبار) ===== */
+.ex-top{display:grid;gap:10px;margin:14px 0}
+.score-chip{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(124,58,237,.6),rgba(37,99,235,.5));border:1px solid rgba(170,150,255,.5);box-shadow:0 14px 30px rgba(2,6,24,.45)}
+.score-chip img{flex:0 0 auto;width:26px;height:26px}
+.score-chip small{display:block;font-size:.66rem;color:#ddd2ff}
+.score-chip b{font-size:1.02rem;color:#fff}
+.ex-prog{padding:12px 14px;border-radius:14px;background:linear-gradient(160deg,rgba(20,30,74,.92),rgba(10,16,44,.94));border:1px solid rgba(90,200,255,.28)}
+.ex-prog-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:.8rem;color:#cfe2ff}
+.ex-count{font-weight:700}
+.ex-count b{color:#fff;font-size:1.02rem}
+.ex-hint{font-size:.7rem;color:#9fb3d9}
+.ex-bar{height:8px;border-radius:99px;background:rgba(120,200,255,.16);overflow:hidden}
+.ex-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3ddc84,#4cd7ff);transition:width .3s}
+.ex-note{font-size:.78rem;color:#9fb3d9;margin:0 0 12px}
+.ex-q{position:relative;padding:0 0 14px;border-radius:18px;background:linear-gradient(160deg,rgba(22,34,90,.9),rgba(10,16,44,.95));border:1px solid rgba(90,200,255,.26);margin-bottom:14px;overflow:hidden}
+.ex-q.ok{border-color:rgba(94,240,138,.6)}
+.ex-q.bad{border-color:rgba(248,113,113,.6)}
+.ex-qhead{background:linear-gradient(135deg,rgba(124,58,237,.9),rgba(37,99,235,.8));padding:9px 14px;text-align:center;font-weight:800;color:#fff;font-size:.9rem}
+.ex-q .q-t{padding:14px 14px 10px;margin:0;font-size:.95rem;color:#eef4ff;line-height:1.7}
+.ex-code{margin:0 14px 12px;padding:10px 12px;border-radius:12px;background:#070b22;border:1px solid rgba(90,200,255,.28);display:flex;gap:10px;align-items:flex-start;font:13px/1.7 ui-monospace,Menlo,Consolas,monospace;color:#dbe6ff;overflow-x:auto;direction:ltr;text-align:left}
+.ex-ln{color:#6f86b8;font-size:.8rem}
+.ex-opts{display:flex;flex-direction:column;gap:8px;padding:0 14px}
+.ex-opts label{position:relative;display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:linear-gradient(180deg,rgba(18,30,74,.9),rgba(10,16,42,.95));border:1px solid rgba(90,200,255,.3);cursor:pointer;color:#eaf3ff}
+.ex-opts label:hover{border-color:rgba(76,215,255,.55)}
+.ex-opts input{position:absolute;opacity:0;pointer-events:none}
+.ex-opts label:has(input:checked){border-color:rgba(94,240,138,.75);background:linear-gradient(180deg,rgba(16,58,48,.85),rgba(10,30,30,.9))}
+.opt-b{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#7c3aed,#4cd7ff);color:#fff;font-weight:800;font-size:.85rem}
+.opt-t{flex:1;min-width:0;font-size:.9rem;line-height:1.6}
+.ex-tip{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,rgba(30,64,175,.45),rgba(88,28,135,.4));border:1px solid rgba(120,200,255,.35);margin:16px 0}
+.ex-tip img{flex:0 0 auto;width:84px;height:auto}
+.ex-tip b{display:block;font-size:.9rem;color:#ffd97a;margin-bottom:4px}
+.ex-tip p{margin:0;font-size:.84rem;color:#e6f0ff;line-height:1.6}
+.ex-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.ex-btn{border:0;border-radius:14px;padding:14px 10px;font:inherit;font-weight:800;font-size:.9rem;cursor:pointer;color:#fff}
+.ex-btn.ghost{background:linear-gradient(135deg,#6d28d9,#7c3aed);box-shadow:0 12px 28px rgba(76,29,149,.4)}
+.ex-btn.go{background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 12px 28px rgba(22,163,74,.4)}
+.ex-btn:disabled{opacity:.55;cursor:default}
+@media(min-width:1000px){
+  .ex-top{grid-template-columns:320px minmax(0,1fr);align-items:stretch}
+  .ex-list{display:grid;gap:16px}
+  .ex-tip img{width:110px}
+  .ex-actions{grid-template-columns:220px 220px;justify-content:flex-start}
+}
+
+/* exam: full-width answer pills with the letter on the right */
+.ex-opts{display:flex;flex-direction:column;gap:8px}
+.ex-opts label{flex-direction:row-reverse}
+.ex-opts .opt-t{text-align:right}
+
+/* exam answers: stacked full-width pills, letter badge on the right */
+.q-opts.ex-opts{display:flex;flex-direction:column;gap:8px}
+.q-opts.ex-opts label{flex-direction:row}
+.q-opts.ex-opts .opt-t{text-align:right}

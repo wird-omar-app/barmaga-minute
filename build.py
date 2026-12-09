@@ -35,7 +35,7 @@ HEAD = """<!doctype html>
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=34">
+<link rel="stylesheet" href="style.css?v=38">
 </head>
 <body data-lesson="{lesson}" data-total="{total}">
 <script>try{{if({need})document.documentElement.className+=" locked";}}catch(e){{}}</script>
@@ -268,10 +268,7 @@ def courses_page():
     parts = [HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/', header=site_header(0), lesson=0, total=len(LESSONS), need=0)]
     parts.append('  <section class="hero small">\n    <p class="kick">\u0643\u0648\u0631\u0633\u0627\u062a \u0645\u062c\u0627\u0646\u064a\u0629 \u00b7 \u0628\u0627\u0644\u0645\u0635\u0631\u064a</p>\n    <h1>\u0627\u0644\u0643\u0648\u0631\u0633\u0627\u062a</h1>\n')
     parts.append('    <p class="lede">\u0643\u0644 \u0643\u0648\u0631\u0633 \u0628\u062a\u0631\u062a\u064a\u0628\u0647: \u062f\u0631\u0633 \u0648\u0631\u0627 \u062f\u0631\u0633\u060c \u0648\u0645\u0634 \u0628\u064a\u0641\u062a\u062d \u0627\u0644\u062f\u0631\u0633 \u0627\u0644\u0644\u064a \u0628\u0639\u062f\u0647 \u063a\u064a\u0631 \u0644\u0645\u0627 \u062a\u062e\u0644\u0651\u0635 \u0627\u0644\u0644\u064a \u0642\u0628\u0644\u0647 \u0648\u062a\u0639\u062f\u0651\u064a \u0643\u0648\u064a\u0632\u0647. \u0643\u0644 \u062f\u0631\u0633 \u062f\u0642\u064a\u0642\u0629\u060c \u0648\u0645\u062c\u0627\u0646\u064a \u062a\u0645\u0627\u0645\u064b\u0627.</p>\n  </section>\n')
-    parts.append('  <ol class="courses">\n')
-    for c in COURSES:
-        parts.append(course_card(c) + '\n')
-    parts.append('  </ol>\n')
+    parts.append(hh_cards_html())
     parts.append(TAIL())
     return ''.join(parts)
 
@@ -483,6 +480,23 @@ def lessons_list_html():
                        'مستوى ملفات وبيانات · شرح ومحرّر وواجب وكويز' if L['n'] >= 31 else 'فيديو · شرح · تدريبات وتتبّع أخطاء · واجب · كويز'))
     return '\n'.join(rows)
 
+
+def hh_cards_html():
+    art = 'assets/art/'
+    out = ['  <div class="hh-grid">\n']
+    live = [('lessons.html', ['assets/python-logo.svg'], 'بايثون من الصفر', num(len(LESSONS)) + ' درس'),
+            ('data.html', [art + 'data-chart.svg'], 'تحليل البيانات', '١٤ مستوى')]
+    for href, imgs, name, meta in live:
+        imgs_html = ''.join('<img src="%s" alt="" width="120" height="90">' % i for i in imgs)
+        out.append('    <a class="hc live" href="%s"><span class="hc-art">%s</span><b>%s</b><span class="hc-pill live">متاح الآن ✓</span><span class="hc-bar"><i style="width:0%%"></i></span><small>%s</small></a>\n' % (href, imgs_html, name, meta))
+    soon = [([art + 'html5.svg', art + 'css3.svg'], 'HTML وCSS'), ([art + 'clapper.svg'], 'مونتاج الفيديو'),
+            ([art + 'tablet.svg'], 'الرسم الرقمي'), ([art + 'shield.svg'], 'الأمن السيبراني')]
+    for imgs, name in soon:
+        imgs_html = ''.join('<img src="%s" alt="" width="120" height="90">' % i for i in imgs)
+        out.append('    <div class="hc soon" aria-disabled="true"><span class="hc-art">%s</span><b>%s</b><span class="hc-pill soon">قريبًا</span></div>\n' % (imgs_html, name))
+    out.append('  </div>\n')
+    return ''.join(out)
+
 def home_page():
     title = 'برمجة في دقيقة — اتعلم البرمجة بالمصري'
     desc = 'كورسات برمجة بالعربي المصري: بايثون من الصفر وتحليل البيانات، مستوى ورا مستوى، مع فيديو وشرح وكويز في كل درس.'
@@ -635,7 +649,7 @@ def exam_page():
     parts.append('  <p class="dl-note" id="examNote" hidden></p>\n')
     parts.append('  <div id="exam-body"><p class="dl-note">بيحمّل الامتحان…</p></div>\n')
     parts.append('  <p class="dl-note" id="examCert" hidden><a class="btn primary" href="certificate.html">افتح شهادتك 🎓</a></p>\n')
-    parts.append(TAIL('<script src="exam.js?v=4"></script>\n'))
+    parts.append(TAIL('<script src="exam.js?v=6"></script>\n'))
     return ''.join(parts)
 
 open(OUT + 'exam.html', 'w', encoding='utf-8').write(exam_page())
