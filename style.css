@@ -961,3 +961,25 @@ body .uc-crown{display:none}
 .panel.learn .panel-head b,.panel.learn .panel-head h1{color:#fff}
 .lcard.cc pre.snippet{font-size:12.5px;padding:12px 14px 38px}
 .lcard.cc pre.snippet .copy-btn{bottom:8px;top:auto}
+
+/* ---- header: same layout as the lesson pages on every page except home ---- */
+.bar-ex{display:flex;align-items:center;gap:10px}
+.bar-ex .spacer{flex:1}
+.bar-ex .seal{flex:0 0 auto}
+.hdr-score{margin-inline-start:8px;padding:7px 11px;border-radius:12px;gap:8px}
+.hdr-score img{width:22px;height:22px}
+.hdr-score small{font-size:.6rem}
+.hdr-score b{font-size:.92rem}
+@media(max-width:999px){
+  body:not(.home) .bar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  body:not(.home) .bar .nav,body:not(.home) .bar .user-chip,body:not(.home) .bar .spacer{display:none}
+  body:not(.home) .bar .seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);flex:0 0 auto;order:0;justify-content:center;max-width:none;min-width:0}
+  body:not(.home) .bar .seal .wm{display:flex}
+  body:not(.home) .bar .back{display:inline-grid;order:9}
+  body:not(.home) .bar .drawer{order:-1}
+  body:not(.home) .bar .hdr-score{order:-1;margin-inline-start:0}
+}
+@media(max-width:480px){
+  .hdr-score small{display:none}
+  .hdr-score{padding:6px 9px}
+}

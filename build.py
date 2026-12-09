@@ -35,7 +35,7 @@ HEAD = """<!doctype html>
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=40">
+<link rel="stylesheet" href="style.css?v=45">
 </head>
 <body data-lesson="{lesson}" data-total="{total}">
 <script>try{{if({need})document.documentElement.className+=" locked";}}catch(e){{}}</script>
@@ -265,7 +265,7 @@ def courses_strip():
 def courses_page():
     title = '\u0627\u0644\u0643\u0648\u0631\u0633\u0627\u062a \u2014 \u0628\u0631\u0645\u062c \u0641\u064a \u062f\u0642\u064a\u0642\u0629'
     desc = '\u0643\u0644 \u0627\u0644\u0643\u0648\u0631\u0633\u0627\u062a \u0639\u0644\u0649 \u0627\u0644\u0645\u0648\u0642\u0639\u060c \u0648\u0627\u0644\u062f\u0631\u0648\u0633 \u0628\u062a\u0631\u062a\u064a\u0628\u0647\u0627.'
-    parts = [HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/', header=site_header(0), lesson=0, total=len(LESSONS), need=0)]
+    parts = [HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/', header=site_header(0, back='<a class="back" href="index.html" aria-label="\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629">&#8592;</a>'), lesson=0, total=len(LESSONS), need=0)]
     parts.append('  <section class="hero small">\n    <p class="kick">\u0643\u0648\u0631\u0633\u0627\u062a \u0645\u062c\u0627\u0646\u064a\u0629 \u00b7 \u0628\u0627\u0644\u0645\u0635\u0631\u064a</p>\n    <h1>\u0627\u0644\u0643\u0648\u0631\u0633\u0627\u062a</h1>\n')
     parts.append('    <p class="lede">\u0643\u0644 \u0643\u0648\u0631\u0633 \u0628\u062a\u0631\u062a\u064a\u0628\u0647: \u062f\u0631\u0633 \u0648\u0631\u0627 \u062f\u0631\u0633\u060c \u0648\u0645\u0634 \u0628\u064a\u0641\u062a\u062d \u0627\u0644\u062f\u0631\u0633 \u0627\u0644\u0644\u064a \u0628\u0639\u062f\u0647 \u063a\u064a\u0631 \u0644\u0645\u0627 \u062a\u062e\u0644\u0651\u0635 \u0627\u0644\u0644\u064a \u0642\u0628\u0644\u0647 \u0648\u062a\u0639\u062f\u0651\u064a \u0643\u0648\u064a\u0632\u0647. \u0643\u0644 \u062f\u0631\u0633 \u062f\u0642\u064a\u0642\u0629\u060c \u0648\u0645\u062c\u0627\u0646\u064a \u062a\u0645\u0627\u0645\u064b\u0627.</p>\n  </section>\n')
     parts.append(hh_cards_html())
@@ -698,11 +698,25 @@ print('privacy.html ok')
 open(OUT + 'courses.html', 'w', encoding='utf-8').write(courses_page())
 print('courses.html ok')
 
+def exam_header():
+    seal = ('<a class="seal" href="index.html" aria-label="\u0628\u0631\u0645\u062c\u0629 \u0641\u064a \u062f\u0642\u064a\u0642\u0629 \u2014 \u0627\u0644\u0635\u0641\u062d\u0629 \u0627\u0644\u0623\u0648\u0644\u0649">'
+            '<img src="logo.jpg" alt="" width="42" height="42">'
+            '<span class="wm"><b>\u0628\u0631\u0645\u062c\u0629 <i>\u0641\u064a</i> \u062f\u0642\u064a\u0642\u0629</b><small>by Omar Hani</small></span></a>')
+    chip = ('<div class="score-chip hdr-score"><img src="assets/art/trophy.svg" alt="" width="22" height="22">'
+            '<span><small>\u0627\u0644\u0646\u062a\u064a\u062c\u0629 \u0627\u0644\u062d\u0627\u0644\u064a\u0629</small><b id="exScore">%s \u0646\u0642\u0637\u0629</b></span></div>' % num(0))
+    user = ('<button class="user-chip" id="authBtn" type="button"><span class="uc-av">\U0001F464</span>'
+            '<span class="uc-tx"><small>\u0623\u0647\u0644\u0627\u064b \u0628\u0643</small><b id="authName">\u062f\u062e\u0648\u0644 \u0628\u062c\u0648\u062c\u0644</b>'
+            '<img class="uc-crown" src="assets/art/crown.svg" alt="" width="18" height="14"></span></button>')
+    return ('<header class="site">\n  <div class="bar bar-ex">\n'
+            '    <a class="back" href="lessons.html" aria-label="\u0643\u0644 \u0627\u0644\u062f\u0631\u0648\u0633">&#8592;</a>\n'
+            '    ' + seal + '\n    <nav class="nav">' + nav_html(0) + '</nav>\n'
+            '    <span class="spacer"></span>\n    ' + user + '\n    ' + chip + '\n  </div>\n</header>')
+
 def exam_page():
     title = 'الامتحان النهائي — بايثون من الصفر'
     desc = 'امتحان كورس بايثون النهائي: ٢٠ سؤال، النجاح ١٥ من ٢٠. بعد النجاح بتفتح شهادتك.'
     parts = []
-    parts.append(HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/', header=site_header(0), lesson=0, total=len(LESSONS), need=0))
+    parts.append(HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/', header=exam_header(), lesson=0, total=len(LESSONS), need=0))
     parts.append('  <div class="crumb"><span class="pill">بايثون من الصفر</span><span>الامتحان النهائي</span></div>\n')
     parts.append('  <h1>الامتحان النهائي</h1>\n')
     parts.append('  <p class="lede">٢٠ سؤال على الكورس كله. النجاح ١٥ من ٢٠. مفيش وقت، والمحاولات مفتوحة، والأسئلة بتتغير كل محاولة. بعد النجاح بتفتح شهادتك.</p>\n')
