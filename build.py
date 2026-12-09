@@ -42,7 +42,7 @@ HEAD = """<!doctype html>
 <meta name="copyright" content="جميع الحقوق محفوظة — عمر هاني — ٢٠٢٦">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=49">
+<link rel="stylesheet" href="style.css?v=50">
 <link rel="stylesheet" href="mock.css?v=11">
 </head>
 <body data-lesson="{lesson}" data-total="{total}">
@@ -577,7 +577,7 @@ def page(L):
     elif os.path.exists(OUT + 'media/ep%d.mp4' % n):
         poster = (' poster="media/ep%d.jpg"' % n) if os.path.exists(OUT + 'media/ep%d.jpg' % n) else ''
         cap = '<div class="player-cap"><h1 class="lesson-h1">%s</h1>%s</div>' % (esc(L['title']), ('<p class="lesson-lede">%s</p>' % esc(lead)) if lead else '')
-        parts.append('  <div class="player"><div class="video"><video controls playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture oncontextmenu="return false"%s src="media/ep%d-marked.mp4" aria-label="%s"></video><button class="play-big" type="button" aria-label="تشغيل الفيديو"><span>▶</span></button><span class="hd">HD</span></div>%s</div>\n' % (poster, n, esc(L['title']), cap))
+        parts.append('  <div class="player"><div class="video"><video controls playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture oncontextmenu="return false"%s src="media/ep%d-marked.mp4" aria-label="%s"></video><span class="vwm" aria-hidden="true">برمجة في دقيقة | Omar Hani</span><button class="play-big" type="button" aria-label="تشغيل الفيديو"><span>▶</span></button><span class="hd">HD</span></div>%s</div>\n' % (poster, n, esc(L['title']), cap))
         has_player = True
         if os.path.exists(OUT + 'media/ep%d-marked.mp4' % n):
             parts.append('  <div class="dl"><a class="btn" href="media/ep%d-marked.mp4" download="barmaga-fi-daqiqa-ep%d.mp4">⬇️ حمّل الفيديو (عليه علامة القناة)</a></div>\n' % (n, n))

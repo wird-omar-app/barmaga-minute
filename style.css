@@ -1038,3 +1038,7 @@ body:not(.home) .ps--done .ps-cta{color:#cfe9ff}
 body{-webkit-touch-callout:none;user-select:none}
 pre,code,textarea,.code,[contenteditable="true"],[contenteditable=""],.editor,.ht-editor,.mk-editor,input{user-select:text;-webkit-user-select:text}
 @media print{body>*{display:none!important}body::before{content:"المحتوى محمي بحقوق النشر — عمر هاني";display:block;padding:24px;font-size:18px}}
+
+/* علامة مائية على الفيديو: تغطي العرض كله من غير ما تلمس الملف نفسه */
+.video{position:relative}
+.vwm{position:absolute;left:10px;bottom:10px;pointer-events:none;user-select:none;opacity:.4;font-size:12px;line-height:1;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.75);z-index:4}
