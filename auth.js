@@ -141,7 +141,7 @@
   var currentUser = null;
   function onSignInClick(e) {
     if (e && e.preventDefault) e.preventDefault();
-    if (currentUser) signOut(); else signIn();
+    if (currentUser) { location.href = 'profile.html'; } else signIn();
   }
   /* الأزرار بتتظبط هنا على طول، مش مستنية نتيجة فحص الجلسة.
      لو الفحص علّق في الشبكة أو رمى، الضغطة لسه بتوصل لـ signIn. */

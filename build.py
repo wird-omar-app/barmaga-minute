@@ -27,7 +27,7 @@ HEAD = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#f6f7f9">
+<meta name="theme-color" content="#070b1f">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -36,6 +36,7 @@ HEAD = """<!doctype html>
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
 <link rel="stylesheet" href="style.css?v=47">
+<link rel="stylesheet" href="mock.css?v=1">
 </head>
 <body data-lesson="{lesson}" data-total="{total}">
 <script>try{{if({need})document.documentElement.className+=" locked";}}catch(e){{}}</script>
@@ -47,6 +48,13 @@ HEAD = """<!doctype html>
 TAIL_T = """</main>
 <footer class="sig"><div class="sig-in"><span class="sig-name">OMAR HANI</span><span class="sig-tag">تعلم .. طور نفسك .. حقق أحلامك</span><span class="sig-bars"><i></i><i></i><i></i></span></div><div class="sig-links"><a href="privacy.html">سياسة الخصوصية</a></div></footer>
 </div>
+<nav class="mk-tabs" aria-label="التنقل الرئيسي"><div class="mk-tabs-in">
+<a href="index.html" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 11h2.5v9h5v-6h3v6h5v-9H21z"/></svg><span>الرئيسية</span></a>
+<a href="courses.html" data-tab="courses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 8.5l11 5.5 9-4.5V15h2V8.5zM5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.5z"/></svg><span>الكورسات</span></a>
+<a href="lessons.html" data-tab="lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm6 4v8l6-4z"/></svg><span>دروسي</span></a>
+<a href="favorites.html" data-tab="favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg><span>المفضلة</span></a>
+<a href="settings.html" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.400 13a7.500 7.500 0 0 0 0-2l2.100-1.600-2-3.500-2.500 1a7.600 7.600 0 0 0-1.700-1L15 3.200h-4l-.4 2.700a7.600 7.600 0 0 0-1.700 1l-2.500-1-2 3.500L6.600 11a7.500 7.500 0 0 0 0 2l-2.100 1.600 2 3.500 2.500-1c.5.400 1.100.7 1.700 1l.4 2.700h4l.4-2.700c.6-.3 1.200-.6 1.700-1l2.500 1 2-3.500zM13 15.500a3.500 3.500 0 1 1 0-7 3.500 3.500 0 0 1 0 7z" transform="translate(-1 0)"/></svg><span>الإعدادات</span></a>
+</div></nav>
 <script src="config.js?v=3"></script>
 <script src="hints.js?v=4"></script>
 <script src="video-gate.js?v=2"></script>
@@ -55,6 +63,7 @@ TAIL_T = """</main>
 <script src="app.js?v=10"></script>
 <script src="path.js?v=1"></script>
 <script src="path-ui.js?v=1"></script>
+<script src="shell.js?v=1"></script>
 {extra}</body>
 </html>
 """
@@ -164,17 +173,13 @@ def TAIL(extra=''):
 LESSON_SCRIPTS = ('<script src="course-data.js?v=4"></script>\n'
                   '<script src="coursework.js?v=2"></script>\n')
 
-SITE_HEADER = """<header class="site">
-  <div class="bar">
+SITE_HEADER = """<header class="mk-top">
+  <div class="mk-in">
     {back}
-    <a class="seal" href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى">
-      <img src="logo.jpg" alt="شعار برمجة في دقيقة" width="42" height="42">
-      <span class="wm"><b>برمجة <i>في</i> دقيقة</b><small>by Omar Hani</small></span>
-    </a>
-    <nav class="nav">{nav}</nav>
-    <span class="spacer"></span>
-    <button class="user-chip" id="authBtn" type="button"><span class="uc-av">👤</span><span class="uc-tx"><small>أهلاً بك</small><b id="authName">دخول بجوجل</b><img class="uc-crown" src="assets/art/crown.svg" alt="" width="18" height="14"></span></button>
-    <details class="drawer"><summary class="burger" aria-label="كل الدروس">☰</summary><nav class="drawer-panel">{menu}</nav></details>
+    <details class="drawer mk-menu"><summary class="burger" aria-label="القائمة">☰</summary><nav class="drawer-panel">{menu}</nav></details>
+    <a class="mk-logo" href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى"><img src="assets/mock/logo.webp" alt="برمجة في دقيقة by Omar Hani" width="190" height="52"></a>
+    <button class="mk-user user-chip" id="authBtn" type="button"><span class="mk-av"><img src="assets/mock/avatar.png" alt="" width="44" height="44" id="mkAv"></span><span class="mk-ut"><small id="mkHi">أهلاً بك</small><b id="authName">دخول بجوجل</b><em id="mkLevel" hidden></em></span></button>
+    <a class="mk-pts" href="profile.html" aria-label="النقاط الحالية"><img src="assets/mock/trophy.webp" alt="" width="30" height="32"><span><small>النقاط الحالية</small><b id="mkPts">—</b></span></a>
   </div>
 </header>
 """
@@ -287,7 +292,7 @@ def ld_site():
             "name": "\u0628\u0631\u0645\u062c\u0629 \u0641\u064a \u062f\u0642\u064a\u0642\u0629", "url": SITE_URL, "inLanguage": "ar",
             "publisher": {"@type": "Organization", "name": "\u0628\u0631\u0645\u062c\u0629 \u0641\u064a \u062f\u0642\u064a\u0642\u0629", "url": SITE_URL}}
 
-def courses_page():
+def _courses_page_old():
     title = '\u0627\u0644\u0643\u0648\u0631\u0633\u0627\u062a \u2014 \u0628\u0631\u0645\u062c \u0641\u064a \u062f\u0642\u064a\u0642\u0629'
     desc = '\u0643\u0644 \u0627\u0644\u0643\u0648\u0631\u0633\u0627\u062a \u0639\u0644\u0649 \u0627\u0644\u0645\u0648\u0642\u0639\u060c \u0648\u0627\u0644\u062f\u0631\u0648\u0633 \u0628\u062a\u0631\u062a\u064a\u0628\u0647\u0627.'
     parts = [HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/', header=site_header(0, back='<a class="back" href="index.html" aria-label="\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629">&#8592;</a>'), lesson=0, total=len(LESSONS), need=0)]
@@ -309,6 +314,69 @@ def courses_page():
     else:
         parts.append(hh_cards_html())
     parts.append(TAIL())
+    return ''.join(parts)
+
+
+SVG_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.500z"/></svg>'
+SVG_INFO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>'
+SVG_HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.200-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg>'
+SVG_SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m20 20-4.800-4.800"/></svg>'
+SVG_STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.500 7 .8-5.200 4.800 1.400 7L12 17.600 5.800 21l1.400-7L2 9.300l7-.8z"/></svg>'
+
+def mk_course_card(c):
+    live = c['live']
+    cls = 'mk-c ' + ('am' if c.get('amber') else 'ok') if live else 'mk-c soon'
+    chip = ('<span class="mk-chip %s">%s%s</span>' % ('am' if c.get('amber') else 'ok', 'متاح', ' ✓')) if live else '<span class="mk-chip soonc">قريباً 🕒</span>'
+    btn = ('<span class="mk-btn" data-start>%s<b>ابدأ الكورس</b></span>' % SVG_PLAY) if live else ('<span class="mk-btn">%s<b>اعرف المزيد</b></span>' % SVG_INFO)
+    body = ('<div class="top"><span class="art"><img src="assets/mock/%s.webp" alt="" loading="lazy"></span>'
+            '<div class="tx"><h3>%s</h3><p>%s</p></div></div>' % (c['art'], c['title'], c['desc']))
+    meter = ('<div class="mk-meter"><span class="mk-bar"><i data-bar="%s"></i></span><span class="mk-cnt">درس<b>%s</b></span></div>'
+             % (c['id'] if live else '', num(c['n'])))
+    row = '<div class="mk-cta-row">%s<span class="mk-chev">‹</span></div>' % btn
+    inner = chip + body + meter + row
+    if live:
+        fav = '<button class="mk-fav" type="button" data-fav="%s" data-title="%s" aria-label="المفضلة">%s</button>' % (c['href'], esc(c['title']), SVG_HEART)
+        return '<div class="%s" data-course="%s">%s<a class="mk-cover" href="%s" aria-label="%s" style="position:absolute;inset:0;z-index:1"></a>%s</div>' % (cls, c['id'], fav, c['href'], esc(c['title']), inner)
+    return '<div class="%s mk-soon" data-soon="1" tabindex="0" role="button">%s</div>' % (cls, inner)
+
+def mk_courses():
+    n_exp = len([f for f in os.listdir(OUT) if re.match(r'exp-\d+\.html$', f)]) or 16
+    return [
+      {'id':'data','title':'تحليل البيانات','desc':'اكتشف أسرار البيانات وانقلها إلى معلومات','live':True,'amber':True,'art':'c-data','n':da_count() or 14,'href':'data.html'},
+      {'id':'python','title':'بايثون من الصفر','desc':'ابدأ رحلتك في عالم البرمجة مع بايثون','live':True,'art':'c-py','n':len(LESSONS),'href':'lessons.html'},
+      {'id':'video','title':'مونتاج الفيديو','desc':'حول أفكارك إلى مقاطع مبهرة','live':False,'art':'c-clap','n':0},
+      {'id':'htmlcss','title':'HTML و CSS','desc':'صمم صفحات ويب باحترافية','live':False,'art':'c-htmlcss','n':0},
+      {'id':'security','title':'الأمن السيبراني','desc':'احم نفسك في العالم الرقمي','live':False,'art':'c-shield','n':0},
+      {'id':'art','title':'الرسم الرقمي','desc':'أبدع في عالم الرسم الرقمي','live':False,'art':'c-tablet','n':0},
+    ], n_exp
+
+def courses_page():
+    import re as _re
+    title = 'الكورسات — برمجة في دقيقة'
+    desc = 'كل الكورسات على الموقع، والدروس بترتيبها.'
+    cards, n_exp = mk_courses()
+    html = ''.join(mk_course_card(c) for c in cards)
+    exp_card = ('<div class="mk-c am mk-wide" data-course="exp"><span class="mk-chip ok">متاح ✓</span>'
+      '<button class="mk-fav" type="button" data-fav="exp.html" data-title="بناء الخبرات" aria-label="المفضلة">%s</button>'
+      '<a class="mk-cover" href="exp.html" aria-label="بناء الخبرات" style="position:absolute;inset:0;z-index:1"></a>'
+      '<div class="top"><span class="art"><img src="assets/art/exp-steps.svg" alt=""></span><div class="tx"><h3>بناء الخبرات</h3>'
+      '<p>كل مستوى قطعة في مشروع، ومشروع نهائي بيتسلّم ويتصحح.</p></div></div>'
+      '<div class="mk-meter"><span class="mk-bar"><i data-bar="exp"></i></span><span class="mk-cnt">درس<b>%s</b></span></div>'
+      '<div class="mk-cta-row"><span class="mk-btn" data-start>%s<b>ابدأ الكورس</b></span><span class="mk-chev">‹</span></div></div>') % (SVG_HEART, num(n_exp), SVG_PLAY)
+    parts = [HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/',
+                         header=site_header(0), lesson=0, total=len(LESSONS), need=0)]
+    parts.append('<div class="mk-wrap" id="mkCourses">\n')
+    parts.append('<section class="mk-hero" aria-label="برمجة في دقيقة"><div class="mk-hero-art"></div><div class="mk-hero-tx"><h1><span>تعلم البرمجة بسهولة</span><span>في <b>دقيقة واحدة</b> فقط!</span></h1><i class="sw"></i></div><div class="mk-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></section>\n')
+    parts.append('<form class="mk-search" id="mkSearch" role="search" onsubmit="return false"><span class="lead">%s</span><input id="mkQ" type="search" placeholder="ابحث عن كورس أو درس..." autocomplete="off" aria-label="ابحث عن كورس أو درس"><button type="submit" aria-label="بحث">%s</button></form>\n' % ('', SVG_SEARCH))
+    parts.append('<div class="mk-res" id="mkRes" role="listbox"></div>\n')
+    parts.append('<div class="mk-h"><h2>%s كورساتنا</h2></div>\n' % SVG_STAR)
+    parts.append('<div class="mk-grid" id="mkGrid">%s%s</div>\n' % (html, exp_card))
+    parts.append('<a class="mk-banner" href="lesson-01.html"><img src="assets/mock/cta.webp" alt=""><span class="bt"><b>ابدأ الآن وتحدَّ نفسك!</b><span>تعلم .. تدرب .. حقق المزيد من الإنجازات</span></span><img src="assets/mock/cup.webp" alt=""></a>\n')
+    parts.append('</div>\n')
+    parts.append(ld({"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "item": ld_course('python', 'بايثون من الصفر', 'كورس بايثون بالعربي المصري من الصفر.', 'lessons.html', len(LESSONS))},
+        {"@type": "ListItem", "position": 2, "item": ld_course('data', 'تحليل البيانات من الصفر', 'كورس تحليل بيانات من الصفر.', 'data.html', da_count() or 14)}]}) + '\n')
+    parts.append(TAIL('<script src="search-index.js?v=1"></script>\n<script src="courses-ui.js?v=1"></script>\n'))
     return ''.join(parts)
 
 def hero_html():

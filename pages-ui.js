@@ -1,0 +1,88 @@
+/* المفضلة، الإعدادات، والملف الشخصي: كله من بيانات الحساب الحقيقية */
+(function () {
+  'use strict';
+  var A = window.BM_auth, ar = function (n) { return window.BM_fmt ? window.BM_fmt(n) : String(n); };
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function wireIn() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-signin]'), function (b) { b.addEventListener('click', function () { if (A) A.signIn(); }); });
+  }
+  function show(id, on) { var e = $(id); if (e) e.hidden = !on; }
+  wireIn();
+
+  /* ---------- المفضلة ---------- */
+  if ($('favList')) {
+    var render = function () {
+      var a; try { a = JSON.parse(localStorage.getItem('bm_fav') || '[]') || []; } catch (e) { a = []; }
+      var box = $('favList');
+      box.innerHTML = a.map(function (f) {
+        return '<div class="mk-li"><a href="' + esc(f.href) + '"><b>' + esc(f.title) + '</b><small>' + (f.kind === 'lesson' ? 'درس' : 'كورس') + '</small></a>' +
+          '<button type="button" class="mk-fav on" data-rm="' + esc(f.href) + '" aria-label="شيل من المفضلة"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.200-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg></button></div>';
+      }).join('');
+      show('favEmpty', a.length === 0);
+    };
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-rm]'); if (!b) return;
+      var h = b.getAttribute('data-rm'), a; try { a = JSON.parse(localStorage.getItem('bm_fav') || '[]') || []; } catch (x) { a = []; }
+      localStorage.setItem('bm_fav', JSON.stringify(a.filter(function (f) { return f.href !== h; }))); render();
+    });
+    render();
+  }
+
+  /* ---------- الإعدادات ---------- */
+  if ($('sName') && A) {
+    A.authUser().then(function (u) {
+      if (!u) { show('sIn', true); $('sName').parentNode.hidden = true; return; }
+      show('sOut', true);
+      $('sOut').addEventListener('click', function () { A.signOut(); });
+      $('sMail').textContent = u.email || '—';
+      A.profile().then(function (p) {
+        var nm = p && p.first_name ? (p.first_name + ' ' + (p.last_name || '')).trim() : (p && p.display_name) || (u.user_metadata && u.user_metadata.full_name) || '—';
+        $('sName').textContent = nm;
+        $('sPhone').textContent = (p && p.phone) ? p.phone : '—';
+      });
+    });
+  }
+
+  /* ---------- الملف الشخصي ---------- */
+  if ($('pfName') && A) {
+    $('pfBell').addEventListener('click', function () { var p = $('pfPop'); p.hidden = !p.hidden; });
+    var ACH = { trophy: function (s) { return s.finished >= 1; }, py: function (s) { return !!(s.per.python && s.per.python.passed); },
+      dev: function (s) { return s.lessons >= 10; }, fire: function (s) { return s.lessons >= 20; } };
+    var paint = function (st) {
+      if (!st) { show('pfIn', true); $('pfName').textContent = 'متعلم برمجة في دقيقة'; Array.prototype.forEach.call(document.querySelectorAll('.pf-tiles,.pf-box,.pf-rows'), function (e) { e.style.opacity = .45; }); return; }
+      var u = st.user, m = u.user_metadata || {};
+      show('pfOut', true); $('pfOut').addEventListener('click', function () { A.signOut(); });
+      $('pfLessons').textContent = ar(st.lessons); $('pfCourses').textContent = ar(st.finished);
+      $('pfAvg').textContent = ar(st.avg) + '%'; $('pfPts').textContent = ar(st.points);
+      var lv = $('pfLvl'); lv.hidden = false; lv.querySelector('b').textContent = st.level;
+      if (st.level === 'متعلم مميز') show('pfCrown', true);
+      if (m.avatar_url) { var av = $('pfAv'); av.src = m.avatar_url; av.referrerPolicy = 'no-referrer'; }
+      Array.prototype.forEach.call(document.querySelectorAll('[data-ach]'), function (e) {
+        var k = e.getAttribute('data-ach'); if (ACH[k]) e.classList.toggle('on', !!ACH[k](st));
+      });
+      var certs = st.courses.filter(function (c) { return st.per[c.id].passed; });
+      $('pfCerts').innerHTML = certs.length ? certs.map(function (c) {
+        return '<div class="pf-cert"><img src="assets/mock/medal.webp" alt=""><div><b>شهادة إتمام كورس</b><span>' + esc(c.name) + '</span></div><a class="mk-btn" href="' + c.cert + '">شاهد الشهادة</a></div>';
+      }).join('') : '<p class="mk-dim">لسه مفيش شهادات. خلّص كورس وامتحانه عشان تظهر هنا.</p>';
+      A.profile().then(function (p) {
+        var nm = p && p.first_name ? (p.first_name + ' ' + (p.last_name || '')).trim() : (p && p.display_name) || m.full_name || 'متعلم برمجة في دقيقة';
+        $('pfName').textContent = nm;
+        $('pfAcctB').innerHTML = '<dl class="mk-dl"><dt>الاسم</dt><dd>' + esc(nm) + '</dd><dt>الإيميل</dt><dd>' + esc(u.email || '—') + '</dd><dt>الموبايل</dt><dd>' + esc((p && p.phone) || '—') + '</dd></dl>';
+        if (A.leaderboard) A.leaderboard().then(function (rows) {
+          var top = rows && rows[0];
+          var dn = p && p.display_name;
+          var king = top && st.points > 0 && top.points === st.points && (!dn || top.display_name === dn);
+          var e = document.querySelector('[data-ach="crown"]'); if (e) e.classList.toggle('on', !!king);
+        });
+      });
+      $('pfStatsB').innerHTML = st.courses.map(function (c) { var p = st.per[c.id];
+        return '<div class="pf-prow"><span>' + esc(c.name) + '</span><span class="mk-bar"><i style="width:' + p.pct + '%"></i></span><b>' + ar(p.done) + ' / ' + ar(p.levels) + '</b></div>'; }).join('');
+      $('pfNotifB').innerHTML = '<p class="mk-dim">الإشعارات لسه مش متاحة على الموقع.</p>';
+      $('pfHelpB').innerHTML = '<p class="mk-dim">أي سؤال أو مشكلة، ابعتلنا.</p><a class="mk-btn" href="mailto:' + 'omarhani.python@gmail.com' + '">تواصل معنا</a>';
+    };
+    if (window.BM_STATS) paint(window.BM_STATS);
+    var got = !!window.BM_STATS;
+    document.addEventListener('bm:stats', function (ev) { got = true; paint(ev.detail); });
+  }
+})();

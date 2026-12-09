@@ -1,0 +1,87 @@
+/* القشرة المشتركة: التبويب السفلي، النقاط والمستوى في الهيدر، وإحصائيات المتعلم الحقيقية.
+   كل الأرقام هنا جاية من تقدم الحساب (bm_progress). من غير دخول مفيش أرقام بتتعرض. */
+(function () {
+  'use strict';
+  var AR = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  var COURSES = [
+    { id: 'python', name: '\u0628\u0627\u064a\u062b\u0648\u0646 \u0645\u0646 \u0627\u0644\u0635\u0641\u0631', first: 1, levels: 35, exam: 99, href: 'lessons.html', cert: 'certificate.html' },
+    { id: 'data', name: '\u062a\u062d\u0644\u064a\u0644 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a', first: 101, levels: 14, exam: 199, href: 'data.html', cert: 'da-certificate.html' },
+    { id: 'exp', name: '\u0628\u0646\u0627\u0621 \u0627\u0644\u062e\u0628\u0631\u0627\u062a', first: 201, levels: 16, exam: 299, href: 'exp.html', cert: 'exp-certificate.html' }
+  ];
+  var P = window.BM_PATH;
+  if (P) {
+    var all = {}, k;
+    for (k in P.courses) all[k] = P.courses[k];
+    (P.tracks || []).forEach(function (t) { all[t.id] = t; });
+    COURSES.forEach(function (c) { var s = all[c.id]; if (s) { c.levels = s.levels || c.levels; c.exam = s.examLesson || c.exam; } });
+  }
+  var LEVELS = [
+    { min: 35, label: '\u0645\u062a\u0639\u0644\u0645 \u0645\u0645\u064a\u0632' },
+    { min: 25, label: '\u0645\u062a\u0639\u0644\u0645 \u0645\u062a\u0642\u062f\u0645' },
+    { min: 10, label: '\u0645\u062a\u0639\u0644\u0645 \u0646\u0634\u0637' },
+    { min: 1, label: '\u0645\u062a\u0639\u0644\u0645 \u0645\u0628\u062a\u062f\u0626' },
+    { min: 0, label: '\u0645\u062a\u0639\u0644\u0645 \u062c\u062f\u064a\u062f' }
+  ];
+  function compute(rows) {
+    var done = {}, pts = 0;
+    (rows || []).forEach(function (r) { var n = parseInt(r.lesson, 10); if (n) { done[n] = true; pts += parseInt(r.points, 10) || 0; } });
+    var exams = {}; COURSES.forEach(function (c) { exams[c.exam] = true; });
+    var lessons = 0, n;
+    for (n in done) if (!exams[n]) lessons++;
+    var per = {}, finished = 0, sumPct = 0, started = 0;
+    COURSES.forEach(function (c) {
+      var d = 0, i;
+      for (i = c.first; i < c.first + c.levels; i++) if (done[i]) d++;
+      var passed = !!done[c.exam];
+      per[c.id] = { done: d, levels: c.levels, pct: Math.round(d * 100 / c.levels), passed: passed };
+      if (passed) finished++;
+      if (d > 0) { started++; sumPct += per[c.id].pct; }
+    });
+    var lvl = LEVELS[LEVELS.length - 1].label;
+    for (var j = 0; j < LEVELS.length; j++) if (lessons >= LEVELS[j].min) { lvl = LEVELS[j].label; break; }
+    return { points: pts, lessons: lessons, finished: finished, avg: started ? Math.round(sumPct / started) : 0, per: per, level: lvl, courses: COURSES };
+  }
+  window.BM_STATS = null;
+  window.BM_COURSES = COURSES;
+  window.BM_fmt = ar;
+
+  function setText(id, t) { var e = document.getElementById(id); if (e) e.textContent = t; }
+  function paint(st) {
+    setText('mkPts', ar(st.points));
+    var lv = document.getElementById('mkLevel');
+    if (lv) { lv.hidden = false; lv.textContent = '\u0645\u0633\u062a\u0648\u0649 ' + st.level; }
+    setText('mkHi', '\u0645\u0631\u062d\u0628\u0627\u064b');
+  }
+  function boot() {
+    /* التبويب النشط */
+    var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    var map = { 'index.html': 'home', '': 'home', 'courses.html': 'courses', 'lessons.html': 'lessons', 'favorites.html': 'favorites', 'settings.html': 'settings', 'profile.html': 'home' };
+    var tab = map[page];
+    if (!tab && /^(lesson|da|exp)-\d+\.html$/.test(page)) tab = 'lessons';
+    if (!tab && /^(data|exp)\.html$/.test(page)) tab = 'courses';
+    Array.prototype.forEach.call(document.querySelectorAll('.mk-tabs a'), function (a) {
+      var on = a.getAttribute('data-tab') === tab;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'page');
+    });
+    /* الأرقام الحقيقية للمتعلم المسجّل فقط */
+    var A = window.BM_auth;
+    if (!A || !A.authUser) return;
+    A.authUser().then(function (u) {
+      if (!u) { document.dispatchEvent(new CustomEvent('bm:stats', { detail: null })); return; }
+      var m = u.user_metadata || {};
+      var av = document.getElementById('mkAv');
+      if (av && m.avatar_url) { av.src = m.avatar_url; av.referrerPolicy = 'no-referrer'; }
+      A.loadProgress().then(function (rows) {
+        var st = compute(rows);
+        st.user = u;
+        window.BM_STATS = st;
+        paint(st);
+        document.dispatchEvent(new CustomEvent('bm:stats', { detail: st }));
+      });
+    }, function () { document.dispatchEvent(new CustomEvent('bm:stats', { detail: null })); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  window.BM_compute = compute;
+})();
