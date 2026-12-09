@@ -147,6 +147,13 @@ def hub_page():
         p.append('    <li><a href="%s" data-lesson="%d"><span class="ln">%s</span><span class="lt"><b>%s</b><small>مستوى %s · %s</small></span><span class="lgo">ابدأ المستوى</span></a></li>\n'
                  % (L['file'], L['n'], disp(L['n']), esc(L['short']), disp(L['n']), COURSE))
     p.append('  </ul>\n')
+    p.append('''  <div class="m-note" id="secPrivacy">
+    <b>الخصوصية والإبلاغ</b>
+    <p>الكورس ده لطلبة تحت ١٨ سنة كمان، فخلّي بالك من حاجتين. الأولى: اللي بيظهر منك على الموقع هو اسمك على لوحة الأوائل لو فعّلت الظهور، وده بتقدر تقفله من الإعدادات؛ وتفاصيل اللي بنحفظه واللي مش بنحفظه كلها في <a href="privacy.html">سياسة الخصوصية</a>، واقراها مع حد من أهلك.</p>
+    <p>التانية: لو لقيت ثغرة أو حاجة مكسورة في الموقع، ابعت لنا على <a href="mailto:omarhani.python@gmail.com">omarhani.python@gmail.com</a> واكتب الخطوات اللي عملتها. عنوان الإبلاغ الرسمي منشور في <a href=".well-known/security.txt">security.txt</a>، ومتشاركش الثغرة على السوشيال قبل ما تتصلح.</p>
+  </div>
+''')
+
     p.append('''  <div class="exam-cta">
     <h2 class="sec">بعد الـ%s مستوى</h2>
     <p class="lede">امتحان نهائي ٢٠ سؤال على الكورس كله. النجاح ١٥ من ٢٠، وبعدها شهادة باسمك.</p>

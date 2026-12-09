@@ -1,0 +1,6 @@
+# Reporting a security problem with barmaga-minute (برمجة في دقيقة)
+Contact: mailto:omarhani.python@gmail.com
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: ar, en
+Canonical: https://wird-omar-app.github.io/barmaga-minute/.well-known/security.txt
+Policy: https://wird-omar-app.github.io/barmaga-minute/privacy.html

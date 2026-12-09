@@ -279,6 +279,32 @@
     var g = document.getElementById('gate');
     if (g) g.hidden = true;
   }
+  /* حالة شريط التقدم في كارت الجانب: بتفضل ظاهرة حتى قبل ما المتعلم يسجل دخول أو يبدأ،
+     بدل الرقم الثابت «المستوى ١ من ٣٠» اللي مكانش بيقول أي حاجة عن التقدم الحقيقي. */
+  function paintProgressState(level, total, state) {
+    var lvl = '\u0627\u0644\u0645\u0633\u062a\u0648\u0649 ' + arNum(level) + ' \u0645\u0646 ' + arNum(total);
+    var sCount = document.getElementById('sideCount');
+    var sFill = document.getElementById('sideFill');
+    var sPct = document.getElementById('sidePct');
+    var cCount = document.getElementById('ccCount');
+    var cFill = document.getElementById('ccFill');
+    if (state === 'guest') {
+      if (sCount) sCount.textContent = lvl + ' \u00b7 \u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644\u0643 \u0646\u062d\u0641\u0638 \u062a\u0642\u062f\u0645\u0643';
+      if (cCount) cCount.textContent = '\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644\u0643 \u0646\u062d\u0641\u0638 \u062a\u0642\u062f\u0645\u0643';
+      if (sFill) sFill.style.width = '0%';
+      if (cFill) cFill.style.width = '0%';
+      if (sPct) sPct.textContent = '\u0660\u066a';
+      return;
+    }
+    if (state === 'zero') {
+      if (sCount) sCount.textContent = lvl + ' \u00b7 \u0644\u0633\u0651\u0647 \u0645\u0627\u0628\u062f\u0623\u062a\u0634';
+      if (cCount) cCount.textContent = '\u0660 \u0645\u0646 ' + arNum(total) + ' \u062f\u0631\u0648\u0633';
+      if (sFill) sFill.style.width = '0%';
+      if (cFill) cFill.style.width = '0%';
+      if (sPct) sPct.textContent = '\u0660\u066a';
+    }
+  }
+
   function markProgress(rows, lesson) {
     var rowsD = rows || [];
     rowsD.forEach(function (r) {
@@ -460,7 +486,12 @@
         if (u) loadProgress().then(function (rows) { markProgress(mine(rows), lesson); });
         return;
       }
-      if (!u) { stripLocked(); subscribePanel(course, false); return; }
+      if (!u) {
+        stripLocked();
+        subscribePanel(course, false);
+        paintProgressState(lesson - firstOfCourse + 1, parseInt(document.body.getAttribute('data-total') || '0', 10) || 30, 'guest');
+        return;
+      }
       if ((u.email || '').toLowerCase() === ADMIN_EMAIL) {
         unlock();
         loadProgress().then(function (rows) { markProgress(mine(rows), lesson); });
@@ -481,6 +512,7 @@
         }
         unlock();
         markProgress(own, lesson);
+        if (!own.length) paintProgressState(lesson - firstOfCourse + 1, parseInt(document.body.getAttribute('data-total') || '0', 10) || 30, 'zero');
       }, function () { unlock(); });
     }, function (err) {
       console.error('[bm] session check failed', err);
