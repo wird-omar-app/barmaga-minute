@@ -369,6 +369,7 @@
           data: admin || (!!u && (list.indexOf('data') !== -1 || doneIn(rows, 'data') > 0)),
           exp: admin || (!!u && (list.indexOf('exp') !== -1 || doneIn(rows, 'exp') > 0))
         };
+        try { document.dispatchEvent(new CustomEvent('bm:enroll', { detail: window.BM_ENROLLED })); } catch (e) {}
         if (hasCards) Array.prototype.forEach.call(cards, function (card) {
           var c = card.getAttribute('data-course');
           if (card.classList.contains('soon') || !COURSE_RANGES[c]) return;

@@ -20,7 +20,7 @@ def num(n):
 def esc(s):
     return html.escape(s, quote=False)
 
-STAMP = '2026-12-09b'
+STAMP = '2026-12-09c'
 try:
     open(OUT + 'version.txt', 'w', encoding='utf-8').write(STAMP + '\n')
 except Exception:
@@ -41,7 +41,7 @@ HEAD = """<!doctype html>
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
 <link rel="stylesheet" href="style.css?v=47">
-<link rel="stylesheet" href="mock.css?v=9">
+<link rel="stylesheet" href="mock.css?v=10">
 </head>
 <body data-lesson="{lesson}" data-total="{total}">
 <script>try{{if({need})document.documentElement.className+=" locked";}}catch(e){{}}</script>
@@ -57,14 +57,14 @@ TAIL_T = """</main>
 <nav class="mk-tabs" aria-label="التنقل الرئيسي"><div class="mk-tabs-in">
 <a href="index.html" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 11h2.5v9h5v-6h3v6h5v-9H21z"/></svg><span>الرئيسية</span></a>
 <a href="courses.html" data-tab="courses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 8.5l11 5.5 9-4.5V15h2V8.5zM5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.5z"/></svg><span>الكورسات</span></a>
-<a href="lessons.html" data-tab="lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm6 4v8l6-4z"/></svg><span>دروسي</span></a>
+<a href="my-courses.html" data-tab="lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm6 4v8l6-4z"/></svg><span>دروسي</span></a>
 <a href="favorites.html" data-tab="favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg><span>المفضلة</span></a>
 <a href="settings.html" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.400 13a7.500 7.500 0 0 0 0-2l2.100-1.600-2-3.500-2.500 1a7.600 7.600 0 0 0-1.700-1L15 3.200h-4l-.4 2.700a7.600 7.600 0 0 0-1.700 1l-2.500-1-2 3.500L6.600 11a7.500 7.500 0 0 0 0 2l-2.100 1.600 2 3.500 2.500-1c.5.400 1.100.7 1.700 1l.4 2.700h4l.4-2.700c.6-.3 1.200-.6 1.700-1l2.500 1 2-3.500zM13 15.500a3.500 3.500 0 1 1 0-7 3.500 3.500 0 0 1 0 7z" transform="translate(-1 0)"/></svg><span>الإعدادات</span></a>
 </div></nav>
 <script src="config.js?v=3"></script>
 <script src="hints.js?v=4"></script>
 <script src="video-gate.js?v=2"></script>
-<script src="auth.js?v=19"></script>
+<script src="auth.js?v=20"></script>
 <script src="checks.js?v=5"></script>
 <script src="app.js?v=10"></script>
 <script src="path.js?v=1"></script>
@@ -885,6 +885,48 @@ def home_page():
     parts.append(TAIL())
     return ''.join(parts)
 
+def my_courses_page():
+    """دروسي: same card grid as الكورسات, filtered to the courses this learner is enrolled in."""
+    import re as _re
+    title = 'دروسي — برمجة في دقيقة'
+    desc = 'الكورسات اللي مشترك فيها على برمجة في دقيقة، وتقدمك في كل واحد.'
+    cards, n_exp = mk_courses()
+    html = ''.join(mk_course_card(c) for c in cards)
+    exp_card = ('<div class="mk-c am mk-wide" data-course="exp"><span class="mk-chip ok">\u0645\u062a\u0627\u062d \u2713</span>'
+      '<button class="mk-fav" type="button" data-fav="exp.html" data-title="\u0628\u0646\u0627\u0621 \u0627\u0644\u062e\u0628\u0631\u0627\u062a" aria-label="\u0627\u0644\u0645\u0641\u0636\u0644\u0629">%s</button>'
+      '<a class="mk-cover" href="exp.html" aria-label="\u0628\u0646\u0627\u0621 \u0627\u0644\u062e\u0628\u0631\u0627\u062a" style="position:absolute;inset:0;z-index:1"></a>'
+      '<div class="top"><span class="art"><img src="assets/art/exp-steps.svg" alt=""></span><div class="tx"><h3>\u0628\u0646\u0627\u0621 \u0627\u0644\u062e\u0628\u0631\u0627\u062a</h3>'
+      '<p>\u0643\u0644 \u0645\u0633\u062a\u0648\u0649 \u0642\u0637\u0639\u0629 \u0641\u064a \u0645\u0634\u0631\u0648\u0639\u060c \u0648\u0645\u0634\u0631\u0648\u0639 \u0646\u0647\u0627\u0626\u064a \u0628\u064a\u062a\u0633\u0644\u0651\u0645 \u0648\u064a\u062a\u0635\u062d\u062d.</p></div></div>'
+      '<div class="mk-meter"><span class="mk-bar"><i data-bar="exp"></i></span><span class="mk-cnt">\u062f\u0631\u0633<b>%s</b></span></div>'
+      '<div class="mk-cta-row"><span class="mk-btn" data-start>%s<b>\u0627\u0628\u062f\u0623 \u0627\u0644\u0643\u0648\u0631\u0633</b></span><span class="mk-chev">\u2039</span></div></div>') % (SVG_HEART, num(n_exp), SVG_PLAY)
+    parts = [HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/',
+                         header=site_header(0), lesson=0, total=len(LESSONS), need=0)]
+    parts.append('<div class="mk-wrap" id="mkMine">\n')
+    parts.append('<div class="mk-h"><h2>%s \u062f\u0631\u0648\u0633\u064a</h2></div>\n' % SVG_STAR)
+    parts.append('<p class="mk-lede">\u0627\u0644\u0643\u0648\u0631\u0633\u0627\u062a \u0627\u0644\u0644\u064a \u0645\u0634\u062a\u0631\u0643 \u0641\u064a\u0647\u0627\u060c \u0648\u062a\u0642\u062f\u0645\u0643 \u0641\u064a \u0643\u0644 \u0648\u0627\u062d\u062f.</p>\n')
+    parts.append('<div class="mk-grid" id="mkGrid">%s%s</div>\n' % (html, exp_card))
+    parts.append('<section class="mk-empty" id="mkEmpty" hidden>'
+                 '<h3>\u0644\u0633\u0647 \u0645\u0634 \u0645\u0634\u062a\u0631\u0643 \u0641\u064a \u0643\u0648\u0631\u0633</h3>'
+                 '<p>\u0627\u062e\u062a\u0627\u0631 \u0643\u0648\u0631\u0633 \u0645\u0646 \u0627\u0644\u0643\u0648\u0631\u0633\u0627\u062a \u0648\u0627\u0634\u062a\u0631\u0643 \u0641\u064a\u0647 \u0628\u0636\u063a\u0637\u0629 \u0648\u0627\u062d\u062f\u0629\u060c \u0648\u0647\u064a\u0628\u0642\u0649 \u0645\u0648\u062c\u0648\u062f \u0647\u0646\u0627.</p>'
+                 '<a class="mk-btn" href="courses.html">\u0634\u0648\u0641 \u0627\u0644\u0643\u0648\u0631\u0633\u0627\u062a</a></section>\n')
+    parts.append('</div>\n')
+    parts.append('<script>\n(function(){\n'
+                 'function apply(){\n'
+                 '  var en = window.BM_ENROLLED || null, any = false;\n'
+                 '  Array.prototype.forEach.call(document.querySelectorAll(".mk-c"), function(c){\n'
+                 '    var id = c.getAttribute("data-course");\n'
+                 '    var show = !!(en && id && en[id]);\n'
+                 '    c.hidden = !show; if (show) any = true;\n'
+                 '  });\n'
+                 '  var e = document.getElementById("mkEmpty"); if (e) e.hidden = any;\n'
+                 '}\n'
+                 'document.addEventListener("bm:enroll", apply);\n'
+                 'document.addEventListener("bm:stats", function(){ setTimeout(apply, 60); });\n'
+                 'setTimeout(apply, 900);\n'
+                 '})();\n</script>\n')
+    parts.append(TAIL('<script src="courses-ui.js?v=3"></script>\n'))
+    return ''.join(parts)
+
 def lessons_page():
     title = 'دروس كورس بايثون من الصفر — برمجة في دقيقة'
     desc = 'كل دروس كورس بايثون من الصفر بالترتيب: %s مستوى، كل واحد فيديو وشرح وكويز.' % num(len(LESSONS))
@@ -907,6 +949,7 @@ def lessons_page():
 open(OUT + 'index.html', 'w', encoding='utf-8').write(home_page().replace('<body data-lesson="0"', '<body class="home" data-lesson="0"', 1))
 print('index.html ok')
 open(OUT + 'lessons.html', 'w', encoding='utf-8').write(lessons_page())
+open(OUT + 'my-courses.html', 'w', encoding='utf-8').write(my_courses_page())
 print('lessons.html ok')
 
 # hints for the client
