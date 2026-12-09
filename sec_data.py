@@ -8,6 +8,7 @@ import re
 from sec_data_a import LESSONS_A
 from sec_data_b import LESSONS_B
 from sec_extra import EXTRA
+from sec_extra2 import EXTRA2
 
 COURSE = 'الأمن السيبراني'
 FIRST = 401
@@ -37,9 +38,10 @@ for _l in SEC_LESSONS:
     _l['mistake'] = _mistake_txt
     _l['ex'] = _ex_txt
     _l['code'] = _apply.strip()
-    _x = EXTRA.get(_l['n'])
-    if _x:
-        _l['body_html'] = _l['body_html'].replace('    </section>', _x + '    </section>', 1)
+    for _src in (EXTRA, EXTRA2):
+        _x = _src.get(_l['n'])
+        if _x:
+            _l['body_html'] = _l['body_html'].replace('    </section>', _x + '    </section>', 1)
 
 
 def Q(q, opts, a, why):
