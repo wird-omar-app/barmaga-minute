@@ -98,6 +98,14 @@
   var AR = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
   function say(html) { msg.innerHTML = html; msg.hidden = false; }
+  // الاسم اللي بيتكتب على الشهادة: حروف عربي/إنجليزي وأرقام ومسافات ونقطة وشَرطة وبس، ٤٠ حرف كتير
+  function cleanName(raw) {
+    var s = String(raw || '');
+    s = s.replace(/[^\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFFA-Za-z0-9 .'\-]/g, ' ');
+    s = s.replace(/\s+/g, ' ').trim();
+    if (s.length > 40) s = s.slice(0, 40).trim();
+    return s;
+  }
   function certNo(uid) {
     var h = 0;
     for (var i = 0; i < uid.length; i++) { h = (h * 31 + uid.charCodeAt(i)) >>> 0; }
@@ -174,7 +182,7 @@
         say('خلّصت الـ٣٠ مستوى كلهم، فاضل الامتحان النهائي. الشهادة بتطلع بعد ما تنجح فيه.<br><a class="btn primary" href="ht-exam.html" style="margin-top:10px">ابدأ الامتحان</a>');
         return;
       }
-      var name = (p.first_name ? (p.first_name + ' ' + (p.last_name || '')).trim() : (p.display_name || '')).slice(0, 60);
+      var name = cleanName(p.first_name ? (p.first_name + ' ' + (p.last_name || '')) : (p.display_name || ''));
       if (!name) name = 'متعلم برمجة في دقيقة';
       var d = new Date();
       var z = function (n) { return (n < 10 ? '0' : '') + n; };
