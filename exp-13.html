@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحليل البيانات — المستوى ١٣: النشر: أول نسخة شغالة على النت</title>
+<meta name="description" content="مستوى ١٣ في بناء الخبرات: النشر — فحوصات ما قبل النشر، أول نسخة شغالة، تجربة حقيقية، وخطة رجوع.">
+<meta name="theme-color" content="#f6f7f9">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تحليل البيانات — المستوى ١٣: النشر: أول نسخة شغالة على النت">
+<meta property="og:description" content="مستوى ١٣ في بناء الخبرات: النشر — فحوصات ما قبل النشر، أول نسخة شغالة، تجربة حقيقية، وخطة رجوع.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=40">
+</head>
+<body data-course="exp" data-lesson="213" data-total="13">
+<script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="site">
+  <div class="bar">
+    <a class="back" href="exp.html" aria-label="كل المستويات">&#8592;</a>
+    <a class="seal" href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى">
+      <img src="logo.jpg" alt="شعار برمجة في دقيقة" width="42" height="42">
+      <span class="wm"><b>برمجة <i>في</i> دقيقة</b><small>by Omar Hani</small></span>
+    </a>
+    <nav class="nav"><a class="nav-pill on" href="index.html"><span class="ni">🏠</span>الرئيسية</a><a class="nav-pill" href="courses.html"><span class="ni">🎓</span>الكورسات</a><a class="nav-pill" href="lessons.html"><span class="ni">📚</span>الدروس</a><a class="nav-pill" href="mailto:omarhani.python@gmail.com"><span class="ni">💬</span>تواصل معنا</a></nav>
+    <span class="spacer"></span>
+    <button class="user-chip" id="authBtn" type="button"><span class="uc-av">👤</span><span class="uc-tx"><small>أهلاً بك</small><b id="authName">دخول بجوجل</b><img class="uc-crown" src="assets/art/crown.svg" alt="" width="18" height="14"></span></button>
+    <details class="drawer"><summary class="burger" aria-label="كل الدروس">☰</summary><nav class="drawer-panel">        <a href="exp-01.html" data-lesson="201"><span class="n">١</span><span>من متفرج لصانع</span></a>
+        <a href="exp-02.html" data-lesson="202"><span class="n">٢</span><span>الطرفية</span></a>
+        <a href="exp-03.html" data-lesson="203"><span class="n">٣</span><span>خطة المشروع</span></a>
+        <a href="exp-04.html" data-lesson="204"><span class="n">٤</span><span>Git ١</span></a>
+        <a href="exp-05.html" data-lesson="205"><span class="n">٥</span><span>Git ٢</span></a>
+        <a href="exp-06.html" data-lesson="206"><span class="n">٦</span><span>تقرا كود غيرك</span></a>
+        <a href="exp-07.html" data-lesson="207"><span class="n">٧</span><span>التوثيق والـ API</span></a>
+        <a href="exp-08.html" data-lesson="208"><span class="n">٨</span><span>تنظيم المشروع</span></a>
+        <a href="exp-09.html" data-lesson="209"><span class="n">٩</span><span>التصحيح</span></a>
+        <a href="exp-10.html" data-lesson="210"><span class="n">١٠</span><span>الاختبارات</span></a>
+        <a href="exp-11.html" data-lesson="211"><span class="n">١١</span><span>قواعد البيانات</span></a>
+        <a href="exp-12.html" data-lesson="212"><span class="n">١٢</span><span>طبقات و API</span></a>
+        <a href="exp-13.html" class="on" data-lesson="213"><span class="n">١٣</span><span>النشر</span></a>
+        <a href="exp.html"><span class="n">☰</span><span>كل المستويات</span></a>
+        <a href="exp-exam.html"><span class="n">🏁</span><span>الامتحان النهائي</span></a></nav></details>
+  </div>
+</header>
+<main>
+  <div class="course-card"><span class="cc-logo">📊</span><div class="cc-body"><b>بناء الخبرات</b><span class="cc-badge">متاح الآن ✓</span><div class="cc-prog"><span id="ccFill"></span></div><div class="cc-meta"><span id="ccCount">المستوى ١٣ من ١٣</span><span class="cc-chart">▮▮▮</span></div></div></div>
+  <div class="crumb"><a class="bc" href="courses.html"><span class="bc-home">🏠</span><span>الكورسات</span><span class="bc-sep">‹</span><span>بناء الخبرات</span><span class="bc-sep">‹</span><span class="bc-cur">المستوى ١٣</span></a><span class="pill done" id="donePill" hidden></span></div>
+  <div class="lesson-wrap">
+  <div class="lesson-main">
+  <div id="gate" class="gate" hidden><p>المستوى ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الشرح والمحرّرين والواجب بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
+  <div class="m-note">المستوى ده شرح مكتوب ومحرّر كود، من غير فيديو لسه.</div>
+  <div class="tabs" id="lessonTabs" hidden><button class="tab is-active" type="button" data-tab="sharh"><span class="ti">📖</span>شرح المستوى</button><button class="tab" type="button" data-tab="code"><span class="ti">&lt;/&gt;</span>الكود</button><button class="tab" type="button" data-tab="quiz"><span class="ti">?</span>اختبر فهمك</button></div>
+  <div id="lesson-body">
+  <div class="tabpanel is-active" data-tab="sharh">
+    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">النشر: أول نسخة شغالة على النت</h1></div><p class="panel-body">النشر هو اللحظة اللي المشروع بيبقى حقيقي. المستوى ده بيعلّمك تنشر بأمان: فحوصات قبل، تجربة بعينك بعد، وخطة رجوع.</p></div>
+  <section class="read">
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>قبل النشر: خمس حاجات</b></div><div class="lcard-body"><p>النشر مش الخطوة الأخيرة — النشر هو اللحظة اللي مشروعك بيبقى حقيقي. وأول نشر غالبًا مش هو المشكلة؛ المشكلة بتبقى في أول يوم بعده، لما تكتشف إن الإعدادات اللي على جهازك مش موجودة على السيرفر.</p><p>الملفات كلها في Git، المكتبات في <code dir="ltr">requirements.txt</code>، الإعدادات في متغيرات بيئة على السيرفر (مش في الكود)، الاختبارات بتنجح، وفيه طريقة ترجع بيها لو بوظت. لو واحدة ناقصة، إنت مش جاهز — والنشر بلا رجوع هو المخاطرة الحقيقية.</p><p>في الكود في المحرّر قايمة فحوصات، والبرنامج بيقولك ناقص إيه قبل ما تنشر. عادة صغيرة بتوفر عليك ليلة كاملة.</p><h3 class="sub">أول نشر: أصغر نسخة شغالة</h3><p>انشر أبسط حاجة بتشتغل، وشوفها بعينك على النت: افتح الرابط، جرّب الحالة العادية، وجرّب حالة حدّية. اللحظة دي بتكشف اللي الاختبارات مش بتشوفه: مسار، صلاحية، إعداد ناقص، أو رابط غلط.</p></div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code># على السيرفر
+git pull
+pip install -r requirements.txt
+export DB_URL=...        # أو من لوحة الاستضافة
+python3 main.py</code></pre></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>بعد النشر: اختبر زي مستخدم</b></div><div class="lcard-body"><p>مش «الموقع فتح» — افتح الصفحة اللي بتعمل الحاجة، ودوس الزرار، وشوف النتيجة. واختبر من الموبايل، لأن أغلب اللي هيستخدموك هيفتحوا من الموبايل. أي حاجة بتفشل، سجّلها في نفس اللحظة.</p><h3 class="sub">خطة الرجوع</h3><p>قبل ما تنشر، اعرف إزاي ترجع: النسخة القديمة موجودة فين؟ إزاي ترجّعها؟ ولو البيانات اتغيّرت (زي تعديل في قاعدة البيانات)، الرجوع بيكسرها. عشان كده بنعمل نسخة احتياطية قبل أي تغيير في البيانات.</p><p>المشروع بقى على النت، وليه فحوصات قبل النشر وخطة رجوع بعده.</p></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
+    <li>اتأكد من الخمسة: Git، requirements، env، اختبارات، رجوع.</li>
+    <li>انشر أصغر نسخة شغالة.</li>
+    <li>افتح الرابط وجرّب زي مستخدم — ومن الموبايل.</li>
+    <li>سجّل أي فشل في نفس اللحظة.</li>
+    <li>خد نسخة احتياطية قبل أي تغيير في البيانات.</li>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تنشر ومفيش نسخة قديمة ترجع لها. أول مشكلة في الإنتاج بتبقى وقتها مشكلة كبيرة بدل ما تكون دقيقة.</p></div></div></section>
+  </section>
+  </div>
+  <div class="tabpanel" data-tab="code">
+  <section class="editor" data-lesson="213">
+    <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">checks = {
+    "الملفات في Git": True,
+    "المكتبات في requirements": True,
+    "الإعدادات في متغيرات بيئة": True,
+    "الاختبارات بتنجح": True,
+    "فيه طريقة رجوع": False,
+}
+
+failed = [k for k, v in checks.items() if not v]
+print("فحوصات:", len(checks))
+print("ناقص:", len(failed))
+for name in failed:
+    print("لازم:", name)
+print("ينفع ننشر؟", "أيوه" if not failed else "لأ")</textarea>
+    <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
+    <div class="status" aria-live="polite"></div>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr" aria-live="polite">فحوصات: 5
+ناقص: 1
+لازم: فيه طريقة رجوع
+ينفع ننشر؟ لأ</pre>
+  </section>
+  </div>
+  <div class="tabpanel" data-tab="quiz">
+    <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>
+  <section class="exercise" data-lesson="213">
+    <h2>تمرين</h2>
+    <p>خلّي «فيه طريقة رجوع» بقت True، واطبع نتيجة الفحص والينفع ننشر.</p>
+    <section class="editor ex" data-lesson="213">
+      <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
+      <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
+      <div class="row"><button class="btn primary run" type="button">شغّل</button></div>
+      <div class="status" aria-live="polite"></div>
+      <div class="out-label">الناتج</div>
+      <pre class="out" dir="ltr" aria-live="polite"></pre>
+    </section>
+    <div class="row"><button class="btn submit primary" type="button">إرسال</button><button class="btn hints" type="button">تلميحات</button></div>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="hint" aria-live="polite"></div>
+  </section>
+  <section class="quiz" data-lesson="213">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <ol class="q-list">
+      <li class="q" data-a="0">
+        <p class="q-t">قبل النشر، إيه أهم حاجة بتحميك من مشكلة كبيرة؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q213-0" value="0"><span>طريقة رجوع للنسخة القديمة</span></label>
+          <label><input type="radio" name="q213-0" value="1"><span>شكل الموقع الحلو</span></label>
+          <label><input type="radio" name="q213-0" value="2"><span>عدد الصفحات</span></label>
+        </div>
+        <p class="q-why" hidden>الرجوع هو اللي بيحوّل الحادثة من ليلة كاملة لدقيقة. من غيره كل غلط بيبقى كبير.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">بعد النشر، إزاي تتأكد إنه شغال؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q213-1" value="0"><span>الموقع فتح</span></label>
+          <label><input type="radio" name="q213-1" value="1"><span>تجرّب الحاجة نفسها زي مستخدم، من الموبايل</span></label>
+          <label><input type="radio" name="q213-1" value="2"><span>تسأل حد</span></label>
+        </div>
+        <p class="q-why" hidden>فتح الصفحة مش دليل. تجربة الفعل الحقيقي هي الاختبار.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">الإعدادات على السيرفر بتتحط فين؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q213-2" value="0"><span>في الكود</span></label>
+          <label><input type="radio" name="q213-2" value="1"><span>في متغيرات بيئة على السيرفر</span></label>
+          <label><input type="radio" name="q213-2" value="2"><span>في README</span></label>
+        </div>
+        <p class="q-why" hidden>متغيرات البيئة بتفضل برة الكود، فما تتسربش في Git وبتختلف من بيئة لبيئة.</p>
+      </li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
+  </div>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="exp-12.html"><small>المستوى اللي فات</small>طبقات و API</a>
+    <a class="next" href="exp-exam.html"><small>بعد الكورس</small>الامتحان النهائي</a>
+  </nav>
+  </div>
+  <aside class="side" id="side">
+    <div class="side-card">
+      <div class="side-head"><b>بناء الخبرات</b><small>١٣ مستوى · شرح ومحرّر وواجب وكويز</small></div>
+      <div class="side-bar"><span id="sideFill"></span></div>
+      <div class="side-count" id="sideCount">المستوى ١٣ من ١٣</div>
+      <nav class="side-list">
+        <a href="exp-01.html" data-lesson="201"><span class="sn">١</span><span class="st">من متفرج لصانع</span></a>
+        <a href="exp-02.html" data-lesson="202"><span class="sn">٢</span><span class="st">الطرفية</span></a>
+        <a href="exp-03.html" data-lesson="203"><span class="sn">٣</span><span class="st">خطة المشروع</span></a>
+        <a href="exp-04.html" data-lesson="204"><span class="sn">٤</span><span class="st">Git ١</span></a>
+        <a href="exp-05.html" data-lesson="205"><span class="sn">٥</span><span class="st">Git ٢</span></a>
+        <a href="exp-06.html" data-lesson="206"><span class="sn">٦</span><span class="st">تقرا كود غيرك</span></a>
+        <a href="exp-07.html" data-lesson="207"><span class="sn">٧</span><span class="st">التوثيق والـ API</span></a>
+        <a href="exp-08.html" data-lesson="208"><span class="sn">٨</span><span class="st">تنظيم المشروع</span></a>
+        <a href="exp-09.html" data-lesson="209"><span class="sn">٩</span><span class="st">التصحيح</span></a>
+        <a href="exp-10.html" data-lesson="210"><span class="sn">١٠</span><span class="st">الاختبارات</span></a>
+        <a href="exp-11.html" data-lesson="211"><span class="sn">١١</span><span class="st">قواعد البيانات</span></a>
+        <a href="exp-12.html" data-lesson="212"><span class="sn">١٢</span><span class="st">طبقات و API</span></a>
+        <a href="exp-13.html" class="on" data-lesson="213"><span class="sn">١٣</span><span class="st">النشر</span></a>
+        <a class="side-exam" href="exp-exam.html"><span class="sn">🏁</span><span class="st">الامتحان النهائي</span></a>
+      </nav>
+    </div>
+  </aside>
+  </div>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في مستوى؟ ابعت إيميل، وهنرد عليك.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+    </div>
+  </section>
+</main>
+<footer class="sig"><div class="sig-in"><span class="sig-name">OMAR HANI</span><span class="sig-tag">تعلم .. طور نفسك .. حقق أحلامك</span><span class="sig-bars"><i></i><i></i><i></i></span></div><div class="sig-links"><a href="privacy.html">سياسة الخصوصية</a></div></footer>
+</div>
+<script src="config.js?v=3"></script>
+<script src="exp-hints.js?v=5ea5bec6"></script>
+<script src="video-gate.js?v=2"></script>
+<script src="auth.js?v=15"></script>
+<script src="checks.js?v=5"></script>
+<script src="app.js?v=9"></script>
+<script src="exp-data.js?v=3010b218"></script>
+<script src="coursework.js?v=2"></script>
+</body>
+</html>
