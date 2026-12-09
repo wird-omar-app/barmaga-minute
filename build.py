@@ -20,7 +20,7 @@ def num(n):
 def esc(s):
     return html.escape(s, quote=False)
 
-STAMP = '2026-12-09g'
+STAMP = '2026-12-09h'
 try:
     open(OUT + 'version.txt', 'w', encoding='utf-8').write(STAMP + '\n')
 except Exception:
@@ -357,7 +357,7 @@ def mk_courses():
       {'id':'video','title':'مونتاج الفيديو','desc':'حول أفكارك إلى مقاطع مبهرة','live':False,'art':'c-clap','n':0},
       {'id':'htmlcss','title':'HTML و CSS','desc':'صمم صفحات ويب باحترافية','live':True,'art':'c-htmlcss','n':12,'href':'html.html'},
       {'id':'security','title':'الأمن السيبراني','desc':'احم نفسك في العالم الرقمي','live':True,'art':'c-shield','n':12,'href':'security.html'},
-      {'id':'art','title':'الرسم الرقمي','desc':'أبدع في عالم الرسم الرقمي','live':False,'art':'c-tablet','n':0},
+      {'id':'art','title':'الرسم الرقمي','desc':'أبدع في عالم الرسم الرقمي','live':True,'art':'c-tablet','n':12,'href':'art.html'},
     ], n_exp
 
 def hero_slider():
