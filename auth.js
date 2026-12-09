@@ -132,7 +132,7 @@
           exchangeIdToken(resp.credential).catch(function (e) {
             closeOverlay();
             var m = String((e && e.message) || '');
-            if (m.indexOf('signup_disabled') > -1) toast('الحساب ده مش مسجل عندنا، والتسجيل الجديد مقفول دلوقتي. جرّب بحساب مسجل أو كلّمنا.');
+            if (m.indexOf('signup_disabled') > -1 || /signups not allowed/i.test(m)) toast('الحساب ده مش مسجل عندنا، والتسجيل الجديد مقفول دلوقتي. جرّب بحساب مسجل أو كلّمنا.');
             else toast('مش عارفين ندخلك دلوقتي، جرّب تاني.');
           });
         }
