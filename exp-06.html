@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحليل البيانات — المستوى ٦: تقرا كود غيرك: من المدخل لآخر قيمة</title>
+<meta name="description" content="مستوى ٦ في بناء الخبرات: قراءة كود غيرك — المدخل، تتبع القيم، البحث، والكود الميت.">
+<meta name="theme-color" content="#f6f7f9">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تحليل البيانات — المستوى ٦: تقرا كود غيرك: من المدخل لآخر قيمة">
+<meta property="og:description" content="مستوى ٦ في بناء الخبرات: قراءة كود غيرك — المدخل، تتبع القيم، البحث، والكود الميت.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=40">
+</head>
+<body data-course="exp" data-lesson="206" data-total="6">
+<script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="site">
+  <div class="bar">
+    <a class="back" href="exp.html" aria-label="كل المستويات">&#8592;</a>
+    <a class="seal" href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى">
+      <img src="logo.jpg" alt="شعار برمجة في دقيقة" width="42" height="42">
+      <span class="wm"><b>برمجة <i>في</i> دقيقة</b><small>by Omar Hani</small></span>
+    </a>
+    <nav class="nav"><a class="nav-pill on" href="index.html"><span class="ni">🏠</span>الرئيسية</a><a class="nav-pill" href="courses.html"><span class="ni">🎓</span>الكورسات</a><a class="nav-pill" href="lessons.html"><span class="ni">📚</span>الدروس</a><a class="nav-pill" href="mailto:omarhani.python@gmail.com"><span class="ni">💬</span>تواصل معنا</a></nav>
+    <span class="spacer"></span>
+    <button class="user-chip" id="authBtn" type="button"><span class="uc-av">👤</span><span class="uc-tx"><small>أهلاً بك</small><b id="authName">دخول بجوجل</b><img class="uc-crown" src="assets/art/crown.svg" alt="" width="18" height="14"></span></button>
+    <details class="drawer"><summary class="burger" aria-label="كل الدروس">☰</summary><nav class="drawer-panel">        <a href="exp-01.html" data-lesson="201"><span class="n">١</span><span>من متفرج لصانع</span></a>
+        <a href="exp-02.html" data-lesson="202"><span class="n">٢</span><span>الطرفية</span></a>
+        <a href="exp-03.html" data-lesson="203"><span class="n">٣</span><span>خطة المشروع</span></a>
+        <a href="exp-04.html" data-lesson="204"><span class="n">٤</span><span>Git ١</span></a>
+        <a href="exp-05.html" data-lesson="205"><span class="n">٥</span><span>Git ٢</span></a>
+        <a href="exp-06.html" class="on" data-lesson="206"><span class="n">٦</span><span>تقرا كود غيرك</span></a>
+        <a href="exp.html"><span class="n">☰</span><span>كل المستويات</span></a>
+        <a href="exp-exam.html"><span class="n">🏁</span><span>الامتحان النهائي</span></a></nav></details>
+  </div>
+</header>
+<main>
+  <div class="course-card"><span class="cc-logo">📊</span><div class="cc-body"><b>بناء الخبرات</b><span class="cc-badge">متاح الآن ✓</span><div class="cc-prog"><span id="ccFill"></span></div><div class="cc-meta"><span id="ccCount">المستوى ٦ من ٦</span><span class="cc-chart">▮▮▮</span></div></div></div>
+  <div class="crumb"><a class="bc" href="courses.html"><span class="bc-home">🏠</span><span>الكورسات</span><span class="bc-sep">‹</span><span>بناء الخبرات</span><span class="bc-sep">‹</span><span class="bc-cur">المستوى ٦</span></a><span class="pill done" id="donePill" hidden></span></div>
+  <div class="lesson-wrap">
+  <div class="lesson-main">
+  <div id="gate" class="gate" hidden><p>المستوى ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الشرح والمحرّرين والواجب بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
+  <div class="m-note">المستوى ده شرح مكتوب ومحرّر كود، من غير فيديو لسه.</div>
+  <div class="tabs" id="lessonTabs" hidden><button class="tab is-active" type="button" data-tab="sharh"><span class="ti">📖</span>شرح المستوى</button><button class="tab" type="button" data-tab="code"><span class="ti">&lt;/&gt;</span>الكود</button><button class="tab" type="button" data-tab="quiz"><span class="ti">?</span>اختبر فهمك</button></div>
+  <div id="lesson-body">
+  <div class="tabpanel is-active" data-tab="sharh">
+    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">تقرا كود غيرك: من المدخل لآخر قيمة</h1></div><p class="panel-body">كل مشروع غريب ليه مدخل واحد. المستوى ده بيعلّمك تدخل منه، وتتبع قيمة واحدة، وتلاقي الحاجة بالبحث — بدل ما تقرا كل حاجة.</p></div>
+  <section class="read">
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>ابدأ من المدخل</b></div><div class="lcard-body"><p>أول مرة تفتح مشروع مش بتاعك، الإحساس إنه غابة. الحقيقة إن كل مشروع ليه مدخل واحد، وكل حاجة بتحصل فيه بتبدأ منه. اللي بيعرف يلاقي المدخل بيفضل قاعد يقرا ساعة ويفهم، واللي مبيصبرش بيفتح ٣٠ ملف ويفهم صفر.</p><p>في بايثون، المدخل غالبًا آخر سطر في الملف الرئيسي: نداء لدالة اسمها <code dir="ltr">main()</code>. من هناك اتبع النداءات: main بتنادي إيه؟ وده بينادي إيه؟ سجّل السلسلة على ورقة، ولو ممكن شغّل البرنامج وحط print مؤقت عشان تشوف القيم بتمشي إزاي.</p><p>في الكود في المحرّر، المدخل هو <code dir="ltr">main()</code> في الآخر. لو مشيته: main ← load ← clean ← summarise. وفيه دالة اسمها old_report مش بتتنادى من أي مكان — دي كود ميت، وده أول حاجة بتلاحظها في مشروع قديم.</p><h3 class="sub">اتبع قيمة واحدة من أولها لآخرها</h3><p>أحسن تمرين على مشروع غريب: اختار رقم بيظهر على الشاشة، وارجع بيه لحد المصدر. مثلاً «الإجمالي ١٦٠» — مين حسبه؟ summarise. مين دخلها الصفوف؟ clean. مين جاب البيانات؟ load. لما تخلص المسار ده، إنت فهمت المشروع أحسن من قراءة كل الملفات.</p><h3 class="sub">ابحث بدل ما تقرا</h3><p>محدش بيقرا مشروع كامل سطر سطر. بتستخدم البحث: دوّر على اسم الدالة اللي عايز تفهمها، أو على نص الخطأ، أو على اسم العمود. في الطرفية <code dir="ltr">grep -rn "اسم_الحاجة" .</code> بيرجّع كل مكان فيه الاسم — وده بيوفر ساعات.</p></div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>grep -rn "def summarise" .
+grep -rn "الإجمالي" .
+grep -rn "TODO" .</code></pre></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>متصلّحش قبل ما تفهم</b></div><div class="lcard-body"><p>أول أسبوع في مشروع جديد، متعدّلش حاجة مش فاهمها. اكتب أسئلتك في ملف، وسجّل اللي فهمته. التعديل المبكر بيكسر حاجة حد بيعتمد عليها، واللي بيراجع كودك هيسألك «ليه؟» ومش هتلاقي إجابة.</p><p>المشروع بقى مقروء عندك: بتعرف مدخله، وبتتبع قيمة واحدة، وبتلاقي الحاجة بالبحث، وبتفرّق بين الكود الشغال والكود الميت.</p></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
+    <li>لاقي المدخل: آخر نداء main في الملف الرئيسي.</li>
+    <li>اتبع سلسلة النداءات وسجّلها على ورقة.</li>
+    <li>اختار رقم على الشاشة وارجع بيه لحد مصدره.</li>
+    <li>ابحث بالاسم أو بنص الخطأ بدل القراءة الكاملة.</li>
+    <li>سجّل الكود الميت والأسئلة، ومتعدّلش قبل ما تفهم.</li>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تبدأ تصلّح في أول حاجة مش عاجبانك في مشروع مش بتاعك. الأول افهم، وبعدها اقترح — والتعديل من غير فهم بيكسر حاجة حد بيعتمد عليها.</p></div></div></section>
+  </section>
+  </div>
+  <div class="tabpanel" data-tab="code">
+  <section class="editor" data-lesson="206">
+    <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">def main():
+    data = load()
+    rows = clean(data)
+    print(summarise(rows))
+
+def load():
+    return ["أكل,120", "", "مواصلات,40"]
+
+def clean(rows):
+    return [r for r in rows if r.strip()]
+
+def summarise(rows):
+    return len(rows), sum(int(r.split(",")[1]) for r in rows)
+
+def old_report(rows):
+    return "تقرير قديم"
+
+main()
+print("دوال مش مستخدمة: old_report")</textarea>
+    <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
+    <div class="status" aria-live="polite"></div>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr" aria-live="polite">(2, 160)
+دوال مش مستخدمة: old_report</pre>
+  </section>
+  </div>
+  <div class="tabpanel" data-tab="quiz">
+    <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>
+  <section class="exercise" data-lesson="206">
+    <h2>تمرين</h2>
+    <p>ضيف دالة extra(rows) بترجع عدد الصفوف مضروب في ٢، وناديها جوه main واطبع ناتجها. اطبع بعدها «دوال مش مستخدمة: old_report».</p>
+    <section class="editor ex" data-lesson="206">
+      <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
+      <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
+      <div class="row"><button class="btn primary run" type="button">شغّل</button></div>
+      <div class="status" aria-live="polite"></div>
+      <div class="out-label">الناتج</div>
+      <pre class="out" dir="ltr" aria-live="polite"></pre>
+    </section>
+    <div class="row"><button class="btn submit primary" type="button">إرسال</button><button class="btn hints" type="button">تلميحات</button></div>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="hint" aria-live="polite"></div>
+  </section>
+  <section class="quiz" data-lesson="206">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <ol class="q-list">
+      <li class="q" data-a="0">
+        <p class="q-t">أول حاجة تدور عليها في مشروع مش بتاعك؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q206-0" value="0"><span>المدخل (main)</span></label>
+          <label><input type="radio" name="q206-0" value="1"><span>أكبر ملف</span></label>
+          <label><input type="radio" name="q206-0" value="2"><span>ملف الستايل</span></label>
+        </div>
+        <p class="q-why" hidden>المدخل هو اللي بيوصلك لكل حاجة تانية. من غيره بتقرا ملفات من غير خريطة.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">إزاي تعرف إن دالة مش مستخدمة؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q206-1" value="0"><span>اسمها غريب</span></label>
+          <label><input type="radio" name="q206-1" value="1"><span>مفيش أي مكان بينادي عليها (ابحث بالاسم)</span></label>
+          <label><input type="radio" name="q206-1" value="2"><span>مكتوبة في آخر الملف</span></label>
+        </div>
+        <p class="q-why" hidden>البحث بالاسم بيقولك الحقيقة. الشكل مش دليل — ممكن تكون مستخدمة في ملف تاني.</p>
+      </li>
+      <li class="q" data-a="0">
+        <p class="q-t">قبل ما تعدّل في مشروع جديد، تعمل إيه؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q206-2" value="0"><span>تفهم مسار القيمة اللي هتغيّرها</span></label>
+          <label><input type="radio" name="q206-2" value="1"><span>تعدّل وتشوف</span></label>
+          <label><input type="radio" name="q206-2" value="2"><span>تعيد كتابة الملف</span></label>
+        </div>
+        <p class="q-why" hidden>الفهم الأول بيمنع الكسر. التعديل الأعمى بيكسر حاجة حد بيعتمد عليها.</p>
+      </li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
+  </div>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="exp-05.html"><small>المستوى اللي فات</small>Git ٢</a>
+    <a class="next" href="exp-exam.html"><small>بعد الكورس</small>الامتحان النهائي</a>
+  </nav>
+  </div>
+  <aside class="side" id="side">
+    <div class="side-card">
+      <div class="side-head"><b>بناء الخبرات</b><small>٦ مستوى · شرح ومحرّر وواجب وكويز</small></div>
+      <div class="side-bar"><span id="sideFill"></span></div>
+      <div class="side-count" id="sideCount">المستوى ٦ من ٦</div>
+      <nav class="side-list">
+        <a href="exp-01.html" data-lesson="201"><span class="sn">١</span><span class="st">من متفرج لصانع</span></a>
+        <a href="exp-02.html" data-lesson="202"><span class="sn">٢</span><span class="st">الطرفية</span></a>
+        <a href="exp-03.html" data-lesson="203"><span class="sn">٣</span><span class="st">خطة المشروع</span></a>
+        <a href="exp-04.html" data-lesson="204"><span class="sn">٤</span><span class="st">Git ١</span></a>
+        <a href="exp-05.html" data-lesson="205"><span class="sn">٥</span><span class="st">Git ٢</span></a>
+        <a href="exp-06.html" class="on" data-lesson="206"><span class="sn">٦</span><span class="st">تقرا كود غيرك</span></a>
+        <a class="side-exam" href="exp-exam.html"><span class="sn">🏁</span><span class="st">الامتحان النهائي</span></a>
+      </nav>
+    </div>
+  </aside>
+  </div>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في مستوى؟ ابعت إيميل، وهنرد عليك.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+    </div>
+  </section>
+</main>
+<footer class="sig"><div class="sig-in"><span class="sig-name">OMAR HANI</span><span class="sig-tag">تعلم .. طور نفسك .. حقق أحلامك</span><span class="sig-bars"><i></i><i></i><i></i></span></div><div class="sig-links"><a href="privacy.html">سياسة الخصوصية</a></div></footer>
+</div>
+<script src="config.js?v=3"></script>
+<script src="exp-hints.js?v=b40b49ce"></script>
+<script src="video-gate.js?v=2"></script>
+<script src="auth.js?v=15"></script>
+<script src="checks.js?v=5"></script>
+<script src="app.js?v=9"></script>
+<script src="exp-data.js?v=dfdd3171"></script>
+<script src="coursework.js?v=2"></script>
+</body>
+</html>
