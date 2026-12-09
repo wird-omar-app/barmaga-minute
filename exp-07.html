@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحليل البيانات — المستوى ٧: التوثيق والـ API: أول طلب ناجح</title>
+<meta name="description" content="مستوى ٧ في بناء الخبرات: التوثيق والـAPI — قراءة docs، أكواد الحالة، المفاتيح في env، والتعامل مع ردود ناقصة.">
+<meta name="theme-color" content="#f6f7f9">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تحليل البيانات — المستوى ٧: التوثيق والـ API: أول طلب ناجح">
+<meta property="og:description" content="مستوى ٧ في بناء الخبرات: التوثيق والـAPI — قراءة docs، أكواد الحالة، المفاتيح في env، والتعامل مع ردود ناقصة.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=40">
+</head>
+<body data-course="exp" data-lesson="207" data-total="7">
+<script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="site">
+  <div class="bar">
+    <a class="back" href="exp.html" aria-label="كل المستويات">&#8592;</a>
+    <a class="seal" href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى">
+      <img src="logo.jpg" alt="شعار برمجة في دقيقة" width="42" height="42">
+      <span class="wm"><b>برمجة <i>في</i> دقيقة</b><small>by Omar Hani</small></span>
+    </a>
+    <nav class="nav"><a class="nav-pill on" href="index.html"><span class="ni">🏠</span>الرئيسية</a><a class="nav-pill" href="courses.html"><span class="ni">🎓</span>الكورسات</a><a class="nav-pill" href="lessons.html"><span class="ni">📚</span>الدروس</a><a class="nav-pill" href="mailto:omarhani.python@gmail.com"><span class="ni">💬</span>تواصل معنا</a></nav>
+    <span class="spacer"></span>
+    <button class="user-chip" id="authBtn" type="button"><span class="uc-av">👤</span><span class="uc-tx"><small>أهلاً بك</small><b id="authName">دخول بجوجل</b><img class="uc-crown" src="assets/art/crown.svg" alt="" width="18" height="14"></span></button>
+    <details class="drawer"><summary class="burger" aria-label="كل الدروس">☰</summary><nav class="drawer-panel">        <a href="exp-01.html" data-lesson="201"><span class="n">١</span><span>من متفرج لصانع</span></a>
+        <a href="exp-02.html" data-lesson="202"><span class="n">٢</span><span>الطرفية</span></a>
+        <a href="exp-03.html" data-lesson="203"><span class="n">٣</span><span>خطة المشروع</span></a>
+        <a href="exp-04.html" data-lesson="204"><span class="n">٤</span><span>Git ١</span></a>
+        <a href="exp-05.html" data-lesson="205"><span class="n">٥</span><span>Git ٢</span></a>
+        <a href="exp-06.html" data-lesson="206"><span class="n">٦</span><span>تقرا كود غيرك</span></a>
+        <a href="exp-07.html" class="on" data-lesson="207"><span class="n">٧</span><span>التوثيق والـ API</span></a>
+        <a href="exp.html"><span class="n">☰</span><span>كل المستويات</span></a>
+        <a href="exp-exam.html"><span class="n">🏁</span><span>الامتحان النهائي</span></a></nav></details>
+  </div>
+</header>
+<main>
+  <div class="course-card"><span class="cc-logo">📊</span><div class="cc-body"><b>بناء الخبرات</b><span class="cc-badge">متاح الآن ✓</span><div class="cc-prog"><span id="ccFill"></span></div><div class="cc-meta"><span id="ccCount">المستوى ٧ من ٧</span><span class="cc-chart">▮▮▮</span></div></div></div>
+  <div class="crumb"><a class="bc" href="courses.html"><span class="bc-home">🏠</span><span>الكورسات</span><span class="bc-sep">‹</span><span>بناء الخبرات</span><span class="bc-sep">‹</span><span class="bc-cur">المستوى ٧</span></a><span class="pill done" id="donePill" hidden></span></div>
+  <div class="lesson-wrap">
+  <div class="lesson-main">
+  <div id="gate" class="gate" hidden><p>المستوى ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الشرح والمحرّرين والواجب بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
+  <div class="m-note">المستوى ده شرح مكتوب ومحرّر كود، من غير فيديو لسه.</div>
+  <div class="tabs" id="lessonTabs" hidden><button class="tab is-active" type="button" data-tab="sharh"><span class="ti">📖</span>شرح المستوى</button><button class="tab" type="button" data-tab="code"><span class="ti">&lt;/&gt;</span>الكود</button><button class="tab" type="button" data-tab="quiz"><span class="ti">?</span>اختبر فهمك</button></div>
+  <div id="lesson-body">
+  <div class="tabpanel is-active" data-tab="sharh">
+    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">التوثيق والـ API: أول طلب ناجح</h1></div><p class="panel-body">الـAPI اتفاق مكتوب في توثيق. المستوى ده بيعلّمك تقرا التوثيق، وتفهم كود الحالة، وتتعامل مع رد ناقص من غير ما برنامجك يقع.</p></div>
+  <section class="read">
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>التوثيق بيقولك تلات حاجات</b></div><div class="lcard-body"><p>كل مشروع حقيقي بياخد بيانات من برّه: API، أو خدمة، أو ملف من نظام تاني. والـAPI مش سحر — ده اتفاق مكتوب في توثيق: تبعت طلب بشكل معين، يرجّع لك رد بشكل معين. اللي بيعرف يقرا التوثيق بيفضل مستقل، واللي بيستنى حد يشرحله بيفضل واقف.</p><p>أي توثيق محترم بيجاوب على: إيه العنوان (endpoint)، إيه اللي تبعتله (parameters)، وإيه اللي هيرجع (response + أكواد الحالة). ابدأ بأصغر طلب ممكن — واحد بس — وشوف الرد الحقيقي قبل ما تبني عليه أي كود.</p><p>وأهم رقم في الرد هو <b>كود الحالة</b>: 200 تمام، 400 طلبك غلط، 401 مش متعرّف، 404 مش موجود، 429 كتير أوي، 500 السيرفر نفسه وقع. الكود بيقولك تصلّح إيه، ومن غيره هتخمّن.</p><h3 class="sub">المفتاح مش في الكود</h3><p>مفاتيح الـAPI أسرار. متحطّهاش في الكود ولا في GitHub — بتحطها في متغير بيئة (<code dir="ltr">.env</code>) والكود بيقراها من هناك. ولو حطيت مفتاح بالغلط، أول حاجة تعملها إنك تلغيه وتعمل واحد جديد — مش تمسح الكوميت وتسيب المفتاح شغال.</p></div></section>
+  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>import os
+key = os.environ.get("SHOP_API_KEY")
+if not key:
+    print("مفيش مفتاح — حطّه في .env")</code></pre></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>متعتمدش على إن الرد مثالي</b></div><div class="lcard-body"><p>الردود الحقيقية فيها نقص: عنصر من غير سعر، أو حقل مش موجود، أو نوع مختلف. الكود اللي بيفترض إن كل حاجة موجودة بيقع في أول يوم شغل حقيقي. في الكود في المحرّر، الرد فيه عنصر من غير <code dir="ltr">price</code> — البرنامج بيعدّه ويقولك كام عنصر ناقص بدل ما يقع.</p><p>لاحظ إننا استخدمنا <code dir="ltr">.get()</code> مش <code dir="ltr">["price"]</code>. الفرق بينهم هو الفرق بين برنامج بيقع وبرنامج بيكمّل ويقولك المشكلة.</p><h3 class="sub">سجّل الطلب والرد</h3><p>لما حاجة تبوظ، محتاج تعرف إنت بعتت إيه ووصل إيه. سجّل الرد في ملف أثناء التطوير — مش كل رد، اللي بيفشل. ده اللي بيخلي التصحيح ممكن بعدين (المستوى الجاي).</p><p>المشروع بقى بيتكلم مع خدمة برّه: بيقرا توثيق، بيعالج أكواد الحالة، ومبني على إن البيانات ناقصة.</p></div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
+    <li>اقرا التوثيق: العنوان، المدخلات، شكل الرد.</li>
+    <li>ابعت أصغر طلب وشوف الرد الحقيقي.</li>
+    <li>اتعامل مع كود الحالة قبل أي حاجة.</li>
+    <li>خُد الحقول بـ get، وعدّ الناقص بدل ما تقع.</li>
+    <li>المفاتيح في متغيرات بيئة، وملف .env مش في Git.</li>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تحط المفتاح في الكود وتعمله كوميت. بعد كده المفتاح في التاريخ للأبد — والحل الصح إلغاء المفتاح فورًا وعمل واحد جديد.</p></div></div></section>
+  </section>
+  </div>
+  <div class="tabpanel" data-tab="code">
+  <section class="editor" data-lesson="207">
+    <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">response = {
+    "status": 200,
+    "data": {"items": [{"name": "قلم", "price": 5}, {"name": "كراسة"}]},
+}
+
+if response["status"] != 200:
+    print("الطلب فشل:", response["status"])
+else:
+    items = response["data"]["items"]
+    total = 0
+    missing = 0
+    for it in items:
+        price = it.get("price")
+        if price is None:
+            missing += 1
+            continue
+        total += price
+    print("عدد العناصر:", len(items))
+    print("الإجمالي:", total)
+    print("عناصر بدون سعر:", missing)</textarea>
+    <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
+    <div class="status" aria-live="polite"></div>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr" aria-live="polite">عدد العناصر: 2
+الإجمالي: 5
+عناصر بدون سعر: 1</pre>
+  </section>
+  </div>
+  <div class="tabpanel" data-tab="quiz">
+    <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>
+  <section class="exercise" data-lesson="207">
+    <h2>تمرين</h2>
+    <p>ضيف عنصر تالت {"name": "مسطرة", "price": 7} للرد، واطبع عدد العناصر والإجمالي وعناصر بدون سعر.</p>
+    <section class="editor ex" data-lesson="207">
+      <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
+      <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
+      <div class="row"><button class="btn primary run" type="button">شغّل</button></div>
+      <div class="status" aria-live="polite"></div>
+      <div class="out-label">الناتج</div>
+      <pre class="out" dir="ltr" aria-live="polite"></pre>
+    </section>
+    <div class="row"><button class="btn submit primary" type="button">إرسال</button><button class="btn hints" type="button">تلميحات</button></div>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="hint" aria-live="polite"></div>
+  </section>
+  <section class="quiz" data-lesson="207">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <ol class="q-list">
+      <li class="q" data-a="0">
+        <p class="q-t">إيه أهم رقم في رد الـAPI؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q207-0" value="0"><span>كود الحالة (status)</span></label>
+          <label><input type="radio" name="q207-0" value="1"><span>طول الرد</span></label>
+          <label><input type="radio" name="q207-0" value="2"><span>اسم السيرفر</span></label>
+        </div>
+        <p class="q-why" hidden>كود الحالة بيقولك الطلب نجح ولا فشل وليه. من غيره إنت بتخمّن.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">فين مفتاح الـAPI؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q207-1" value="0"><span>في الكود عشان يبقى سهل</span></label>
+          <label><input type="radio" name="q207-1" value="1"><span>في متغير بيئة وملف .env مستبعد من Git</span></label>
+          <label><input type="radio" name="q207-1" value="2"><span>في README</span></label>
+        </div>
+        <p class="q-why" hidden>المفاتيح أسرار. أي مفتاح في الكود أو الريبو لازم يتلغى ويتعمل واحد جديد.</p>
+      </li>
+      <li class="q" data-a="1">
+        <p class="q-t">الرد فيه عنصر من غير حقل السعر. إيه أحسن سلوك؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q207-2" value="0"><span>الكود يقع عشان تعرف</span></label>
+          <label><input type="radio" name="q207-2" value="1"><span>تعدّ العنصر الناقص وتكمّل</span></label>
+          <label><input type="radio" name="q207-2" value="2"><span>تحط صفر مكانه</span></label>
+        </div>
+        <p class="q-why" hidden>العدّ بيسجّل المشكلة من غير ما يوقف الشغل. الصفر بيكذب على الإجمالي.</p>
+      </li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
+  </div>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="exp-06.html"><small>المستوى اللي فات</small>تقرا كود غيرك</a>
+    <a class="next" href="exp-exam.html"><small>بعد الكورس</small>الامتحان النهائي</a>
+  </nav>
+  </div>
+  <aside class="side" id="side">
+    <div class="side-card">
+      <div class="side-head"><b>بناء الخبرات</b><small>٧ مستوى · شرح ومحرّر وواجب وكويز</small></div>
+      <div class="side-bar"><span id="sideFill"></span></div>
+      <div class="side-count" id="sideCount">المستوى ٧ من ٧</div>
+      <nav class="side-list">
+        <a href="exp-01.html" data-lesson="201"><span class="sn">١</span><span class="st">من متفرج لصانع</span></a>
+        <a href="exp-02.html" data-lesson="202"><span class="sn">٢</span><span class="st">الطرفية</span></a>
+        <a href="exp-03.html" data-lesson="203"><span class="sn">٣</span><span class="st">خطة المشروع</span></a>
+        <a href="exp-04.html" data-lesson="204"><span class="sn">٤</span><span class="st">Git ١</span></a>
+        <a href="exp-05.html" data-lesson="205"><span class="sn">٥</span><span class="st">Git ٢</span></a>
+        <a href="exp-06.html" data-lesson="206"><span class="sn">٦</span><span class="st">تقرا كود غيرك</span></a>
+        <a href="exp-07.html" class="on" data-lesson="207"><span class="sn">٧</span><span class="st">التوثيق والـ API</span></a>
+        <a class="side-exam" href="exp-exam.html"><span class="sn">🏁</span><span class="st">الامتحان النهائي</span></a>
+      </nav>
+    </div>
+  </aside>
+  </div>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في مستوى؟ ابعت إيميل، وهنرد عليك.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+    </div>
+  </section>
+</main>
+<footer class="sig"><div class="sig-in"><span class="sig-name">OMAR HANI</span><span class="sig-tag">تعلم .. طور نفسك .. حقق أحلامك</span><span class="sig-bars"><i></i><i></i><i></i></span></div><div class="sig-links"><a href="privacy.html">سياسة الخصوصية</a></div></footer>
+</div>
+<script src="config.js?v=3"></script>
+<script src="exp-hints.js?v=6a2a0497"></script>
+<script src="video-gate.js?v=2"></script>
+<script src="auth.js?v=15"></script>
+<script src="checks.js?v=5"></script>
+<script src="app.js?v=9"></script>
+<script src="exp-data.js?v=04d91357"></script>
+<script src="coursework.js?v=2"></script>
+</body>
+</html>
