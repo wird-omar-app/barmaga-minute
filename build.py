@@ -584,7 +584,7 @@ def page(L):
         has_player = True
         if os.path.exists(OUT + 'media/ep%d-marked.mp4' % n):
             parts.append('  <div class="dl"><a class="btn" href="media/ep%d-marked.mp4" download="barmaga-fi-daqiqa-ep%d.mp4">⬇️ حمّل الفيديو (عليه علامة القناة)</a></div>\n' % (n, n))
-            parts.append('  <div class="dl-note">الفيديو اللي فوق من غير علامة، والنسخة اللي بتتحمّل عليها علامة «برمجة في دقيقة».</div>\n')
+            parts.append('  <div class="dl-note">النسخة اللي بتتحمّل عليها علامة «برمجة في دقيقة».</div>\n')
     else:
         parts.append('  <div class="video-note">فيديو المستوى ده لسه بيتصوّر. الشرح المكتوب والأمثلة والمحرّر والكويز شغالين دلوقتي.</div>\n')
     parts.append('  <div class="tabs" id="lessonTabs" hidden><button class="tab is-active" type="button" data-tab="sharh"><span class="ti">📖</span>شرح الدرس</button><button class="tab" type="button" data-tab="code"><span class="ti">&lt;/&gt;</span>الكود</button><button class="tab" type="button" data-tab="quiz"><span class="ti">?</span>اختبر فهمك</button></div>\n')

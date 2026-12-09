@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl" data-bm="2026-12-09q">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://accounts.google.com/gsi/client; connect-src 'self' https://qvsyozhqpjgipdcqisux.supabase.co wss://qvsyozhqpjgipdcqisux.supabase.co https://accounts.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://accounts.google.com https://qvsyozhqpjgipdcqisux.supabase.co; base-uri 'self'; form-action 'self' https://accounts.google.com; object-src 'none'">
+<link rel="canonical" href="https://wird-omar-app.github.io/barmaga-minute/exp-10.html">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>بناء الخبرات — المستوى ١٠: الاختبارات: شبكة أمان قبل أي تعديل</title>
 <meta name="description" content="مستوى ١٠ في بناء الخبرات: الاختبارات — جهّز/نفّذ/اتأكد، الحالات الحدّية، وpytest كشبكة أمان.">
@@ -36,16 +38,16 @@
   </div>
 </header>
 <main>
-  <div class="course-card"><span class="cc-logo">📊</span><div class="cc-body"><b>بناء الخبرات</b><span class="cc-badge">متاح الآن ✓</span><div class="cc-prog"><span id="ccFill"></span></div><div class="cc-meta"><span id="ccCount">المستوى ١٠ من ١٦</span><span class="cc-chart">▮▮▮</span></div></div></div>
+  <div class="lsn-row"><div class="lr-prog"><small>التقدم</small><span class="lr-bar"><i id="ccFill"></i></span><b id="ccPct">0%</b></div><div class="lr-mid"><button class="mk-fav lsn-fav" type="button" data-fav="exp-10.html" data-kind="lesson" data-title="بناء الخبرات - الاختبارات: شبكة أمان قبل أي تعديل" aria-label="المفضلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button><b>بناء الخبرات</b><span>الاختبارات: شبكة أمان قبل أي تعديل</span></div><div class="lr-cnt"><small>المستوى</small><b id="ccCount"><i>10</i> / <em>16</em></b></div></div>
   <div class="crumb"><a class="bc" href="courses.html"><span class="bc-home">🏠</span><span>الكورسات</span><span class="bc-sep">‹</span><span>بناء الخبرات</span><span class="bc-sep">‹</span><span class="bc-cur">المستوى ١٠</span></a><span class="pill done" id="donePill" hidden></span></div>
   <div class="lesson-wrap">
   <div class="lesson-main">
   <div id="gate" class="gate" hidden><p>المستوى ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الشرح والمحرّرين والواجب بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
   <div class="m-note" style="opacity:1">المستوى ده شرح مكتوب ومحرّر كود، من غير فيديو لسه.</div>
-  <div class="tabs" id="lessonTabs" hidden><button class="tab is-active" type="button" data-tab="sharh"><span class="ti">📖</span>شرح المستوى</button><button class="tab" type="button" data-tab="code"><span class="ti">&lt;/&gt;</span>الكود</button><button class="tab" type="button" data-tab="quiz"><span class="ti">?</span>اختبر فهمك</button></div>
+  <div class="tabs" id="lessonTabs" hidden><button class="tab" type="button" data-tab="code"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 7 3.500 12l5 5M15.500 7l5 5-5 5M13.500 5l-3 14" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><span>الكود</span></button><button class="tab is-active" type="button" data-tab="sharh"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4.3 8.7 4.2 12 6c3.3-1.8 6.5-1.7 9-.5V19c-2.500-1.200-5.700-1.100-9 .7-3.300-1.800-6.500-1.900-9-.7z"/></svg><span>شرح الدرس</span></button><button class="tab" type="button" data-tab="quiz"><span class="ti q" aria-hidden="true">?</span><span>اختبار الفهم</span></button></div>
   <div id="lesson-body">
   <div class="tabpanel is-active" data-tab="sharh">
-    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">الاختبارات: شبكة أمان قبل أي تعديل</h1></div><p class="panel-body">الاختبارات مش رفاهية — دي اللي بتخليك تقدر تعدّل. المستوى ده بيعلّمك تكتب اختبار بيقول الحقيقة، ويغطي الحالات اللي البرامج بتقع فيها.</p></div>
+    <div class="panel learn"><h1 class="sr">الاختبارات: شبكة أمان قبل أي تعديل</h1><div class="panel-head"><span>💡</span><b>شرح الدرس</b></div><p class="panel-body">الاختبارات مش رفاهية — دي اللي بتخليك تقدر تعدّل. المستوى ده بيعلّمك تكتب اختبار بيقول الحقيقة، ويغطي الحالات اللي البرامج بتقع فيها.</p></div>
   <section class="read">
   <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>شكل الاختبار: جهّز، نفّذ، اتأكد</b></div><div class="lcard-body"><p>الاختبار مش حاجة بتعملها بعد ما تخلص — ده الحاجة اللي بتخليك تقدر تعدّل من غير خوف. من غير اختبارات، كل تعديل مخاطرة، وكل مخاطرة بتخليك تبطّئ وتخاف تلمس الكود. ومع الاختبارات، بتعدّل بسرعة لأن فيه حاجة بتقولك في ثانية لو كسرت حاجة.</p><p>كل اختبار محترم فيه تلات خطوات: تجهيز (بيانات)، تنفيذ (الدالة)، وتأكيد (النتيجة = المتوقع). وده اللي بيمنع الاختبارات اللي بتكتبها لنفسك وتعدّي دايمًا: بتكتب المتوقع الأول، وبعدها تشوف النتيجة.</p><h3 class="sub">أهم اختبار: الحالة الحدّية</h3><p>الاختبارات اللي بتعدّي دايمًا هي اللي بتختبر الحالة العادية. القيمة الحقيقية في الحدود: قايمة فاضية، صفر، رقم سالب، صف من غير مبلغ، ملف فيه صف واحد، نص فيه مسافات. البرامج بتقع في الحدود، مش في النص.</p><p>في الكود في المحرّر، عندك دالة <code dir="ltr">expect</code> بسيطة بتطبع PASS أو FAIL وبتقارن. الفكرة نفسها في pytest بس الشكل أحسن: <code dir="ltr">assert add(2, 3) == 5</code>.</p><h3 class="sub">اختبار بيفشل = اختبار شغال</h3><p>لو كتبت اختبار ومعدّاش، ده مش مشكلة — ده الاختبار بيعمل شغله. جرّب تكسر الدالة بنفسك وشوف الاختبار بيفشل، وبعدين صلّحها. الاختبار اللي معدّي دايمًا ومش بيتأكد من حاجة أسوأ من مفيش اختبار، لأنه بيديك ثقة كذابة.</p></div></section>
   <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code># tests/test_total.py
@@ -61,7 +63,7 @@ def test_total_skips_empty():
     <li>خلّي الاختبارات سريعة وشغّلها كتير.</li>
 </ol>
 </div></section>
-  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة: تكتب اختبارات بتأكد إن الدالة بتشتغل زي ما هي بتشتغل (نسخ الناتج). الاختبار بيوصّف الصح، مش الموجود.</p></div></div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">★</span><b>معلومة إضافية</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/mock/rocket.webp" alt="" width="64" height="64"><p class="tip-t">أشهر غلطة: تكتب اختبارات بتأكد إن الدالة بتشتغل زي ما هي بتشتغل (نسخ الناتج). الاختبار بيوصّف الصح، مش الموجود.</p></div></div></section>
   </section>
   </div>
   <div class="tabpanel" data-tab="code">
@@ -143,10 +145,8 @@ PASS سالب -2 المتوقع -2
   </section>
   </div>
   </div>
-  <nav class="pager">
-    <a class="prev" href="exp-09.html"><small>المستوى اللي فات</small>التصحيح</a>
-    <a class="next" href="exp-11.html"><small>المستوى الجاي</small>قواعد البيانات</a>
-  </nav>
+  <nav class="pager mk-pager"><a class="next" href="exp-11.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14l8-7zm8 0v14l8-7z"/></svg><span>الدرس التالي</span></a><button class="restart" type="button" data-restart><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6.500 12 11V8a5 5 0 1 1-5 5H5a7 7 0 1 0 7-8z"/></svg><span>إعادة الدرس</span></button></nav>
+<p class="mk-prev"><a href="exp-09.html">‹ المستوى اللي فات: التصحيح</a></p>
   </div>
   <aside class="side" id="side">
     <div class="side-card">
@@ -199,12 +199,13 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="config.js?v=3"></script>
 <script src="exp-hints.js?v=9c8bcc73"></script>
 <script src="video-gate.js?v=8"></script>
-<script src="auth.js?v=21"></script>
+<script src="auth.js?v=34"></script>
 <script src="checks.js?v=5"></script>
 <script src="app.js?v=10"></script>
 <script src="path.js?v=1"></script>
 <script src="path-ui.js?v=1"></script>
-<script src="shell.js?v=3"></script>
+<script src="shell.js?v=4"></script>
+<script src="courses-ui.js?v=3"></script>
 <script src="exp-data.js?v=949d5d8c"></script>
 <script src="coursework.js?v=2"></script>
 </body>
