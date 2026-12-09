@@ -66,7 +66,23 @@
           return;
         }
         delBtn.disabled = true;
-        api('rpc/bm_delete_my_data', { method: 'POST', body: JSON.stringify({}) }).then(function (r) {
+        /* امسح ملفات الواجبات من التخزين الأول (مجلد المستخدم بس) */
+        api('bm_submissions?select=files').then(function (rows) {
+          var paths = [];
+          (rows || []).forEach(function (row) {
+            (row.files || []).forEach(function (f) { if (f && f.path) paths.push(f.path); });
+          });
+          return paths.reduce(function (chain, p) {
+            return chain.then(function () {
+              return fetch(C.supabaseUrl + '/storage/v1/object/bm-submissions/' + p.split('/').map(encodeURIComponent).join('/'), {
+                method: 'DELETE',
+                headers: { apikey: C.supabaseKey, Authorization: 'Bearer ' + tok() }
+              }).catch(function () { /* الملف ممكن يكون متمسوح أصلاً */ });
+            });
+          }, Promise.resolve());
+        }).catch(function () {}).then(function () {
+          return api('rpc/bm_delete_my_data', { method: 'POST', body: JSON.stringify({}) });
+        }).then(function (r) {
           say(delBox, 'ok', 'بياناتك اتمسحت. جاري تسجيل الخروج…');
           setTimeout(function () { if (A.signOut) A.signOut(); else location.href = 'index.html'; }, 1800);
         }).catch(function (e) {
