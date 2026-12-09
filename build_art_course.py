@@ -45,8 +45,8 @@ def art_menu(cur):
     return '\n'.join(out)
 
 
-def art_header(n):
-    back = '<a class="back" href="art.html" aria-label="كل المستويات">&#8592;</a>'
+def art_header(n, back_href='art.html'):
+    back = '<a class="back" href="%s" aria-label="كل المستويات">&#8592;</a>' % back_href
     return build.SITE_HEADER.format(back=back, nav=build.nav_html(None), menu=art_menu(n))
 
 
@@ -135,7 +135,7 @@ def hub_page():
     desc = 'كورس الرسم الرقمي بالمصري: من أول خط على القماشة لحد رسمة كاملة ملوّنة، بأدوات مجانية، مع تمرين وكويز في كل مستوى.'
     p = []
     p.append(HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/',
-                         header=art_header(0), lesson=0, total=TOTAL, need=0))
+                         header=art_header(0, 'courses.html'), lesson=0, total=TOTAL, need=0))
     p.append('  <h1>الرسم الرقمي من الصفر</h1>\n')
     p.append(build.ld(build.ld_course('art', 'الرسم الرقمي من الصفر',
         'كورس الرسم الرقمي بالعربي المصري: الأدوات المجانية، الطبقات، الأشكال، القيم والظل، التلوين، نسب الوجه والجسم، التكوين، والخطوط لحد رسمة كاملة.',

@@ -45,8 +45,8 @@ def sec_menu(cur):
     return '\n'.join(out)
 
 
-def sec_header(n):
-    back = '<a class="back" href="security.html" aria-label="كل المستويات">&#8592;</a>'
+def sec_header(n, back_href='security.html'):
+    back = '<a class="back" href="%s" aria-label="كل المستويات">&#8592;</a>' % back_href
     return build.SITE_HEADER.format(back=back, nav=build.nav_html(None), menu=sec_menu(n))
 
 
@@ -135,7 +135,7 @@ def hub_page():
     desc = 'كورس الأمن السيبراني بالمصري: من معنى الأمان لحد خطة حماية شخصية تنفّذها بنفسك، مع كويز في كل مستوى.'
     p = []
     p.append(HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/',
-                         header=sec_header(0), lesson=0, total=TOTAL, need=0))
+                         header=sec_header(0, 'courses.html'), lesson=0, total=TOTAL, need=0))
     p.append('  <h1>الأمن السيبراني من الصفر</h1>\n')
     p.append(build.ld(build.ld_course('security', 'الأمن السيبراني من الصفر',
         'كورس الأمن السيبراني بالعربي المصري: حماية الحسابات وكلمات المرور والمصادقة الثنائية، التصيّد والاحتيال، تحديثات الأجهزة، الخصوصية، والاستجابة لو حصل اختراق.',

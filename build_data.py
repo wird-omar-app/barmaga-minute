@@ -56,8 +56,8 @@ def da_menu(cur):
     out.append('        <a href="da-exam.html"><span class="n">🏁</span><span>الامتحان النهائي</span></a>')
     return '\n'.join(out)
 
-def da_site_header(cur):
-    back = '<a class="back" href="data.html" aria-label="كل المستويات">&#8592;</a>'
+def da_site_header(cur, back_href='data.html'):
+    back = '<a class="back" href="%s" aria-label="كل المستويات">&#8592;</a>' % back_href
     return build.SITE_HEADER.format(back=back, nav=build.nav_html(None), menu=da_menu(cur))
 
 def da_side(n):
@@ -162,7 +162,7 @@ def hub_page():
     desc = 'كورس تحليل البيانات: الإحصاء اللي قبل الكود، بيانات حقيقية وسخة، Excel و SQL و Power BI وبايثون، ومن الرسم للتوصية.'
     p = []
     p.append(HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/',
-                         header=da_site_header(0), lesson=0, total=TOTAL, need=0))
+                         header=da_site_header(0, 'courses.html'), lesson=0, total=TOTAL, need=0))
     p.append('  <h1>تحليل البيانات من الصفر</h1>\n')
     p.append(build.ld(build.ld_course('data', 'تحليل البيانات من الصفر',
         'كورس تحليل بيانات بالعربي المصري من الصفر: الإحصاء اللي قبل الكود، بيانات حقيقية فيها نقص وتكرار، Excel و SQL و Power BI وبايثون، ومن الرسم للتوصية.',

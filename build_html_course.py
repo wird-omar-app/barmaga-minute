@@ -45,8 +45,8 @@ def ht_menu(cur):
     return '\n'.join(out)
 
 
-def ht_header(n):
-    back = '<a class="back" href="html.html" aria-label="كل المستويات">&#8592;</a>'
+def ht_header(n, back_href='html.html'):
+    back = '<a class="back" href="%s" aria-label="كل المستويات">&#8592;</a>' % back_href
     return build.SITE_HEADER.format(back=back, nav=build.nav_html(None), menu=ht_menu(n))
 
 
@@ -144,7 +144,7 @@ def hub_page():
     desc = 'كورس HTML وCSS بالمصري: من أول صفحة لحد تصميم مستجيب، مع محرّر ومعاينة مباشرة وكويز في كل مستوى.'
     p = []
     p.append(HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/',
-                         header=ht_header(0), lesson=0, total=TOTAL, need=0))
+                         header=ht_header(0, 'courses.html'), lesson=0, total=TOTAL, need=0))
     p.append('  <h1>HTML وCSS من الصفر</h1>\n')
     p.append(build.ld(build.ld_course('html', 'HTML وCSS من الصفر',
         'كورس HTML وCSS بالعربي المصري: الوسوم والسمات، النصوص والقوايم والصور والجداول والفورمز، ثم CSS والصندوق وFlexbox والاستجابة للموبايل.',

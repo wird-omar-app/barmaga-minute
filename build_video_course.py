@@ -45,8 +45,8 @@ def vid_menu(cur):
     return '\n'.join(out)
 
 
-def vid_header(n):
-    back = '<a class="back" href="video.html" aria-label="كل المستويات">&#8592;</a>'
+def vid_header(n, back_href='video.html'):
+    back = '<a class="back" href="%s" aria-label="كل المستويات">&#8592;</a>' % back_href
     return build.SITE_HEADER.format(back=back, nav=build.nav_html(None), menu=vid_menu(n))
 
 
@@ -135,7 +135,7 @@ def hub_page():
     desc = 'كورس مونتاج الفيديو بالمصري: من أول مشروع لحد مقطع جاهز للنشر، بأدوات مجانية زي CapCut وDaVinci Resolve وKdenlive، مع تطبيق وكويز في كل مستوى.'
     p = []
     p.append(HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/',
-                         header=vid_header(0), lesson=0, total=TOTAL, need=0))
+                         header=vid_header(0, 'courses.html'), lesson=0, total=TOTAL, need=0))
     p.append('  <h1>مونتاج الفيديو من الصفر</h1>\n')
     p.append(build.ld(build.ld_course('video', 'مونتاج الفيديو من الصفر',
         'كورس مونتاج الفيديو بالعربي المصري: الأدوات المجانية، القص والترتيب، الصوت، الألوان، النصوص والحركة، الإيقاع، والتصدير لحد مقطع جاهز للنشر.',

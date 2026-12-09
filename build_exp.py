@@ -61,8 +61,8 @@ def da_menu(cur):
     out.append('        <a href="exp-submit.html"><span class="n">📤</span><span>تسليم المشروع النهائي</span></a>')
     return '\n'.join(out)
 
-def da_site_header(cur):
-    back = '<a class="back" href="exp.html" aria-label="كل المستويات">&#8592;</a>'
+def da_site_header(cur, back_href='exp.html'):
+    back = '<a class="back" href="%s" aria-label="كل المستويات">&#8592;</a>' % back_href
     return build.SITE_HEADER.format(back=back, nav=build.nav_html(None), menu=da_menu(cur))
 
 def da_side(n):
@@ -167,7 +167,7 @@ def hub_page():
     desc = 'كورس بناء الخبرات: ١٦ مستوى، كل مستوى قطعة في مشروع، ومشروع نهائي بيتسلّم ويتصحح.'
     p = []
     p.append(HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/',
-                         header=da_site_header(0), lesson=0, total=TOTAL, need=0))
+                         header=da_site_header(0, 'courses.html'), lesson=0, total=TOTAL, need=0))
     p.append('  <h1>بناء الخبرات: من متفرج لصانع</h1>\n')
     p.append('  <p class="lede">١٦ مستوى بيبنوا عادة واحدة: مشروع بيخلص، وقرار بيتاخد، وكود بيتصان. كل مستوى قطعة في مشروع أكبر، وفي الآخر مشروع كامل بيتسلّم ويتصحح — الكود أولًا، وبعده جودة البيانات، وبعده النتيجة.</p>\n')
     p.append('  <div class="lesson-wrap">\n  <div class="lesson-main">\n')
