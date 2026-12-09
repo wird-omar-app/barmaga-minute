@@ -49,12 +49,112 @@ TAIL_T = """</main>
 </div>
 <script src="config.js?v=3"></script>
 <script src="hints.js?v=4"></script>
-<script src="auth.js?v=13"></script>
+<script src="video-gate.js?v=1"></script>
+<script src="auth.js?v=14"></script>
 <script src="checks.js?v=5"></script>
 <script src="app.js?v=6"></script>
 {extra}</body>
 </html>
 """
+
+VIDEO_GATE_JS = r"""/* فيديو المستوى: لازم يتفرج عليه لآخره — والتقدم محفوظ في المتصفح */
+(function () {
+  'use strict';
+  var DONE = 'bm_vid_done_', POS = 'bm_vid_';
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function read(n) { try { return JSON.parse(get(POS + n) || '{}') || {}; } catch (e) { return {}; } }
+  function arNum(n) { return String(n).replace(/[0-9]/g, function (d) { return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d]; }); }
+  window.BM_videoDone = function (n) { return get(DONE + n) === '1'; };
+  var LEVELS = window.BM_VIDEO_LEVELS || [];
+  function hasVideo(n) { for (var i = 0; i < LEVELS.length; i++) if (+LEVELS[i] === n) return true; return false; }
+  window.BM_hasVideo = hasVideo;
+
+  function boot() {
+    var n = parseInt(document.body.getAttribute('data-lesson') || '0', 10);
+    if (!n) return;
+    var v = document.querySelector('.video video');
+    if (!v) {
+      if (!hasVideo(n)) {
+        var box0 = document.querySelector('.video-note, .m-note');
+        if (box0 && box0.parentNode) {
+          var p0 = document.createElement('p');
+          p0.className = 'dl-note vid-note';
+          p0.textContent = 'المستوى ده من غير فيديو، فحلّ الواجب هو اللي بيفتح المستوى اللي بعده.';
+          box0.parentNode.insertBefore(p0, box0.nextSibling);
+        }
+      }
+      return;
+    }
+    var note = document.createElement('p');
+    note.className = 'dl-note vid-note';
+    note.setAttribute('aria-live', 'polite');
+    v.parentNode.insertBefore(note, v.nextSibling);
+
+    var st = read(n);
+    if (typeof st.w !== 'number') st.w = 0;
+    if (typeof st.m !== 'number') st.m = 0;
+    var last = null, lastSave = 0, done = window.BM_videoDone(n);
+
+    function pct() {
+      var d = v.duration || 0;
+      if (!d) return 0;
+      return Math.min(100, Math.round((st.w / d) * 100));
+    }
+    function paint() {
+      if (done) {
+        note.textContent = '✓ خلصت الفيديو. لو حليت الواجب كمان، المستوى اللي بعده بيفتح.';
+        return;
+      }
+      var d = v.duration || 0;
+      if (!d) { note.textContent = 'لازم تتفرج على الفيديو لآخره + تحل الواجب عشان المستوى اللي بعده يفتح.'; return; }
+      note.textContent = 'اتفرجت ' + arNum(pct()) + '٪ من الفيديو. المستوى اللي بعده بيفتح لما تخلصه لآخره وتحل الواجب.';
+    }
+    function save(force) {
+      var now = Date.now();
+      if (!force && now - lastSave < 2000) return;
+      lastSave = now;
+      set(POS + n, JSON.stringify({ w: Math.round(st.w * 10) / 10, m: Math.round(st.m * 10) / 10 }));
+    }
+    function markDone() {
+      if (done) return;
+      done = true;
+      set(DONE + n, '1');
+      save(true);
+      paint();
+      try { window.dispatchEvent(new CustomEvent('bm-video-done', { detail: { lesson: n } })); } catch (e) {}
+    }
+    function tick() {
+      var t = v.currentTime || 0, d = v.duration || 0;
+      if (t > st.m) st.m = t;
+      if (last !== null && !v.paused && !v.seeking) {
+        var delta = t - last;
+        if (delta > 0 && delta < 2.5) st.w = st.w + delta;
+      }
+      last = t;
+      if (!done && d && st.m >= d - 1.5 && st.w >= d * 0.85) markDone();
+      paint();
+      save(false);
+    }
+    v.addEventListener('loadedmetadata', paint);
+    v.addEventListener('playing', function () { last = v.currentTime || 0; paint(); });
+    v.addEventListener('pause', function () { save(true); });
+    v.addEventListener('seeking', function () { last = v.currentTime || 0; });
+    v.addEventListener('timeupdate', tick);
+    v.addEventListener('ended', function () { last = null; tick(); save(true); if (!done) paint(); });
+    window.addEventListener('pagehide', function () { save(true); });
+    paint();
+  }
+  if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(boot, 0);
+  else document.addEventListener('DOMContentLoaded', boot);
+})();
+"""
+
+def write_video_gate():
+    levels = [n for n in range(1, len(LESSONS) + 1) if os.path.exists(OUT + 'media/ep%d.mp4' % n)]
+    txt = 'window.BM_VIDEO_LEVELS = ' + json.dumps(levels) + ';\n' + VIDEO_GATE_JS
+    open(OUT + 'video-gate.js', 'w', encoding='utf-8').write(txt)
+    print('video-gate.js ok', levels)
 
 def TAIL(extra=''):
     return TAIL_T.replace('{extra}', extra)
@@ -443,3 +543,5 @@ def exam_page():
 
 open(OUT + 'exam.html', 'w', encoding='utf-8').write(exam_page())
 print('exam.html ok')
+
+write_video_gate()

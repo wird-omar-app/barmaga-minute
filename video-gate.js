@@ -1,0 +1,92 @@
+window.BM_VIDEO_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30];
+/* فيديو المستوى: لازم يتفرج عليه لآخره — والتقدم محفوظ في المتصفح */
+(function () {
+  'use strict';
+  var DONE = 'bm_vid_done_', POS = 'bm_vid_';
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function read(n) { try { return JSON.parse(get(POS + n) || '{}') || {}; } catch (e) { return {}; } }
+  function arNum(n) { return String(n).replace(/[0-9]/g, function (d) { return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d]; }); }
+  window.BM_videoDone = function (n) { return get(DONE + n) === '1'; };
+  var LEVELS = window.BM_VIDEO_LEVELS || [];
+  function hasVideo(n) { for (var i = 0; i < LEVELS.length; i++) if (+LEVELS[i] === n) return true; return false; }
+  window.BM_hasVideo = hasVideo;
+
+  function boot() {
+    var n = parseInt(document.body.getAttribute('data-lesson') || '0', 10);
+    if (!n) return;
+    var v = document.querySelector('.video video');
+    if (!v) {
+      if (!hasVideo(n)) {
+        var box0 = document.querySelector('.video-note, .m-note');
+        if (box0 && box0.parentNode) {
+          var p0 = document.createElement('p');
+          p0.className = 'dl-note vid-note';
+          p0.textContent = 'المستوى ده من غير فيديو، فحلّ الواجب هو اللي بيفتح المستوى اللي بعده.';
+          box0.parentNode.insertBefore(p0, box0.nextSibling);
+        }
+      }
+      return;
+    }
+    var note = document.createElement('p');
+    note.className = 'dl-note vid-note';
+    note.setAttribute('aria-live', 'polite');
+    v.parentNode.insertBefore(note, v.nextSibling);
+
+    var st = read(n);
+    if (typeof st.w !== 'number') st.w = 0;
+    if (typeof st.m !== 'number') st.m = 0;
+    var last = null, lastSave = 0, done = window.BM_videoDone(n);
+
+    function pct() {
+      var d = v.duration || 0;
+      if (!d) return 0;
+      return Math.min(100, Math.round((st.w / d) * 100));
+    }
+    function paint() {
+      if (done) {
+        note.textContent = '✓ خلصت الفيديو. لو حليت الواجب كمان، المستوى اللي بعده بيفتح.';
+        return;
+      }
+      var d = v.duration || 0;
+      if (!d) { note.textContent = 'لازم تتفرج على الفيديو لآخره + تحل الواجب عشان المستوى اللي بعده يفتح.'; return; }
+      note.textContent = 'اتفرجت ' + arNum(pct()) + '٪ من الفيديو. المستوى اللي بعده بيفتح لما تخلصه لآخره وتحل الواجب.';
+    }
+    function save(force) {
+      var now = Date.now();
+      if (!force && now - lastSave < 2000) return;
+      lastSave = now;
+      set(POS + n, JSON.stringify({ w: Math.round(st.w * 10) / 10, m: Math.round(st.m * 10) / 10 }));
+    }
+    function markDone() {
+      if (done) return;
+      done = true;
+      set(DONE + n, '1');
+      save(true);
+      paint();
+      try { window.dispatchEvent(new CustomEvent('bm-video-done', { detail: { lesson: n } })); } catch (e) {}
+    }
+    function tick() {
+      var t = v.currentTime || 0, d = v.duration || 0;
+      if (t > st.m) st.m = t;
+      if (last !== null && !v.paused && !v.seeking) {
+        var delta = t - last;
+        if (delta > 0 && delta < 2.5) st.w = st.w + delta;
+      }
+      last = t;
+      if (!done && d && st.m >= d - 1.5 && st.w >= d * 0.85) markDone();
+      paint();
+      save(false);
+    }
+    v.addEventListener('loadedmetadata', paint);
+    v.addEventListener('playing', function () { last = v.currentTime || 0; paint(); });
+    v.addEventListener('pause', function () { save(true); });
+    v.addEventListener('seeking', function () { last = v.currentTime || 0; });
+    v.addEventListener('timeupdate', tick);
+    v.addEventListener('ended', function () { last = null; tick(); save(true); if (!done) paint(); });
+    window.addEventListener('pagehide', function () { save(true); });
+    paint();
+  }
+  if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(boot, 0);
+  else document.addEventListener('DOMContentLoaded', boot);
+})();

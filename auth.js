@@ -180,13 +180,31 @@
       a.classList.add('off');
     });
   }
-  function lockForOrder(prev) {
+  var VID_DONE = 'bm_vid_done_';
+  var HW_OK = 'bm_hw_ok_';
+  function vidDone(n) { try { return localStorage.getItem(VID_DONE + n) === '1'; } catch (e) { return false; } }
+  function hwDone(n) { try { return localStorage.getItem(HW_OK + n) === '1'; } catch (e) { return false; } }
+  function hasVideo(n) {
+    var L = window.BM_VIDEO_LEVELS || [];
+    for (var i = 0; i < L.length; i++) if (+L[i] === n) return true;
+    return false;
+  }
+  function lockForOrder(prev, why) {
     stripLocked();
     var g = document.getElementById('gate');
     if (g) {
       var link = document.querySelector('.side-list a[data-lesson="' + prev + '"], .lessons-list a[data-lesson="' + prev + '"], .menu-panel a[data-lesson="' + prev + '"]');
       var href = link ? link.getAttribute('href') : 'lesson-01.html';
-      g.innerHTML = '<p>\u0627\u0644\u062f\u0631\u0633 \u062f\u0647 \u0628\u064a\u0641\u062a\u062d \u0628\u0639\u062f \u0645\u0627 \u062a\u062e\u0644\u0651\u0635 \u0627\u0644\u062f\u0631\u0633 ' + arNum(prev) + ' \u0627\u0644\u0623\u0648\u0644. \u0627\u0644\u0643\u0648\u0631\u0633 \u0628\u0627\u0644\u062a\u0631\u062a\u064a\u0628\u060c \u062f\u0631\u0633 \u0648\u0631\u0627 \u062f\u0631\u0633.</p><a class="btn g" href="' + href + '">\u0631\u0648\u062d \u0644\u0644\u062f\u0631\u0633 ' + arNum(prev) + '</a>';
+      var msg;
+      if (why && !why.row && (why.vid || why.hw)) {
+        var missing = [];
+        if (why.vid) missing.push('الفيديو لآخره');
+        if (why.hw) missing.push('حلّ الواجب');
+        msg = '<p>المستوى ده بيفتح لما تخلّص المستوى اللي فات كامل: ' + missing.join(' و') + '. اتفرج على الفيديو من الأول لآخره (الموقع فاكر آخر نقطة وصلت لها) وحلّ الواجب، وبعدها المستوى ده يفتح لوحده.</p>';
+      } else {
+        msg = '<p>\u0627\u0644\u062f\u0631\u0633 \u062f\u0647 \u0628\u064a\u0641\u062a\u062d \u0628\u0639\u062f \u0645\u0627 \u062a\u062e\u0644\u0651\u0635 \u0627\u0644\u062f\u0631\u0633 ' + arNum(prev) + ' \u0627\u0644\u0623\u0648\u0644. \u0627\u0644\u0643\u0648\u0631\u0633 \u0628\u0627\u0644\u062a\u0631\u062a\u064a\u0628\u060c \u062f\u0631\u0633 \u0648\u0631\u0627 \u062f\u0631\u0633.</p>';
+      }
+      g.innerHTML = msg + '<a class="btn g" href="' + href + '">\u0631\u0648\u062d \u0644\u0644\u062f\u0631\u0633 ' + arNum(prev) + '</a>';
       g.hidden = false;
     }
   }
@@ -273,7 +291,13 @@
         loadProgress().then(function (rows) {
           var own = mine(rows);
           var done = own.map(function (r) { return r.lesson; });
-          if (lesson > firstOfCourse && done.indexOf(lesson - 1) === -1) { lockForOrder(lesson - 1); return; }
+          if (lesson > firstOfCourse) {
+            var prev = lesson - 1;
+            var noRow = done.indexOf(prev) === -1;
+            var noVid = hasVideo(prev) && !vidDone(prev);
+            var noHw = !hwDone(prev);
+            if (noRow || noVid || noHw) { lockForOrder(prev, { row: noRow, vid: noVid, hw: noHw }); return; }
+          }
           unlock();
           markProgress(own, lesson);
         });
