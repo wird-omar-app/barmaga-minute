@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import json, sys, html, os, re
+import json, sys, html, os, re, subprocess
 SRC = os.environ.get('BM_SRC', '/home/sandbox/bm')
 sys.path.insert(0, SRC)
 from data import LESSONS
@@ -35,7 +35,7 @@ HEAD = """<!doctype html>
 <meta property="og:site_name" content="برمجة في دقيقة">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=45">
+<link rel="stylesheet" href="style.css?v=46">
 </head>
 <body data-lesson="{lesson}" data-total="{total}">
 <script>try{{if({need})document.documentElement.className+=" locked";}}catch(e){{}}</script>
@@ -53,6 +53,8 @@ TAIL_T = """</main>
 <script src="auth.js?v=15"></script>
 <script src="checks.js?v=5"></script>
 <script src="app.js?v=9"></script>
+<script src="path.js?v=1"></script>
+<script src="path-ui.js?v=1"></script>
 {extra}</body>
 </html>
 """
@@ -299,7 +301,13 @@ def courses_page():
             '\u0643\u0648\u0631\u0633 \u062a\u062d\u0644\u064a\u0644 \u0628\u064a\u0627\u0646\u0627\u062a \u0645\u0646 \u0627\u0644\u0635\u0641\u0631: \u0627\u0644\u0625\u062d\u0635\u0627\u0621 \u0648\u0627\u0644\u062a\u0646\u0638\u064a\u0641 \u0648 Excel \u0648 SQL \u0648 Power BI \u0648\u0628\u0627\u064a\u062b\u0648\u0646.',
             'data.html', 14)},
     ]}) + '\n')
-    parts.append(hh_cards_html())
+    _pd = path_data()
+    if _pd:
+        parts.append(path_section_html(_pd, with_head=True))
+        parts.append('  <div class="hh-head"><h2>\u0642\u0631\u064a\u0628\u064b\u0627</h2></div>\n')
+        parts.append(soon_cards_html())
+    else:
+        parts.append(hh_cards_html())
     parts.append(TAIL())
     return ''.join(parts)
 
@@ -573,6 +581,97 @@ def lessons_list_html():
     return '\n'.join(rows)
 
 
+PATH_ART = {'python': 'assets/python-logo.svg', 'exp': 'assets/art/trophy.svg',
+            'data': 'assets/art/data-chart.svg'}
+
+def da_count():
+    try:
+        import da_data
+        return len(da_data.DA_LESSONS)
+    except Exception:
+        return 14
+
+def path_data():
+    """Order, names and the ready-made cta/note strings come from path.js (single source of truth)."""
+    js = os.path.join(SRC, 'path.js')
+    if not os.path.exists(js):
+        return None
+    code = ("var window={};require(process.argv[1]);var P=window.BM_PATH;var st=window.BM_pathState([]);"
+            "console.log(JSON.stringify({order:P.order,courses:P.courses,tracks:P.tracks,state:st}));")
+    try:
+        out = subprocess.check_output(['node', '-e', code, js], stderr=subprocess.DEVNULL)
+        return json.loads(out.decode('utf-8'))
+    except Exception as e:
+        print('path.js: node could not read it (%s) - falling back to the plain cards' % e)
+        return None
+
+def _ps_card(name, levels, done, note, cta, href, art):
+    pct = 0 if not levels else int(round(100.0 * done / levels))
+    return ('        <div class="ps-card">\n'
+            '          <span class="ps-art"><img src="%s" alt="" width="120" height="90"></span>\n'
+            '          <span class="ps-body">\n'
+            '            <b class="ps-name">%s</b>\n'
+            '            <small class="ps-meta">%s \u0645\u0633\u062a\u0648\u0649 \u00b7 \u062e\u0644\u0651\u0635\u062a %s</small>\n'
+            '            <span class="ps-bar"><i style="width:%d%%"></i></span>\n'
+            '            <span class="ps-note">%s</span>\n'
+            '          </span>\n'
+            '          <a class="ps-cta" href="%s">%s</a>\n'
+            '        </div>\n'
+            % (art, esc(name), num(levels), num(done), pct, esc(note), href, esc(cta)))
+
+def path_section_html(pd, with_head=False):
+    st = pd['state']
+    out = []
+    if with_head:
+        out.append('  <div class="hh-head"><h2>\u0645\u0633\u0627\u0631\u0643</h2></div>\n')
+    out.append('  <section class="bm-pathwrap" id="bmPathWrap">\n    <div class="bm-pathrow">\n      <ol class="bm-path">\n')
+    for i, cid in enumerate(pd['order']):
+        c = pd['courses'][cid]
+        s = st[cid]
+        out.append('        <li class="ps ps--%s" data-course="%s">\n          <span class="ps-num">%s</span>\n'
+                   % (s['state'], cid, num(i + 1)))
+        href = c['start']
+        if s['state'] == 'locked' and s.get('afterId'):
+            href = pd['courses'][s['afterId']]['start']
+        out.append(_ps_card(c['name'], c['levels'], s['doneCount'], s['note'], s['cta'],
+                            href, PATH_ART.get(cid, 'assets/art/crown.svg')))
+        out.append('        </li>\n')
+    out.append('      </ol>\n      <aside class="bm-side">\n')
+    for t in pd['tracks']:
+        s = st[t['id']]
+        out.append('        <div class="ps ps--track ps--%s" data-course="%s">\n' % (s['state'], t['id']))
+        out.append(_ps_card(t['name'], t['levels'], s['doneCount'], s['note'], s['cta'],
+                            t['start'], PATH_ART.get(t['id'], 'assets/art/data-chart.svg')))
+        out.append('        </div>\n')
+    out.append('      </aside>\n    </div>\n  </section>\n')
+    return ''.join(out)
+
+def soon_cards_html():
+    art = 'assets/art/'
+    soon = [([art + 'html5.svg', art + 'css3.svg'], 'HTML \u0648CSS'),
+            ([art + 'clapper.svg'], '\u0645\u0648\u0646\u062a\u0627\u062c \u0627\u0644\u0641\u064a\u062f\u064a\u0648'),
+            ([art + 'tablet.svg'], '\u0627\u0644\u0631\u0633\u0645 \u0627\u0644\u0631\u0642\u0645\u064a'),
+            ([art + 'shield.svg'], '\u0627\u0644\u0623\u0645\u0646 \u0627\u0644\u0633\u064a\u0628\u0631\u0627\u0646\u064a')]
+    out = ['  <div class="hh-grid soon-grid">\n']
+    for imgs, name in soon:
+        imgs_html = ''.join('<img src="%s" alt="" width="120" height="90">' % i for i in imgs)
+        out.append('    <div class="hc soon" aria-disabled="true"><span class="hc-art">%s</span><b>%s</b><span class="hc-pill soon">\u0642\u0631\u064a\u0628\u064b\u0627</span></div>\n' % (imgs_html, name))
+    out.append('  </div>\n')
+    return ''.join(out)
+
+def legacy_live_cards_html():
+    art = 'assets/art/'
+    out = ['    <div class="hh-grid">\n']
+    for href, imgs, name, meta in [('lessons.html', ['assets/python-logo.svg'],
+                                    '\u0628\u0627\u064a\u062b\u0648\u0646 \u0645\u0646 \u0627\u0644\u0635\u0641\u0631', num(len(LESSONS)) + ' \u062f\u0631\u0633'),
+                                   ('data.html', [art + 'data-chart.svg'],
+                                    '\u062a\u062d\u0644\u064a\u0644 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a', num(da_count()) + ' \u0645\u0633\u062a\u0648\u0649')]:
+        imgs_html = ''.join('<img src="%s" alt="" width="120" height="90">' % i for i in imgs)
+        out.append('      <a class="hc live" href="%s"><span class="hc-art">%s</span><b>%s</b><span class="hc-pill live">\u0645\u062a\u0627\u062d \u0627\u0644\u0622\u0646 \u2713</span><span class="hc-bar"><i style="width:0%%"></i></span><small>%s</small></a>\n'
+                   % (href, imgs_html, name, meta))
+    out.append('    </div>\n')
+    return ''.join(out)
+
 def hh_cards_html():
     art = 'assets/art/'
     out = ['  <div class="hh-grid">\n']
@@ -624,15 +723,10 @@ def home_page():
     parts.append('  <div class="prog" id="trackProg" hidden><div class="prog-top"><span id="progTxt"></span><span class="prog-pct" id="progPct"></span></div><div class="pbar"><i id="progFill"></i></div></div>\n')
     parts.append('''  <section class="hh-courses">
     <div class="hh-head"><h2>كورساتنا</h2><a class="hh-all" href="courses.html">عرض الكل ←</a></div>
-    <div class="hh-grid">
 ''')
-    cards = [
-        ('lessons.html', ['assets/python-logo.svg'], 'بايثون من الصفر', num(len(LESSONS)) + ' درس'),
-        ('data.html', [art + 'data-chart.svg'], 'تحليل البيانات', num(n_da) + ' مستوى'),
-    ]
-    for href, imgs, name, meta in cards:
-        imgs_html = ''.join('<img src="%s" alt="" width="120" height="90">' % i for i in imgs)
-        parts.append('      <a class="hc live" href="%s"><span class="hc-art">%s</span><b>%s</b><span class="hc-pill live">متاح الآن ✓</span><span class="hc-bar"><i style="width:0%%"></i></span><small>%s</small></a>\n' % (href, imgs_html, name, meta))
+    _pd = path_data()
+    parts.append(path_section_html(_pd) if _pd else legacy_live_cards_html())
+    parts.append('    <div class="hh-grid soon-grid">\n')
     soon_cards = [
         ([art + 'html5.svg', art + 'css3.svg'], 'HTML وCSS'),
         ([art + 'clapper.svg'], 'مونتاج الفيديو'),

@@ -983,3 +983,47 @@ body .uc-crown{display:none}
   .hdr-score small{display:none}
   .hdr-score{padding:6px 9px}
 }
+
+/* ===== مسار الكورسات (path.js) ===== */
+.bm-pathwrap{margin:0}
+.bm-pathrow{display:grid;gap:12px;margin:0 0 6px}
+.bm-path{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.bm-path>li{position:relative;padding-inline-start:32px}
+.bm-path>li::before{content:"";position:absolute;inset-inline-start:13px;top:0;height:100%;width:2px;background:linear-gradient(180deg,rgba(76,215,255,.5),rgba(120,200,255,.12))}
+.bm-path>li:first-child::before{top:24px}
+.bm-path>li:last-child::before{height:calc(100% - 24px)}
+.ps-num{position:absolute;inset-inline-start:0;top:12px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:.74rem;font-weight:800;color:#bfeaff;background:rgba(76,215,255,.16);border:1px solid rgba(76,215,255,.45)}
+.ps-card{display:grid;grid-template-columns:62px 1fr;grid-template-areas:"art body" "cta cta";gap:10px 12px;padding:12px;border-radius:16px;background:linear-gradient(160deg,rgba(24,34,84,.94),rgba(10,16,44,.95));border:1px solid rgba(90,200,255,.24);box-shadow:0 14px 30px rgba(2,6,24,.35)}
+.ps-art{grid-area:art;display:grid;place-items:center;height:62px}
+.ps-art img{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain}
+.ps-body{grid-area:body;display:grid;gap:6px;align-content:center;min-width:0}
+.ps-name{font-size:.92rem;color:#fff;line-height:1.35}
+.ps-meta{font-size:.68rem;color:#9fb3d9}
+.ps-bar{display:block;height:5px;border-radius:99px;background:rgba(120,200,255,.16);overflow:hidden}
+.ps-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3ddc84,#4cd7ff)}
+.ps-note{font-size:.7rem;font-weight:700;color:#8ef2b8}
+.ps-cta{grid-area:cta;display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;border-radius:12px;font-size:.78rem;font-weight:800;text-decoration:none;color:#04122b;background:linear-gradient(135deg,#4cd7ff,#3ddc84);box-shadow:0 10px 22px rgba(2,6,24,.4)}
+.ps--open .ps-num{background:rgba(61,220,132,.2);border-color:rgba(61,220,132,.55);color:#8ef2b8}
+.ps--open .ps-card{border-color:rgba(76,215,255,.45);box-shadow:0 16px 34px rgba(2,6,24,.5)}
+.ps--locked .ps-card{filter:saturate(.72);border-style:dashed;border-color:rgba(150,170,220,.32)}
+.ps--locked .ps-art{opacity:.72}
+.ps--locked .ps-note{color:#ffd97a}
+.ps--locked .ps-cta{background:linear-gradient(135deg,rgba(140,170,255,.92),rgba(150,130,255,.92));color:#06122c}
+.ps--done .ps-num{background:rgba(61,220,132,.3);border-color:rgba(61,220,132,.7);color:#06231a}
+.ps--done .ps-cta{background:rgba(120,200,255,.16);color:#cfe9ff;border:1px solid rgba(120,200,255,.42);box-shadow:none}
+.bm-side{display:grid;gap:10px;align-content:start}
+.ps--track .ps-card{border-color:rgba(168,85,247,.42);box-shadow:0 14px 30px rgba(24,10,48,.4)}
+.ps--track .ps-note{color:#dcbaff}
+.ps--track .ps-cta{background:linear-gradient(135deg,#b07cff,#4cd7ff)}
+
+/* الكروت دي جوّه صفحات فيها body:not(.home) a{color} فمحتاجة نفس القوة */
+body:not(.home) .ps-cta{color:#04122b}
+body:not(.home) .ps--locked .ps-cta{color:#06122c}
+body:not(.home) .ps--done .ps-cta{color:#cfe9ff}
+@media(min-width:1000px){
+  .soon-grid{grid-template-columns:repeat(4,1fr)}
+  .bm-pathrow{grid-template-columns:1.5fr .95fr;align-items:start}
+  .ps-card{grid-template-columns:72px 1fr auto;grid-template-areas:"art body cta";align-items:center}
+  .ps-cta{grid-area:cta;align-self:center;padding:10px 16px}
+  .ps-name{font-size:.98rem}
+}
