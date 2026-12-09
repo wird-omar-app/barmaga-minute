@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شهادة إتمام كورس تحليل البيانات — برمجة في دقيقة</title>
+<meta name="description" content="شهادة إتمام كورس تحليل البيانات من الصفر — برمجة في دقيقة">
+<link rel="icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=40">
+<style>
+  @font-face{font-family:'CairoBM';src:url('assets/Cairo-var.ttf') format('truetype');font-weight:100 1000;font-display:block}
+  .cert-wrap{max-width:900px;margin:18px auto;padding:0 12px}
+  .cert-canvas{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block;background:#f6f6fa}
+  .cert-msg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;line-height:1.9}
+  .cert-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 40px}
+  .cert-h{font-weight:900;font-size:1.2rem;margin:22px 0 8px}
+  .cert-hint{font-size:.92rem;color:var(--muted,#5a6478);margin:8px 0 0}
+  .cert-canvas{cursor:zoom-in}
+</style>
+</head>
+<body data-course="exp" data-lesson="0">
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="site">
+  <div class="bar">
+    <a class="seal" href="exp.html" aria-label="برمجة في دقيقة — الصفحة الأولى">
+      <img src="logo.jpg" alt="شعار برمجة في دقيقة" width="42" height="42">
+      <span class="wm"><b>برمجة <i>في</i> دقيقة</b><small>OMAR HANI</small></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="icon-btn" href="courses.html">الكورسات</a>
+    <button class="icon-btn" id="authBtn" type="button">دخول بجوجل</button>
+  </div>
+</header>
+<main>
+  <div class="cert-wrap">
+    <h1 class="cert-h">شهادة إتمام الكورس</h1>
+    <div id="certMsg" class="cert-msg">بنشوف تقدمك…</div>
+    <canvas id="cert" class="cert-canvas" width="1536" height="1024" hidden></canvas>
+    <p class="cert-hint" id="certHint" hidden>دوس على الشهادة تشوفها بالحجم الكامل، أو حمّلها PNG بدقة ١٥٣٦×١٠٢٤.</p>
+    <div class="cert-actions" id="certActions" hidden>
+      <a class="btn primary" id="certDl" download="barmaga-certificate.png" href="#">حمّل الشهادة (صورة PNG)</a>
+      <a class="btn ghost" href="exp.html">رجوع للمستويات</a>
+    </div>
+  </div>
+</main>
+<footer>برمجة في دقيقة — Omar Hani · <a href="privacy.html">سياسة الخصوصية</a></footer>
+</div>
+<script src="config.js?v=3"></script>
+<script src="auth.js?v=15"></script>
+<script src="app.js?v=9"></script>
+<script>
+(function () {
+  'use strict';
+  var COURSE = { id: 'data', name: 'تحليل البيانات', levels: 1, examLesson: 199, first: 201 };
+  var NAMES = { python: 'بايثون', data: 'تحليل البيانات', html: 'HTML', css: 'CSS',
+                video: 'المونتاج', art: 'الرسم الرقمي', security: 'الأمن السيبراني' };
+  var msg = document.getElementById('certMsg');
+  var cv = document.getElementById('cert');
+  var actions = document.getElementById('certActions');
+  var AR = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  function say(html) { msg.innerHTML = html; msg.hidden = false; }
+  function certNo(uid) {
+    var h = 0;
+    for (var i = 0; i < uid.length; i++) { h = (h * 31 + uid.charCodeAt(i)) >>> 0; }
+    var s = h.toString(36).toUpperCase();
+    while (s.length < 6) s = '0' + s;
+    return 'BM-DA-' + s;
+  }
+  var F = '"CairoBM",system-ui,"Noto Naskh Arabic",Tahoma,Arial,sans-serif';
+  function font(size, weight) { return (weight || 700) + ' ' + size + 'px ' + F; }
+  var P = { nameX: 627, nameY: 505, nameMax: 660, nameSize: 44,
+            sentY: 604, sentSize: 46, sentMax: 980, sentX: 788,
+            dateX: 1105, dateY: 831, dateSize: 26,
+            numX: 1105, numY: 890, numSize: 21 };
+  function draw(art, name, courseName, dateStr, number) {
+    var ctx = cv.getContext('2d');
+    ctx.drawImage(art, 0, 0, cv.width, cv.height);
+    ctx.fillStyle = '#12224a';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    // learner name, inline on the «بأن الطالب /» line
+    var size = P.nameSize;
+    while (size > 24) { ctx.font = font(size); if (ctx.measureText(name).width <= P.nameMax) break; size -= 2; }
+    if (ctx.measureText(name).width <= P.nameMax) {
+      ctx.fillText(name, P.nameX, P.nameY);
+    } else {
+      var words = name.split(' '), mid = Math.ceil(words.length / 2);
+      var l1 = words.slice(0, mid).join(' '), l2 = words.slice(mid).join(' ') || '';
+      var s2 = 30;
+      while (s2 > 20) { ctx.font = font(s2); if (Math.max(ctx.measureText(l1).width, ctx.measureText(l2).width) <= P.nameMax) break; s2 -= 2; }
+      ctx.fillText(l1, P.nameX, l2 ? 478 : P.nameY);
+      if (l2) ctx.fillText(l2, P.nameX, 512);
+    }
+    // sentence with the real course name
+    var sent = 'قد أتمّ بنجاح كورس ' + courseName;
+    var ss = P.sentSize;
+    while (ss > 30) { ctx.font = font(ss); if (ctx.measureText(sent).width <= P.sentMax) break; ss -= 2; }
+    ctx.fillText(sent, P.sentX, P.sentY);
+    // issue date + certificate number
+    ctx.font = font(P.dateSize);
+    ctx.fillText(dateStr, P.dateX, P.dateY);
+    ctx.font = '700 ' + P.numSize + 'px ui-monospace,Menlo,Consolas,monospace';
+    ctx.fillText(number, P.numX, P.numY);
+  }
+  function show(name, courseName, dateStr, number) {
+    var art = new Image();
+    art.onload = function () {
+      var ready = document.fonts && document.fonts.load ? document.fonts.load(font(54), 'قد أتمّ بنجاح كورس بايثون') : Promise.resolve();
+      ready.then(function () {
+        draw(art, name, courseName, dateStr, number);
+        msg.hidden = true;
+        cv.hidden = false;
+        actions.hidden = false;
+        var hint = document.getElementById('certHint'); if (hint) hint.hidden = false;
+        document.getElementById('certDl').href = cv.toDataURL('image/png');
+        cv.onclick = function () { window.open(cv.toDataURL('image/png'), '_blank'); };
+      }, function () { draw(art, name, courseName, dateStr, number); msg.hidden = true; cv.hidden = false; actions.hidden = false; });
+    };
+    art.src = 'cert.jpg?v=3';
+  }
+  window.BM_auth.authUser().then(function (u) {
+    if (!u) {
+      say('الشهادة بتتفتح بعد ما تخلص الكورس وتسجل دخولك بجوجل.<br><button class="btn primary" id="certIn" type="button">دخول بجوجل</button>');
+      document.getElementById('certIn').onclick = window.BM_auth.signIn;
+      return;
+    }
+    Promise.all([window.BM_auth.loadProgress(), window.BM_auth.profile()]).then(function (res) {
+      var rows = res[0] || [], p = res[1] || {};
+      var done = {};
+      rows.forEach(function (r) { done[r.lesson] = true; });
+      var missing = [];
+      for (var i = COURSE.first; i < COURSE.first + COURSE.levels; i++) if (!done[i]) missing.push(i);
+      if (missing.length) {
+        say('لسه فاضل ' + ar(missing.length) + ' مستويات قبل الشهادة. خلّصهم بالترتيب الأول، وبعدين الكويز بتاع كل واحد.<br><a class="btn primary" href="exp.html" style="margin-top:10px">كمّل المستويات</a>');
+        return;
+      }
+      if (!done[COURSE.examLesson]) {
+        say('خلّصت الـ١ مستوى كلهم، فاضل الامتحان النهائي (٢٠ سؤال). الشهادة بتطلع بعد ما تنجح فيه.<br><a class="btn primary" href="exp-exam.html" style="margin-top:10px">ابدأ الامتحان</a>');
+        return;
+      }
+      var name = (p.first_name ? (p.first_name + ' ' + (p.last_name || '')).trim() : (p.display_name || '')).slice(0, 60);
+      if (!name) name = 'متعلم برمجة في دقيقة';
+      var d = new Date();
+      var dateStr = ar(d.getDate()) + ' / ' + ar(d.getMonth() + 1) + ' / ' + ar(d.getFullYear());
+      show(name, NAMES[COURSE.id] || COURSE.name, dateStr, certNo(u.id));
+    });
+  });
+})();
+</script>
+</body>
+</html>
