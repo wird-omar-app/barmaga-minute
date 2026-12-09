@@ -166,8 +166,6 @@
           if (d && d.saved) return { saved: true, duplicate: !!d.duplicate, points: d.points || 0 };
           throw new Error('rpc-empty');
         });
-        });
-        });
       });
     }).catch(function (e) { return { saved: false, error: String((e && e.message) || e) }; });
   }
