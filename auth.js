@@ -1,7 +1,9 @@
 (function () {
   'use strict';
   var C = window.BM_CONFIG || {};
-  var KEY = 'bm_session';
+  var KEY = 'bm_session_qvsyozh', OLD_KEY = 'bm_session';
+  /* مرة واحدة: ننقل الجلسة القديمة للمفتاح الجديد عشان محدش يطلع بره الحساب */
+  try { if (!localStorage.getItem(KEY) && localStorage.getItem(OLD_KEY)) localStorage.setItem(KEY, localStorage.getItem(OLD_KEY)); if (localStorage.getItem(OLD_KEY)) localStorage.removeItem(OLD_KEY); } catch (e) {}
   function getSession() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
   function setSession(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
   function clearSession() { try { localStorage.removeItem(KEY); } catch (e) {} }

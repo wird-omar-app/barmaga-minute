@@ -251,8 +251,9 @@ _skip = lambda f: f.startswith('_') or f.endswith('_tpl.html')  # قوالب، �
 _pages = sorted((os.path.basename(f) for f in glob.glob(OUT + '*.html') if not _skip(os.path.basename(f))), key=_rank)
 _rows = []
 for f in _pages:
-    _rows.append('  <url><loc>%s%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>'
-                 % (build.SITE_URL, f, _lastmod, _prio.get(f, '0.7')))
+    _loc = build.SITE_URL if f == 'index.html' else build.SITE_URL + f
+    _rows.append('  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>'
+                 % (_loc, _lastmod, _prio.get(f, '0.7')))
 open(OUT + 'sitemap.xml', 'w', encoding='utf-8').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n'
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

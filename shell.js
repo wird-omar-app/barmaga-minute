@@ -12,7 +12,7 @@
       var last = +(sessionStorage.getItem('bmReloadAt') || 0);
       if (Date.now() - last < 30000) return;
       sessionStorage.setItem('bmReloadAt', String(Date.now()));
-      location.replace(location.pathname + '?z=' + Date.now() + (location.hash || ''));
+      location.replace(location.pathname + '?z=' + Date.now() + (location.search ? '&' + location.search.slice(1) : '') + (location.hash || ''));
     }).catch(function () {});
   } catch (e) {}
 })();

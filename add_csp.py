@@ -23,14 +23,28 @@ CSP = (
 TAG = '<meta http-equiv="Content-Security-Policy" content="%s">\n' % CSP
 
 # bump cache-busting version for scripts that changed in this batch
-BUMPS = {'auth.js': 28}
+BUMPS = {'auth.js': 29, 'shell.js': 4}
+
+BASE = 'https://wird-omar-app.github.io/barmaga-minute/'
 
 changed = 0
 skipped = 0
 bumped = [0]
+canon = 0
 for path in sorted(glob.glob(OUT + '*.html')):
     with open(path, encoding='utf-8') as f:
         s = f.read()
+    # canonical: صفحة واحدة لكل عنوان، وindex.html بيرجع للجذر
+    if 'rel="canonical"' not in s and not os.path.basename(path).endswith('_tpl.html'):
+        name = os.path.basename(path)
+        href = BASE if name == 'index.html' else BASE + name
+        tag = '<link rel="canonical" href="%s">\n' % href
+        m = re.search(r'<meta charset="utf-8">\s*\n', s) or re.search(r'<head[^>]*>\s*\n', s)
+        if m:
+            s = s[:m.end()] + tag + s[m.end():]
+            with open(path, 'w', encoding='utf-8') as f:
+                f.write(s)
+            canon += 1
     if 'Content-Security-Policy' in s:
         before = s
         for asset, ver in BUMPS.items():
@@ -55,4 +69,4 @@ for path in sorted(glob.glob(OUT + '*.html')):
         f.write(s)
     changed += 1
 
-print('csp: %d pages tagged, %d already had it, %d re-bumped' % (changed, skipped, bumped[0]))
+print('csp: %d pages tagged, %d already had it, %d re-bumped, %d canonical added' % (changed, skipped, bumped[0], canon))
