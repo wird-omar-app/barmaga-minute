@@ -43,8 +43,8 @@ def da_tail(extra=''):
     return TAIL_T.replace('{extra}', extra)
 
 def da_header(n):
-    return build.LESSON_HEADER.replace('بايثون من الصفر', COURSE).replace('lessons.html', 'data.html')\
-        .replace('{pos}', 'المستوى %s من %s' % (disp(n), num(TOTAL)))
+    back = '<a class="back" href="data.html" aria-label="كل المستويات">&#8592;</a>'
+    return build.SITE_HEADER.format(back=back, nav=build.nav_html(None), menu=da_menu(n))
 
 def da_menu(cur):
     out = []
@@ -57,7 +57,8 @@ def da_menu(cur):
     return '\n'.join(out)
 
 def da_site_header(cur):
-    return build.SITE_HEADER.format(menu=da_menu(cur))
+    back = '<a class="back" href="data.html" aria-label="كل المستويات">&#8592;</a>'
+    return build.SITE_HEADER.format(back=back, nav=build.nav_html(None), menu=da_menu(cur))
 
 def da_side(n):
     out = ['  <aside class="side" id="side">\n    <div class="side-card">\n']
@@ -83,21 +84,26 @@ def da_page(L):
     p = []
     p.append(HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/',
                          header=da_header(n), lesson=n, total=TOTAL, need=0))
-    p.append('  <div class="crumb"><span class="pill">المستوى %s من %s</span><span>%s</span><a class="pill to-side" href="#side">كل المستويات</a><span class="pill done" id="donePill" hidden></span></div>\n'
-             % (disp(n), num(TOTAL), COURSE))
+    p.append('  <div class="course-card"><span class="cc-logo">📊</span><div class="cc-body"><b>%s</b><span class="cc-badge">متاح الآن ✓</span><div class="cc-prog"><span id="ccFill"></span></div><div class="cc-meta"><span id="ccCount">المستوى %s من %s</span><span class="cc-chart">▮▮▮</span></div></div></div>\n'
+             % (COURSE, num(disp(n)), num(TOTAL)))
+    p.append('  <div class="crumb"><a class="bc" href="courses.html"><span class="bc-home">🏠</span><span>الكورسات</span><span class="bc-sep">‹</span><span>%s</span><span class="bc-sep">‹</span><span class="bc-cur">المستوى %s</span></a><span class="pill done" id="donePill" hidden></span></div>\n'
+             % (COURSE, num(disp(n))))
     p.append('  <div class="lesson-wrap">\n  <div class="lesson-main">\n')
     p.append('  <div id="gate" class="gate" hidden><p>المستوى ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الشرح والمحرّرين والواجب بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>\n')
     p.append('  <div class="m-note">المستوى ده شرح مكتوب ومحرّر كود، من غير فيديو لسه.</div>\n')
-    p.append('  <h1 class="lesson-h1">%s</h1>\n' % esc(L['title']))
+    p.append('  <div class="tabs" id="lessonTabs" hidden><button class="tab is-active" type="button" data-tab="sharh"><span class="ti">📖</span>شرح المستوى</button><button class="tab" type="button" data-tab="code"><span class="ti">&lt;/&gt;</span>الكود</button><button class="tab" type="button" data-tab="quiz"><span class="ti">?</span>اختبر فهمك</button></div>\n')
+    p.append('  <div id="lesson-body">\n  <div class="tabpanel is-active" data-tab="sharh">\n')
+    p.append('    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">%s</h1></div>' % esc(L['title']))
     if L.get('lede'):
-        p.append('  <p class="lesson-lede">%s</p>\n' % esc(L['lede']))
-    p.append('  <div id="lesson-body">\n')
+        p.append('<p class="panel-body">%s</p>' % esc(L['lede']))
+    p.append('</div>\n')
     p.append(L['body_html'] + '\n')
     p.append('  <h2 class="sec">الخطوات</h2>\n  <ol class="steps">\n')
     for s in L['steps']:
         p.append('    <li>%s</li>\n' % esc(s))
     p.append('  </ol>\n')
     p.append('  <div class="mistake"><b>الغلطة الشائعة:</b> %s</div>\n' % esc(L['mistake']))
+    p.append('  </div>\n  <div class="tabpanel" data-tab="code">\n')
     p.append('''  <section class="editor" data-lesson="%d">
     <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
     <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">%s</textarea>
@@ -107,6 +113,8 @@ def da_page(L):
     <pre class="out" dir="ltr" aria-live="polite">%s</pre>
   </section>
 ''' % (n, esc(L['code']), esc(L['out'].rstrip('\n'))))
+    p.append('  </div>\n  <div class="tabpanel" data-tab="quiz">\n')
+    p.append('    <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>\n')
     p.append('''  <section class="exercise" data-lesson="%d">
     <h2>تمرين</h2>
     <p>%s</p>
@@ -124,6 +132,7 @@ def da_page(L):
   </section>
 ''' % (n, esc(L['ex']), n))
     p.append(build.quiz_html(n, DA_QUIZ))
+    p.append('  </div>\n')
     p.append('  </div>\n')
     pg = []
     if prev:

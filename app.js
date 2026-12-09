@@ -271,3 +271,98 @@
   window.BM_runCode = runCode;
   window.BM_loadSkulpt = loadSkulpt;
 })();
+
+/* ---- calm reveal: blocks fade/rise in as they come into view ----
+   Content is visible by default; only a browser that runs this script and
+   supports IntersectionObserver hides a block before revealing it, and
+   prefers-reduced-motion turns the whole thing off. */
+(function () {
+  'use strict';
+  var sel = '.read>p,.read>ul.body-list,.read>ol.steps,.read>pre.snippet,.read>h3.sub,' +
+            '.mistake,.card,.m-prob,.m-note,.m-ask,.m-rev,.q,.course,.lessons-list li,.track li';
+  var els = [].slice.call(document.querySelectorAll(sel));
+  if (!els.length) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var root = document.documentElement;
+  root.className += ' rv-on';
+  els.forEach(function (el) { el.classList.add('rv'); });
+  var fired = false;
+  var io = new IntersectionObserver(function (entries) {
+    fired = true;
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('rv-in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+  els.forEach(function (el) { io.observe(el); });
+  setTimeout(function () {
+    if (!fired) root.className = root.className.replace(/\s*rv-on\b/, '');
+  }, 1500);
+})();
+
+
+/* ---- lesson tabs, player overlay, copy buttons, drawer ---- */
+(function () {
+  'use strict';
+  /* tabs: without this script every panel simply stays visible */
+  var bar = document.getElementById('lessonTabs');
+  if (bar) {
+    var panels = [].slice.call(document.querySelectorAll('#lesson-body > .tabpanel'));
+    if (panels.length) {
+      bar.hidden = false;
+      document.body.classList.add('tabs-on');
+      var pick = function (name) {
+        [].forEach.call(bar.querySelectorAll('.tab'), function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-tab') === name);
+        });
+        panels.forEach(function (p) {
+          p.classList.toggle('is-active', p.getAttribute('data-tab') === name);
+        });
+      };
+      bar.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('.tab') : null;
+        if (b) pick(b.getAttribute('data-tab'));
+      });
+      pick('sharh');
+    }
+  }
+  /* big play button over the poster */
+  var big = document.querySelector('.play-big');
+  if (big) {
+    var vid = document.querySelector('.video video');
+    var hide = function () { big.classList.add('hide'); };
+    big.addEventListener('click', function () {
+      if (!vid) return;
+      hide();
+      try { vid.play(); } catch (e) {}
+    });
+    if (vid) {
+      vid.addEventListener('play', hide);
+      vid.addEventListener('pause', function () { if (vid.currentTime === 0) big.classList.remove('hide'); });
+    }
+  }
+  /* line numbers + copy button on code snippets */
+  [].forEach.call(document.querySelectorAll('.read pre.snippet'), function (pre) {
+    var code = pre.querySelector('code');
+    if (!code || pre.querySelector('.ln-gutter')) return;
+    var lines = code.textContent.replace(/\n$/, '').split('\n');
+    var g = document.createElement('span');
+    g.className = 'ln-gutter';
+    g.textContent = lines.map(function (_, i) { return i + 1; }).join('\n');
+    pre.insertBefore(g, code);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy-btn';
+    btn.textContent = 'نسخ';
+    btn.addEventListener('click', function () {
+      var txt = code.textContent;
+      var done = function () { btn.textContent = 'تم ✓'; setTimeout(function () { btn.textContent = 'نسخ'; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, done);
+      else done();
+    });
+    pre.appendChild(btn);
+  });
+  /* close the level drawer after picking a lesson */
+  var dr = document.querySelector('details.drawer');
+  if (dr) dr.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) dr.open = false; });
+})();

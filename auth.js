@@ -140,14 +140,15 @@
   }
   function paintHeader(u) {
     var b = document.getElementById('authBtn');
+    var nm = document.getElementById('authName');
     if (!b) return;
     if (u) {
-      b.textContent = displayName(u);
+      if (nm) nm.textContent = displayName(u); else b.textContent = displayName(u);
       b.classList.add('me');
       b.title = 'خروج';
       b.onclick = signOut;
     } else {
-      b.textContent = 'دخول بجوجل';
+      if (nm) nm.textContent = 'دخول بجوجل'; else b.textContent = 'دخول بجوجل';
       b.onclick = signIn;
     }
     var g = document.getElementById('gateSignIn');
@@ -251,8 +252,13 @@
       var lpTxt = document.getElementById('lpTxt'); if (lpTxt) lpTxt.textContent = arNum(rowsD.length) + ' \u0645\u0646 ' + arNum(total);
       var lpP = document.getElementById('lpPct'); if (lpP) lpP.textContent = arNum(lpPct) + '\u066a';
     }
+    var pctAll = Math.round(rowsD.length / total * 100);
     var sFill = document.getElementById('sideFill');
-    if (sFill) sFill.style.width = Math.round(rowsD.length / total * 100) + '%';
+    if (sFill) sFill.style.width = pctAll + '%';
+    var sPct = document.getElementById('sidePct');
+    if (sPct) sPct.textContent = arNum(pctAll) + '\u066a';
+    var cFill = document.getElementById('ccFill');
+    if (cFill) cFill.style.width = pctAll + '%';
     var sCount = document.getElementById('sideCount');
     if (sCount) sCount.textContent = '\u062e\u0644\u0651\u0635\u062a ' + arNum(rowsD.length) + ' \u0645\u0646 ' + arNum(total) + ' \u062f\u0631\u0648\u0633';
     Array.prototype.forEach.call(document.querySelectorAll('.track a[data-lesson]'), function (a) {
