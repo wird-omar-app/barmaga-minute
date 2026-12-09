@@ -319,3 +319,8 @@ body:not(.home) .tab .ti.q{display:inline-grid!important;place-items:center;widt
   background:linear-gradient(160deg,rgba(28,34,74,.9),rgba(15,19,42,.96));text-align:center}
 .mk-empty h3{margin:0 0 8px;font-size:18px;color:#fff}
 .mk-empty p{margin:0 auto 16px;max-width:36ch;font-size:14px;line-height:1.8;color:#b9c4e6}
+
+/* ---------- كورس HTML وCSS: معاينة الكود ---------- */
+.ht-prev{display:block;width:100%;min-height:240px;margin-top:8px;border:1px solid rgba(150,170,220,.35);
+  border-radius:14px;background:#fff}
+.ht-editor textarea.code{min-height:200px}

@@ -20,7 +20,7 @@ def num(n):
 def esc(s):
     return html.escape(s, quote=False)
 
-STAMP = '2026-12-09c'
+STAMP = '2026-12-09d'
 try:
     open(OUT + 'version.txt', 'w', encoding='utf-8').write(STAMP + '\n')
 except Exception:
@@ -41,7 +41,7 @@ HEAD = """<!doctype html>
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
 <link rel="stylesheet" href="style.css?v=47">
-<link rel="stylesheet" href="mock.css?v=10">
+<link rel="stylesheet" href="mock.css?v=11">
 </head>
 <body data-lesson="{lesson}" data-total="{total}">
 <script>try{{if({need})document.documentElement.className+=" locked";}}catch(e){{}}</script>
@@ -63,8 +63,8 @@ TAIL_T = """</main>
 </div></nav>
 <script src="config.js?v=3"></script>
 <script src="hints.js?v=4"></script>
-<script src="video-gate.js?v=2"></script>
-<script src="auth.js?v=20"></script>
+<script src="video-gate.js?v=3"></script>
+<script src="auth.js?v=21"></script>
 <script src="checks.js?v=5"></script>
 <script src="app.js?v=10"></script>
 <script src="path.js?v=1"></script>
@@ -351,7 +351,7 @@ def mk_courses():
       {'id':'data','title':'تحليل البيانات','desc':'اكتشف أسرار البيانات وانقلها إلى معلومات','live':True,'amber':True,'art':'c-data','n':da_count() or 14,'href':'data.html'},
       {'id':'python','title':'بايثون من الصفر','desc':'ابدأ رحلتك في عالم البرمجة مع بايثون','live':True,'art':'c-py','n':len(LESSONS),'href':'lessons.html'},
       {'id':'video','title':'مونتاج الفيديو','desc':'حول أفكارك إلى مقاطع مبهرة','live':False,'art':'c-clap','n':0},
-      {'id':'htmlcss','title':'HTML و CSS','desc':'صمم صفحات ويب باحترافية','live':False,'art':'c-htmlcss','n':0},
+      {'id':'htmlcss','title':'HTML و CSS','desc':'صمم صفحات ويب باحترافية','live':True,'art':'c-htmlcss','n':12,'href':'html.html'},
       {'id':'security','title':'الأمن السيبراني','desc':'احم نفسك في العالم الرقمي','live':False,'art':'c-shield','n':0},
       {'id':'art','title':'الرسم الرقمي','desc':'أبدع في عالم الرسم الرقمي','live':False,'art':'c-tablet','n':0},
     ], n_exp

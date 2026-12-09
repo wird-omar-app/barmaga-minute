@@ -177,6 +177,10 @@
   function courseRange(course) {
     if (course === 'data') return [101, 200];
     if (course === 'exp') return [201, 300];
+    if (course === 'html') return [301, 400];
+    if (course === 'security') return [401, 500];
+    if (course === 'art') return [501, 600];
+    if (course === 'video') return [601, 700];
     return [0, 100];
   }
   function stripLocked() {
@@ -302,9 +306,9 @@
 
   /* ---------- الاشتراك في الكورسات (مجاني، بضغطة) ---------- */
   var ADMIN_EMAIL = 'omarhani572011@gmail.com';
-  var COURSE_RANGES = { python: [0, 100], data: [101, 200], exp: [201, 300] };
-  var COURSE_NAMES = { python: 'بايثون من الصفر', data: 'تحليل البيانات من الصفر', exp: 'بناء الخبرات' };
-  function courseStart(c) { return c === 'data' ? 101 : (c === 'exp' ? 201 : 1); }
+  var COURSE_RANGES = { python: [0, 100], data: [101, 200], exp: [201, 300], html: [301, 400], security: [401, 500], art: [501, 600], video: [601, 700] };
+  var COURSE_NAMES = { python: 'بايثون من الصفر', data: 'تحليل البيانات من الصفر', exp: 'بناء الخبرات', html: 'HTML وCSS', security: 'الأمن السيبراني', art: 'الرسم الرقمي', video: 'مونتاج الفيديو' };
+  function courseStart(c) { return c === 'data' ? 101 : (c === 'exp' ? 201 : (c === 'html' ? 301 : (c === 'security' ? 401 : (c === 'art' ? 501 : (c === 'video' ? 601 : 1))))); }
   function loadEnrollments() {
     return rest('bm_enrollments?select=course').then(function (rows) {
       return (rows || []).map(function (r) { return r.course; });
@@ -367,7 +371,11 @@
         window.BM_ENROLLED = {
           python: admin || (!!u && (list.indexOf('python') !== -1 || doneIn(rows, 'python') > 0)),
           data: admin || (!!u && (list.indexOf('data') !== -1 || doneIn(rows, 'data') > 0)),
-          exp: admin || (!!u && (list.indexOf('exp') !== -1 || doneIn(rows, 'exp') > 0))
+          exp: admin || (!!u && (list.indexOf('exp') !== -1 || doneIn(rows, 'exp') > 0)),
+          html: admin || (!!u && (list.indexOf('html') !== -1 || doneIn(rows, 'html') > 0)),
+          security: admin || (!!u && (list.indexOf('security') !== -1 || doneIn(rows, 'security') > 0)),
+          art: admin || (!!u && (list.indexOf('art') !== -1 || doneIn(rows, 'art') > 0)),
+          video: admin || (!!u && (list.indexOf('video') !== -1 || doneIn(rows, 'video') > 0))
         };
         try { document.dispatchEvent(new CustomEvent('bm:enroll', { detail: window.BM_ENROLLED })); } catch (e) {}
         if (hasCards) Array.prototype.forEach.call(cards, function (card) {
@@ -383,7 +391,7 @@
           var a = ev.target && ev.target.closest ? ev.target.closest('a[data-lesson]') : null;
           if (!a) return;
           var n = parseInt(a.getAttribute('data-lesson'), 10) || 0;
-          var c = n >= 201 ? 'exp' : (n >= 101 ? 'data' : 'python');
+          var c = n >= 601 ? 'video' : (n >= 501 ? 'art' : (n >= 401 ? 'security' : (n >= 301 ? 'html' : (n >= 201 ? 'exp' : (n >= 101 ? 'data' : 'python')))));
           if (n !== courseStart(c)) return;
           if (admin || list.indexOf(c) !== -1 || doneIn(rows, c) > 0) return;
           ev.preventDefault();
@@ -405,7 +413,7 @@
       var lesson = parseInt(document.body.getAttribute('data-lesson') || '0', 10);
       var course = document.body.getAttribute('data-course') || 'python';
       var range = courseRange(course);
-      var firstOfCourse = course === 'data' ? 101 : (course === 'exp' ? 201 : 1);
+      var firstOfCourse = courseStart(course);
       var repaint = function () {
         return loadProgress().then(function (rows) { markProgress(mine(rows), lesson); });
       };
