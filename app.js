@@ -366,3 +366,14 @@
   var dr = document.querySelector('details.drawer');
   if (dr) dr.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) dr.open = false; });
 })();
+
+/* ---- home bottom nav: account opens the same sign-in as the header chip ---- */
+(function () {
+  'use strict';
+  [].forEach.call(document.querySelectorAll('[data-auth]'), function (b) {
+    b.addEventListener('click', function () {
+      var a = document.getElementById('authBtn');
+      if (a) a.click();
+    });
+  });
+})();

@@ -52,7 +52,7 @@ TAIL_T = """</main>
 <script src="video-gate.js?v=2"></script>
 <script src="auth.js?v=15"></script>
 <script src="checks.js?v=5"></script>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 {extra}</body>
 </html>
 """
@@ -171,7 +171,7 @@ SITE_HEADER = """<header class="site">
     </a>
     <nav class="nav">{nav}</nav>
     <span class="spacer"></span>
-    <button class="user-chip" id="authBtn" type="button"><span class="uc-av">👤</span><span class="uc-tx"><small>أهلاً بك</small><b id="authName">دخول بجوجل</b></span></button>
+    <button class="user-chip" id="authBtn" type="button"><span class="uc-av">👤</span><span class="uc-tx"><small>أهلاً بك</small><b id="authName">دخول بجوجل</b><img class="uc-crown" src="assets/art/crown.svg" alt="" width="18" height="14"></span></button>
     <details class="drawer"><summary class="burger" aria-label="كل الدروس">☰</summary><nav class="drawer-panel">{menu}</nav></details>
   </div>
 </header>
@@ -485,14 +485,79 @@ def lessons_list_html():
 
 def home_page():
     title = 'برمجة في دقيقة — اتعلم البرمجة بالمصري'
-    desc = 'سبع كورسات برمجة بالعربي المصري، مستوى ورا مستوى، مع فيديو وشرح وكويز في كل درس.'
+    desc = 'كورسات برمجة بالعربي المصري: بايثون من الصفر وتحليل البيانات، مستوى ورا مستوى، مع فيديو وشرح وكويز في كل درس.'
+    live = [c for c in COURSES if c.get('status') == 'live']
+    soon = [c for c in COURSES if c.get('status') != 'live']
+    try:
+        import da_data
+        n_da = len(da_data.DA_LESSONS)
+    except Exception:
+        n_da = 0
+    n_lessons = len(LESSONS) + n_da
+    art = 'assets/art/'
     parts = [HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/', header=site_header(0), lesson=0, total=len(LESSONS), need=0)]
-    tpl = open(SRC + '/hero_tpl.html', encoding='utf-8').read()
-    cards = '\n'.join(course_card(c) for c in COURSES)
-    live = sum(1 for c in COURSES if c['status'] == 'live')
-    stats = ('<span><b>%s</b> كورسات</span><span><b>%s</b> كورس متاح دلوقتي</span><span><b>%s</b> مستوى جاهز</span>'
-             % (num(len(COURSES)), num(live), num(len(LESSONS))))
-    parts.append(tpl.replace('{cards}', cards).replace('{stats}', stats).replace('{track}', ''))
+    parts.append('''  <section class="hh-hero">
+    <div class="hh-art"><img src="''' + art + '''hero-laptop.svg" alt="لابتوب على الشاشة شعار بايثون" width="360" height="240"></div>
+    <div class="hh-copy">
+      <h1>ابدأ رحلتك في عالم البرمجة مع كورس بايثون من الصفر</h1>
+      <div class="hh-chips"><span>من الصفر للاحتراف</span><span>مشاريع عملية</span><span>''' + num(len(LESSONS)) + ''' درس</span></div>
+      <a class="hh-cta" href="lesson-01.html">ابدأ الآن <i>▶</i></a>
+    </div>
+    <div class="hh-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  </section>
+''')
+    parts.append('''  <section class="hh-stats">
+    <div><img src="''' + art + '''data-chart.svg" alt="" width="26" height="26"><b>''' + num(len(live)) + '''</b><small>كورس متاح</small></div>
+    <div><img src="assets/python-logo.svg" alt="" width="26" height="26"><b>''' + num(n_lessons) + '''</b><small>درس ومستوى</small></div>
+    <div><img src="''' + art + '''trophy.svg" alt="" width="26" height="26"><b>''' + num(len(live)) + '''</b><small>شهادة</small></div>
+    <div><img src="''' + art + '''crown.svg" alt="" width="26" height="26"><b>''' + num(len(soon)) + '''</b><small>كورس قريبًا</small></div>
+  </section>
+''')
+    parts.append('  <p class="greet" id="greet" hidden></p>\n')
+    parts.append('  <div class="prog" id="trackProg" hidden><div class="prog-top"><span id="progTxt"></span><span class="prog-pct" id="progPct"></span></div><div class="pbar"><i id="progFill"></i></div></div>\n')
+    parts.append('''  <section class="hh-courses">
+    <div class="hh-head"><h2>كورساتنا</h2><a class="hh-all" href="courses.html">عرض الكل ←</a></div>
+    <div class="hh-grid">
+''')
+    cards = [
+        ('lessons.html', ['assets/python-logo.svg'], 'بايثون من الصفر', num(len(LESSONS)) + ' درس'),
+        ('data.html', [art + 'data-chart.svg'], 'تحليل البيانات', num(n_da) + ' مستوى'),
+    ]
+    for href, imgs, name, meta in cards:
+        imgs_html = ''.join('<img src="%s" alt="" width="120" height="90">' % i for i in imgs)
+        parts.append('      <a class="hc live" href="%s"><span class="hc-art">%s</span><b>%s</b><span class="hc-pill live">متاح الآن ✓</span><span class="hc-bar"><i style="width:0%%"></i></span><small>%s</small></a>\n' % (href, imgs_html, name, meta))
+    soon_cards = [
+        ([art + 'html5.svg', art + 'css3.svg'], 'HTML وCSS'),
+        ([art + 'clapper.svg'], 'مونتاج الفيديو'),
+        ([art + 'tablet.svg'], 'الرسم الرقمي'),
+        ([art + 'shield.svg'], 'الأمن السيبراني'),
+    ]
+    for imgs, name in soon_cards:
+        imgs_html = ''.join('<img src="%s" alt="" width="120" height="90">' % i for i in imgs)
+        parts.append('      <div class="hc soon" aria-disabled="true"><span class="hc-art">%s</span><b>%s</b><span class="hc-pill soon">قريبًا</span></div>\n' % (imgs_html, name))
+    parts.append('''    </div>
+  </section>
+  <section class="hh-quote">
+    <img class="hh-crown" src="''' + art + '''crown.svg" alt="" width="44" height="33">
+    <b>تعلم .. طبق .. ابرع</b>
+    <blockquote>«البرمجة ليست مجرد أكواد بل هي طريقة تفكير مختلفة»<cite>Omar Hani</cite></blockquote>
+  </section>
+  <section class="hh-updates">
+    <div class="hh-head"><h2>آخر التحديثات</h2></div>
+    <div class="hh-up-grid">
+      <article><img src="assets/python-logo.svg" alt="" width="34" height="34"><div><b>المستويات ٣١–٣٥ بفيديوهاتها</b><small>كورس بايثون من الصفر</small></div></article>
+      <article><img src="''' + art + '''data-chart.svg" alt="" width="34" height="34"><div><b>كورس تحليل البيانات بـ ''' + num(n_da) + ''' مستوى</b><small>محتوى جديد</small></div></article>
+      <article><img src="''' + art + '''trophy.svg" alt="" width="34" height="34"><div><b>الشهادة بعد الامتحان النهائي</b><small>الشهادات</small></div></article>
+    </div>
+  </section>
+  <nav class="hh-nav" aria-label="تنقل سريع">
+    <a class="on" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></a>
+    <a href="courses.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h6a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H5zm14 0h-4a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h4z"/></svg><span>كورسات</span></a>
+    <a href="lessons.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8l6 4-6 4z"/></svg><span>دروسي</span></a>
+    <a href="certificate.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 14l-1 7 5-3 5 3-1-7z"/></svg><span>شهاداتي</span></a>
+    <button type="button" data-auth><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0z"/></svg><span>حسابي</span></button>
+  </nav>
+''')
     parts.append(TAIL())
     return ''.join(parts)
 

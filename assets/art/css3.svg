@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4cd7ff"/><stop offset=".55" stop-color="#6d8bff"/><stop offset="1" stop-color="#a855f7"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16224a"/><stop offset="1" stop-color="#0a1030"/></linearGradient><radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4cd7ff" stop-opacity=".55"/><stop offset="1" stop-color="#4cd7ff" stop-opacity="0"/></radialGradient><filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<path d="M30 14h100l-9 116-41 14-41-14z" fill="#264de4"/>
+<path d="M80 18v122l33-11 8-96z" fill="#2965f1"/>
+<path d="M80 44h28l-1 13H80zM80 71h27l-2 26-25 8v-14l13-4 1-13H80z" fill="#fff"/>
+<path d="M52 44h28v13H53zM56 71h24v13H57zM80 97v13l-15-4-1-9z" fill="#ebebeb"/></svg>
