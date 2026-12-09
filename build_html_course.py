@@ -81,7 +81,13 @@ def ht_page(L):
              % (COURSE, disp(n)))
     p.append('  <div class="lesson-wrap">\n  <div class="lesson-main">\n')
     p.append('  <div id="gate" class="gate" hidden><p>المستوى ده محتاج تسجيل دخول بجوجل واشتراك في الكورس، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، والاشتراك مجاني.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>\n')
-    p.append('  <div class="m-note">المستوى ده شرح مكتوب ومحرّر بمعاينة مباشرة، من غير فيديو لسه.</div>\n')
+    slug = 'ht-%02d' % (n - FIRST + 1)
+    if os.path.exists(OUT + 'media/%s.mp4' % slug):
+        poster = (' poster="media/%s.jpg"' % slug) if os.path.exists(OUT + 'media/%s.jpg' % slug) else ''
+        cap = '<b class="lesson-h1">%s</b>%s' % (esc(L['title']), ('<p class="lesson-lede">%s</p>' % esc(L['lede'])) if L.get('lede') else '')
+        p.append('  <div class="player"><div class="video"><video controls playsinline preload="metadata"%s src="media/%s.mp4" aria-label="%s"></video><button class="play-big" type="button" aria-label="\u062a\u0634\u063a\u064a\u0644 \u0627\u0644\u0641\u064a\u062f\u064a\u0648"><span>\u25b6</span></button><span class="hd">HD</span></div><div class="player-cap">%s</div></div>\n' % (poster, slug, esc(L['title']), cap))
+    else:
+        p.append('  <div class="m-note">\u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u062f\u0647 \u0634\u0631\u062d \u0645\u0643\u062a\u0648\u0628 \u0648\u0645\u062d\u0631\u0651\u0631 \u0628\u0645\u0639\u0627\u064a\u0646\u0629 \u0645\u0628\u0627\u0634\u0631\u0629\u060c \u0645\u0646 \u063a\u064a\u0631 \u0641\u064a\u062f\u064a\u0648 \u0644\u0633\u0647.</div>\n')
     p.append('  <div class="tabs" id="lessonTabs" hidden><button class="tab is-active" type="button" data-tab="sharh"><span class="ti">📖</span>شرح المستوى</button><button class="tab" type="button" data-tab="code"><span class="ti">&lt;/&gt;</span>الكود</button><button class="tab" type="button" data-tab="quiz"><span class="ti">?</span>اختبر فهمك</button></div>\n')
     p.append('  <div id="lesson-body">\n  <div class="tabpanel is-active" data-tab="sharh">\n')
     p.append('    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">%s</h1></div>' % esc(L['title']))
@@ -145,7 +151,7 @@ def hub_page():
         'html.html', TOTAL)) + '\n')
     p.append('  <p class="lede">الكورس بيبدأ من أول صفحة HTML، ويمشي لحد صفحة بتتظبط على الموبايل. كل مستوى فيه شرح مكتوب، محرّر بتكتب فيه وتشوف النتيجة على طول، وكويز في الآخر.</p>\n')
     p.append('  <div class="lesson-wrap">\n  <div class="lesson-main">\n')
-    p.append('  <div class="m-note">كل مستوى: شرح مكتوب، محرّر بمعاينة مباشرة، وكويز. مفيش فيديو لسه.</div>\n')
+    p.append('  <div class="m-note">كل مستوى: فيديو شرح بالصوت، وشرح مكتوب، ومحرّر بمعاينة مباشرة، وكويز.</div>\n')
     p.append('  <ul class="lessons-list">\n')
     for L in HT_LESSONS:
         p.append('    <li><a href="%s" data-lesson="%d"><span class="ln">%s</span><span class="lt"><b>%s</b><small>مستوى %s · %s</small></span><span class="lgo">ابدأ المستوى</span></a></li>\n'
