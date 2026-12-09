@@ -63,7 +63,7 @@ TAIL_T = """</main>
 </div></nav>
 <script src="config.js?v=3"></script>
 <script src="hints.js?v=4"></script>
-<script src="video-gate.js?v=5"></script>
+<script src="video-gate.js?v=6"></script>
 <script src="auth.js?v=21"></script>
 <script src="checks.js?v=5"></script>
 <script src="app.js?v=10"></script>
@@ -97,8 +97,9 @@ VIDEO_GATE_JS = r"""/* فيديو المستوى: لازم يتفرج عليه �
         if (box0 && box0.parentNode) {
           var p0 = document.createElement('p');
           p0.className = 'dl-note vid-note';
+          var dc = document.body.getAttribute('data-course') || '';
           var noHw = !!document.querySelector('.ht-editor') ||
-                     document.body.getAttribute('data-course') === 'security';
+                     dc === 'security' || dc === 'art' || dc === 'video';
           p0.textContent = noHw
             ? 'المستوى ده من غير فيديو، والكويز هو اللي بيفتح المستوى اللي بعده.'
             : 'المستوى ده من غير فيديو، فحلّ الواجب هو اللي بيفتح المستوى اللي بعده.';
