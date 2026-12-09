@@ -586,7 +586,7 @@ SOON_CARDS = [(['assets/art/html5.svg', 'assets/art/css3.svg'], 'HTML \u0648CSS'
               (['assets/art/tablet.svg'], '\u0627\u0644\u0631\u0633\u0645 \u0627\u0644\u0631\u0642\u0645\u064a'),
               (['assets/art/shield.svg'], '\u0627\u0644\u0623\u0645\u0646 \u0627\u0644\u0633\u064a\u0628\u0631\u0627\u0646\u064a')]
 
-PATH_ART = {'python': 'assets/python-logo.svg', 'exp': 'assets/art/trophy.svg',
+PATH_ART = {'python': 'assets/python-logo.svg', 'exp': 'assets/art/exp-steps.svg',
             'data': 'assets/art/data-chart.svg'}
 
 def da_count():

@@ -7,7 +7,8 @@
   function stepHref(id, n) {
     if (id === 'python') return 'lesson-' + (n < 10 ? '0' : '') + n + '.html';
     if (id === 'data') { var k = n - 100; return 'da-' + (k < 10 ? '0' : '') + k + '.html'; }
-    return null; /* صفحات exp لسه مش على الموقع */
+    if (id === 'exp') { var j = n - 200; return (j >= 1 && j <= 16) ? 'exp-' + (j < 10 ? '0' : '') + j + '.html' : null; }
+    return null;
   }
   function paint(rows) {
     var P = window.BM_PATH, st = window.BM_pathState(rows || []);
