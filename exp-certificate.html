@@ -52,7 +52,7 @@
 <script>
 (function () {
   'use strict';
-  var COURSE = { id: 'data', name: 'تحليل البيانات', levels: 12, examLesson: 199, first: 201 };
+  var COURSE = { id: 'data', name: 'تحليل البيانات', levels: 13, examLesson: 199, first: 201 };
   var NAMES = { python: 'بايثون', data: 'تحليل البيانات', html: 'HTML', css: 'CSS',
                 video: 'المونتاج', art: 'الرسم الرقمي', security: 'الأمن السيبراني' };
   var msg = document.getElementById('certMsg');
@@ -137,7 +137,7 @@
         return;
       }
       if (!done[COURSE.examLesson]) {
-        say('خلّصت الـ١٢ مستوى كلهم، فاضل الامتحان النهائي (٢٠ سؤال). الشهادة بتطلع بعد ما تنجح فيه.<br><a class="btn primary" href="exp-exam.html" style="margin-top:10px">ابدأ الامتحان</a>');
+        say('خلّصت الـ١٣ مستوى كلهم، فاضل الامتحان النهائي (٢٠ سؤال). الشهادة بتطلع بعد ما تنجح فيه.<br><a class="btn primary" href="exp-exam.html" style="margin-top:10px">ابدأ الامتحان</a>');
         return;
       }
       var name = (p.first_name ? (p.first_name + ' ' + (p.last_name || '')).trim() : (p.display_name || '')).slice(0, 60);
