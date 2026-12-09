@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://accounts.google.com/gsi/client; connect-src 'self' https://qvsyozhqpjgipdcqisux.supabase.co wss://qvsyozhqpjgipdcqisux.supabase.co https://accounts.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://accounts.google.com https://qvsyozhqpjgipdcqisux.supabase.co; base-uri 'self'; form-action 'self' https://accounts.google.com; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحقق من شهادة — برمجة في دقيقة</title>
+<meta name="description" content="اكتب رقم الشهادة واتأكد إنها شهادة صحيحة من منصة برمجة في دقيقة، واعرف اسم صاحبها والكورس وتاريخ الإصدار.">
+<link rel="icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=47">
+<link rel="stylesheet" href="mock.css?v=11">
+<style>
+  .vf-wrap{max-width:640px;margin:0 auto;padding:18px 14px 40px}
+  .vf-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .vf-card h1{font-size:1.35rem;margin:0 0 6px}
+  .vf-card p.lede{margin:0 0 16px;color:var(--muted);line-height:1.9}
+  .vf-row{display:flex;gap:8px;flex-wrap:wrap}
+  .vf-row input{flex:1;min-width:200px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0e1521;color:var(--text);font:inherit;letter-spacing:.06em;text-align:center}
+  .vf-row input:focus{outline:2px solid rgba(99,179,237,.5);outline-offset:1px}
+  .vf-out{margin-top:16px}
+  .vf-ok{border:1px solid rgba(63,185,80,.5);background:rgba(63,185,80,.08);border-radius:14px;padding:14px}
+  .vf-bad{border:1px solid rgba(248,81,73,.5);background:rgba(248,81,73,.08);border-radius:14px;padding:14px}
+  .vf-ok dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:8px 0 0}
+  .vf-ok dt{color:var(--muted);font-size:.86rem}
+  .vf-ok dd{margin:0;font-weight:700}
+  .vf-num{direction:ltr;display:inline-block;letter-spacing:.08em}
+</style>
+</head>
+<body data-page="verify">
+<main class="vf-wrap">
+  <div class="vf-card">
+    <h1>تحقق من شهادة</h1>
+    <p class="lede">اكتب رقم الشهادة اللي مكتوب تحت تاريخ الإصدار، واعرف على طول إن كانت صحيحة، واسم صاحبها، والكورس، وتاريخ الإصدار.</p>
+    <form class="vf-row" id="vfForm" autocomplete="off">
+      <input id="vfInput" type="text" inputmode="latin" spellcheck="false" maxlength="20" placeholder="BM-XXXXXXXX" aria-label="رقم الشهادة" dir="ltr">
+      <button class="btn primary" id="vfBtn" type="submit">تحقق</button>
+    </form>
+    <div class="vf-out" id="vfOut" aria-live="polite"></div>
+    <p class="cert-hint" style="margin-top:18px">الشهادة بتطلع بعد ما تخلص كل مستويات الكورس وتنجح في الامتحان النهائي. <a href="courses.html">شوف الكورسات</a></p>
+  </div>
+</main>
+<footer>برمجة في دقيقة — Omar Hani · <a href="privacy.html">سياسة الخصوصية</a></footer>
+<script src="config.js?v=3"></script>
+<script src="auth.js?v=25"></script>
+<script>
+(function () {
+  'use strict';
+  var NAMES = { python: 'بايثون من الصفر', data: 'تحليل البيانات من الصفر', html: 'HTML وCSS',
+                security: 'الأمن السيبراني', art: 'الرسم الرقمي', video: 'مونتاج الفيديو', exp: 'بناء الخبرات' };
+  var form = document.getElementById('vfForm');
+  var input = document.getElementById('vfInput');
+  var out = document.getElementById('vfOut');
+  var btn = document.getElementById('vfBtn');
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function arDate(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var z = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '/' + z(d.getMonth() + 1) + '/' + z(d.getDate());
+  }
+  function clean(v) { return String(v || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 20); }
+  function check() {
+    var no = clean(input.value);
+    if (no.length < 6) {
+      out.innerHTML = '<div class="vf-bad">اكتب رقم الشهادة كامل، زي <span class="vf-num">BM-49A6C4D2</span>.</div>';
+      return;
+    }
+    btn.disabled = true;
+    out.innerHTML = '<div class="vf-card" style="border-style:dashed">بندور على الشهادة…</div>';
+    window.BM_auth.rpc('rpc/bm_cert_verify', { method: 'POST', body: JSON.stringify({ p_number: no }) })
+      .then(function (rows) {
+        var r = Array.isArray(rows) ? rows[0] : (rows && rows.course ? rows : null);
+        if (!r) {
+          out.innerHTML = '<div class="vf-bad"><b>مفيش شهادة بالرقم ده.</b><br>اتأكد من الرقم اللي تحت تاريخ الإصدار، أو اسأل صاحب الشهادة يبعتهولك تاني.</div>';
+          return;
+        }
+        out.innerHTML = '<div class="vf-ok"><b>شهادة صحيحة ✓</b>' +
+          '<dl><dt>الاسم</dt><dd>' + esc(r.holder) + '</dd>' +
+          '<dt>الكورس</dt><dd>' + esc(NAMES[r.course] || r.course) + '</dd>' +
+          '<dt>تاريخ الإصدار</dt><dd dir="ltr">' + esc(arDate(r.issued_at)) + '</dd>' +
+          '<dt>رقم الشهادة</dt><dd class="vf-num">' + esc(no) + '</dd></dl></div>';
+      })
+      .catch(function () {
+        out.innerHTML = '<div class="vf-bad">مش قادرين نوصل للسيرفر دلوقتي. جرّب تاني بعد شوية.</div>';
+      })
+      .then(function () { btn.disabled = false; });
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); check(); });
+  var q = new URLSearchParams(location.search).get('no');
+  if (q) { input.value = clean(q); check(); }
+})();
+</script>
+</body>
+</html>

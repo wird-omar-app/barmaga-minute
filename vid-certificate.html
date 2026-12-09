@@ -106,6 +106,12 @@
     if (s.length > 40) s = s.slice(0, 40).trim();
     return s;
   }
+  // الرقم الرسمي من السيرفر (يتسجل مرة واحدة لكل متعلم وكورس) ولو الشبكة وقعت بنستخدم رقم محلي
+  function issueNumber(name) {
+    return window.BM_auth.rpc('rpc/bm_cert_issue', { method: 'POST', body: JSON.stringify({ p_course: COURSE.id, p_name: name }) })
+      .then(function (d) { return typeof d === 'string' ? d : ((d && d.number) || ''); })
+      .catch(function () { return ''; });
+  }
   function certNo(uid) {
     var h = 0;
     for (var i = 0; i < uid.length; i++) { h = (h * 31 + uid.charCodeAt(i)) >>> 0; }
@@ -117,7 +123,8 @@
   function font(size, weight) { return (weight || 700) + ' ' + size + 'px ' + F; }
   var P = { nameX: 786, nameY: 480, nameMax: 600, nameSize: 88,
             courseX: 800, courseY: 662, courseMax: 540, courseSize: 66,
-            dateX: 1147, dateY: 950, dateSize: 38 };
+            dateX: 1147, dateY: 950, dateSize: 38,
+            numX: 1072, numY: 972, numSize: 18 };
   function draw(art, logo, name, courseName, dateStr, number) {
     var ctx = cv.getContext('2d');
     ctx.drawImage(art, 0, 0, cv.width, cv.height);
@@ -139,6 +146,11 @@
     ctx.fillStyle = '#0e1f5a';
     ctx.font = font(P.dateSize, 800);
     ctx.fillText(dateStr, P.dateX, P.dateY);
+    // verification number, under the issue date, so a shared PNG can be checked
+    ctx.textAlign = 'right';
+    ctx.font = font(P.numSize, 800);
+    ctx.fillStyle = 'rgba(14,31,90,.85)';
+    ctx.fillText(number, P.numX, P.numY);
   }
   function show(name, courseName, dateStr, number) {
     var art = new Image();
@@ -160,7 +172,20 @@
       logoImg = new Image(); logoImg.onload = go; logoImg.onerror = go; logoImg.src = 'cert-py.png?v=1';
     };
     art.src = 'cert-mock.jpg?v=1';
-    var nEl = document.getElementById('certNo'); if (nEl) nEl.textContent = 'رقم الشهادة: ' + number;
+    var nEl = document.getElementById('certNo');
+    if (nEl) {
+      nEl.textContent = '';
+      nEl.appendChild(document.createTextNode('رقم الشهادة: '));
+      var numB = document.createElement('b');
+      numB.setAttribute('dir', 'ltr');
+      numB.textContent = number;
+      nEl.appendChild(numB);
+      nEl.appendChild(document.createTextNode(' · '));
+      var vLink = document.createElement('a');
+      vLink.href = 'verify.html?no=' + encodeURIComponent(number);
+      vLink.textContent = 'اتأكد منها من صفحة التحقق';
+      nEl.appendChild(vLink);
+    }
   }
   window.BM_auth.authUser().then(function (u) {
     if (!u) {
@@ -187,7 +212,9 @@
       var d = new Date();
       var z = function (n) { return (n < 10 ? '0' : '') + n; };
       var dateStr = d.getFullYear() + '/' + z(d.getMonth() + 1) + '/' + z(d.getDate());
-      show(name, NAMES[COURSE.id] || COURSE.name, dateStr, certNo(u.id));
+      issueNumber(name).then(function (num) {
+        show(name, NAMES[COURSE.id] || COURSE.name, dateStr, num || certNo(u.id));
+      });
     });
   });
 })();
