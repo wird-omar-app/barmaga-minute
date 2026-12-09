@@ -38,6 +38,8 @@ HEAD = """<!doctype html>
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{base}logo.jpg">
 <meta property="og:site_name" content="برمجة في دقيقة">
+<meta name="author" content="OMAR HANI">
+<meta name="copyright" content="جميع الحقوق محفوظة — عمر هاني — ٢٠٢٦">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
 <link rel="stylesheet" href="style.css?v=48">
@@ -52,7 +54,7 @@ HEAD = """<!doctype html>
 HEAD = HEAD.replace('{stamp}', STAMP)
 
 TAIL_T = """</main>
-<footer class="sig"><div class="sig-in"><span class="sig-name">OMAR HANI</span><span class="sig-tag">تعلم .. طور نفسك .. حقق أحلامك</span><span class="sig-bars"><i></i><i></i><i></i></span></div><div class="sig-links"><a href="privacy.html">سياسة الخصوصية</a></div></footer>
+<footer class="sig"><div class="sig-in"><span class="sig-name">OMAR HANI</span><span class="sig-tag">تعلم .. طور نفسك .. حقق أحلامك</span><span class="sig-bars"><i></i><i></i><i></i></span></div><div class="sig-links"><a href="privacy.html">سياسة الخصوصية</a><a href="rights.html">حقوق المحتوى والشروط</a><span class="sig-cr">جميع الحقوق محفوظة — عمر هاني — ٢٠٢٦</span></div></footer>
 </div>
 <nav class="mk-tabs" aria-label="التنقل الرئيسي"><div class="mk-tabs-in">
 <a href="index.html" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 11h2.5v9h5v-6h3v6h5v-9H21z"/></svg><span>الرئيسية</span></a>
@@ -828,6 +830,37 @@ def hh_cards_html():
     out.append('  </div>\n')
     return ''.join(out)
 
+def rights_page():
+    title = 'حقوق المحتوى والشروط — برمجة في دقيقة'
+    desc = 'حقوق المحتوى والشروط: المحتوى ملك عمر هاني، والمشاهدة للاستخدام الشخصي، وممنوع إعادة النشر أو الرفع.'
+    parts = [HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/',
+                         header=site_header(0), lesson=0, total=len(LESSONS), need=0)]
+    parts.append('''  <section class="hh-hero" style="grid-template-columns:1fr">
+    <div class="hh-copy">
+      <h1>حقوق المحتوى والشروط</h1>
+      <p class="lede">الموقع ده محتواه من كتابة وتصميم عمر هاني، ومتاح لك تتعلم منه.</p>
+    </div>
+  </section>
+  <section class="sec-body">
+    <h2>الملكية</h2>
+    <p>كل المحتوى على الموقع — الدروس، الشرح المكتوب، الفيديوهات، الصور والرسومات، الأسئلة والامتحانات، وتصميم الصفحات — ملك عمر هاني، ومحمي بحقوق النشر.</p>
+    <h2>الاستخدام المسموح</h2>
+    <p>المشاهدة والقراءة والتعلّم شخصيًا. تقدر تطبّق اللي بتتعلمه في مشاريعك، وده هدف الموقع أصلًا.</p>
+    <h2>اللي ممنوع</h2>
+    <p>ممنوع إعادة نشر المحتوى أو رفعه على أي منصة تانية، وممنوع بيعه أو تضمينه في كورس أو منتج مدفوع، وممنوع نسخ الشرح أو الأسئلة أو تعديلها ونشرها باسم تاني، وممنوع إزالة العلامة المائية من الفيديوهات أو الصور.</p>
+    <h2>الشهادات</h2>
+    <p>الشهادة اللي بتطلع من الموقع باسم صاحبها، ومتاحة للتحقق منها برقمها على صفحة التحقق. الشهادة بتاعة صاحبها بس، وممنوع تعديلها أو إعادة إصدارها باسم حد تاني.</p>
+    <h2>المحتوى للتعلّم</h2>
+    <p>كل المحتوى هنا لأغراض التعلّم فقط، وبيتقدم كما هو من غير أي ضمان. الأمثلة والأوامر الأمنية والتجارب معمولة بهدف الحماية والتعلّم، ومتستخدمهاش على أنظمة مش بتاعتك أو من غير إذن.</p>
+    <h2>التبليغ</h2>
+    <p>لو لقيت محتوى من الموقع ده منشور في مكان تاني من غير إذن، أو لقيت خطأ أو ثغرة، كلّمنا على omarhani.python@gmail.com.</p>
+    <p class="muted">آخر تحديث: ديسمبر ٢٠٢٦</p>
+  </section>
+''')
+    parts.append(TAIL_T.replace('{stamp}', STAMP))
+    return ''.join(parts)
+
+
 def home_page():
     title = 'برمجة في دقيقة — اتعلم البرمجة بالمصري'
     desc = 'كورسات برمجة بالعربي المصري: بايثون من الصفر وتحليل البيانات، مستوى ورا مستوى، مع فيديو وشرح وكويز في كل درس.'
@@ -1014,6 +1047,8 @@ def privacy_page():
 
 open(OUT + 'privacy.html', 'w', encoding='utf-8').write(privacy_page())
 print('privacy.html ok')
+open(OUT + 'rights.html', 'w', encoding='utf-8').write(rights_page())
+print('rights.html ok')
 
 open(OUT + 'courses.html', 'w', encoding='utf-8').write(courses_page())
 print('courses.html ok')
