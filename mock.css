@@ -366,3 +366,10 @@ body:not(.home) .tab .ti.q{display:inline-grid!important;place-items:center;widt
   .mk-grid{grid-template-columns:1fr}
   .mk-ut b{max-width:104px;font-size:.78rem}
 }
+
+/* ---------- اسم المدرب في الهيدر (تحت الشعار) ---------- */
+.mk-logo a{display:block;line-height:0}
+.mk-coach{display:flex;align-items:center;justify-content:center;gap:6px;line-height:1.2;margin-top:3px;white-space:nowrap}
+.mk-coach i{font-style:normal;font-size:.6rem;font-weight:700;color:#0b1024;background:linear-gradient(180deg,#ffd24a,#ffb300);border-radius:999px;padding:1px 7px;letter-spacing:.02em}
+.mk-coach b{font-size:.72rem;font-weight:800;color:#ffd24a;letter-spacing:.01em}
+@media(max-width:430px){.mk-coach{gap:5px;margin-top:2px}.mk-coach i{font-size:.54rem;padding:1px 6px}.mk-coach b{font-size:.66rem}}

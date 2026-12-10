@@ -64,7 +64,7 @@ CROWN = '<img class="pf-crown" src="assets/art/crown.svg" alt="" width="22" heig
 def profile_page():
     hdr = ('<header class="mk-top"><div class="mk-in">'
       '<a class="pf-ic" href="settings.html" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><path d="M19.400 13a7.500 7.500 0 0 0 0-2l2.100-1.600-2-3.500-2.500 1a7.600 7.600 0 0 0-1.700-1L15 3.200h-4l-.4 2.700a7.600 7.600 0 0 0-1.700 1l-2.500-1-2 3.500L6.600 11a7.500 7.500 0 0 0 0 2l-2.100 1.600 2 3.500 2.500-1c.5.400 1.100.7 1.700 1l.4 2.700h4l.4-2.700c.6-.3 1.200-.6 1.700-1l2.500 1 2-3.500zM12 15.500a3.500 3.500 0 1 1 0-7 3.500 3.500 0 0 1 0 7z"/></svg></a>'
-      '<a class="mk-logo" href="index.html"><img src="assets/mock/logo.webp" alt="برمجة في دقيقة by Omar Hani" width="190" height="52"></a>'
+      '<div class="mk-logo"><a href="index.html"><img src="assets/mock/logo.webp" alt="برمجة في دقيقة by Omar Hani" width="190" height="52"></a><span class="mk-coach"><i>المدرب</i><b>عمر هاني</b></span></div>'
       '<button class="pf-ic pf-bell" id="pfBell" type="button" aria-label="الإشعارات"><svg viewBox="0 0 24 24"><path d="M12 22a2.500 2.500 0 0 0 2.400-2h-4.800A2.500 2.500 0 0 0 12 22zm7-6v-5a7 7 0 0 0-5.500-6.800V3.500a1.500 1.500 0 0 0-3 0v.7A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg><i class="pf-badge" id="pfBadge" hidden></i></button>'
       '</div></header>\n<div class="pf-pop" id="pfPop" hidden>مفيش إشعارات جديدة.</div>\n')
     tiles = [('pfLessons', '١٢', 'دروس مشاهدة', 'book'), ('pfCourses', '٦', 'كورسات مكتملة', 'play'), ('pfAvg', '', 'معدل التقدم', 'chart'), ('pfPts', '', 'نقطة خبرة', 'cup')]
