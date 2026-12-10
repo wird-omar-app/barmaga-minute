@@ -48,6 +48,9 @@
   function go() {
     if (!window.BM_PATH || !window.BM_pathState || !document.getElementById('bmPathWrap')) return;
     if (window.BM_auth && window.BM_auth.loadProgress) {
+      /* من غير جلسة مفيش تقدم في الحساب: منبعتش طلب هيترفض بـ401 */
+      var sess = window.BM_auth.getSession ? window.BM_auth.getSession() : null;
+      if (!sess) { paint([]); return; }
       window.BM_auth.loadProgress().then(paint).catch(function () { paint([]); });
     }
   }
