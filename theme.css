@@ -782,3 +782,108 @@ body:not(.home) .icon-btn svg,body:not(.home) .icon-btn.me svg{fill:#9AA3AD!impo
 body:not(.home) .pf-title{background:#111316!important;border:1px solid #242830!important;box-shadow:none!important}
 body:not(.home) .pf-title b,body:not(.home) .pf-title a{color:#E7EAEE!important}
 body:not(.home) .pf-box,body:not(.home) .pf-tile{background:#111316!important;border:1px solid #242830!important}
+
+/* ===================== PASS-TWO FIXES ===================== */
+/* 1) phone header: the logo may never collide with the points pill.
+   The pill moves next to the sign-in chip and the logo is allowed to shrink. */
+@media (max-width:560px){
+  .mk-in{gap:6px!important;padding:8px 10px!important}
+  .mk-menu{order:1!important;flex:0 0 auto!important}
+  .mk-logo{order:2!important;flex:1 1 auto!important;min-width:0!important;overflow:hidden!important}
+  .mk-logo a{display:block!important;line-height:0!important}
+  .mk-logo img{width:auto!important;height:auto!important;max-height:34px!important;max-width:100%!important;object-fit:contain}
+  .mk-pts{order:3!important;flex:0 0 auto!important;padding:4px 8px!important;gap:0!important;border-color:#242830!important}
+  .mk-pts img{display:none!important}
+  .mk-pts small{display:none!important}
+  .mk-pts b{font-size:12px!important;line-height:1.2!important}
+  .mk-user{order:4!important;flex:0 0 auto!important;max-width:112px!important;padding:2px 2px!important}
+  .mk-av{width:28px!important;height:28px!important;flex:0 0 28px!important}
+  .mk-ut b{max-width:72px!important;font-size:11.5px!important}
+}
+/* 2) desktop course card: the cover mark takes the slot that read as an empty hole,
+   and the progress rule spans the card instead of stopping short. */
+@media (min-width:721px){
+  .ps-art{display:grid!important;place-items:center!important;flex:0 0 60px!important;
+    width:60px!important;height:60px!important;border:1px solid #242830!important;background:#0E1012!important}
+  .ps-art img{width:32px!important;height:auto!important;max-height:32px!important;
+    filter:grayscale(1) brightness(1.75)!important;opacity:.92!important}
+  .ps-body{flex:1 1 auto!important;align-items:stretch!important}
+  .ps-bar{max-width:none!important;width:100%!important}
+  .ps-name,.ps-meta,.ps-note{text-align:start!important}
+}
+/* 3) desktop: the fixed bottom tab bar duplicated the drawer and sat over the content.
+   Above tablet width the drawer is the nav. */
+@media (min-width:900px){
+  .mk-tabs{display:none!important}
+  body,body.home{padding-bottom:0!important}
+}
+@media (min-width:900px){
+  /* topic tiles: four across and the cover mark back, so a tile is not half empty */
+  .hh-grid,.soon-grid{grid-template-columns:repeat(4,1fr)!important}
+  .hc-art{display:grid!important;place-items:center!important;height:56px!important;margin:0 0 10px!important}
+  .hc-art img{width:auto!important;height:38px!important;max-width:100%!important;
+    filter:grayscale(1) brightness(1.75)!important;opacity:.92!important}
+  /* updates: three across instead of three full-width rows */
+  .hh-up-grid{display:grid!important;grid-template-columns:repeat(3,1fr)!important}
+  .hh-up-grid article{border-inline-start:1px solid #242830!important}
+  .hh-up-grid article:first-child{border-inline-start:0!important}
+}
+
+/* ===================== PASS-TWO FIXES 4: profile + certificate leftovers ===================== */
+/* profile: the pieces pages-ui and the profile markup draw, finished flat */
+body .pf-ic{width:40px!important;height:40px!important;border:1px solid #242830!important;
+  background:transparent!important;box-shadow:none!important;color:#9AA3AD!important}
+body .pf-ic svg{fill:#9AA3AD!important;width:20px!important;height:20px!important}
+body .pf-ic:hover{border-color:#5FD08A!important}
+body .pf-ic .pf-badge{background:#5FD08A!important;color:#08130C!important;font-weight:700!important;
+  border:0!important;box-shadow:none!important}
+body .pf-pop{background:#111316!important;border:1px solid #242830!important;box-shadow:none!important;color:#E7EAEE!important}
+body .pf-lvl{background:transparent!important;border:1px solid #2C313A!important;color:#E7EAEE!important;
+  box-shadow:none!important;border-radius:0!important;font-weight:600!important;padding:3px 10px!important;font-size:12px!important}
+body .pf-lvl b{color:#5FD08A!important}
+body .pf-role{border-color:#2C313A!important;color:#9AA3AD!important;background:transparent!important}
+body .pf-tag{color:#6D757E!important}
+body .pf-id h1{color:#E7EAEE!important;font-weight:600!important}
+body .pf-av{border:1px solid #2C313A!important;box-shadow:none!important;background:#15181C!important}
+body .pf-tile{border:1px solid #242830!important;border-radius:0!important;box-shadow:none!important;background:#111316!important}
+body .pf-tile b{color:#E7EAEE!important;font-family:"PlexMon",monospace!important;font-weight:500!important}
+body .pf-tile small{color:#6D757E!important}
+body .pf-ach img{border-radius:0!important}
+body .pf-ach span{color:#6D757E!important}
+body .pf-ach.on span{color:#E7EAEE!important;font-weight:600!important}
+body .pf-cert{border:1px solid #242830!important;border-radius:0!important;background:#111316!important;
+  color:#E7EAEE!important;box-shadow:none!important}
+body .pf-cert b{color:#E7EAEE!important}
+body .pf-cert span{color:#5FD08A!important;font-weight:600!important}
+body .pf-cert .mk-btn{background:transparent!important;border:1px solid #2C313A!important;color:#E7EAEE!important}
+body .pf-row{border:0!important;border-radius:0!important;background:#0E1012!important}
+body .pf-row summary{color:#E7EAEE!important}
+body .pf-row summary b{font-weight:500!important;font-size:14px!important}
+body .pf-row summary i{color:#6D757E!important;font-size:14px!important}
+body .pf-body{background:#0B0C0E!important;color:#9AA3AD!important}
+body .pf-prow{background:#111316!important;border:1px solid #242830!important;border-radius:0!important;box-shadow:none!important;color:#E7EAEE!important}
+body .pf-prow b{color:#E7EAEE!important}
+body .pf-prow small{color:#6D757E!important}
+/* certificate: the frame and the seal, flat */
+body .cert-canvas{border:1px solid #242830!important;box-shadow:none!important;background:#0E1012!important}
+body .cert-canvas b,body .cert-canvas strong{color:#E7EAEE!important}
+body .sig-links a,body .sig-cr,body .sig-tag{color:#6D757E!important}
+body .pf-title b{background:transparent!important;border:1px solid #242830!important;border-radius:0!important;
+  box-shadow:none!important;color:#E7EAEE!important;font-size:11.5px!important;font-weight:600!important;
+  padding:5px 12px!important;letter-spacing:.06em!important}
+body .mk-pager .restart{background:transparent!important;border:1px solid #2C313A!important;
+  box-shadow:none!important;color:#E7EAEE!important}
+/* lesson + exam leftovers: number badges, copy button, top pills, emoji */
+body .read .lc-ic{background:transparent!important;box-shadow:none!important;border:1px solid #2C313A!important;
+  border-radius:0!important;color:#9AA3AD!important;width:26px!important;height:26px!important}
+body .read .lcard:not(.tip) .lc-ic::before{font-size:11px!important;color:#9AA3AD!important;font-weight:500!important;
+  font-family:"PlexMon",monospace!important}
+body .read .lcard.tip .lc-ic{background:none!important;box-shadow:none!important;border:0!important;
+  color:#5FD08A!important;font-size:14px!important;width:auto!important}
+body .read .lcard b,body .read .lcard h3,body .read .lcard h4{color:#E7EAEE!important}
+body .nav-pill{background:transparent!important;border:1px solid #242830!important;color:#9AA3AD!important;box-shadow:none!important}
+body .nav-pill .ni{display:none!important}
+body:not(.home) .copy-btn{background:transparent!important;border:1px solid #2C313A!important;color:#9AA3AD!important;box-shadow:none!important}
+body .cert-canvas b{color:#E7EAEE!important}
+body .ps--open .ps-num,body .ps--done .ps-num,body .ps--locked .ps-num{background:transparent!important;
+  border:0!important;color:#5A616A!important;border-radius:0!important;box-shadow:none!important}

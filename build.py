@@ -77,7 +77,7 @@ HEAD = """<!doctype html>
 <link rel="apple-touch-icon" href="logo.jpg">
 <link rel="stylesheet" href="style.css?v=54">
 <link rel="stylesheet" href="mock.css?v=16">
-<link rel="stylesheet" href="theme.css?v=1">
+<link rel="stylesheet" href="theme.css?v=3">
 </head>
 <body data-lesson="{lesson}" data-total="{total}">
 <script>try{{if({need})document.documentElement.className+=" locked";}}catch(e){{}}</script>
@@ -106,7 +106,7 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="video-gate.js?v=8"></script>
 <script src="auth.js?v=36"></script>
 <script src="checks.js?v=5"></script>
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 <script src="path.js?v=1"></script>
 <script src="path-ui.js?v=1"></script>
 <script src="shell.js?v=6"></script>

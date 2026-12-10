@@ -23,7 +23,7 @@ CSP = (
 TAG = '<meta http-equiv="Content-Security-Policy" content="%s">\n' % CSP
 
 # bump cache-busting version for scripts that changed in this batch
-BUMPS = {'auth.js': 34, 'shell.js': 5, 'pages-ui.js': 6, 'app.js': 11}
+BUMPS = {'auth.js': 36, 'shell.js': 6, 'pages-ui.js': 6, 'app.js': 11}
 
 BASE = 'https://wird-omar-app.github.io/barmaga-minute/'
 NOINDEX = {'profile.html','settings.html','favorites.html','my-courses.html','leaderboard.html',
@@ -31,13 +31,13 @@ NOINDEX = {'profile.html','settings.html','favorites.html','my-courses.html','le
            'sec-certificate.html','vid-certificate.html'}
 
 # رابط ثيم «المحرر»: أي صفحة ناقصها الرابط بيتضاف لها هنا (آخر خطوة، idempotent)
-THEME = '<link rel="stylesheet" href="theme.css?v=2">'
+THEME = '<link rel="stylesheet" href="theme.css?v=3">'
 themed = 0
 for path in sorted(glob.glob(OUT + '*.html')):
     with open(path, encoding='utf-8') as f:
         s0 = f.read()
     if 'theme.css' in s0:
-        s2 = re.sub(r'theme\.css\?v=\d+', 'theme.css?v=2', s0)
+        s2 = re.sub(r'theme\.css\?v=\d+', 'theme.css?v=3', s0)
         if s2 != s0:
             with open(path, 'w', encoding='utf-8') as f:
                 f.write(s2)
