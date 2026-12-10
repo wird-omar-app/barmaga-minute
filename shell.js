@@ -46,9 +46,16 @@
     { min: 1, label: '\u0645\u062a\u0639\u0644\u0645 \u0645\u0628\u062a\u062f\u0626' },
     { min: 0, label: '\u0645\u062a\u0639\u0644\u0645 \u062c\u062f\u064a\u062f' }
   ];
-  function compute(rows) {
-    var done = {}, pts = 0;
+  function compute(rows, aw) {
+    var done = {}, pts = 0, bonus = 0, badges = {};
     (rows || []).forEach(function (r) { var n = parseInt(r.lesson, 10); if (n) { done[n] = true; pts += parseInt(r.points, 10) || 0; } });
+    /* منح مختومة من الإدارة (حساب المدرب): نقاط وأوسمة مش جاية من دروس */
+    (aw || []).forEach(function (a) {
+      if (!a) return;
+      if (a.kind === 'points') bonus += parseInt(a.points, 10) || 0;
+      else if (a.kind === 'badge' && a.code) badges[a.code] = true;
+    });
+    pts += bonus;
     var exams = {}; COURSES.forEach(function (c) { exams[c.exam] = true; });
     var lessons = 0, n;
     for (n in done) if (!exams[n]) lessons++;
@@ -63,7 +70,7 @@
     });
     var lvl = LEVELS[LEVELS.length - 1].label;
     for (var j = 0; j < LEVELS.length; j++) if (lessons >= LEVELS[j].min) { lvl = LEVELS[j].label; break; }
-    return { points: pts, lessons: lessons, finished: finished, avg: started ? Math.round(sumPct / started) : 0, per: per, level: lvl, courses: COURSES };
+    return { points: pts, bonus: bonus, badges: badges, lessons: lessons, finished: finished, avg: started ? Math.round(sumPct / started) : 0, per: per, level: lvl, courses: COURSES };
   }
   window.BM_STATS = null;
   window.BM_COURSES = COURSES;
@@ -97,11 +104,14 @@
       var av = document.getElementById('mkAv');
       if (av && m.avatar_url) { av.src = m.avatar_url; av.referrerPolicy = 'no-referrer'; }
       A.loadProgress().then(function (rows) {
-        var st = compute(rows);
-        st.user = u;
-        window.BM_STATS = st;
-        paint(st);
-        document.dispatchEvent(new CustomEvent('bm:stats', { detail: st }));
+        var aw = A.awards ? A.awards() : Promise.resolve([]);
+        return aw.then(function (list) {
+          var st = compute(rows, list);
+          st.user = u;
+          window.BM_STATS = st;
+          paint(st);
+          document.dispatchEvent(new CustomEvent('bm:stats', { detail: st }));
+        });
       });
     }, function () { document.dispatchEvent(new CustomEvent('bm:stats', { detail: null })); });
   }

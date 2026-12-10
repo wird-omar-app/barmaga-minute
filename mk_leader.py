@@ -43,9 +43,9 @@ STYLE = u'''<style>
 
 SCRIPTS = u'''<script src="config.js?v=3"></script>
 <script src="hints.js?v=4"></script>
-<script src="auth.js?v=34"></script>
+<script src="auth.js?v=35"></script>
 <script src="app.js?v=10"></script>
-<script src="shell.js?v=4"></script>
+<script src="shell.js?v=5"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   var box = document.getElementById('board');

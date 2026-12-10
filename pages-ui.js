@@ -63,8 +63,16 @@
       if (st.level === 'متعلم مميز') show('pfCrown', true);
       if (m.avatar_url) { var av = $('pfAv'); av.src = m.avatar_url; av.referrerPolicy = 'no-referrer'; }
       Array.prototype.forEach.call(document.querySelectorAll('[data-ach]'), function (e) {
-        var k = e.getAttribute('data-ach'); if (ACH[k]) e.classList.toggle('on', !!ACH[k](st));
+        var k = e.getAttribute('data-ach'); e.classList.toggle('on', !!(ACH[k] && ACH[k](st)) || !!(st.badges && st.badges[k]));
       });
+      if (st.bonus) {
+        var achs = document.querySelector('.pf-achs');
+        if (achs && !document.getElementById('pfAwardNote')) {
+          var an = document.createElement('p'); an.className = 'mk-dim'; an.id = 'pfAwardNote';
+          an.textContent = 'النقاط والأوسمة دي ممنوحة لحساب المدرب من إدارة الموقع، مش من دروس محلولة.';
+          achs.parentNode.insertBefore(an, achs.nextSibling);
+        }
+      }
       var certs = st.courses.filter(function (c) { return c.cert && st.per[c.id].passed; });
       $('pfCerts').innerHTML = certs.length ? certs.map(function (c) {
         return '<div class="pf-cert"><img src="assets/mock/medal.webp" alt=""><div><b>شهادة إتمام كورس</b><span>' + esc(c.name) + '</span></div><a class="mk-btn" href="' + c.cert + '">شاهد الشهادة</a></div>';

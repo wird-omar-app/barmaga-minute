@@ -153,6 +153,11 @@
   function loadProgress() {
     return rest('bm_progress?select=lesson,points&order=lesson').catch(function () { return []; });
   }
+  /* منح المدرب: صفوف مختومة في bm_awards. مش بتتحسب في ترتيب الطلبة،
+     ومفيش دالة بتعيد حسابها، فمش بتتمسح ولا بتقل مع أي إعادة حساب. */
+  function awards() {
+    return rest('bm_awards?select=kind,code,points&order=created_at').catch(function () { return []; });
+  }
   function saveProgress(lesson) {
     return authUser().then(function (u) {
       if (!u) return { saved: false };
@@ -587,7 +592,7 @@
     });
   }
   function loadProfile() {
-    return rest('bm_profiles?select=id,display_name,first_name,last_name,phone&limit=1').then(function (rows) {
+    return rest('bm_profiles?select=id,display_name,first_name,last_name,phone,role,award_sealed&limit=1').then(function (rows) {
       return (rows && rows[0]) || null;
     }).catch(function () { return null; });
   }
@@ -664,5 +669,5 @@
       });
     };
   }
-  window.BM_auth = { leaderboard: leaderboard, getSession: getSession, signIn: signIn, signOut: signOut, authUser: authUser, loadProgress: loadProgress, profile: loadProfile, save: saveProgress, toast: toast, rpc: rest };
+  window.BM_auth = { leaderboard: leaderboard, awards: awards, getSession: getSession, signIn: signIn, signOut: signOut, authUser: authUser, loadProgress: loadProgress, profile: loadProfile, save: saveProgress, toast: toast, rpc: rest };
 })();
