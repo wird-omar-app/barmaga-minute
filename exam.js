@@ -29,6 +29,15 @@
   }
 
 
+  /* رسايل حدود السيرفر: كول داون بعد الرسوب، حد ٣ محاولات في ٢٤ ساعة، ومحاولة عدّت ساعتين */
+  function limitMsg(err) {
+    var s = String((err && err.message) || err || '');
+    if (s.indexOf('COOLDOWN') !== -1) return 'آخر محاولة كانت من غير نجاح، والقاعدة إنك تستنى ساعة قبل المحاولة الجاية. جرّب تاني بعد ساعة.';
+    if (s.indexOf('TOO_MANY_ATTEMPTS') !== -1) return 'وصلت للحد الأقصى: ٣ محاولات في ٢٤ ساعة. أول محاولة من التلاتة لما تكمل ٢٤ ساعة، تقدر تبدأ محاولة جديدة.';
+    if (s.indexOf('ATTEMPT_EXPIRED') !== -1) return 'المحاولة دي خلص وقتها (ساعتين) قبل ما تتسلّم، فمش هتتصحح. اضغط «إعادة الاختبار» عشان تبدأ محاولة جديدة.';
+    return '';
+  }
+
   function codeOf(q) {
     var m = String(q).match(/(print\([^)]*\)|len\([^)]*\)|range\([^)]*\)|sorted\([^)]*\)|list\(zip\([^)]*\)\)|math\.sqrt\([^)]*\)|import math|[A-Za-z_][A-Za-z0-9_]*\.sort\(\)|"[^"]*"\.split\([^)]*\)|" "\.join\([^)]*\)|\[x \* 2 for[^\]]*\])/);
     return m ? m[0] : '';
@@ -52,8 +61,8 @@
         });
         renderQuiz();
       })
-      .catch(function () {
-        if (host) host.innerHTML = '<p class="feedback show bad">مش قادرين نحمّل الامتحان دلوقتي. حدّث الصفحة وجرّب تاني.</p>';
+      .catch(function (err) {
+        if (host) host.innerHTML = '<p class="feedback show bad">' + esc(limitMsg(err) || 'مش قادرين نحمّل الامتحان دلوقتي. حدّث الصفحة وجرّب تاني.') + '</p>';
       });
   }
 
@@ -65,7 +74,7 @@
     out.push('<div class="ex-top">');
     out.push('<div class="ex-prog"><div class="ex-prog-row"><span class="ex-count">السؤال <b id="exQn">' + arNum(0) + '</b> / ' + arNum(N) + '</span><span class="ex-hint">أجب على جميع الأسئلة</span></div><div class="ex-bar"><i id="exBar"></i></div></div>');
     out.push('</div>');
-    out.push('<p class="ex-note">' + arNum(N) + ' سؤال. محتاج ' + arNum(PASS) + ' صح عشان تنجح. الامتحان من غير وقت، وتقدر تعيده كتير.</p>');
+    out.push('<p class="ex-note">' + arNum(N) + ' سؤال. محتاج ' + arNum(PASS) + ' صح عشان تنجح. المحاولة مدتها ساعتين وبعدها بتتقفل، ولو ما نجحتش بتستنى ساعة قبل ما تبدأ تاني، والحد الأقصى ٣ محاولات في ٢٤ ساعة.</p>');
     out.push('<ol class="q-list ex-list">');
     var letters = ['A', 'B', 'C', 'D', 'E', 'F'];
     state.items.forEach(function (it, qi) {
@@ -111,9 +120,9 @@
     if (btn) { btn.disabled = true; btn.textContent = 'بيتصحح…'; }
     window.BM_auth.rpc('rpc/bm_exam_grade', { method: 'POST', body: JSON.stringify({ p_attempt: state.attempt, p_answers: answers }) })
       .then(function (res) { showResult(res, fb); })
-      .catch(function () {
+      .catch(function (err) {
         fb.className = 'feedback show bad';
-        fb.textContent = 'حصلت مشكلة في تصحيح الامتحان. جرّب تبعته تاني.';
+        fb.textContent = limitMsg(err) || 'حصلت مشكلة في تصحيح الامتحان. جرّب تبعته تاني.';
         if (btn) { btn.disabled = false; btn.textContent = 'إرسال الإجابة'; }
       });
   }
@@ -141,7 +150,7 @@
     var passed = !!res.passed;
     fb.className = 'feedback show ' + (passed ? 'ok' : 'bad');
     fb.innerHTML = 'نتيجتك: <b>' + arNum(right) + ' من ' + arNum(N) + '</b>. ' +
-      (passed ? 'مبروك، نجحت في الامتحان النهائي! 🎉' : 'محتاج ' + arNum(PASS) + ' صح عشان تنجح. شوف التفسير تحت كل سؤال، وجرّب تاني — المحاولات مفتوحة.');
+      (passed ? 'مبروك، نجحت في الامتحان النهائي! 🎉' : 'محتاج ' + arNum(PASS) + ' صح عشان تنجح. شوف التفسير تحت كل سؤال، وتقدر تبدأ محاولة جديدة بعد ساعة.');
     var retry = $('#examRetry');
     if (retry) retry.hidden = false;
     var sub = $('#examSubmit');
