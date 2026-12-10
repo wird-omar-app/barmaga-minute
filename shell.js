@@ -47,6 +47,12 @@
         a.innerHTML = '<span class="n">\u2328\ufe0f</span><span>جرّب بنفسك</span>';
         panel.appendChild(a);
       }
+      if (panel && !panel.querySelector('a[href^="montage.html"]')) {
+        var m = document.createElement('a');
+        m.href = 'montage.html';
+        m.innerHTML = '<span class="n">\uD83C\uDFAC</span><span>\u0643\u0648\u0631\u0633 \u0627\u0644\u0645\u0648\u0646\u062A\u0627\u062C</span>';
+        panel.appendChild(m);
+      }
       var run = document.querySelector('.editor .run');
       if (run && run.parentNode && !document.querySelector('.try-go')) {
         var l = document.createElement('a');
