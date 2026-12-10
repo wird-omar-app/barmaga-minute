@@ -23,12 +23,32 @@ CSP = (
 TAG = '<meta http-equiv="Content-Security-Policy" content="%s">\n' % CSP
 
 # bump cache-busting version for scripts that changed in this batch
-BUMPS = {'auth.js': 34, 'shell.js': 4}
+BUMPS = {'auth.js': 34, 'shell.js': 5, 'pages-ui.js': 5}
 
 BASE = 'https://wird-omar-app.github.io/barmaga-minute/'
 NOINDEX = {'profile.html','settings.html','favorites.html','my-courses.html','leaderboard.html',
            'certificate.html','art-certificate.html','da-certificate.html','ht-certificate.html',
            'sec-certificate.html','vid-certificate.html'}
+
+# رابط ثيم «المحرر»: أي صفحة ناقصها الرابط بيتضاف لها هنا (آخر خطوة، idempotent)
+THEME = '<link rel="stylesheet" href="theme.css?v=1">'
+themed = 0
+for path in sorted(glob.glob(OUT + '*.html')):
+    with open(path, encoding='utf-8') as f:
+        s0 = f.read()
+    if 'theme.css' in s0:
+        continue
+    m = re.search(r'<link[^>]+href="(?:mock|style)\.css\?v=\d+"[^>]*>\s*\n', s0)
+    if m:
+        s1 = s0[:m.end()] + THEME + '\n' + s0[m.end():]
+    else:
+        m = re.search(r'</head>', s0)
+        if not m:
+            continue
+        s1 = s0[:m.start()] + THEME + '\n' + s0[m.start():]
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(s1)
+    themed += 1
 
 changed = 0
 skipped = 0
@@ -80,4 +100,5 @@ for path in sorted(glob.glob(OUT + '*.html')):
         f.write(s)
     changed += 1
 
+print('theme: %d pages linked' % themed)
 print('csp: %d pages tagged, %d already had it, %d re-bumped, %d canonical added' % (changed, skipped, bumped[0], canon))

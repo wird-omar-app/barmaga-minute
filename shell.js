@@ -27,10 +27,34 @@
   ];
   /* الأدوار: محددة بالإيميل الموثّق في الجلسة. الشيب هنا شكلي بس؛
      اللي بيحمي الحقيقة هو RLS على السيرفر. */
-  var ROLES = { 'omarhani572011@gmail.com': { trainer: '\u0645\u062f\u0631\u0628 \u062e\u0628\u064a\u0631', admin: '\u0645\u0633\u0626\u0648\u0644' } };
+  var OWNER = 'omarhani572011@gmail.com';
+  var OWNER_TRAINER = '\u0645\u062f\u0631\u0628 \u062e\u0628\u064a\u0631';
+  var BEGINNER = '\u0645\u062f\u0631\u0628 \u0645\u0628\u062a\u062f\u0626';
+  window.BM_IS_OWNER = function (email) { return String(email || '').trim().toLowerCase() === OWNER; };
+  window.BM_OWNER_TRAINER = OWNER_TRAINER;
+  /* الأدوار: المسؤول لصاحب الموقع بس. شارة المدرب بقت من الداتابيز. */
   window.BM_ROLE = function (email) {
-    var r = ROLES[String(email || '').trim().toLowerCase()];
-    return r ? { trainer: r.trainer, admin: r.admin } : null;
+    return window.BM_IS_OWNER(email) ? { admin: '\u0645\u0633\u0626\u0648\u0644' } : null;
+  };
+  /* لقب المدرب: الدور من bm_profiles.role، واللقب من rpc bm_trainer_rank().
+     مش مدرب = مفيش شارة. نداء فاشل أو null = مفيش شارة، ما عدا صاحب الموقع
+     بيفضل يقرأ مدرب الموقع زي ما كان. */
+  window.BM_trainerLabel = function (email, role) {
+    var owner = window.BM_IS_OWNER(email);
+    var fallback = owner ? OWNER_TRAINER : null;
+    if (String(role || '').trim().toLowerCase() !== 'trainer') return Promise.resolve(null);
+    var A = window.BM_auth;
+    if (!A || !A.rpc) return Promise.resolve(fallback);
+    return A.rpc('rpc/bm_trainer_rank', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+      .then(function (r) {
+        var v = Array.isArray(r) ? r[0] : r;
+        if (v && typeof v === 'object') v = v.bm_trainer_rank || v.rank || null;
+        v = (v == null) ? null : String(v).trim();
+        if (!v) return fallback;
+        if (owner && v === BEGINNER) return OWNER_TRAINER;
+        return v;
+      })
+      .catch(function () { return fallback; });
   };
   var P = window.BM_PATH;
   if (P) {

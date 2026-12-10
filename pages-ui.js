@@ -57,8 +57,17 @@
       $('pfAvg').textContent = ar(st.avg) + '%'; $('pfPts').textContent = ar(st.points);
       var role = (window.BM_ROLE && window.BM_ROLE(u.email)) || null;
       var lv = $('pfLvl'); lv.hidden = false;
-      lv.querySelector('b').textContent = role && role.trainer ? role.trainer : st.level;
-      if (role && role.trainer) lv.classList.add('pf-trainer');
+      lv.querySelector('b').textContent = st.level;
+      lv.classList.remove('pf-trainer');
+      /* شارة المدرب: bm_profiles.role + bm_trainer_rank() — مسجّل الدخول بس */
+      if (window.BM_trainerLabel) {
+        A.profile().then(function (p) { return window.BM_trainerLabel(u.email, p && p.role); })
+          .then(function (lab) {
+            if (!lab) return;
+            lv.querySelector('b').textContent = lab;
+            lv.classList.add('pf-trainer');
+          }).catch(function () {});
+      }
       if (role && role.admin) { var rl = $('pfRole'); if (rl) { rl.querySelector('b').textContent = role.admin; rl.hidden = false; } show('pfAdmin', true); }
       if (st.level === 'متعلم مميز') show('pfCrown', true);
       if (m.avatar_url) { var av = $('pfAv'); av.src = m.avatar_url; av.referrerPolicy = 'no-referrer'; }

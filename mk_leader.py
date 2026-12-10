@@ -1,6 +1,7 @@
-import re, io
+import re, io, os
 
-src = io.open('/tmp/bm/settings.html', encoding='utf-8').read()
+OUT = os.environ.get('BM_OUT', '/tmp/bm/').rstrip('/') + '/'
+src = io.open(OUT + 'settings.html', encoding='utf-8').read()
 
 head = src[src.index('<head>'):src.index('</head>') + len('</head>')]
 head = head.replace('<link rel="canonical" href="https://wird-omar-app.github.io/barmaga-minute/settings.html">',
@@ -86,6 +87,6 @@ page = (u'<!doctype html>\n<html lang="ar" dir="rtl" data-bm="2026-12-09q">\n' +
         + header + '\n' + BODY + footer + '\n</div>\n' + tabs + '\n' + SCRIPTS
         + '</body>\n</html>\n')
 
-io.open('/tmp/bm/leader_tpl.html', 'w', encoding='utf-8').write(page)
-io.open('/tmp/bm/leaderboard.html', 'w', encoding='utf-8').write(page.replace('{menu}', MENU))
+io.open(OUT + 'leader_tpl.html', 'w', encoding='utf-8').write(page)
+io.open(OUT + 'leaderboard.html', 'w', encoding='utf-8').write(page.replace('{menu}', MENU))
 print('ok', len(page))
