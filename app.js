@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var SK_BASE = 'https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/';
+  var SK_BASE = 'assets/skulpt/';
   var skPromise = null, runSeq = 0;
 
   /* ---------- Skulpt: loaded only when someone runs code ---------- */
