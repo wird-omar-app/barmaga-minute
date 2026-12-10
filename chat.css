@@ -6,7 +6,8 @@
 @media(max-width:560px){.tc{padding:12px 14px 6px}}
 
 .tc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
-.tc-top h1{margin:0;font-size:1.05rem;font-weight:700;letter-spacing:-.2px;color:#E7EAEE}
+.tc-top h1{margin:0;font-size:1.05rem;font-weight:700;letter-spacing:-.2px;color:#E7EAEE;display:flex;align-items:center;gap:6px}
+.tc-top h1 .tc-ico{width:18px;height:18px;flex:none;fill:#5FD08A}
 .tc-tag{font-family:"PlexMon",ui-monospace,monospace;font-size:10px;letter-spacing:.12em;
   color:#5FD08A;border:1px solid #2F7D4F;padding:4px 8px;text-transform:uppercase;white-space:nowrap}
 
