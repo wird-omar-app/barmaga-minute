@@ -729,3 +729,19 @@ body footer a,body:not(.home) footer a{color:#5FD08A!important}
 .crumb .bc-sep{color:#3A414B!important}
 main p{font-size:15px!important;line-height:1.9!important;color:#C9CFD6!important}
 .ex-hint,.ex-count,.ex-prog-row,.cert-hint{font-family:"PlexAr",sans-serif!important}
+
+/* the crumb chip on exam pages still carried the old pill */
+.pill{font-family:"PlexAr",sans-serif!important;font-size:10.5px!important;padding:4px 9px!important;
+  border:1px solid #242830!important;background:transparent!important;color:#9AA3AD!important;
+  border-radius:0!important;letter-spacing:normal!important}
+.pill.done{border-color:#2F6B4B!important;color:#5FD08A!important}
+/* the five-item bar has to hold at 360 */
+@media(max-width:400px){
+  .mk-tabs a,.hh-nav a,.hh-nav button{font-size:9.5px!important;padding:8px 0 7px!important;gap:3px!important}
+  .mk-tabs svg,.hh-nav svg{width:17px;height:17px}
+  .tab span{font-size:11.5px!important}
+  .tab{padding:12px 2px!important}
+}
+.mk-sub .btn,.mk-sub button.btn,.mk-sub .mk-btn{background:#5FD08A!important;border:1px solid #5FD08A!important;
+  color:#08130C!important;font-weight:600!important}
+.mk-sub .btn:hover{background:#7CDFA2!important;border-color:#7CDFA2!important}
