@@ -745,3 +745,40 @@ main p{font-size:15px!important;line-height:1.9!important;color:#C9CFD6!importan
 .mk-sub .btn,.mk-sub button.btn,.mk-sub .mk-btn{background:#5FD08A!important;border:1px solid #5FD08A!important;
   color:#08130C!important;font-weight:600!important}
 .mk-sub .btn:hover{background:#7CDFA2!important;border-color:#7CDFA2!important}
+
+/* ===================== PASS TWO: profile, settings, state boxes ===================== */
+body .icon-btn,body .icon-btn.me{background:transparent!important;border:1px solid #242830!important;
+  color:#9AA3AD!important;box-shadow:none!important}
+body .icon-btn svg,body .icon-btn.me svg{fill:#9AA3AD!important;stroke:#9AA3AD!important}
+body .icon-btn:hover{border-color:#5FD08A!important}
+body .state,body .state.err,body .state.load{background:#0E1012!important;border:1px solid #242830!important;
+  border-inline-start:2px solid #5FD08A!important;box-shadow:none!important;border-style:solid!important}
+body .state p,body .state b,body .state .fhint{color:#9AA3AD!important}
+body .state .st-ic{border:0!important;background:transparent!important;color:#5FD08A!important}
+body .pf-title{border:1px solid #242830!important;background:#111316!important;color:#E7EAEE!important;
+  box-shadow:none!important}
+body .pf-title b{color:#E7EAEE!important}
+body .pf-tiles,body .pf-achs,body .pf-certs,body .pf-box{background:transparent!important;border-color:#242830!important}
+body .pf-tile{background:#111316!important;border:1px solid #242830!important}
+body .pf-tile .ti svg{fill:none!important;stroke:#5FD08A!important;stroke-width:1.6}
+body .pf-ach{background:transparent!important;border:0!important}
+body .pf-ach img{filter:grayscale(1) brightness(1.6)!important;opacity:.5!important}
+body .pf-ach.on img{filter:grayscale(1) brightness(2)!important;opacity:1!important}
+body .pf-head,body .pf-id{border-color:#242830!important}
+body .pf-av{border:1px solid #2C313A!important;background:#15181C!important}
+body .pf-crown{display:none!important}
+body .pf-badge,body .pf-pop{background:#111316!important;border:1px solid #242830!important;box-shadow:none!important}
+body .pf-row summary,body .pf-row{background:transparent!important;border-color:#242830!important}
+body .pf-body{background:#0E1012!important}
+body .mk-panel{background:#111316!important;border:1px solid #242830!important}
+body .mk-panel h3{font-size:11.5px!important;color:#9AA3AD!important;font-weight:600!important}
+body .mk-note,body .mk-out{background:#0E1012!important;border:1px solid #242830!important;color:#9AA3AD!important}
+body .mk-list,body .mk-li{background:transparent!important;border-color:#1A1E23!important}
+body .links a{border:1px solid #242830!important;background:transparent!important;color:#9AA3AD!important}
+body .dl a.off{opacity:.5!important}
+body:not(.home) .icon-btn,body:not(.home) .icon-btn.me{background:transparent!important;
+  border:1px solid #242830!important;color:#9AA3AD!important;box-shadow:none!important}
+body:not(.home) .icon-btn svg,body:not(.home) .icon-btn.me svg{fill:#9AA3AD!important;stroke:#9AA3AD!important}
+body:not(.home) .pf-title{background:#111316!important;border:1px solid #242830!important;box-shadow:none!important}
+body:not(.home) .pf-title b,body:not(.home) .pf-title a{color:#E7EAEE!important}
+body:not(.home) .pf-box,body:not(.home) .pf-tile{background:#111316!important;border:1px solid #242830!important}
