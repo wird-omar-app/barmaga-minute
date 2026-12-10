@@ -1,0 +1,171 @@
+/* =====================================================================
+   montage.css — كورس المونتاج. كل الكلاسات scoped تحت .mg-
+   مابيلمسش theme.css ولا style.css ولا أي صفحة تانية.
+   ===================================================================== */
+
+.mg-wrap{--mg-card:#111316;--mg-card2:#0E1012;--mg-line:#242830;max-width:1040px;margin:0 auto;padding:8px 0 40px}
+.mg-wrap *{box-sizing:border-box}
+
+/* ---- hero ---- */
+.mg-hero{border-bottom:1px solid var(--line-1);padding:18px 0 22px;margin-bottom:22px}
+.mg-kicker{font-family:"PlexMon",monospace;font-size:11px;letter-spacing:.16em;color:var(--t-low);text-transform:uppercase;margin:0 0 10px}
+.mg-hero h1{font-size:clamp(1.6rem,5vw,2.4rem)!important;margin:0 0 12px!important;line-height:1.35!important}
+.mg-lede{font-size:1.02rem;line-height:1.9;color:#C9CFD6;max-width:60ch;margin:0 0 18px}
+.mg-facts{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line-1)}
+.mg-facts li{border-left:1px solid var(--line-1);padding:10px 12px}
+.mg-facts li:first-child{border-left:0}
+.mg-facts b{display:block;font-family:"PlexMon",monospace;font-size:10px;letter-spacing:.12em;color:var(--t-low);text-transform:uppercase;margin-bottom:4px;font-weight:500}
+.mg-facts span{display:block;font-size:12.5px;color:var(--t-hi);line-height:1.6}
+
+/* ---- note ---- */
+.mg-note{border:1px solid var(--line-1);background:var(--mg-card);padding:16px 18px;margin:0 0 24px}
+.mg-note h2{font-size:1.05rem!important;margin:0 0 8px!important}
+.mg-note p{font-size:13.5px;line-height:1.95;color:#C9CFD6;margin:0 0 8px}
+.mg-note p:last-child{margin-bottom:0}
+.mg-small{font-size:12px!important;color:var(--t-low)!important;line-height:1.8!important}
+
+/* ---- toc ---- */
+.mg-toc{border-top:1px solid var(--line-1);padding-top:16px;margin-bottom:8px}
+.mg-toc h2{font-size:1.05rem!important;margin:0 0 12px!important}
+.mg-toc-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.mg-toc-cols b{display:block;font-size:11px;letter-spacing:.04em;color:var(--t-mid);margin-bottom:6px;font-family:"PlexMon",monospace;font-weight:500;line-height:1.6}
+.mg-toc-cols a{display:block;font-size:12.5px;color:#C9CFD6;text-decoration:none;padding:3px 0;border-bottom:1px solid #1A1E23;line-height:1.6}
+.mg-toc-cols a:hover{color:var(--bm-acc)}
+
+/* ---- week ---- */
+.mg-week{margin:34px 0 0;padding-top:20px;border-top:2px solid var(--line-2)}
+.mg-week>h2{font-size:1.35rem!important;margin:0 0 8px!important;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.mg-week>h2 span{font-family:"PlexMon",monospace;font-size:11px;letter-spacing:.14em;color:var(--bm-acc);text-transform:uppercase;font-weight:500}
+.mg-week>p{font-size:13.5px;color:var(--t-mid);line-height:1.9;margin:0 0 18px;max-width:66ch}
+
+/* ---- lesson ---- */
+.mg-lesson{border:1px solid var(--line-1);background:var(--mg-card2);margin:0 0 18px;padding:0 0 16px}
+.mg-lesson>header{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line-1);background:var(--mg-card)}
+.mg-n{font-family:"PlexMon",monospace;font-size:12px;color:#0B0C0E;background:var(--bm-acc);width:26px;height:26px;display:flex;align-items:center;justify-content:center;flex:0 0 26px;font-weight:500}
+.mg-lesson>header h3{font-size:1rem!important;margin:0!important;flex:1}
+.mg-time{font-family:"PlexMon",monospace;font-size:10.5px;color:var(--t-low);border:1px solid var(--line-1);padding:2px 7px;white-space:nowrap}
+.mg-lesson h4{font-size:12px!important;color:var(--t-mid)!important;margin:16px 0 6px!important;padding:0 16px;font-family:"PlexMon",monospace!important;letter-spacing:.06em;font-weight:500!important}
+.mg-lesson p,.mg-lesson ol,.mg-lesson ul{margin:0 0 10px;padding-left:0;padding-right:34px}
+.mg-lesson p{font-size:13.5px;line-height:1.95;color:#C9CFD6;padding-right:16px}
+.mg-lesson ol li,.mg-lesson ul li{font-size:13.5px;line-height:1.9;color:#C9CFD6;margin-bottom:7px}
+.mg-lesson ol li::marker{color:var(--bm-acc);font-family:"PlexMon",monospace;font-size:12px}
+.mg-goal{background:#0F1512;border-right:3px solid var(--bm-acc);padding:10px 14px;margin:12px 16px;font-size:13px;line-height:1.85;color:#C9CFD6}
+.mg-goal b{color:var(--bm-acc);font-family:"PlexMon",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:3px;font-weight:500}
+.mg-tip{background:#101418;border-right:3px solid var(--line-3);padding:10px 14px;margin:12px 16px;font-size:12.5px;line-height:1.85;color:var(--t-mid)}
+.mg-tip b{color:var(--t-hi)}
+.mg-task,.mg-ship{padding:10px 14px;margin:12px 16px;font-size:12.5px;line-height:1.85;color:#C9CFD6}
+.mg-task{background:#141109;border-right:3px solid var(--mk-gold)}
+.mg-task b{color:var(--mk-gold);font-family:"PlexMon",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:3px;font-weight:500}
+.mg-ship{background:#0D1216;border:1px solid var(--line-1);border-right:3px solid #4A90D9}
+.mg-ship b{color:#7FB6EA;font-family:"PlexMon",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:3px;font-weight:500}
+
+/* ---- mono / code ---- */
+.mg-mono{font-family:"PlexMon",ui-monospace,monospace;font-size:.88em;background:#1A1E23;border:1px solid #242830;padding:1px 5px;direction:ltr;unicode-bidi:embed;display:inline-block;line-height:1.7;color:#D8DEE5}
+.mg-tree{font-family:"PlexMon",ui-monospace,monospace;direction:ltr;text-align:left;font-size:11.5px;line-height:1.75;background:#0B0C0E;border:1px solid var(--line-1);padding:12px 14px;margin:0 16px 12px;overflow-x:auto;color:#9AA3AD;white-space:pre}
+
+/* ---- wireframe ---- */
+.mg-wire{border:1px solid var(--line-2);padding:8px;margin:0 16px 12px;background:#0B0C0E}
+.mg-wire-row{display:flex;gap:8px;margin-bottom:8px}
+.mg-wire-row:last-child{margin-bottom:0}
+.mg-wire-box{flex:1;border:1px solid var(--line-2);padding:10px;min-height:64px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.mg-wire-box.wide{flex:1;min-height:52px}
+.mg-wire-box b{font-family:"PlexMon",monospace;font-size:11px;color:var(--bm-acc);font-weight:500;letter-spacing:.04em}
+.mg-wire-box span{font-size:11.5px;color:var(--t-mid);line-height:1.5}
+
+/* ---- tables ---- */
+.mg-table{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px}
+.mg-table th,.mg-table td{border:1px solid var(--line-1);padding:7px 9px;text-align:right;vertical-align:top;line-height:1.7}
+.mg-table th{background:#15181C;color:var(--t-hi);font-family:"PlexMon",monospace;font-size:10.5px;letter-spacing:.06em;font-weight:500}
+.mg-table td{color:#C9CFD6}
+.mg-table td:first-child{color:var(--t-hi)}
+.mg-lesson>.mg-table,.mg-machine>.mg-table,.mg-appendix>.mg-table{margin-left:16px;margin-right:16px;width:calc(100% - 32px)}
+
+/* ---- spec / rules lists ---- */
+.mg-spec,.mg-rules{list-style:none;padding:0 16px!important;margin:0 0 12px!important}
+.mg-spec li,.mg-rules li{position:relative;padding-right:16px;border-right:2px solid var(--line-1);margin-bottom:8px;font-size:13px;line-height:1.85;color:#C9CFD6}
+.mg-spec li b,.mg-rules li b{color:var(--t-hi)}
+
+/* ---- machine / appendix / close ---- */
+.mg-machine,.mg-appendix{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--line-2)}
+.mg-machine h2,.mg-appendix h2{font-size:1.3rem!important;margin:0 0 10px!important}
+.mg-machine h3,.mg-appendix h3{font-size:.95rem!important;color:var(--t-hi)!important;margin:20px 0 8px!important}
+.mg-machine>p,.mg-appendix>p{font-size:13.5px;line-height:1.95;color:var(--t-mid);margin:0 0 12px;max-width:68ch}
+.mg-machine>ol,.mg-machine>ul{margin:0 0 12px;padding-right:22px}
+.mg-machine>ol li,.mg-machine>ul li{font-size:13px;line-height:1.9;color:#C9CFD6;margin-bottom:7px}
+.mg-machine .mg-table,.mg-appendix .mg-table{margin-left:0;margin-right:0;width:100%}
+.mg-close{margin:34px 0 0;padding:20px 0 0;border-top:2px solid var(--line-2)}
+.mg-close h2{font-size:1.3rem!important;margin:0 0 10px!important}
+.mg-close ul{margin:0 0 14px;padding-right:22px}
+.mg-close li{font-size:13px;line-height:1.9;color:#C9CFD6;margin-bottom:8px}
+.mg-close li b{color:var(--t-hi)}
+
+/* ---- responsive ---- */
+@media(max-width:900px){
+  .mg-facts{grid-template-columns:repeat(2,1fr)}
+  .mg-facts li:nth-child(3){border-left:0}
+  .mg-facts li:nth-child(3),.mg-facts li:nth-child(4){border-top:1px solid var(--line-1)}
+  .mg-toc-cols{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .mg-wrap{padding:4px 0 24px}
+  .mg-facts{grid-template-columns:1fr}
+  .mg-facts li{border-left:0;border-top:1px solid var(--line-1)}
+  .mg-facts li:first-child{border-top:0}
+  .mg-toc-cols{grid-template-columns:1fr;gap:18px}
+  .mg-lesson>header{flex-wrap:wrap;gap:8px}
+  .mg-lesson>header h3{font-size:.95rem!important;flex:1 1 100%}
+  .mg-lesson p,.mg-lesson ol,.mg-lesson ul{padding-right:16px}
+  .mg-goal,.mg-tip,.mg-task,.mg-ship,.mg-tree,.mg-wire{margin-left:10px;margin-right:10px}
+  .mg-lesson>.mg-table,.mg-machine>.mg-table,.mg-appendix>.mg-table{margin-left:0;margin-right:0;width:100%}
+  .mg-wire-row{flex-direction:column}
+  .mg-table{font-size:11.5px}
+  .mg-table th,.mg-table td{padding:6px 7px}
+}
+
+/* ---- print (PDF) ---- */
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  html,body{background:#fff!important;color:#111!important}
+  body>*{display:block!important}
+  body::before{content:none!important;display:none!important}
+  .page{display:block!important}
+  .mg-top,header.mk-top,.mk-tabs,footer.sig,.drawer,#bg,.mg-toc{display:none!important}
+  .page,.mg-wrap{max-width:none!important;padding:0!important;margin:0!important}
+  main{padding:0!important;max-width:none!important}
+  .mg-hero{border-bottom:2px solid #111!important;padding-bottom:10px!important}
+  .mg-hero h1{color:#111!important;font-size:22pt!important}
+  .mg-kicker,.mg-lede,.mg-note p,.mg-week>p,.mg-lesson p,.mg-lesson li,.mg-machine>p,.mg-appendix>p,.mg-close li{color:#222!important}
+  .mg-note,.mg-lesson,.mg-tip,.mg-goal,.mg-task,.mg-ship,.mg-wire,.mg-tree{background:#fff!important;border-color:#bbb!important}
+  .mg-lesson{break-inside:avoid;page-break-inside:avoid;margin-bottom:10px!important}
+  .mg-lesson>header{background:#f2f2f2!important;border-bottom:1px solid #bbb!important}
+  .mg-n{background:#111!important;color:#fff!important;border:0!important}
+  .mg-n::before{color:#fff!important}
+  .mg-week{break-before:page;page-break-before:always;border-top:0!important;padding-top:0!important}
+  .mg-machine,.mg-appendix,.mg-close{break-before:page;page-break-before:always}
+  .mg-table th{background:#eee!important;color:#111!important;border-color:#bbb!important}
+  .mg-table td{color:#222!important;border-color:#ccc!important}
+  .mg-mono,.mg-tree{background:#f5f5f5!important;border-color:#ccc!important;color:#111!important}
+  .mg-wire-box{border-color:#bbb!important}
+  .mg-wire-box b{color:#111!important}
+  .mg-wire-box span{color:#333!important}
+  .mg-goal b,.mg-task b,.mg-ship b,.mg-kicker{color:#111!important}
+  .mg-facts{border-color:#bbb!important}
+  .mg-facts li{border-color:#bbb!important}
+  .mg-facts span{color:#111!important}
+  .mg-close,.mg-machine{page-break-before:always}
+  a{color:#111!important;text-decoration:none!important}
+}
+
+@media print{
+  h1,h2,h3,h4{color:#111!important}
+  .mg-hero h1,.mg-week>h2,.mg-note h2,.mg-machine h2,.mg-appendix h2,.mg-close h2,.mg-lesson>header h3{color:#111!important}
+  .mg-lesson h4{color:#33383D!important}
+  .mg-appendix h3,.mg-machine h3,.mg-note h2,.mg-lesson>header h3{color:#111!important}
+  .mg-goal b,.mg-task b,.mg-ship b,.mg-wire-box b{color:#111!important}
+  .mg-lesson>header{background:#F2F2F2!important}
+  .mg-time{color:#444!important;border-color:#bbb!important}
+  .mg-lede,.mg-note p,.mg-week>p,.mg-lesson p,.mg-lesson li,.mg-machine>p,.mg-machine li,.mg-appendix>p,.mg-close li,.mg-tip,.mg-goal,.mg-task,.mg-ship{color:#222!important}
+  .mg-tip b,.mg-spec li b,.mg-rules li b,.mg-close li b{color:#000!important}
+  .mg-toc{display:none!important}
+  .mg-lesson{break-inside:avoid-page}
+}

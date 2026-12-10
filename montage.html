@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-bm="2026-12-10m">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://accounts.google.com/gsi/client; connect-src 'self' https://qvsyozhqpjgipdcqisux.supabase.co wss://qvsyozhqpjgipdcqisux.supabase.co https://accounts.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://accounts.google.com https://qvsyozhqpjgipdcqisux.supabase.co; base-uri 'self'; form-action 'self' https://accounts.google.com; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كورس المونتاج — DaVinci Resolve من الصفر</title>
+<meta name="description" content="كورس عملي بالعربي المصري على DaVinci Resolve المجاني: ٤ أسابيع، من تنزيل البرنامج لحد شورت جاهز للنشر على قناة برمجة في دقيقة. كل درس: هدف، خطوات، تمرين، وتسليم.">
+<meta name="theme-color" content="#0B0C0E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="كورس المونتاج — DaVinci Resolve من الصفر">
+<meta property="og:description" content="٤ أسابيع · ١٥ درس · تمارين على فورمت قناة برمجة في دقيقة · من أول تنزيل البرنامج لحد التصدير.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<meta name="author" content="OMAR HANI">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=54">
+<link rel="stylesheet" href="mock.css?v=16">
+<link rel="stylesheet" href="theme.css?v=3">
+<link rel="stylesheet" href="montage.css?v=1">
+</head>
+<body data-lesson="0" data-total="0">
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="mk-top">
+  <div class="mk-in">
+    <details class="drawer mk-menu"><summary class="burger" aria-label="القائمة">☰</summary><nav class="drawer-panel">
+        <a href="index.html"><span class="n">🏠</span><span>الرئيسية</span></a>
+        <a href="courses.html"><span class="n">🎓</span><span>الكورسات</span></a>
+        <a href="my-courses.html"><span class="n">📚</span><span>دروسي</span></a>
+        <a href="favorites.html"><span class="n">★</span><span>المفضلة</span></a>
+        <a href="settings.html"><span class="n">⚙️</span><span>الإعدادات</span></a></nav></details>
+    <div class="mk-logo"><a href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى"><img src="assets/mock/logo.webp" alt="برمجة في دقيقة by Omar Hani" width="190" height="52"></a><span class="mk-coach"><i>المدرب</i><b>عمر هاني</b></span></div>
+    <button class="mk-user user-chip" id="authBtn" type="button"><span class="mk-av"><img src="assets/mock/avatar.png" alt="" width="44" height="44" id="mkAv"></span><span class="mk-ut"><small id="mkHi">أهلاً بك</small><b id="authName">دخول بجوجل</b><em id="mkLevel" hidden></em></span></button>
+    <a class="mk-pts" href="profile.html" aria-label="النقاط الحالية"><img src="assets/mock/trophy.webp" alt="" width="30" height="32"><span><small>النقاط الحالية</small><b id="mkPts">—</b></span></a>
+  </div>
+</header>
+
+<main>
+<div class="mg-wrap">
+
+  <section class="mg-hero">
+    <p class="mg-kicker">كورس مستقل · ٤ أسابيع · ١٥ درس</p>
+    <h1>المونتاج على DaVinci Resolve</h1>
+    <p class="mg-lede">من أول ما تنزّل البرنامج، لحد ما تطلّع شورت جاهز للنشر على قناة <b>برمجة في دقيقة</b>. مفيش خبرة مطلوبة في Resolve، ومفيش حاجة هنفترض إنك شفتها قبل كده.</p>
+    <ul class="mg-facts">
+      <li><b>البرنامج</b><span>DaVinci Resolve 21.2.1 — النسخة المجانية</span></li>
+      <li><b>الجهاز</b><span>i5-12400F · RTX 5060 · 16GB · SSD+HDD 250GB</span></li>
+      <li><b>الوقت</b><span>٤–٦ ساعات في الأسبوع</span></li>
+      <li><b>النتيجة</b><span>شورت ٦٠ ثانية على فورمت القناة، جاهز للنشر</span></li>
+    </ul>
+  </section>
+
+  <section class="mg-note">
+    <h2>إزاي الكورس ده شغال</h2>
+    <p>كل درس فيه أربع حاجات، وبنفس الترتيب: <b>هدف</b> (إيه اللي هيبقى عندك في الآخر)، <b>خطوات مرقّمة</b> (تدوس فين وتكتب إيه)، <b>تمرين</b> على فوتاج حقيقي، و<b>تسليم</b> — حاجة تطلعها بعينك تتأكد إنك عدّيت. لو التسليم مش طالع صح، متعدّيش الدرس اللي بعده.</p>
+    <p>مفيش صور للبرنامج هنا، ومش هنلفّق صور. بدالها: كل خطوة مكتوب فيها اسم الزر والتاب اللي هتشوفه على الشاشة بالحرف، ومكانه فين. أول ما تفتح البرنامج هتلاقي الحاجات دي في نفس المكان اللي مكتوب.</p>
+    <p class="mg-small">الكورس مبني على إصدار <span class="mg-mono">21.2.1</span> (ديسمبر ٢٠٢٦). لو عندك إصدار أحدث، الأسماء غالباً زي ما هي؛ ولو زر اتحرك، دور عليه بنفس الاسم.</p>
+  </section>
+
+  <nav class="mg-toc" aria-label="فهرس الدروس">
+    <h2>الفهرس</h2>
+    <div class="mg-toc-cols">
+      <div><b>الأسبوع ١ — أول مرة تفتح البرنامج</b>
+        <a href="#l1">١ · نزّل وسطّب واعمل مشروع</a>
+        <a href="#l2">٢ · واجهة البرنامج: إيه ده كله</a>
+        <a href="#l3">٣ · المشروع والاستيراد والتنظيم</a>
+        <a href="#l4">٤ · أول قص: من الميديا للتايم لاين</a>
+      </div>
+      <div><b>الأسبوع ٢ — القص والإيقاع</b>
+        <a href="#l5">٥ · القص المتقدم: Trim</a>
+        <a href="#l6">٦ · إيقاع الشورت: ٦٠ ثانية</a>
+        <a href="#l7">٧ · الصوت في Fairlight</a>
+        <a href="#l8">٨ · النصوص العربية والتايتلات</a>
+      </div>
+      <div><b>الأسبوع ٣ — اللون والموشن</b>
+        <a href="#l9">٩ · التصحيح اللوني والـScopes</a>
+        <a href="#l10">١٠ · اللوك والـLUTs</a>
+        <a href="#l11">١١ · أول Comp في Fusion</a>
+        <a href="#l12">١٢ · شاشة الكود المتحركة</a>
+      </div>
+      <div><b>الأسبوع ٤ — التصدير والتسليم</b>
+        <a href="#l13">١٣ · التصدير ليوتيوب وشورتس</a>
+        <a href="#l14">١٤ · المشروع النهائي: شورت كامل</a>
+        <a href="#l15">١٥ · التسليم بينك وبين عمر</a>
+        <a href="#appendix">ملحق · بريمير في سطرين</a>
+        <a href="#free">ملحق · بدائل مجانية مفتوحة المصدر</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="mg-week" id="w1">
+    <h2><span>الأسبوع ١</span> أول مرة تفتح البرنامج</h2>
+    <p>الأسبوع ده مش عن المونتاج الحلو، هو عن إنك تبقى مرتاح في البرنامج: تعرف تنزّله، تعرف الشاشة أجزاءها إيه، تعرف تعمل مشروع وتستورد فوتاج، وتطلع أول قص.</p>
+
+    <article class="mg-lesson" id="l1">
+      <header><span class="mg-n">١</span><h3>نزّل، وسطّب، واعمل أول مشروع</h3><span class="mg-time">٤٥ دقيقة</span></header>
+      <div class="mg-goal"><b>الهدف</b> البرنامج متسطّب وفتح، وعندك مشروع جديد باسم واضح ومحفوظ في مكانك الصح.</div>
+      <h4>هتشوف على الشاشة</h4>
+      <p>أول ما تفتح Resolve مش هتلاقي تايم لاين ولا أي حاجة — هتلاقي <b>Project Library</b>: شاشة فيها قايمة مشاريعك على الشمال، ومربع كبير في النص فيه زرار <span class="mg-mono">New Project</span>. تحت في النص فيه نسخة البرنامج (Free أو Studio).</p>
+      <h4>خطوات</h4>
+      <ol>
+        <li>افتح <span class="mg-mono">blackmagicdesign.com/products/davinciresolve</span> واضغط <b>Download DaVinci Resolve Free</b>. النسخة المجانية بتطلب تسجيل اسم وإيميل قبل ما التحميل يبدأ — ده طبيعي، ومش تريال ومش ليها مدة.</li>
+        <li>الملف حوالي <b>٣.٥ جيجا</b>، والتسطيب محتاج <b>١٥ جيجا</b> فاضية. سطّب على الـSSD، وخلي فولدر التسطيب زي ما هو.</li>
+        <li>افتح البرنامج. لو ظهرت شاشة تسأل عن استخدام البيانات، اختار اللي يريحك — مش بتأثر على الشغل.</li>
+        <li>في <b>Project Library</b> اضغط <b>New Project</b>، اكتب اسم واضح زي <span class="mg-mono">EP07-Coffee-Short</span>، واضغط <b>Create</b>. متسميهوش <span class="mg-mono">Untitled</span>.</li>
+        <li>قبل أي حاجة تانية: من فوق يمين على أيقونة الجير (<b>Project Settings</b>)، ظبط <b>Timeline resolution = 1920×1080</b> و<b>Timeline frame rate = 25</b>. دوس <b>Save</b>.</li>
+        <li>من قايمة <b>File</b> اختار <b>Save Project</b> — وده أول حاجة تتعوّد تعملها كل شوية (<span class="mg-mono">Ctrl+S</span>).</li>
+      </ol>
+      <div class="mg-tip"><b>ليه 1080p و25؟</b> جهازك بـ١٦ جيجا رام، و1080p هي اللي هتشغّل سلس. و٢٥ لأن مصر ٥٠ هرتز، فـ٢٥/٥٠ هو الرقم الطبيعي، واليوتيوب بيقبلها عادي. الشورتس نفس الحكاية.</div>
+      <div class="mg-task"><b>التمرين</b> اعمل مشروع تاني اسمه <span class="mg-mono">Test-01</span> بنفس الإعدادات، واقفله، وافتحه تاني من الـProject Library. لو لقيته في القايمة بنفس الاسم، يبقى عرفت تعمل مشروع.</div>
+      <div class="mg-ship"><b>التسليم</b> سكرين شوت لشاشة الـProject Library وفيها مشروعين بأسمائهم، وسكرين شوت لـProject Settings وفيها 1920×1080 و25.</div>
+    </article>
+
+    <article class="mg-lesson" id="l2">
+      <header><span class="mg-n">٢</span><h3>واجهة البرنامج: إيه ده كله</h3><span class="mg-time">٤٥ دقيقة</span></header>
+      <div class="mg-goal"><b>الهدف</b> تعرف اسم كل منطقة في الشاشة، وتعرف إن الصفحات دي مش برامج منفصلة — هي نفس المشروع بشاشات مختلفة.</div>
+      <h4>هتشوف على الشاشة</h4>
+      <p>تحت شريط القوائم فيه <b>٧ تابات</b> على طول الشاشة: <span class="mg-mono">Media · Cut · Edit · Fusion · Color · Fairlight · Deliver</span>. تحتها الشاشة متقسمة أربع مناطق ثابتة في كل الصفحات تقريباً:</p>
+      <div class="mg-wire" role="img" aria-label="رسم تخطيطي لشاشة ريزولف: الميديا بول فوق يمين، الفيوَر فوق شمال، التايم لاين تحت، الإنسبكتور على اليمين">
+        <div class="mg-wire-row"><div class="mg-wire-box"><b>Media Pool</b><span>فولدرات وملفات المشروع</span></div><div class="mg-wire-box"><b>Viewer</b><span>شاشة العرض — Source وTimeline</span></div><div class="mg-wire-box"><b>Inspector</b><span>خصائص الكليب المختار</span></div></div>
+        <div class="mg-wire-row"><div class="mg-wire-box wide"><b>Timeline</b><span>الفيديو فوق (V1) والصوت تحت (A1/A2)</span></div></div>
+      </div>
+      <h4>خطوات</h4>
+      <ol>
+        <li>دوس على كل تاب مرة واحدة من غير ما تعمل حاجة. لاحظ إن <b>الـMedia Pool</b> ثابت في مكانه، وإن اللي بيتغيّر هو اللي تحته.</li>
+        <li>في تاب <b>Edit</b>: فوق على اليمين في الـViewer فيه زرارين صغيرين <span class="mg-mono">Source</span> و<span class="mg-mono">Timeline</span> — الأول بيوريك الكليب قبل ما تحطه، والتاني بيوريك الشغل المركّب.</li>
+        <li>في الـTimeline: <b>V1</b> هو تراك الفيديو الأول، <b>A1</b> و<b>A2</b> تراكات الصوت. فيه مربع صغير على شمال كل تراك (<b>Track targeting</b>) — ده اللي بيحدد التراك اللي الكليبات هتنزل عليه.</li>
+        <li>في <b>Inspector</b> (يمين): دوس على أي كليب في الـTimeline وشوف التابات اللي بتظهر — <b>Video</b> و<b>Audio</b> و<b>Transform</b>. هنا بتظبط الحجم والمكان والصوت.</li>
+        <li>افتح قايمة <b>Workspace</b> من فوق وشوف <b>Reset UI Layout</b>. لو الشاشة اتلخبطت في أي وقت، ده بيرجّعها.</li>
+      </ol>
+      <div class="mg-tip"><b>فكرة مهمة:</b> الـCut page شبه CapCut في السرعة، بس الـEdit page هو اللي فيه كل التحكم. اتعلم Edit، وارجع لـCut بعدين لو عايز تقص بسرعة.</div>
+      <div class="mg-task"><b>التمرين</b> اكتب على ورقة (أو في نوت على الموبايل) أسماء المناطق الأربع، وبعدين اقفل الشاشة وافتحها وسمّي كل واحدة من غير ما تبص. لو عرفت الأربعة، يبقى البرنامج بقى مكان مألوف.</div>
+      <div class="mg-ship"><b>التسليم</b> سكرين شوت للشاشة وانت في تاب Edit، وعليها (بالقلم لو حبيت) أسماء المناطق الأربع.</div>
+    </article>
+
+    <article class="mg-lesson" id="l3">
+      <header><span class="mg-n">٣</span><h3>المشروع والاستيراد والتنظيم</h3><span class="mg-time">ساعة</span></header>
+      <div class="mg-goal"><b>الهدف</b> فوتاجك جوّه المشروع، مرتّب في فولدرات، وأسماء واضحة — والبرنامج مش بيدوّر على أي ملف.</div>
+      <h4>قبل ما تستورد: هيكل الفولدرات</h4>
+      <p>ده أهم درس في الشهر كله، ومش فيه مونتاج خالص. كل مشروع ليه فولدر واحد على الهارد، وجواه نفس الهيكل بالظبط كل مرة:</p>
+      <pre class="mg-tree">D:\EDIT\2026-12-EP07\
+  01_PROJECT\
+  02_FOOTAGE\
+  03_AUDIO\
+  04_GRAPHICS\
+  05_PROXY_CACHE\
+  06_EXPORT\</pre>
+      <ul class="mg-spec">
+        <li><b>01_PROJECT</b> — ملفات المشروع</li>
+        <li><b>02_FOOTAGE</b> — الكاميرا الأصلية، متتلمسش</li>
+        <li><b>03_AUDIO</b> — فويس أوفر، موسيقى، مؤثرات</li>
+        <li><b>04_GRAPHICS</b> — لوجو، LUTs، صور</li>
+        <li><b>05_PROXY_CACHE</b> — البروكسي والكاش</li>
+        <li><b>06_EXPORT</b> — نسخ التصدير</li>
+      </ul>
+      <h4>خطوات</h4>
+      <ol>
+        <li>اعمل الفولدرات دي على الهارد قبل ما تفتح البرنامج (الـHDD مكان الفوتاج، والـSSD للمشروع والكاش).</li>
+        <li>في تاب <b>Media</b>: من <b>Media Storage</b> (الشريط اللي على الشمال) روح لفولدر <span class="mg-mono">02_FOOTAGE</span>، دوس عليه كليك يمين واختار <b>Add Folder to Media Pool</b> — أو اسحب الفولدر نفسه جوّه الـMedia Pool.</li>
+        <li>في الـMedia Pool دوس كليك يمين على المساحة الفاضية واختار <b>Add Bin</b>، وسمّي بين <span class="mg-mono">A_RAW</span>. اعمل بين تاني <span class="mg-mono">B_SELECTS</span>.</li>
+        <li>غيّر عرض الـMedia Pool لـ<b>List view</b> (زرار صغير فوق على يمين البانل) — كده تشوف <b>Resolution</b> و<b>Frame rate</b> و<b>Duration</b> لكل كليب قبل ما تبدأ.</li>
+        <li>سمّي الكليبات بأسماء تفهمها إنت: <span class="mg-mono">01_open_coffee</span> أحسن من <span class="mg-mono">DJI_0431.MP4</span>. (كليك على الاسم، أو <span class="mg-mono">F2</span> لو ظابط عندك).</li>
+        <li>اعمل <b>Smart Bin</b>: كليك يمين في الـMedia Pool ← <b>Add Smart Bin</b>، وحط شرط زي <span class="mg-mono">Frame Rate = 50</span> — البين ده بيمتلّى لوحده بأي كليب 50fps تدخّله بعدين.</li>
+      </ol>
+      <div class="mg-tip"><b>ليه كل ده؟</b> لأن Resolve بيحفظ مسار كل ملف. أول ما تحرّك فوتاج من مكانه بعد الاستيراد، الكليب بيبقى <b>Media Offline</b> وتبدأ تربط يدوي. الفولدر الثابت من الأول بيوفر عليك ده، وكمان بيخلي أرشفة المشروع آخر الشهر تطلع نضيفة.</div>
+      <div class="mg-task"><b>التمرين</b> هات ٢٠–٣٠ كليب (فوتاجك من الموبايل، أو من Pexels وPixabay وCoverr). اعمل الفولدرات، استورد، اعمل البينين، وسمّي كل الكليبات.</div>
+      <div class="mg-ship"><b>التسليم</b> سكرين شوت للـMedia Pool في List view: البينين ظاهرين، وكل الكليبات بأسماء مفهومة، ومفيش كليب مكتوب جنبه Offline.</div>
+    </article>
+
+    <article class="mg-lesson" id="l4">
+      <header><span class="mg-n">٤</span><h3>أول قص: من الميديا للتايم لاين</h3><span class="mg-time">ساعة</span></header>
+      <div class="mg-goal"><b>الهدف</b> تايم لاين فيه ٦٠ ثانية متقطّعة، من غير فراغات ومن غير فريمات سودة.</div>
+      <h4>هتشوف على الشاشة</h4>
+      <p>في تاب <b>Edit</b>: التايم لاين تحت، فيه رأس أسود بيتحرك اسمه <b>Playhead</b>، وتحته مسطرة التوقيت. فوق على الشمال في الـViewer فيه أزرار التشغيل، وعلى الشمال منها أداة السهم (<b>Selection</b>) وأداة الموس (<b>Blade</b>).</p>
+      <h4>خطوات</h4>
+      <ol>
+        <li>دوس دبل كليك على كليب في الـMedia Pool — بيتفتح في <b>Source Viewer</b>.</li>
+        <li>حدّد بداية الكليب اللي عايزه بـ<b>Mark In</b> (<span class="mg-mono">I</span>)، ونهايته بـ<b>Mark Out</b> (<span class="mg-mono">O</span>).</li>
+        <li>دوس <b>F9</b> (Insert) أو <b>F10</b> (Overwrite). الكليب بينزل على التايم لاين عند الـPlayhead على التراك المستهدف.</li>
+        <li>عايز تقص حاجة نزلت؟ حط الـPlayhead على نقطة القطع ودوس <b>Ctrl+B</b> — الكليب بيتقسم. (أو اختار أداة الموس <b>B</b> واضرب كليك.)</li>
+        <li>تشيل الجزء الزيادة؟ اختاره ودوس <span class="mg-mono">Shift+Backspace</span> (<b>Ripple Delete</b>) — بيشيله ويقفل الفراغ لوحده. لو دوس <b>Backspace</b> بس، هيسيبه فراغ.</li>
+        <li>عايز تسحب حرف الكليب من غير ما تفتح فراغ؟ دوس <b>T</b> (Trim Edit mode) واسحب حرف الكليب — الباقي بيتزحلق معاه.</li>
+        <li>ركّب ٦٠ ثانية: مش أقل من ١٠ كليبات، وكل قطع ليه سبب (حركة، نظرة، تغيير مكان) — ممنوع تقطع لمجرد إن الكليب خلص.</li>
+      </ol>
+      <div class="mg-tip"><b>Snapping:</b> زرار المغناطيس (<span class="mg-mono">N</span>) بيخلي الكليبات تلزق في بعض. سيبه شغال في ٩٩% من الوقت.</div>
+      <div class="mg-task"><b>التمرين</b> اعمل نسخة تانية من التايم لاين (<b>Duplicate Timeline</b>) بنفس الكليبات بترتيب مختلف، واتفرج على الاتنين ورا بعض. نفس الماتيريال، معنى مختلف — ده أول إحساس حقيقي بالمونتاج.</div>
+      <div class="mg-ship"><b>التسليم</b> فيديو ٤٥–٦٠ ثانية من غير صوت ولا تايتل، وتصدّره من تاب <b>Deliver</b> (هنشرحه بالتفصيل في الدرس ١٣ — دلوقتي اختار <b>YouTube</b> واضغط Render). + سكرين شوت للتايم لاين.</div>
+    </article>
+  </section>
+
+  <section class="mg-week" id="w2">
+    <h2><span>الأسبوع ٢</span> القص والإيقاع والصوت والنص</h2>
+    <p>هنا بيبدأ الفيديو يبان "متعمول" مش "متجمّع". الشورت بتاع القناة عنده مواصفات ثابتة، وهنتعلم ننفّذها بالظبط.</p>
+
+    <article class="mg-lesson" id="l5">
+      <header><span class="mg-n">٥</span><h3>القص المتقدم: Trim وRipple وRoll</h3><span class="mg-time">ساعة</span></header>
+      <div class="mg-goal"><b>الهدف</b> تعدّل نقطة القطع من غير ما تلخبط اللي بعدها، وتعرف تفرق بين Trim وRipple وRoll.</div>
+      <h4>خطوات</h4>
+      <ol>
+        <li>دوس <b>T</b> (Trim Edit mode). الـViewer بيتقسم لشاشتين: اللي على الشمال آخر فريم من الكليب اللي قبله، واللي على اليمين أول فريم من اللي بعده.</li>
+        <li>اسحب حرف القطع: بيتحرك اللي قبله واللي بعده مع بعض (<b>Trim</b>). التايم لاين طوله ما بيتغيّرش.</li>
+        <li>في نفس الوضع دوس <b>R</b> أو <b>N</b> أو <b>U</b> (Ripple / Roll / Slide حسب النسخة) وشوف الفرق. الـ<b>Ripple</b> بيمدّ الكليب ويزحلق اللي بعده، والـ<b>Roll</b> بينقل نقطة القطع بين كليبين من غير ما يغيّر الطول الكلي.</li>
+        <li>عايز تقص ١٠ فريمات بالظبط؟ في وضع الـTrim استخدم الأسهم (<span class="mg-mono">←</span> / <span class="mg-mono">→</span>) بدل الماوس، و<span class="mg-mono">Shift</span> معاهم للخطوات الكبيرة.</li>
+        <li>لما تحتاج تحرك كليب كامل بدون ما تسيب فراغ: اختاره، دوس <b>Ctrl+X</b> وبعدها حط الـPlayhead ودوس <b>Ctrl+V</b> — أو اسحبه مع <b>Snapping</b> شغال.</li>
+      </ol>
+      <div class="mg-task"><b>التمرين</b> خد فيديو الأسبوع الأول، وقلّل ٥ كليبات ٢٠ فريم لكل واحد (ثانية واحدة تقريباً) بالـTrim بس، من غير ما تفتح فراغ ولا تقص من الأول. لو التايم لاين فضل متلاصق، يبقى عرفت الأداة.</div>
+      <div class="mg-ship"><b>التسليم</b> سكرين شوت للتايم لاين: مفيش أي فراغ أسود بين الكليبات، ومجموع المدة قلّت ٥ ثواني بالظبط.</div>
+    </article>
+
+    <article class="mg-lesson" id="l6">
+      <header><span class="mg-n">٦</span><h3>إيقاع الشورت: ٦٠ ثانية على فورمت القناة</h3><span class="mg-time">ساعتين</span></header>
+      <div class="mg-goal"><b>الهدف</b> شورت ٦٠ ثانية بنفس شكل شورتات «برمجة في دقيقة»: كود على الشاشة، تقطيع سريع، نص عربي كبير، إنترو وأوتر في مكانهم.</div>
+      <h4>فورمت القناة — دي المواصفات اللي بتمشي عليها</h4>
+      <ul class="mg-spec">
+        <li><b>المدة:</b> دقيقة واحدة. الفكرة كلها في اسم القناة، فمتطولش.</li>
+        <li><b>الكود:</b> بيتكتب على الشاشة فعلاً وبيتنفّذ — مش صورة جاهزة.</li>
+        <li><b>الإنترو:</b> ٦ ثواني بصورة عمر واسم القناة، في أول كل فيديو.</li>
+        <li><b>الأوتر:</b> طلب اشتراك ولايك في الآخر.</li>
+        <li><b>الصوت:</b> مصري هادي، من غير سكوت في الأول ولا في الآخر.</li>
+        <li><b>النص:</b> عربي كبير ومقروء على الموبايل، وفيه شريط بانر فوق.</li>
+        <li><b>الإيقاع:</b> تقطيع سريع، وحركة — مش سلايد ثابت.</li>
+      </ul>
+      <h4>خطوات</h4>
+      <ol>
+        <li>اعمل تايم لاين جديد <b>1080×1920</b> (عمودي) و25fps. (Project Settings ← Timeline resolution ← Custom.)</li>
+        <li>حط الإنترو في أول ٦ ثواني، والأوتر في الآخر. المدة الباقية (حوالي ٤٥ ثانية) هي الفكرة.</li>
+        <li>قسّم الفكرة على ٤–٦ لقطات: المقدمة، الكود، الشرح، النتيجة. كل لقطة ٣–٨ ثواني.</li>
+        <li>ابدأ بأقوى كادر. أول ثانيتين هما اللي بيحددوا إذا حد هيكمّل ولا لأ.</li>
+        <li>حط الكود في وسط الكادر، وفوقه وفوق تحت سيب مساحة فاضية — واجهة يوتيوب بتغطي ١٥% فوق و٢٠% تحت.</li>
+      </ol>
+      <div class="mg-tip"><b>قاعدة الإيقاع:</b> لو حسّيت إن لقطة "قاعدة بتبص"، قصّها. الشورت بيتفرّج عليه على موبايل بإيد واحدة، والملل بيبقى واضح في نص ثانية.</div>
+      <div class="mg-task"><b>التمرين</b> اعمل الشورت ده كامل بالقص بس (من غير صوت ولا لون — دول الأسبوع الجاي واللي بعده). استخدم فوتاج من موبايلك: إيدك على الكيبورد، شاشة الكود، كوباية الشاي، إلخ.</div>
+      <div class="mg-ship"><b>التسليم</b> فيديو ٦٠ ثانية عمودي 1080×1920. اتفرج عليه على موبايلك مش على الشاشة. لو حسّيت إنك عايز تسرّعه، يبقى محتاج تقطّع أكتر.</div>
+    </article>
+
+    <article class="mg-lesson" id="l7">
+      <header><span class="mg-n">٧</span><h3>الصوت في Fairlight: مستويات وميكس</h3><span class="mg-time">ساعة ونص</span></header>
+      <div class="mg-goal"><b>الهدف</b> الحوار مسموع بوضوح على سماعة موبايل، والموسيقى تحته مش فوقه، ومفيش أي تشويش (clipping).</div>
+      <h4>هتشوف على الشاشة</h4>
+      <p>تاب <b>Fairlight</b> شكله زي mixer استوديو: تراكات على طول الشاشة، و<b>Meters</b> على اليمين بتتحرك مع الصوت. اللون الأخضر تمام، الأصفر قرب من الحد، والأحمر يعني تشويش.</p>
+      <h4>خطوات</h4>
+      <ol>
+        <li>حمّل التعليق الصوتي على <b>A1</b> والموسيقى على <b>A2</b>.</li>
+        <li>كليك يمين على كليب الحوار ← <b>Normalize Audio Levels</b> ← اختار <b>Sample Peak</b> وهدف <b>-3 dB</b>. ده بيوحّد مستوى الكليبات اللي جاية من مصادر مختلفة.</li>
+        <li>افتح الـ<b>Inspector</b> على كليب الحوار، وحدّد <b>Volume</b> لحد ما القمم تبقى بين <b>-12 و-6 dBFS</b>.</li>
+        <li>في Fairlight: افتح <b>Equalizer</b> على تراك الحوار، وشغّل <b>High-pass</b> عند <b>90Hz</b> — بيشيل دوشة التكييف والزغروطة من غير ما يأثر على الصوت.</li>
+        <li>الموسيقى: نزّلها لحد <b>-28 dB</b> وقت الكلام، وارفعها لـ<b>-18 dB</b> في الفاضي. استخدم <b>Volume keyframes</b> على الكليب (دايرة صغيرة في الـInspector) عشان ترفع وتنزّل بدل ما تقطع.</li>
+        <li>كل دخول وخروج صوت: اعمل <b>Fade</b> قصير (نص ثانية) بسحب الهاندل من كورنر الكليب.</li>
+        <li>بص على الـ<b>Meters</b> في أعلى صوت في الفيديو: متعديش <b>-1 dBFS</b>، وميولّعش أحمر ولا مرة.</li>
+      </ol>
+      <div class="mg-tip"><b>الترتيب الصح:</b> صوت نضيف من الأول أرخص من أي معالجة. سجّل في أوضة هادية، والموبايل قريب من بقك بشبر، ومتشغّلش تكييف. النسخة المجانية مفيهاش Noise Reduction ولا Voice Isolation — دول Studio.</div>
+      <div class="mg-task"><b>التمرين</b> سجّل تعليق صوتي ٤٥ ثانية على الشورت بتاعك من موبايلك، وميكسه مع الموسيقى. اتفرج عليه على ٣ حاجات: سماعة موبايل، سبيكر لابتوب، وسماعة إذن.</div>
+      <div class="mg-ship"><b>التسليم</b> الشورت بالصوت. في التسليم اكتب ٣ أرقام: أعلى قمة في الحوار، ومستوى الموسيقى وقت الكلام، وأعلى قمة في الفيديو كله.</div>
+    </article>
+
+    <article class="mg-lesson" id="l8">
+      <header><span class="mg-n">٨</span><h3>النصوص العربية والتايتلات</h3><span class="mg-time">ساعة ونص</span></header>
+      <div class="mg-goal"><b>الهدف</b> تايتلات عربية مقروءة على الموبايل، بنفس الشكل في كل الفيديو، ومفيش حرف مقطّع.</div>
+      <h4>هتشوف على الشاشة</h4>
+      <p>في تاب <b>Edit</b>: من <b>Effects</b> (على اليمين فوق) افتح <b>Titles</b> — هتلاقي مكتبة عناوين جاهزة. أهم واحد فيهم <b>Text+</b>: هو اللي بيديك تحكم كامل في الخط والحجم والمسافة واللون والظل والخلفية.</p>
+      <h4>خطوات</h4>
+      <ol>
+        <li>اسحب <b>Text+</b> على تايم لاين فوق الفيديو (V2)، واكتب جملة عربية. <b>أول حاجة:</b> بص على الحروف — لو طالعة مقطّعة، غيّر الخط من الـInspector (جرّب Cairo أو Tajawal أو Noto Naskh).</li>
+        <li>الحجم: خلّي ارتفاع الحرف على الأقل <b>٦٠ بكسل</b> في تايم لاين 1080 عرض. أصغر من كده مش هيتقري على الموبايل.</li>
+        <li>شغّل <b>Safe Area</b> من قايمة الـViewer، وخلّي التايتل جوّه الإطار الآمن. في الشورتس سيب ١٥% فوق و٢٠% تحت.</li>
+        <li>اعمل تايتل واحد صح، وبعدين <b>Copy</b> و<b>Paste</b> لكل التايتلات التانية وغيّر النص بس. كده الشكل ثابت — والاتساق هو اللي بيبان احترافي.</li>
+        <li>عايز التايتل يظهر ويختفي بنعومة؟ استخدم <b>Opacity keyframes</b> في الـInspector (نص ثانية دخول، نص ثانية خروج).</li>
+        <li>للترجمة: <b>Timeline</b> ← <b>Create Subtitle Track</b>، وبعدها تكتب الجُمل بإيدك على التايم لاين. النسخة المجانية مفيهاش تحويل الكلام لنص تلقائي — ده Studio.</li>
+      </ol>
+      <div class="mg-tip"><b>لو العربي طلع مقطّع في كل الخطوط:</b> اعمل النص في CapCut أو أي برنامج بيظبط العربي وصدّره بخلفية شفافة (PNG sequence أو ProRes 4444)، وحطه فوق الفيديو. مفيش حرج — النتيجة هي اللي تهم.</div>
+      <div class="mg-task"><b>التمرين</b> ضيف للشورت: عنوان افتتاح، ٣ عناوين شرح، و٥–٨ جُمل ترجمة. كلهم بنفس الخط ونفس الحجم.</div>
+      <div class="mg-ship"><b>التسليم</b> الشورت بالنص. + صورة واحدة فيها أقرب تايتل وأبعد تايتل — لو الاتنين مقروءين على موبايلك، يبقى تمام.</div>
+    </article>
+  </section>
+
+  <section class="mg-week" id="w3">
+    <h2><span>الأسبوع ٣</span> اللون والموشن جرافيك</h2>
+    <p>اللون مش فلتر — اللون قرار. والموشن جرافيك مش تمبلت جاهز — هو حاجتين تلاتة تبنيهم بإيدك وتستخدمهم كل أسبوع.</p>
+
+    <article class="mg-lesson" id="l9">
+      <header><span class="mg-n">٩</span><h3>التصحيح اللوني والـScopes</h3><span class="mg-time">ساعتين</span></header>
+      <div class="mg-goal"><b>الهدف</b> تعرف تقرا الصورة بالأرقام (Scopes) مش بالإحساس بس، وتوحّد ٣ مشاهد مختلفة الإضاءة.</div>
+      <h4>هتشوف على الشاشة</h4>
+      <p>تاب <b>Color</b>: في النص <b>Node graph</b> (مربعات متوصلة بخطوط)، على الشمال <b>Primaries</b> (عجلات الألوان والـSliders)، وعلى اليمين <b>Scopes</b> (Waveform وVectorscope وParade).</p>
+      <h4>خطوات</h4>
+      <ol>
+        <li>اختار كليب، واضغط <b>Alt+S</b> — بيضيف Node جديد بعده على نفس الخط. كل خطوة في Node لوحدها: واحد للتعريض، واحد للتوازن اللوني، واحد للوك.</li>
+        <li>الترتيب الصح: <b>Exposure</b> ← <b>Balance</b> ← <b>Contrast</b> ← <b>Saturation</b> ← اللوك. أي حد يبدأ باللوك بيقعد يصلّح فيه للأبد.</li>
+        <li>بص على الـ<b>Waveform</b>: الصورة المفروضة تتراوح بين ٠ و١٠٢٣ من غير ما تلمس الحدين. لو فوق الخط الأعلى، يبقى فيه حرق؛ لو تحت، يبقى مقصوص في الأسود.</li>
+        <li>الـ<b>Vectorscope</b>: فيه خط اسمه خط الجلد. لو لون الوش بعيد عن الخط، اللوك غلط مهما كان شكله حلو.</li>
+        <li>ظبط الـ<b>Lift</b> (الظل) و<b>Gamma</b> (النص) و<b>Gain</b> (الإضاءة العالية) و<b>Offset</b> (الكل مع بعض).</li>
+        <li>توحيد المشاهد: لما تخلص مشهد واحد صح، اختار الكليبات التانية ← كليك يمين ← <b>Copy Grade</b> (أو <span class="mg-mono">Ctrl+C</span> / <span class="mg-mono">Ctrl+V</span> في صفحة Color)، وبعدها عدّل الفرق في كل واحد.</li>
+        <li>للمقارنة بسرعة: <b>Shift+D</b> بيطفّي الـGrade ويشغّله — ده اللي هيوريك إنت عملت إيه فعلاً.</li>
+      </ol>
+      <div class="mg-task"><b>التمرين</b> هات ٣ مشاهد لنفس المكان بإضاءة مختلفة، وحّدهم بلوك واحد. بعدها اعمل نسخة تانية بلوك مختلف تماماً (دافيء سينمائي مقابل بارد نضيف).</div>
+      <div class="mg-ship"><b>التسليم</b> الفيديو كله بلوك واحد + صورة <b>Before/After</b> جنب بعض (من الـGallery: كليك يمين ← Grab Still، وبعدها تصدير الـStill).</div>
+    </article>
+
+    <article class="mg-lesson" id="l10">
+      <header><span class="mg-n">١٠</span><h3>اللوك والـLUTs والـColor Management</h3><span class="mg-time">ساعة ونص</span></header>
+      <div class="mg-goal"><b>الهدف</b> تعرف يعني إيه LUT، وتعرف تستخدمه صح، وتعرف تتعامل مع فوتاج Log من غير ما تحرق الصورة.</div>
+      <h4>خطوات</h4>
+      <ol>
+        <li><b>LUT يعني إيه:</b> ملف صغير (<span class="mg-mono">.cube</span>) فيه جدول بيحوّل كل لون لدخل للون تاني. هو مش "فلتر سحري" — هو تحويل ثابت.</li>
+        <li>تطبيق LUT على كليب: في صفحة Color، كليك يمين على الكليب ← <b>3D LUT</b> ← اختار الملف.</li>
+        <li>تركيب LUTs جديدة: <b>Project Settings</b> ← <b>Color Management</b> ← <b>Open LUT Folder</b>، وارمي ملفات <span class="mg-mono">.cube</span> هناك، وبعدها <b>Update Lists</b>.</li>
+        <li>فوتاج Log: متحطّش LUT قبل أي تصحيح. اعمل Node للتعريض الأول، وبعدها Node للتحويل.</li>
+        <li>الطريقة الأنضف من LUT جاهز: <b>Color Space Transform</b> (من مكتبة الـEffects ← Resolve FX Color). حدّد <b>Input Color Space</b> حسب الكاميرا، و<b>Output = Rec.709 / Gamma 2.4</b>.</li>
+        <li>لو المشروع كله فوتاج Log، بدل ما تعمل CST لكل كليب: <b>Project Settings</b> ← <b>Color science = DaVinci YRGB Color Managed</b>، وخلّي الـOutput Rec.709. البرنامج بيحوّل لوحده.</li>
+      </ol>
+      <div class="mg-tip"><b>خد بالك:</b> متستخدمش LUTs من مواقع عشوائية على شغل هيتنشر. استخدم LUT الشركة المصنّعة للكاميرا (DJI أو Sony أو GoPro)، أو اعمل اللوك بإيدك من الصفر — أنضف وأأمن.</div>
+      <div class="mg-task"><b>التمرين</b> نزّل كليب Log ومعاه LUT الشركة، وطبّق الاتنين: مرة LUT ومرة CST، وقارن في الـWaveform. اكتب في سطر واحد إيه الفرق اللي شفته.</div>
+      <div class="mg-ship"><b>التسليم</b> صورتين لنفس الكليب: واحد بـLUT وواحد بـCST، ومعاهم السطر اللي كتبته.</div>
+    </article>
+
+    <article class="mg-lesson" id="l11">
+      <header><span class="mg-n">١١</span><h3>أول Comp في Fusion</h3><span class="mg-time">ساعتين</span></header>
+      <div class="mg-goal"><b>الهدف</b> تفهم فكرة الـNodes، وتعمل Lower third بإيدك (اسم + وصف) بدل ما تختار تمبلت.</div>
+      <h4>هتشوف على الشاشة</h4>
+      <p>تاب <b>Fusion</b>: الشاشة فيها مربعات متوصلة بخطوط (<b>Nodes</b>) — دي مش طبقات زي برامج تانية، ده رسم بياني. فوق فيه الـ<b>Viewer</b>، وعلى اليمين الـ<b>Inspector</b> بخصائص الـNode المختار.</p>
+      <h4>خطوات</h4>
+      <ol>
+        <li>أي Comp بيبدأ وينتهي بحاجتين: <b>MediaIn</b> (الفيديو اللي داخل) و<b>MediaOut</b> (اللي طالع). أي Node مش متوصل مش بيظهر.</li>
+        <li>دوس <span class="mg-mono">Shift+Space</span> عشان تفتح البحث السريع وتضيف Node بالاسم. جرّب: <b>Background</b> (شكل/خلفية)، <b>Text+</b> (نص)، <b>Merge</b> (دمج طبقتين)، <b>Transform</b> (حركة وحجم).</li>
+        <li>ابني الـLower third: <b>Background</b> مستطيل ← <b>Text+</b> بالاسم ← <b>Merge</b> يجمعهم (المستطيل تحت، النص فوق) ← <b>Transform</b> يحرّك الاتنين.</li>
+        <li>الحركة: في الـInspector، أي باراميتر فيه دايرة صغيرة على الشمال. حط الـPlayhead على الثانية ٠، دوس الدايرة، وغيّر القيمة (مثلاً مكان النص تحت الكادر). انزل للثانية ٠.٥ وغيّر القيمة لمكانه النهائي — بقى عندك Keyframes.</li>
+        <li>للدخول الناعم: افتح <b>Spline</b> من الـInspector، واختار <b>Ease In/Out</b> — الحركة تبقى طبيعية مش ميكانيكية.</li>
+        <li>الـComp ده مربوط بالكليب اللي تحته. لو عايزه على كليبات تانية: كليك يمين على الكليب في الـTimeline ← <b>Copy</b>، وبعدها على الكليب التاني ← <b>Paste Attributes</b> واختار الـFusion.</li>
+      </ol>
+      <div class="mg-tip"><b>الفرق عن أفتر إفكتس:</b> نفس الفكرة (Comp وKeyframes وInspector)، بس الشغل بالرسم — كل Node بياخد ناتج اللي قبله. أول أسبوع هتحس إنه غريب، وبعدها هتلاقيه أسرع في الحاجات البسيطة.</div>
+      <div class="mg-task"><b>التمرين</b> اعمل Lower third واحد كامل: مستطيل + اسم + وصف + دخول وخروج بحركة ناعمة. مدة الظهور ٣ ثواني.</div>
+      <div class="mg-ship"><b>التسليم</b> فيديو ٥ ثواني فيه الـLower third شغال، + سكرين شوت للـNode graph.</div>
+    </article>
+
+    <article class="mg-lesson" id="l12">
+      <header><span class="mg-n">١٢</span><h3>شاشة الكود المتحركة (شكل القناة)</h3><span class="mg-time">ساعتين</span></header>
+      <div class="mg-goal"><b>الهدف</b> تعمل عنصر واحد بيتكرر في كل شورت: نافذة كود بشكل terminal، الكود بيتكتب فيها حرف حرف، والمؤشر بيرمش.</div>
+      <h4>ليه ده مهم</h4>
+      <p>شورتات القناة كلها كود على الشاشة بيتنفّذ فعلاً. العنصر ده هو "توقيع" القناة البصري، ولما تعمله مرة صح في Fusion، هتستخدمه كل أسبوع بتغيير النص بس.</p>
+      <h4>خطوات</h4>
+      <ol>
+        <li>ابدأ بـ<b>Background</b> بلون غامق (زي <span class="mg-mono">#0B0C0E</span>)، وحوّله لمستطيل بحواف حادة (كورنر صفر — زي شكل الموقع).</li>
+        <li>ضيف شريط صغير فوق فيه ٣ دواير ملوّنة — دي علامة إن ده "نافذة".</li>
+        <li>ضيف <b>Text+</b> بخط ثابت العرض (Monospace) عشان الكود يبقى مضبوط، وحجمه كبير بما يكفي على موبايل.</li>
+        <li>حرّك الكود حرف حرف: أسهل طريقة عملية هي ما تعملهاش في Fusion — اكتب السطر كامل في Text+، وغطّيه بمستطيل بلون الخلفية بيتحرك من الشمال لليمين مع الوقت. النتيجة بتبان زي الكتابة بالظبط، وأسرع بكتير من الـKeyframe لكل حرف.</li>
+        <li>المؤشر: <b>Background</b> صغير أو <b>Text+</b> فيه <span class="mg-mono">|</span>، واعمل Keyframes على الـ<b>Opacity</b> كل نص ثانية (١ ← ٠ ← ١).</li>
+        <li>احفظ العنصر: كليك يمين في الـNode graph ← <b>Create Macro</b> (أو احفظ الـComp كـTitle من قايمة الـFusion)، عشان ترجّعه في أي مشروع من غير ما تبنيه تاني.</li>
+      </ol>
+      <div class="mg-task"><b>التمرين</b> اعمل النافذة، وحط فيها سطر بايثون واحد: <span class="mg-mono">print("Hello")</span>، وخليه بيتكتب في ٢ ثانية، وبعده تظهر النتيجة تحت.</div>
+      <div class="mg-ship"><b>التسليم</b> فيديو ٤ ثواني للنافذة شغالة + سكرين شوت للـMacro محفوظ في المكتبة.</div>
+    </article>
+  </section>
+
+  <section class="mg-week" id="w4">
+    <h2><span>الأسبوع ٤</span> التصدير والتسليم</h2>
+    <p>الفيديو مش خلص لما تقفله — خلص لما يطلع ملف بيتفتح على يوتيوب صح، ووصل لعمر في شكل يقدر يشتغل عليه.</p>
+
+    <article class="mg-lesson" id="l13">
+      <header><span class="mg-n">١٣</span><h3>التصدير ليوتيوب وشورتس</h3><span class="mg-time">ساعة</span></header>
+      <div class="mg-goal"><b>الهدف</b> تطلع نسختين من نفس الشورت: أفقية 16:9 وعمودية 9:16، بإعدادات ثابتة تكرّرها كل مرة.</div>
+      <h4>هتشوف على الشاشة</h4>
+      <p>تاب <b>Deliver</b>: على الشمال قايمة <b>Presets</b> فيها YouTube وVimeo وغيرهم، في النص إعدادات التصدير، وفوق على الشمال <b>Render Queue</b>.</p>
+      <h4>خطوات</h4>
+      <ol>
+        <li>اختار التايم لاين، واختار Preset <b>YouTube</b> كنقطة بداية، وبعدها عدّل يدوي على الأرقام دي:</li>
+      </ol>
+      <table class="mg-table">
+        <tr><th>الإعداد</th><th>أفقي (يوتيوب)</th><th>عمودي (شورتس)</th></tr>
+        <tr><td>Format</td><td>MP4 · H.264</td><td>MP4 · H.264</td></tr>
+        <tr><td>Resolution</td><td>1920×1080</td><td>1080×1920</td></tr>
+        <tr><td>Frame rate</td><td>25</td><td>25</td></tr>
+        <tr><td>Quality (Kb/s)</td><td>12,000 – 20,000</td><td>12,000</td></tr>
+        <tr><td>Audio</td><td>AAC · 320 · 48kHz</td><td>AAC · 320 · 48kHz</td></tr>
+        <tr><td>Color</td><td>Rec.709 · Gamma 2.4</td><td>Rec.709 · Gamma 2.4</td></tr>
+      </table>
+      <ol start="2">
+        <li>قبل ما تدوس Render: <b>Playback</b> ← <b>Proxy Handling</b> ← <b>Disable All Proxies</b>، وشيل <b>Timeline Proxy Resolution</b>. متصدّرش من نسخة مضغوطة.</li>
+        <li>دوس <b>Add to Render Queue</b> وبعدها <b>Render</b>. الملف بيروح لفولدر <span class="mg-mono">06_EXPORT</span>.</li>
+        <li>للنسخة العمودية: اعمل <b>Duplicate Timeline</b>، وغيّر الـTimeline resolution لـ1080×1920، ورتّب الكادر بإيدك (Transform + Keyframes لكل مشهد).</li>
+        <li>افتح الملفين بعد التصدير واتفرج عليهم كاملين — ده اسمه QC. بص على: الصوت في الآخر (مقطوع؟)، التايتل (مقصوص؟)، اللون (مختلف عن الـviewer؟).</li>
+      </ol>
+      <div class="mg-tip"><b>يوتيوب بيوصي بـ8 Mbps</b> لـ1080p عند 24–30fps، و12 عند 48–60، و35–45 لـ4K. الرقم الأعلى مش بيضر، بس مش بينفع كتير — يوتيوب بيعيد الضغط على أي حال.</div>
+      <div class="mg-task"><b>التمرين</b> صدّر الشورت بتاعك مرتين: أفقي وعمودي، بنفس الأرقام اللي فوق بالظبط.</div>
+      <div class="mg-ship"><b>التسليم</b> الملفين + سكرين شوت لصفحة Deliver قبل ما تدوس Render (عشان الأرقام تبان).</div>
+    </article>
+
+    <article class="mg-lesson" id="l14">
+      <header><span class="mg-n">١٤</span><h3>المشروع النهائي: شورت كامل جاهز للنشر</h3><span class="mg-time">٤ ساعات</span></header>
+      <div class="mg-goal"><b>الهدف</b> شورت واحد كامل من الأول للآخر: فوتاج خام ← قص ← صوت ← نص ← لون ← موشن ← تصدير. من غير أي مساعدة.</div>
+      <h4>الخطة</h4>
+      <ol>
+        <li><b>فوتاج (٣٠ دقيقة):</b> صوّر ١٠ كليبات عمودية بالموبايل: إيدك بتكتب كود، شاشة بتنفّذ، وشكلك بتشرح. نور طبيعي من الشباك.</li>
+        <li><b>تنظيم (١٥ دقيقة):</b> فولدر المشروع، استيراد، بينين، أسماء. زي الدرس ٣ بالحرف.</li>
+        <li><b>قص (٦٠ دقيقة):</b> ٦٠ ثانية على فورمت الدرس ٦: إنترو ٦ ثواني، فكرة، أوتر. تقطيع سريع.</li>
+        <li><b>صوت (٤٥ دقيقة):</b> تعليق صوتي + موسيقى، مستويات الدرس ٧، مفيش سكوت في الأول ولا في الآخر.</li>
+        <li><b>نص (٤٥ دقيقة):</b> عنوان + ٣ عناوين شرح + ترجمة. كله بنفس الخط والحجم.</li>
+        <li><b>لون (٣٠ دقيقة):</b> توحيد المشاهد + لوك واحد هادي. من غير مبالغة.</li>
+        <li><b>موشن (٣٠ دقيقة):</b> Lower third من الدرس ١١ أو نافذة الكود من الدرس ١٢ — واحد منهم بس، أحسن من الاتنين.</li>
+        <li><b>تصدير (١٥ دقيقة):</b> نسختين، QC، وتسمية الملفات.</li>
+      </ol>
+      <div class="mg-task"><b>التمرين</b> ده هو التمرين. لو خلصته في ٤ ساعات، يبقى بقت عندك مهارة؛ لو خدت ٨، عادي — المرة الجاية هتكون أسرع.</div>
+      <div class="mg-ship"><b>التسليم النهائي</b> ملف الشورت 1080×1920 + ملف الـProject Archive + سكرين شوت للتايم لاين وصفحة Color وصفحة Fusion.</div>
+    </article>
+
+    <article class="mg-lesson" id="l15">
+      <header><span class="mg-n">١٥</span><h3>التسليم بينك وبين عمر</h3><span class="mg-time">٤٥ دقيقة</span></header>
+      <div class="mg-goal"><b>الهدف</b> تعرف بالظبط تبعت إيه، وإزاي، وبأي أسماء — بحيث عمر يفتح الشغل ويعدّل عليه من غير ما يسألك سؤال.</div>
+      <h4>الملفات اللي بتبعت (كل حلقة)</h4>
+      <table class="mg-table">
+        <tr><th>الملف</th><th>شكله</th><th>ليه</th></tr>
+        <tr><td>الفيديو النهائي</td><td><span class="mg-mono">EP07_v2.mp4</span> — 1080×1920 · 25fps · 12 Mbps</td><td>ده اللي هيتنشر. ملف واحد جاهز، مش ٤ نسخ.</td></tr>
+        <tr><td>المشروع</td><td><span class="mg-mono">EP07_archive.zip</span> من <b>File ← Project Manager ← Archive</b></td><td>الأرشفة بتجمع المشروع + الميديا + الـLUTs. عمر يفتحه ويعدّل.</td></tr>
+        <tr><td>سكرين شوت</td><td>صورة للتايم لاين</td><td>عشان عمر يشوف البنية بسرعة من غير ما يفتح حاجة.</td></tr>
+        <tr><td>ملاحظات</td><td>نص قصير بالتوقيتات</td><td>"٠:٠٧ بدّل الكليب" أحسن من "الفيديو مش عاجبني".</td></tr>
+      </table>
+      <h4>قواعد التسليم</h4>
+      <ul class="mg-rules">
+        <li><b>النسخ بالرقم:</b> <span class="mg-mono">v1</span> و<span class="mg-mono">v2</span> و<span class="mg-mono">v3</span>. مفيش "final" و"final_2" و"آخر واحد بجد".</li>
+        <li><b>مكان واحد:</b> فولدر واحد على درايف لكل حلقة. متبعتش لينكات WeTransfer بتنتهي بعد أسبوع.</li>
+        <li><b>ملف واحد كبير:</b> متبعتش ١٢ كليب على واتساب — الواتساب بيضغطهم ويهدّ الفوتاج.</li>
+        <li><b>الأرشيف قبل التسليم:</b> لو الأرشفة طلعت ناقصة، يبقى تنظيمك فيه مشكلة. ده آخر اختبار للتنظيم.</li>
+        <li><b>الملاحظات بالتوقيت:</b> أي تعديل مطلوب يتكتب بالثانية، مش "خليها أسرع شوية".</li>
+        <li><b>متعدّلش على نسخة اتبعتت:</b> أي تعديل بيبقى <span class="mg-mono">v2</span> جديد، عشان تعرف ترجع لأي نسخة في أي وقت.</li>
+      </ul>
+      <div class="mg-tip"><b>ليه ده مهم؟</b> لأن الشغل بين اتنين بيمشي بالاتفاق، مش بالذاكرة. لما التسمية والمواصفات تبقى ثابتة، عمر يفتح الملف على طول ويعرف هو بيتفرج على إيه.</div>
+      <div class="mg-task"><b>التمرين</b> جهّز "باكدج" حلقة كامل من الشورت النهائي: الفيديو + الأرشفة + السكرين شوت + ملاحظات مكتوبة، وحطهم في فولدر واحد باسم <span class="mg-mono">EP07_delivery</span>.</div>
+      <div class="mg-ship"><b>التسليم</b> سكرين شوت للفولدر وفيه الأربع حاجات، ومعاه ملف الأرشفة نفسه.</div>
+    </article>
+  </section>
+
+  <section class="mg-machine" id="machine">
+    <h2>جهازك بالذات: المساحة والبروكسي والكاش</h2>
+    <p>الجهاز ده كويس لـ1080p. نقطة الضعف مش المعالج ولا الكارت — <b>الهارد ٢٥٠+٢٥٠ جيجا، والرام ١٦ جيجا</b>. دي الحاجات اللي هتضايقك، وكلها ليها حل من غير ما تشتري حاجة النهاردة.</p>
+
+    <h3>١) خطة المساحة</h3>
+    <table class="mg-table">
+      <tr><th>الحاجة</th><th>المكان</th><th>التفاصيل</th></tr>
+      <tr><td>ويندوز + البرامج</td><td>SSD (C:)</td><td>سيبه فاضي <b>٥٠–٦٠ جيجا</b> على الأقل. Resolve نفسه حوالي ٤ جيجا، بس الكاش والـGallery بياكلوا مساحة صامتة.</td></tr>
+      <tr><td>ملفات المشروع</td><td>SSD</td><td>قاعدة المشاريع صغيرة — سيبتها على الـSSD عشان تفتح وتحفظ بسرعة.</td></tr>
+      <tr><td>الفوتاج الأصلي</td><td>HDD (D:)</td><td>الفوتاج محتاج مساحة مش سرعة. الـHDD مكانه الطبيعي.</td></tr>
+      <tr><td>البروكسي والكاش</td><td>HDD · فولدر 05</td><td>الـDNxHR LB بيتقري من HDD عادي.</td></tr>
+    </table>
+    <p><b>حسبة سريعة:</b> دقيقة فوتاج 4K من موبايل ≈ ٢٠٠–٤٠٠ ميجا، يعني ساعة ≈ ١٢–٢٤ جيجا. الـHDD الـ٢٥٠ جيجا بياخد ١٠–٢٠ ساعة فوتاج وبس. <b>أول حاجة تشتريها مش كارت — ده SSD واحد تيرا.</b> أرخص ترقية وأكبر فرق.</p>
+
+    <h3>٢) البروكسي — الطريقة الصح في Resolve 21</h3>
+    <ol>
+      <li><b>Project Settings</b> ← <b>Master Settings</b> ← <b>Optimized Media and Render Cache</b>: خلّي <b>Proxy Media Resolution = Half</b> و<b>Proxy Media Format = DNxHR LB</b>.</li>
+      <li>في نفس الصفحة، تحت <b>Working Folders</b>: ظبط <b>Proxy generation location</b> على فولدر <span class="mg-mono">05_PROXY_CACHE</span>.</li>
+      <li>في الـMedia Pool: اختار الكليبات ← كليك يمين ← <b>Generate Proxy Media</b>. ابدأ بكليب واحد، اختبره، وبعدها اعمل الباقي.</li>
+      <li>شغّل البروكسي: <b>Playback</b> ← <b>Proxy Handling</b> ← <b>Prefer Proxies</b>. علامة <span class="mg-mono">PXY</span> بنفسجي في الـviewer معناها إنك بتشوف البروكسي.</li>
+      <li><b>قبل التصدير وقبل تقييم اللون النهائي:</b> <b>Disable All Proxies</b>. مفيش Grade نهائي على صورة مضغوطة.</li>
+    </ol>
+    <p class="mg-small">الـ<b>Proxy Media</b> حاجة، والـ<b>Timeline Proxy Resolution</b> (Playback ← Half/Quarter) حاجة تانية: التانية بتقلل دقة المعالجة على الطاير من غير ملفات. لو التشغيل تقيل بس، جرّبها الأول لأنها أسرع حل.</p>
+
+    <h3>٣) إعدادات الأداء على ١٦ جيجا</h3>
+    <ul>
+      <li><b>Preferences</b> ← <b>System</b> ← <b>Memory and GPU</b>: GPU processing = <b>CUDA</b>، واختار <b>RTX 5060</b>. (الـ12400F مفيهوش كارت مدمج، فالـRTX شغالة على الشاشة والبرنامج مع بعض.)</li>
+      <li><b>Fusion memory cache</b>: نزّله لحوالي ٢ جيجا — الـFusion بياكل رام بشراهة.</li>
+      <li><b>Render Cache = Smart</b>، وشغّله بعد ما تخلص القص وسيبه يحسب في الخلفية.</li>
+      <li>اقفل كروم والتطبيقات التانية وقت المونتاج. ١٦ جيجا مع كروم مفتوح = Resolve بيبدأ يعمل Swap على الـSSD.</li>
+      <li><b>Drivers:</b> استخدم <b>NVIDIA Studio Driver</b> مش Game Ready — أثبت مع برامج المونتاج.</li>
+      <li>خطة الطاقة في ويندوز على <b>High Performance</b>.</li>
+    </ul>
+
+    <h3>٤) حدود النسخة المجانية — عرفها من الأول</h3>
+    <table class="mg-table">
+      <tr><th>الحاجة</th><th>Free</th><th>يعني إيه عملياً</th></tr>
+      <tr><td>الدقة القصوى</td><td>حتى 3840×2160</td><td>4K تمام. فوق 4K لأ (مش محتاجها).</td></tr>
+      <tr><td>الـfps الأقصى</td><td>60</td><td>120fps لأ. متصورش 120 وتستنى تستخدمه.</td></tr>
+      <tr><td>عمق اللون</td><td>8-bit</td><td>فوتاج 10-bit ممكن ميفتحش على ويندوز — حوّله لـDNxHR الأول.</td></tr>
+      <tr><td>علامة مائية</td><td>مفيش</td><td>الـWatermark بيظهر بس لو استخدمت تأثير Studio (زي Noise Reduction).</td></tr>
+      <tr><td>Noise Reduction · Magic Mask · Smart Reframe</td><td>لأ</td><td>الحل: نوّر صح وقت التصوير، وWindow وTracker للتأطير، والتأطير بإيدك للشورتس.</td></tr>
+      <tr><td>الـNodes والـScopes والـLUTs</td><td>أيوه</td><td>كل صفحة اللون شغالة بالكامل — وده أهم حاجة.</td></tr>
+    </table>
+  </section>
+
+  <section class="mg-appendix" id="appendix">
+    <h2>مرجع سريع: نفس الشغل في بريمير اسمه إيه</h2>
+    <p>لو اشتغلت على بريمير قبل كده، الأسماء دي هتوصّلك بسرعة. الشغل نفسه واحد، والفرق في القوايم.</p>
+    <table class="mg-table">
+      <tr><th>الحاجة</th><th>Resolve</th><th>Premiere</th></tr>
+      <tr><td>المكتبة</td><td>Media Pool</td><td>Project panel</td></tr>
+      <tr><td>التراكات</td><td>V1 · A1 · A2</td><td>V1 · A1 · A2</td></tr>
+      <tr><td>القص</td><td>Blade · Trim (T)</td><td>Razor (C) · Ripple Edit (B)</td></tr>
+      <tr><td>الصوت</td><td>Fairlight</td><td>Essential Sound</td></tr>
+      <tr><td>اللون</td><td>Color page · Nodes</td><td>Lumetri Color · Color Mode</td></tr>
+      <tr><td>الموشن</td><td>Fusion</td><td>After Effects · Essential Graphics</td></tr>
+      <tr><td>البروكسي</td><td>Generate Proxy Media</td><td>Proxy ← Create Proxies</td></tr>
+      <tr><td>التصدير</td><td>Deliver</td><td>Export / Media Encoder</td></tr>
+    </table>
+  </section>
+
+
+  <section class="mg-appendix" id="free">
+    <h2>بدائل مجانية مفتوحة المصدر: FilmCraft وEffectCraft</h2>
+    <p>لو مش قادر تجيب بريمير أو أفتر إفكتس دلوقتي، فيه بديلين مجانيين وقانونيين ومفتوحي المصدر بيعملوا نفس الشغل تقريباً، ومن نفس الشركة (ArtCraft): <b>FilmCraft</b> للمونتاج زي بريمير، و<b>EffectCraft</b> للموشن جرافيك زي أفتر. الاتنين مكتوبين بـRust، وشغالين على ويندوز وماك ولينكس.</p>
+
+    <h3>الحقائق اللي تهمك قبل ما تنزّل</h3>
+    <table class="mg-table">
+      <tr><th>الحاجة</th><th>FilmCraft</th><th>EffectCraft</th></tr>
+      <tr><td>بيعمل إيه</td><td>مونتاج زي بريمير: تايم لاين، Trim، ألوان، صوت</td><td>موشن جرافيك وتركيب زي أفتر: Compositions وLayers وKeyframes</td></tr>
+      <tr><td>الترخيص</td><td>MIT أو Apache-2.0 — مجاني ومفتوح المصدر</td><td>MIT أو Apache-2.0 — مجاني ومفتوح المصدر</td></tr>
+      <tr><td>الأنظمة</td><td>ويندوز · ماك · لينكس</td><td>ويندوز · ماك · لينكس (+ نسخة في المتصفح)</td></tr>
+      <tr><td>المرحلة</td><td><b>ألفا مبكرة</b> — تقدير الشركة: ~86% من الميزات موجودة، و~56% جاهز لشغل حقيقي</td><td><b>ألفا مبكرة</b> — ~91% من الميزات موجودة، و~45% جاهز للإنتاج</td></tr>
+      <tr><td>الثقل</td><td>تقيل في التشغيل، وبيتهنج مع الفوتاج الثقيل. التصحيح اللوني والتصدير لسه على المعالج مش الكارت</td><td>أخف، بس ماك هو الأكثر اختباراً؛ ويندوز ولينكس فيهم مشاكل تفاعل أساسية لسه بتتصلح</td></tr>
+      <tr><td>الملفات</td><td>مش بيفتح مشروع بريمير (<span class="mg-mono">.prproj</span>) — بتنقل التايم لاين بـFCP7 XML أو AAF أو OTIO</td><td>مش بيفتح مشروع أفتر (<span class="mg-mono">.aep</span>) — مشروعه <span class="mg-mono">.ecproj</span></td></tr>
+      <tr><td>الإضافات</td><td>مفيش VST3 ولا OpenFX</td><td>مفيش إضافات أفتر (SDK)</td></tr>
+    </table>
+
+    <h3>المكان الطبيعي بتاعهم</h3>
+    <p>الاتنين مكانهم <b>حد عايز يتعلم على شكل بريمير وأفتر ببلاش</b> — مش إنتاج يومي لازم يخلص بسرعة. يعني: تتمرن على التايم لاين والـTrim والـKeyframes، وتفهم المنطق، ولما تدخل على بريمير تلاقي نفسك عارف كل حاجة في مكانها. أما الشغل اللي هيتنشر على القناة كل أسبوع، فمحتاج أداة مستقرة — Resolve المجاني (الكورس ده) أو بريمير.</p>
+
+    <h3>تنزّلهم منين</h3>
+    <ul>
+      <li>FilmCraft: <span class="mg-mono">getartcraft.com/apps/filmcraft</span> — الكود على <span class="mg-mono">github.com/storytold/filmcraft</span></li>
+      <li>EffectCraft: <span class="mg-mono">getartcraft.com/apps/effectcraft</span> — الكود على <span class="mg-mono">github.com/storytold/effectcraft</span></li>
+      <li>نزّل من الصفحة الرسمية أو من صفحة الإصدارات على GitHub. متجبهمش من مواقع تحميل تانية.</li>
+    </ul>
+
+    <div class="mg-tip"><b>لو جربتهم:</b> خد نسخة من مشروع قصير تعرفه كويس، وشغّله عليه — مش مشروعك الحقيقي. دي نسخ ألفا، والهدف إنك تتعلّم وتجرّب، مش إنك تسلّم شغل لعمر منها.</div>
+  </section>
+
+  <section class="mg-close">
+    <h2>بعد الأربع أسابيع</h2>
+    <ul>
+      <li><b>الاستمرار:</b> شورت كل أسبوع على نفس الفورمت. التكرار هو اللي بيخلي السرعة.</li>
+      <li><b>قوالبك:</b> خلّي عندك ٣ عناصر في Fusion محفوظة (Lower third · نافذة كود · كارت عنوان) — بتوفر ساعة كل مرة.</li>
+      <li><b>اللون أعمق:</b> Qualifier وPower Windows وTracking، وColor Managed workflow للـLog.</li>
+      <li><b>الصوت بجد:</b> Compression وDucking وLoudness.</li>
+      <li><b>متحاولش تتعلم كل حاجة:</b> ٨٠% من الشغل بيتم بـ٢٠% من الأدوات. الأربعة اللي في الكورس دول هما الـ٢٠%.</li>
+    </ul>
+    <p class="mg-small">مصادر الأرقام والحدود: صفحة Blackmagic Design ومستند ميزات Studio 21، إعلان إصدار 21.2.1 (ديسمبر ٢٠٢٦)، دليل Resolve 21 (فصول Project Settings وتحسين الأداء)، وصفحات مساعدة يوتيوب لإعدادات الرفع والشورتس. الأرقام دي متطابقة مع إصدار 21.2.1؛ أي إصدار أحدث ممكن يغيّرها.</p>
+  </section>
+
+</div>
+</main>
+
+<footer class="sig"><div class="sig-in"><span class="sig-name">OMAR HANI</span><span class="sig-tag">تعلم .. طور نفسك .. حقق أحلامك</span><span class="sig-bars"><i></i><i></i><i></i></span></div><div class="sig-links"><a href="privacy.html">سياسة الخصوصية</a><a href="rights.html">حقوق المحتوى والشروط</a><span class="sig-cr">جميع الحقوق محفوظة — عمر هاني — ٢٠٢٦</span></div></footer>
+</div>
+<nav class="mk-tabs" aria-label="التنقل الرئيسي"><div class="mk-tabs-in">
+<a href="index.html" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 11h2.5v9h5v-6h3v6h5v-9H21z"/></svg><span>الرئيسية</span></a>
+<a href="courses.html" data-tab="courses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 8.5l11 5.5 9-4.5V15h2V8.5zM5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.5z"/></svg><span>الكورسات</span></a>
+<a href="my-courses.html" data-tab="lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm6 4v8l6-4z"/></svg><span>دروسي</span></a>
+<a href="favorites.html" data-tab="favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg><span>المفضلة</span></a>
+<a href="settings.html" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.2h-4l-.4 2.7a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.7h4l.4-2.7c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg><span>الإعدادات</span></a>
+</div></nav>
+<script src="config.js?v=3"></script>
+<script src="auth.js?v=36"></script>
+<script src="app.js?v=11"></script>
+<script src="shell.js?v=6"></script>
+</body>
+</html>
