@@ -42,8 +42,8 @@ HEAD = """<!doctype html>
 <meta name="copyright" content="جميع الحقوق محفوظة — عمر هاني — ٢٠٢٦">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css?v=53">
-<link rel="stylesheet" href="mock.css?v=13">
+<link rel="stylesheet" href="style.css?v=54">
+<link rel="stylesheet" href="mock.css?v=14">
 </head>
 <body data-lesson="{lesson}" data-total="{total}">
 <script>try{{if({need})document.documentElement.className+=" locked";}}catch(e){{}}</script>

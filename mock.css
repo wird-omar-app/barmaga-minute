@@ -43,7 +43,7 @@ body .mk-menu .drawer-panel{left:auto;right:0}
 body:not([data-lesson="0"]) .mk-menu,body:not([data-lesson="0"]) .mk-user{display:none}
 body:not([data-lesson="0"]) .mk-pts{display:flex;order:1}
 body:not([data-lesson="0"]) .mk-in .back{display:grid;place-items:center;order:3;width:46px;height:46px;border-radius:50%;border:2px solid #3aa6ff;background:rgba(10,30,95,.7);box-shadow:var(--mk-glow);color:#fff;font-size:1.4rem;text-decoration:none}
-@media(max-width:430px){.mk-in{gap:6px;padding:8px 10px}.mk-logo img{height:40px}.mk-ut b{max-width:78px;font-size:.82rem}.mk-ut small,.mk-ut em{font-size:.62rem}.mk-av{width:42px;height:42px}}
+@media(max-width:430px){.mk-in{gap:6px;padding:8px 10px}.mk-logo img{height:40px}.mk-ut b{max-width:104px;font-size:.78rem}.mk-ut small,.mk-ut em{font-size:.62rem}.mk-av{width:42px;height:42px}.mk-grid{grid-template-columns:1fr}}
 
 /* ---------- التبويب السفلي ---------- */
 .mk-tabs{position:fixed;inset:auto 0 0 0;z-index:60;background:linear-gradient(180deg,rgba(8,16,52,.94),rgba(5,9,30,.99));border-top:1.5px solid rgba(80,150,255,.55);box-shadow:0 -6px 24px rgba(40,90,255,.25)}
@@ -359,4 +359,10 @@ body:not(.home) .tab .ti.q{display:inline-grid!important;place-items:center;widt
 @media (max-width:560px){
   .hh-chips{flex-wrap:wrap!important;overflow:visible!important;padding-bottom:0!important}
   .hh-chips span{flex:0 0 auto}
+}
+
+/* 360px: one course card per row, and room for the header sign-in label */
+@media(max-width:430px){
+  .mk-grid{grid-template-columns:1fr}
+  .mk-ut b{max-width:104px;font-size:.78rem}
 }

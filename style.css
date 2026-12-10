@@ -1117,3 +1117,8 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{
 @keyframes bm-shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
 @media (prefers-reduced-motion:reduce){.skel-row{animation:none}}
 
+/* 360px: the three lesson tabs must fit; long labels shrink and may wrap */
+@media(max-width:430px){
+  body:not(.home) .tab{font-size:.74rem;padding:9px 4px;gap:4px;min-width:0;white-space:normal;line-height:1.25}
+  body:not(.home) .tab .ti{font-size:.92rem}
+}
