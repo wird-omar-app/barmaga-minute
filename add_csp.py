@@ -31,13 +31,13 @@ NOINDEX = {'profile.html','settings.html','favorites.html','my-courses.html','le
            'sec-certificate.html','vid-certificate.html'}
 
 # رابط ثيم «المحرر»: أي صفحة ناقصها الرابط بيتضاف لها هنا (آخر خطوة، idempotent)
-THEME = '<link rel="stylesheet" href="theme.css?v=3">'
+THEME = '<link rel="stylesheet" href="theme.css?v=4">'
 themed = 0
 for path in sorted(glob.glob(OUT + '*.html')):
     with open(path, encoding='utf-8') as f:
         s0 = f.read()
     if 'theme.css' in s0:
-        s2 = re.sub(r'theme\.css\?v=\d+', 'theme.css?v=3', s0)
+        s2 = re.sub(r'theme\.css\?v=\d+', 'theme.css?v=4', s0)
         if s2 != s0:
             with open(path, 'w', encoding='utf-8') as f:
                 f.write(s2)
