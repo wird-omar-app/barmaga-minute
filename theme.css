@@ -887,3 +887,16 @@ body:not(.home) .copy-btn{background:transparent!important;border:1px solid #2C3
 body .cert-canvas b{color:#E7EAEE!important}
 body .ps--open .ps-num,body .ps--done .ps-num,body .ps--locked .ps-num{background:transparent!important;
   border:0!important;color:#5A616A!important;border-radius:0!important;box-shadow:none!important}
+
+/* ===================== PASS-TWO FIXES 5: course cards on the courses page ===================== */
+/* the old cover was an absolute image over the whole card (reads as an empty box now),
+   the status chip sat under the favourite heart, and min-height left a dead band. */
+body .mk-cover{display:none!important}
+body .mk-c{min-height:0!important}
+body .mk-c .mk-fav{left:10px!important;right:auto!important;top:10px!important}
+body .mk-c .mk-chip{position:static!important;align-self:flex-start!important;margin:0!important;border-radius:0!important}
+body .mk-c .top{margin-top:8px!important}
+/* the meter row is a flex line, not a 2px rule: only the inner bar is the rule */
+body .mk-meter{height:auto!important;background:transparent!important;border-radius:0!important;overflow:visible!important}
+body .mk-c .tx{padding-top:0!important}
+body .mk-meter small,body .mk-meter span{color:#6D757E!important;font-size:10.5px!important;letter-spacing:.08em!important}
