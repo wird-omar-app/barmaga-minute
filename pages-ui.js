@@ -8,6 +8,29 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-signin]'), function (b) { b.addEventListener('click', function () { if (A) A.signIn(); }); });
   }
   function show(id, on) { var e = $(id); if (e) e.hidden = !on; }
+
+  /* شارة المدرب: الدور من bm_profiles.role، واللقب من rpc bm_trainer_rank().
+     مسجّل الدخول بس. دور مش trainer أو رد null أو نداء فاشل = مفيش شارة،
+     ما عدا صاحب الموقع بيفضل يقرأ مدرب الموقع زي ما كان. */
+  var OWNER = 'omarhani572011@gmail.com';
+  var OWNER_TRAINER = '\u0645\u062f\u0631\u0628 \u062e\u0628\u064a\u0631';
+  var BEGINNER = '\u0645\u062f\u0631\u0628 \u0645\u0628\u062a\u062f\u0626';
+  function isOwner(email) { return String(email || '').trim().toLowerCase() === OWNER; }
+  function trainerLabel(email, role) {
+    var owner = isOwner(email), fallback = owner ? OWNER_TRAINER : null;
+    if (String(role || '').trim().toLowerCase() !== 'trainer') return Promise.resolve(null);
+    if (!A || !A.rpc) return Promise.resolve(fallback);
+    return A.rpc('rpc/bm_trainer_rank', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+      .then(function (r) {
+        var v = Array.isArray(r) ? r[0] : r;
+        if (v && typeof v === 'object') v = v.bm_trainer_rank || v.rank || null;
+        v = (v == null) ? null : String(v).trim();
+        if (!v) return fallback;
+        if (owner && v === BEGINNER) return OWNER_TRAINER;
+        return v;
+      })
+      .catch(function () { return fallback; });
+  }
   wireIn();
 
   /* ---------- المفضلة ---------- */
@@ -60,8 +83,8 @@
       lv.querySelector('b').textContent = st.level;
       lv.classList.remove('pf-trainer');
       /* شارة المدرب: bm_profiles.role + bm_trainer_rank() — مسجّل الدخول بس */
-      if (window.BM_trainerLabel) {
-        A.profile().then(function (p) { return window.BM_trainerLabel(u.email, p && p.role); })
+      if (true) {
+        A.profile().then(function (p) { return trainerLabel(u.email, p && p.role); })
           .then(function (lab) {
             if (!lab) return;
             lv.querySelector('b').textContent = lab;

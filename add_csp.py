@@ -23,7 +23,7 @@ CSP = (
 TAG = '<meta http-equiv="Content-Security-Policy" content="%s">\n' % CSP
 
 # bump cache-busting version for scripts that changed in this batch
-BUMPS = {'auth.js': 34, 'shell.js': 5, 'pages-ui.js': 5, 'app.js': 11}
+BUMPS = {'auth.js': 34, 'shell.js': 5, 'pages-ui.js': 6, 'app.js': 11}
 
 BASE = 'https://wird-omar-app.github.io/barmaga-minute/'
 NOINDEX = {'profile.html','settings.html','favorites.html','my-courses.html','leaderboard.html',
