@@ -142,8 +142,10 @@
       li.classList.add(ok ? 'ok' : 'bad');
       var why = li.querySelector('.q-why');
       if (why) {
-        if (d && d.why) why.textContent = d.why;
-        why.hidden = false;
+        /* السيرفر بيرجّع id و ok بس للمحاولة اللي فشلت: مفيش إجابة صح ومفيش تفسير.
+           فبنفتح صندوق التفسير بس لما يبقى فيه كلام فعلاً. */
+        if (d && d.why) { why.textContent = d.why; why.hidden = false; }
+        else { why.textContent = ''; why.hidden = true; }
       }
     });
     var sc = document.getElementById('exScore');
@@ -151,7 +153,7 @@
     var passed = !!res.passed;
     fb.className = 'feedback show ' + (passed ? 'ok' : 'bad');
     fb.innerHTML = 'نتيجتك: <b>' + arNum(right) + ' من ' + arNum(N) + '</b>. ' +
-      (passed ? 'مبروك، نجحت في امتحان مونتاج الفيديو! 🎉' : 'محتاج ' + arNum(PASS) + ' صح عشان تنجح. شوف التفسير تحت كل سؤال، وتقدر تبدأ محاولة جديدة بعد ساعة.');
+      (passed ? 'مبروك، نجحت في امتحان مونتاج الفيديو! 🎉' : 'محتاج ' + arNum(PASS) + ' صح عشان تنجح. المحاولة دي خلصت ومش هتتصحح تاني. تقدر تبدأ محاولة جديدة بعد ساعة، والحد ٣ محاولات في ٢٤ ساعة.');
     var retry = $('#examRetry');
     if (retry) retry.hidden = false;
     var sub = $('#examSubmit');

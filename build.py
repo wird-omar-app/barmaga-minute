@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import json, sys, html, os, re, subprocess
+import json, sys, html, os, re, struct, subprocess
 SRC = os.environ.get('BM_SRC', '/home/sandbox/bm')
 sys.path.insert(0, SRC)
 from data import LESSONS
@@ -16,6 +16,39 @@ MAIL = 'omarhani.python@gmail.com'
 AR = '٠١٢٣٤٥٦٧٨٩'
 def num(n):
     return ''.join(AR[int(d)] for d in str(n))
+
+def mp4_plays(path):
+    """الفيديو ده بيتشغّل فعلاً؟ بنمشي على صناديق MP4: لو آخر صندوق بيعدّي آخر
+    الملف يبقى الملف مقطوع (تحميل ناقص)، ولو مفيش moov/mdat يبقى مش فيديو سليم."""
+    try:
+        size = os.path.getsize(path)
+    except OSError:
+        return False
+    if size < 1024:
+        return False
+    pos, boxes = 0, []
+    with open(path, 'rb') as f:
+        while pos < size:
+            f.seek(pos)
+            head = f.read(8)
+            if len(head) < 8:
+                return False
+            bsize = struct.unpack('>I', head[:4])[0]
+            boxes.append(head[4:8])
+            hdr = 8
+            if bsize == 1:
+                ext = f.read(8)
+                if len(ext) < 8:
+                    return False
+                bsize = struct.unpack('>Q', ext)[0]
+                hdr = 16
+            elif bsize == 0:
+                bsize = size - pos
+            if bsize < hdr or pos + bsize > size:
+                return False
+            pos += bsize
+    return b'moov' in boxes and b'mdat' in boxes
+
 
 def esc(s):
     return html.escape(s, quote=False)
@@ -580,11 +613,17 @@ def page(L):
     elif os.path.exists(OUT + 'media/ep%d.mp4' % n):
         poster = (' poster="media/ep%d.jpg"' % n) if os.path.exists(OUT + 'media/ep%d.jpg' % n) else ''
         cap = '<div class="player-cap"><h1 class="lesson-h1">%s</h1>%s</div>' % (esc(L['title']), ('<p class="lesson-lede">%s</p>' % esc(lead)) if lead else '')
-        parts.append('  <div class="player"><div class="video"><video controls playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture oncontextmenu="return false"%s src="media/ep%d-marked.mp4" aria-label="%s"></video><span class="vwm" aria-hidden="true">برمجة في دقيقة | Omar Hani</span><button class="play-big" type="button" aria-label="تشغيل الفيديو"><span>▶</span></button><span class="hd">HD</span></div>%s</div>\n' % (poster, n, esc(L['title']), cap))
+        marked = OUT + 'media/ep%d-marked.mp4' % n
+        marked_ok = mp4_plays(marked)
+        vsrc = 'media/ep%d-marked.mp4' % n if marked_ok else 'media/ep%d.mp4' % n
+        parts.append('  <div class="player"><div class="video"><video controls playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture oncontextmenu="return false"%s src="%s" aria-label="%s"></video><span class="vwm" aria-hidden="true">برمجة في دقيقة | Omar Hani</span><button class="play-big" type="button" aria-label="تشغيل الفيديو"><span>▶</span></button><span class="hd">HD</span></div>%s</div>\n' % (poster, vsrc, esc(L['title']), cap))
         has_player = True
-        if os.path.exists(OUT + 'media/ep%d-marked.mp4' % n):
+        if marked_ok:
             parts.append('  <div class="dl"><a class="btn" href="media/ep%d-marked.mp4" download="barmaga-fi-daqiqa-ep%d.mp4">⬇️ حمّل الفيديو (عليه علامة القناة)</a></div>\n' % (n, n))
             parts.append('  <div class="dl-note">النسخة اللي بتتحمّل عليها علامة «برمجة في دقيقة».</div>\n')
+        elif os.path.exists(marked):
+            parts.append('  <div class="dl"><a class="btn" href="media/ep%d.mp4" download="barmaga-fi-daqiqa-ep%d.mp4">⬇️ حمّل الفيديو</a></div>\n' % (n, n))
+            parts.append('  <div class="dl-note">النسخة الأصلية من غير علامة.</div>\n')
     else:
         parts.append('  <div class="video-note">فيديو المستوى ده لسه بيتصوّر. الشرح المكتوب والأمثلة والمحرّر والكويز شغالين دلوقتي.</div>\n')
     parts.append('  <div class="tabs" id="lessonTabs" hidden><button class="tab is-active" type="button" data-tab="sharh"><span class="ti">📖</span>شرح الدرس</button><button class="tab" type="button" data-tab="code"><span class="ti">&lt;/&gt;</span>الكود</button><button class="tab" type="button" data-tab="quiz"><span class="ti">?</span>اختبر فهمك</button></div>\n')
@@ -1090,7 +1129,7 @@ def exam_page():
     parts.append('  <p class="dl-note" id="examNote" hidden></p>\n')
     parts.append('  <div id="exam-body"><p class="dl-note">بيحمّل الامتحان…</p></div>\n')
     parts.append('  <p class="dl-note" id="examCert" hidden><a class="btn primary" href="certificate.html">افتح شهادتك 🎓</a></p>\n')
-    parts.append(TAIL('<script src="exam.js?v=8"></script>\n'))
+    parts.append(TAIL('<script src="exam.js?v=9"></script>\n'))
     return ''.join(parts)
 
 open(OUT + 'exam.html', 'w', encoding='utf-8').write(exam_page())

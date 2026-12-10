@@ -20,13 +20,32 @@
     var s = getSession();
     return { 'apikey': C.supabaseKey, 'Authorization': 'Bearer ' + (s && s.access_token ? s.access_token : C.supabaseKey), 'Content-Type': 'application/json' };
   }
+  /* التوكن بيعيش ساعة. قبل كده أي طلب بعد ما ينتهي كان بيرجع 401 والطالب شايف
+     «حصلت مشكلة» وهو لسه مسجل دخول (بيحصل كتير في امتحان مدته ساعتين).
+     دلوقتي لو الطلب رجع 401 بنجدد الجلسة مرة واحدة ونعيد نفس الطلب. */
   function rest(path, opts) {
     var o = opts || {};
-    o.headers = Object.assign(headers(), o.headers || {});
-    return fetch(C.supabaseUrl + '/rest/v1/' + path, o).then(function (r) {
-      return r.text().then(function (t) {
-        if (!r.ok) throw new Error(t || ('HTTP ' + r.status));
-        return t ? JSON.parse(t) : null;
+    function send() {
+      var oo = Object.assign({}, o);
+      oo.headers = Object.assign(headers(), o.headers || {});
+      return fetch(C.supabaseUrl + '/rest/v1/' + path, oo).then(function (r) {
+        return r.text().then(function (t) {
+          if (!r.ok) {
+            var e = new Error(t || ('HTTP ' + r.status));
+            e.status = r.status;
+            throw e;
+          }
+          return t ? JSON.parse(t) : null;
+        });
+      });
+    }
+    return send().catch(function (err) {
+      if (!err || err.status !== 401) throw err;
+      var s = getSession();
+      if (!s || !s.refresh_token) throw err;
+      return refreshSession().then(function (d) {
+        if (!d) throw err;
+        return send();
       });
     });
   }

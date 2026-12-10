@@ -4,12 +4,45 @@
 Same shell as the data course. No code editor: each level has a written lesson,
 an implementation checklist and a quiz.
 """
-import json, os, sys, html, hashlib
+import json, os, sys, html, hashlib, struct
 
 SRC = os.environ.get('BM_SRC', '/tmp/bm')
 OUT = os.environ.get('BM_OUT', '/tmp/bm/').rstrip('/') + '/'
 sys.path.insert(0, SRC)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+
+def mp4_plays(path):
+    """الفيديو ده بيتشغّل فعلاً؟ بنمشي على صناديق MP4: لو آخر صندوق بيعدّي آخر
+    الملف يبقى الملف مقطوع (تحميل ناقص)، ولو مفيش moov/mdat يبقى مش فيديو سليم."""
+    try:
+        size = os.path.getsize(path)
+    except OSError:
+        return False
+    if size < 1024:
+        return False
+    pos, boxes = 0, []
+    with open(path, 'rb') as f:
+        while pos < size:
+            f.seek(pos)
+            head = f.read(8)
+            if len(head) < 8:
+                return False
+            bsize = struct.unpack('>I', head[:4])[0]
+            boxes.append(head[4:8])
+            hdr = 8
+            if bsize == 1:
+                ext = f.read(8)
+                if len(ext) < 8:
+                    return False
+                bsize = struct.unpack('>Q', ext)[0]
+                hdr = 16
+            elif bsize == 0:
+                bsize = size - pos
+            if bsize < hdr or pos + bsize > size:
+                return False
+            pos += bsize
+    return b'moov' in boxes and b'mdat' in boxes
 
 import build
 from sec_data import SEC_LESSONS, SEC_QUIZ, COURSE, FIRST, EXAM
@@ -79,9 +112,13 @@ def sec_page(L):
         poster = (' poster="media/%s.jpg"' % slug) if os.path.exists(OUT + 'media/%s.jpg' % slug) else ''
         cap = '<b class="lesson-h1">%s</b>%s' % (esc(L['title']), ('<p class="lesson-lede">%s</p>' % esc(L['lede'])) if L.get('lede') else '')
         p.append('  <div class="player"><div class="video"><video controls playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture oncontextmenu="return false"%s src="media/%s.mp4" aria-label="%s"></video><span class="vwm" aria-hidden="true">برمجة في دقيقة | Omar Hani</span><button class="play-big" type="button" aria-label="\u062a\u0634\u063a\u064a\u0644 \u0627\u0644\u0641\u064a\u062f\u064a\u0648"><span>\u25b6</span></button><span class="hd">HD</span></div><div class="player-cap">%s</div></div>\n' % (poster, slug, esc(L['title']), cap))
-        if os.path.exists(OUT + 'media/%s-marked.mp4' % slug):
+        marked = OUT + 'media/%s-marked.mp4' % slug
+        if mp4_plays(marked):
             p.append('  <div class="dl"><a class="btn" href="media/%s-marked.mp4" download="barmaga-%s.mp4">⬇️ حمّل الفيديو (عليه علامة القناة)</a></div>\n' % (slug, slug))
             p.append('  <div class="dl-note">النسخة اللي بتتحمّل عليها علامة «برمجة في دقيقة».</div>\n')
+        elif os.path.exists(marked):
+            p.append('  <div class="dl"><a class="btn" href="media/%s.mp4" download="barmaga-%s.mp4">⬇️ حمّل الفيديو</a></div>\n' % (slug, slug))
+            p.append('  <div class="dl-note">النسخة الأصلية من غير علامة.</div>\n')
     else:
         p.append('  <div class="m-note">\u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u062f\u0647 \u0634\u0631\u062d \u0645\u0643\u062a\u0648\u0628 \u0648\u062e\u0637\u0648\u0627\u062a \u062a\u0637\u0628\u064a\u0642 \u0648\u0643\u0648\u064a\u0632. \u0645\u0641\u064a\u0634 \u0641\u064a\u062f\u064a\u0648 \u0644\u0633\u0647.</div>\n')
     p.append('  <div class="tabs" id="lessonTabs" hidden><button class="tab is-active" type="button" data-tab="sharh"><span class="ti">📖</span>شرح المستوى</button><button class="tab" type="button" data-tab="code"><span class="ti">✅</span>طبّقها</button><button class="tab" type="button" data-tab="quiz"><span class="ti">?</span>اختبر فهمك</button></div>\n')
@@ -183,7 +220,7 @@ def exam_page():
     p.append('  <p class="dl-note" id="examNote" hidden></p>\n')
     p.append('  <div id="exam-body"><p class="dl-note">بيحمّل الامتحان…</p></div>\n')
     p.append('  <p class="dl-note" id="examCert" hidden><a class="btn primary" href="sec-certificate.html">افتح شهادتك 🎓</a></p>\n')
-    p.append(sec_tail('<script src="sec-exam.js?v=3"></script>\n'))
+    p.append(sec_tail('<script src="sec-exam.js?v=4"></script>\n'))
     return ''.join(p)
 
 
