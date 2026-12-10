@@ -92,7 +92,7 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="path.js?v=1"></script>
 <script src="path-ui.js?v=1"></script>
 <script src="shell.js?v=6"></script>
-<script src="trainer-chat.js?v=1"></script>
+<script src="trainer-chat.js?v=2"></script>
 </body>
 </html>
 '''
@@ -118,7 +118,8 @@ HTML = '''<!doctype html>
 <link rel="apple-touch-icon" href="logo.jpg">
 <link rel="stylesheet" href="style.css?v=54">
 <link rel="stylesheet" href="mock.css?v=16">
-<link rel="stylesheet" href="chat.css?v=1">
+<link rel="stylesheet" href="theme.css?v=1">
+<link rel="stylesheet" href="chat.css?v=4">
 <meta name="robots" content="noindex">
 </head>
 <body class="pg-chat" data-lesson="0" data-total="35">

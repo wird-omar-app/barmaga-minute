@@ -141,6 +141,7 @@
     $('tcWhoSub').textContent = 'محادثة المدرب مع رئيس المدربين';
     var body = $('tcBody');
     if (body) body.classList.add('is-open');
+    $('tc').classList.add('is-open');
     document.querySelectorAll('.tc-thread-row').forEach(function (b) {
       b.classList.toggle('on', b.getAttribute('data-thread') === id);
     });
@@ -160,6 +161,7 @@
       state.thread = id;
       $('tcBody').hidden = false;
       $('tcBody').classList.add('is-open');
+      $('tc').classList.add('is-open');
       return loadMessages();
     });
   }
@@ -226,6 +228,7 @@
           var back = $('tcBack');
           if (back) back.addEventListener('click', function () {
             $('tcBody').classList.remove('is-open');
+            $('tc').classList.remove('is-open');
             loadInbox();
           });
           state.timer = setInterval(poll, POLL_MS);
