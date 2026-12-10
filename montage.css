@@ -169,3 +169,11 @@
   .mg-toc{display:none!important}
   .mg-lesson{break-inside:avoid-page}
 }
+
+/* ---- lesson video ---- */
+.mg-vid{margin:14px 16px 6px;padding:0}
+.mg-vid video{width:100%;height:auto;display:block;background:#07080A;border:1px solid var(--mg-line);border-radius:2px}
+.mg-vid figcaption{font-size:11px;color:var(--t-low);line-height:1.9;margin-top:7px;font-family:"PlexMon",monospace;letter-spacing:.02em}
+.mg-vid figcaption a{color:var(--bm-acc);text-decoration:none}
+.mg-vid figcaption a:hover{text-decoration:underline}
+@media (max-width:640px){.mg-vid{margin:12px 12px 6px}.mg-vid figcaption{font-size:10.5px}}

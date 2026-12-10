@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="style.css?v=54">
 <link rel="stylesheet" href="mock.css?v=16">
 <link rel="stylesheet" href="theme.css?v=4">
-<link rel="stylesheet" href="montage.css?v=1">
+<link rel="stylesheet" href="montage.css?v=2">
 </head>
 <body data-lesson="0" data-total="0">
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -56,7 +56,7 @@
   <section class="mg-note">
     <h2>إزاي الكورس ده شغال</h2>
     <p>كل درس فيه أربع حاجات، وبنفس الترتيب: <b>هدف</b> (إيه اللي هيبقى عندك في الآخر)، <b>خطوات مرقّمة</b> (تدوس فين وتكتب إيه)، <b>تمرين</b> على فوتاج حقيقي، و<b>تسليم</b> — حاجة تطلعها بعينك تتأكد إنك عدّيت. لو التسليم مش طالع صح، متعدّيش الدرس اللي بعده.</p>
-    <p>مفيش صور للبرنامج هنا، ومش هنلفّق صور. بدالها: كل خطوة مكتوب فيها اسم الزر والتاب اللي هتشوفه على الشاشة بالحرف، ومكانه فين. أول ما تفتح البرنامج هتلاقي الحاجات دي في نفس المكان اللي مكتوب.</p>
+    <p>فيه فيديو لكل درس: شاشة Resolve 21 الحقيقية، مش رسومات. الصور من دليل Blackmagic الرسمي، والصوت عربي مصري، وكل مشهد فيه زووم على المكان اللي هتدوس عليه وسهم عليه اسم الزر. وجنب الفيديو، زي ما هو، كل خطوة مكتوب فيها اسم الزر والتاب بالحرف ومكانه فين.</p>
     <p class="mg-small">الكورس مبني على إصدار <span class="mg-mono">21.2.1</span> (ديسمبر ٢٠٢٦). لو عندك إصدار أحدث، الأسماء غالباً زي ما هي؛ ولو زر اتحرك، دور عليه بنفس الاسم.</p>
   </section>
 
@@ -97,6 +97,13 @@
 
     <article class="mg-lesson" id="l1">
       <header><span class="mg-n">١</span><h3>نزّل، وسطّب، واعمل أول مشروع</h3><span class="mg-time">٤٥ دقيقة</span></header>
+      <figure class="mg-vid">
+        <video controls preload="metadata" playsinline poster="media/montage-l1-poster.jpg" width="1280" height="720">
+          <source src="media/montage-l1.mp4" type="video/mp4">
+          المتصفح مش بيشغّل الفيديو — <a href="media/montage-l1.mp4">نزّله من هنا</a>.
+        </video>
+        <figcaption>فيديو الدرس · واجهة DaVinci Resolve 21 من دليل Blackmagic الرسمي · <a href="media/montage-l1.mp4">نزّل الفيديو</a></figcaption>
+      </figure>
       <div class="mg-goal"><b>الهدف</b> البرنامج متسطّب وفتح، وعندك مشروع جديد باسم واضح ومحفوظ في مكانك الصح.</div>
       <h4>هتشوف على الشاشة</h4>
       <p>أول ما تفتح Resolve مش هتلاقي تايم لاين ولا أي حاجة — هتلاقي <b>Project Library</b>: شاشة فيها قايمة مشاريعك على الشمال، ومربع كبير في النص فيه زرار <span class="mg-mono">New Project</span>. تحت في النص فيه نسخة البرنامج (Free أو Studio).</p>
@@ -116,9 +123,16 @@
 
     <article class="mg-lesson" id="l2">
       <header><span class="mg-n">٢</span><h3>واجهة البرنامج: إيه ده كله</h3><span class="mg-time">٤٥ دقيقة</span></header>
+      <figure class="mg-vid">
+        <video controls preload="metadata" playsinline poster="media/montage-l2-poster.jpg" width="1280" height="720">
+          <source src="media/montage-l2.mp4" type="video/mp4">
+          المتصفح مش بيشغّل الفيديو — <a href="media/montage-l2.mp4">نزّله من هنا</a>.
+        </video>
+        <figcaption>فيديو الدرس · واجهة DaVinci Resolve 21 من دليل Blackmagic الرسمي · <a href="media/montage-l2.mp4">نزّل الفيديو</a></figcaption>
+      </figure>
       <div class="mg-goal"><b>الهدف</b> تعرف اسم كل منطقة في الشاشة، وتعرف إن الصفحات دي مش برامج منفصلة — هي نفس المشروع بشاشات مختلفة.</div>
       <h4>هتشوف على الشاشة</h4>
-      <p>تحت شريط القوائم فيه <b>٧ تابات</b> على طول الشاشة: <span class="mg-mono">Media · Cut · Edit · Fusion · Color · Fairlight · Deliver</span>. تحتها الشاشة متقسمة أربع مناطق ثابتة في كل الصفحات تقريباً:</p>
+      <p>في شريط تحت في نص الشاشة فيه <b>٧ تابات</b>: <span class="mg-mono">Media · Cut · Edit · Fusion · Color · Fairlight · Deliver</span>. تحتها الشاشة متقسمة أربع مناطق ثابتة في كل الصفحات تقريباً:</p>
       <div class="mg-wire" role="img" aria-label="رسم تخطيطي لشاشة ريزولف: الميديا بول فوق يمين، الفيوَر فوق شمال، التايم لاين تحت، الإنسبكتور على اليمين">
         <div class="mg-wire-row"><div class="mg-wire-box"><b>Media Pool</b><span>فولدرات وملفات المشروع</span></div><div class="mg-wire-box"><b>Viewer</b><span>شاشة العرض — Source وTimeline</span></div><div class="mg-wire-box"><b>Inspector</b><span>خصائص الكليب المختار</span></div></div>
         <div class="mg-wire-row"><div class="mg-wire-box wide"><b>Timeline</b><span>الفيديو فوق (V1) والصوت تحت (A1/A2)</span></div></div>
@@ -138,6 +152,13 @@
 
     <article class="mg-lesson" id="l3">
       <header><span class="mg-n">٣</span><h3>المشروع والاستيراد والتنظيم</h3><span class="mg-time">ساعة</span></header>
+      <figure class="mg-vid">
+        <video controls preload="metadata" playsinline poster="media/montage-l3-poster.jpg" width="1280" height="720">
+          <source src="media/montage-l3.mp4" type="video/mp4">
+          المتصفح مش بيشغّل الفيديو — <a href="media/montage-l3.mp4">نزّله من هنا</a>.
+        </video>
+        <figcaption>فيديو الدرس · واجهة DaVinci Resolve 21 من دليل Blackmagic الرسمي · <a href="media/montage-l3.mp4">نزّل الفيديو</a></figcaption>
+      </figure>
       <div class="mg-goal"><b>الهدف</b> فوتاجك جوّه المشروع، مرتّب في فولدرات، وأسماء واضحة — والبرنامج مش بيدوّر على أي ملف.</div>
       <h4>قبل ما تستورد: هيكل الفولدرات</h4>
       <p>ده أهم درس في الشهر كله، ومش فيه مونتاج خالص. كل مشروع ليه فولدر واحد على الهارد، وجواه نفس الهيكل بالظبط كل مرة:</p>
@@ -172,6 +193,13 @@
 
     <article class="mg-lesson" id="l4">
       <header><span class="mg-n">٤</span><h3>أول قص: من الميديا للتايم لاين</h3><span class="mg-time">ساعة</span></header>
+      <figure class="mg-vid">
+        <video controls preload="metadata" playsinline poster="media/montage-l4-poster.jpg" width="1280" height="720">
+          <source src="media/montage-l4.mp4" type="video/mp4">
+          المتصفح مش بيشغّل الفيديو — <a href="media/montage-l4.mp4">نزّله من هنا</a>.
+        </video>
+        <figcaption>فيديو الدرس · واجهة DaVinci Resolve 21 من دليل Blackmagic الرسمي · <a href="media/montage-l4.mp4">نزّل الفيديو</a></figcaption>
+      </figure>
       <div class="mg-goal"><b>الهدف</b> تايم لاين فيه ٦٠ ثانية متقطّعة، من غير فراغات ومن غير فريمات سودة.</div>
       <h4>هتشوف على الشاشة</h4>
       <p>في تاب <b>Edit</b>: التايم لاين تحت، فيه رأس أسود بيتحرك اسمه <b>Playhead</b>، وتحته مسطرة التوقيت. فوق على الشمال في الـViewer فيه أزرار التشغيل، وعلى الشمال منها أداة السهم (<b>Selection</b>) وأداة الموس (<b>Blade</b>).</p>
