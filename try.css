@@ -1,0 +1,85 @@
+/* ستايل صفحة «جرّب بنفسك» — كله متحوّط تحت .try- عشان مايتعارضش مع
+   ستايل الموقع العام ولا مع أي تغيير جاي في style.css / mock.css. */
+.try-wrap{max-width:900px;margin:0 auto;padding:18px 14px 40px}
+.try-hero{margin:6px 0 18px}
+.try-hero h1{font-size:clamp(1.5rem,4.6vw,2.1rem);line-height:1.35;margin:0 0 8px}
+.try-hero p{margin:0;color:var(--muted,#9db3e6);font-size:.98rem;line-height:1.85;max-width:62ch}
+.try-hero b{color:var(--gold-400,#ffd24a);font-weight:600}
+
+.try-box{background:var(--card,#0b1538);border:1px solid var(--line,rgba(70,150,255,.28));border-radius:var(--r-lg,20px);padding:12px;box-shadow:var(--sh-1,0 8px 24px rgba(2,6,20,.45))}
+
+.try-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.try-pick{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted,#9db3e6)}
+.try-pick select{appearance:none;-webkit-appearance:none;background:#0a1a3c;color:var(--text,#e9f0ff);border:1px solid var(--line,rgba(70,150,255,.28));border-radius:10px;padding:7px 12px;font:inherit;font-size:.85rem;min-width:150px}
+.try-pick select:focus{outline:2px solid rgba(76,215,255,.55);outline-offset:1px}
+.try-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.try-btn{font:inherit;font-size:.92rem;font-weight:700;border-radius:12px;padding:9px 16px;cursor:pointer;border:1px solid transparent;transition:transform .12s ease,filter .12s ease}
+.try-btn:active{transform:translateY(1px)}
+.try-btn:disabled{opacity:.6;cursor:progress}
+.try-run{background:var(--cyan-400,#35d4ff);color:#04121a;box-shadow:0 6px 18px rgba(53,212,255,.22)}
+.try-run:hover{filter:brightness(1.06)}
+.try-ghost{background:transparent;color:var(--muted,#9db3e6);border-color:var(--line,rgba(70,150,255,.28))}
+.try-ghost:hover{color:var(--text,#e9f0ff)}
+
+/* المحرّر */
+.try-edit{display:flex;direction:ltr;background:#05080e;border:1px solid #1c2434;border-radius:12px;overflow:hidden;height:270px}
+.try-edit:focus-within{border-color:rgba(76,215,255,.6);box-shadow:0 0 0 1px rgba(76,215,255,.35)}
+.try-gutter{flex:0 0 auto;width:42px;padding:10px 6px 10px 0;text-align:right;overflow:hidden;background:#070c16;border-right:1px solid #161d2b;color:#4b5a76;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:.82rem;line-height:1.65;-webkit-user-select:none;user-select:none}
+.try-gutter i{display:block;font-style:normal}
+.try-code{flex:1 1 auto;width:100%;border:0;outline:0;resize:none;background:transparent;color:#e6edf3;padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:.9rem;line-height:1.65;direction:ltr;text-align:left;tab-size:4;white-space:pre;overflow:auto;-webkit-user-select:text;user-select:text}
+.try-code::selection{background:rgba(76,215,255,.28)}
+
+.try-status{margin:8px 2px 0;min-height:20px;font-size:.84rem;color:var(--muted,#9db3e6)}
+
+/* الناتج */
+.try-outwrap{margin-top:10px;border:1px solid #18202e;border-radius:12px;background:#04060a;overflow:hidden}
+.try-outhead{display:flex;align-items:center;gap:8px;padding:7px 11px;border-bottom:1px solid #131a26;font-size:.8rem;color:#7f8ea8}
+.try-outhead b{color:#c8d6ea;font-weight:700}
+.try-outhead span{font-size:.76rem}
+.try-out{margin:0;padding:11px;direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:.88rem;line-height:1.7;white-space:pre-wrap;word-break:break-word;color:#a8e6b8;max-height:280px;overflow:auto;min-height:44px}
+.try-out.empty{color:#7f8ea8;font-style:italic}
+
+/* كارت الغلط */
+.try-err{margin-top:10px;border:1px solid rgba(255,123,114,.42);background:rgba(58,12,14,.42);border-radius:14px;padding:12px 13px}
+.try-err-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+.try-where{background:rgba(255,210,74,.16);color:var(--gold-400,#ffd24a);border:1px solid rgba(255,210,74,.35);border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700}
+.try-err-title{color:#ffd9d6;font-size:1.02rem}
+.try-err-type{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.74rem;color:#a08e93;background:rgba(0,0,0,.35);padding:2px 7px;border-radius:6px}
+.try-err-why{margin:0 0 7px;color:#f0dfdd;font-size:.94rem;line-height:1.85}
+.try-err-hint{margin:0;color:#ffe6c2;font-size:.92rem;line-height:1.85;background:rgba(255,210,74,.08);border-right:3px solid rgba(255,210,74,.55);border-radius:8px;padding:8px 10px}
+.try-err-hint b{color:var(--gold-400,#ffd24a)}
+.try-err-code{margin:10px 0 0;background:#04060a;border:1px solid #1c2434;border-radius:10px;padding:9px 10px;direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84rem;line-height:1.7;overflow:auto;color:#c9d5e6}
+.try-err-code .try-ln{display:block;white-space:pre}
+.try-err-code .try-ln i{display:inline-block;width:2.2em;color:#4b5a76;font-style:normal;margin-right:8px;-webkit-user-select:none;user-select:none}
+.try-err-code .try-ln.bad{background:rgba(255,123,114,.12);color:#ffb3ad;border-right:2px solid #ff7b72}
+.try-link{margin-top:9px;background:none;border:0;color:var(--muted,#9db3e6);font:inherit;font-size:.82rem;text-decoration:underline;cursor:pointer;padding:0}
+.try-link:hover{color:var(--text,#e9f0ff)}
+
+/* أخطاء شائعة */
+.try-chips{margin-top:20px}
+.try-chips h2{font-size:1.02rem;margin:0 0 4px}
+.try-chips p{margin:0 0 10px;color:var(--muted,#9db3e6);font-size:.86rem}
+.try-chipwrap{display:flex;flex-wrap:wrap;gap:8px}
+.try-chip{font:inherit;font-size:.83rem;background:#0a1a3c;color:#cfe0ff;border:1px solid var(--line,rgba(70,150,255,.28));border-radius:999px;padding:6px 13px;cursor:pointer}
+.try-chip:hover{border-color:rgba(76,215,255,.55);color:#fff}
+
+.try-foot{margin-top:22px;color:var(--muted,#9db3e6);font-size:.82rem;line-height:1.9}
+
+@media (max-width:520px){
+  .try-wrap{padding:12px 10px 34px}
+  .try-box{padding:10px;border-radius:16px}
+  .try-bar{flex-direction:column;align-items:stretch;gap:8px}
+  .try-pick{justify-content:space-between}
+  .try-pick select{flex:1 1 auto;min-width:0}
+  .try-actions{width:100%}
+  .try-btn{flex:1 1 auto;text-align:center}
+  .try-edit{height:230px}
+  .try-gutter{width:34px;font-size:.76rem;padding-right:4px}
+  .try-code{font-size:.82rem;padding:9px 10px}
+  .try-out{font-size:.82rem;max-height:230px}
+  .try-err{padding:11px}
+  .try-err-title{font-size:.96rem}
+  .try-err-why,.try-err-hint{font-size:.88rem}
+  .try-err-code{font-size:.78rem}
+}
