@@ -110,7 +110,7 @@
     });
     var btn = $('#examSubmit');
     if (btn) { btn.disabled = true; btn.textContent = 'بيتصحح…'; }
-    window.BM_auth.rpc('rpc/bm_exam_grade', { method: 'POST', body: JSON.stringify({ p_attempt: state.attempt, p_answers: answers, p_exam_lesson: EXAM_LESSON, p_pass: PASS }) })
+    window.BM_auth.rpc('rpc/bm_exam_grade', { method: 'POST', body: JSON.stringify({ p_attempt: state.attempt, p_answers: answers }) })
       .then(function (res) { showResult(res, fb); })
       .catch(function () {
         fb.className = 'feedback show bad';
