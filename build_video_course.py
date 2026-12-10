@@ -171,12 +171,12 @@ def exam_page():
                          header=vid_header(0), lesson=0, total=TOTAL, need=0))
     p.append('  <div class="crumb"><span class="pill">%s</span><span>الامتحان النهائي</span><a class="pill to-side" href="#side">كل المستويات</a></div>\n' % COURSE)
     p.append('  <h1>الامتحان النهائي</h1>\n')
-    p.append('  <p class="lede">٢٠ سؤال على الكورس كله: المشروع والتايم لاين، القص والترتيب، الصوت، الألوان، النصوص، الإيقاع، والتصدير. النجاح ١٥ من ٢٠. مفيش وقت، والمحاولات مفتوحة. بعد النجاح بتفتح شهادتك.</p>\n')
+    p.append('  <p class="lede">٢٠ سؤال على الكورس كله: المشروع والتايم لاين، القص والترتيب، الصوت، الألوان، النصوص، الإيقاع، والتصدير. النجاح ١٥ من ٢٠. المحاولة مدتها ساعتين، ولو ما نجحتش بتستنى ساعة قبل المحاولة الجاية، والحد ٣ محاولات في ٢٤ ساعة. بعد النجاح بتفتح شهادتك.</p>\n')
     p.append('  <div id="gate" class="gate" hidden></div>\n')
     p.append('  <p class="dl-note" id="examNote" hidden></p>\n')
     p.append('  <div id="exam-body"><p class="dl-note">بيحمّل الامتحان…</p></div>\n')
     p.append('  <p class="dl-note" id="examCert" hidden><a class="btn primary" href="vid-certificate.html">افتح شهادتك 🎓</a></p>\n')
-    p.append(vid_tail('<script src="vid-exam.js?v=2"></script>\n'))
+    p.append(vid_tail('<script src="vid-exam.js?v=3"></script>\n'))
     return ''.join(p)
 
 

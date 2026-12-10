@@ -74,7 +74,7 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="checks.js?v=5"></script>
 <script src="app.js?v=10"></script>
 <script src="path.js?v=1"></script>
-<script src="path-ui.js?v=1"></script>
+<script src="path-ui.js?v=2"></script>
 <script src="shell.js?v=3"></script>
 {extra}</body>
 </html>
@@ -1085,12 +1085,12 @@ def exam_page():
     parts.append(HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/', header=exam_header(), lesson=0, total=len(LESSONS), need=0))
     parts.append('  <div class="crumb"><span class="pill">بايثون من الصفر</span><span>الامتحان النهائي</span></div>\n')
     parts.append('  <h1>الامتحان النهائي</h1>\n')
-    parts.append('  <p class="lede">٢٠ سؤال على الكورس كله. النجاح ١٥ من ٢٠. مفيش وقت، والمحاولات مفتوحة، والأسئلة بتتغير كل محاولة. بعد النجاح بتفتح شهادتك.</p>\n')
+    parts.append('  <p class="lede">٢٠ سؤال على الكورس كله. النجاح ١٥ من ٢٠. المحاولة مدتها ساعتين، ولو ما نجحتش بتستنى ساعة قبل المحاولة الجاية، والحد ٣ محاولات في ٢٤ ساعة، والأسئلة بتتغير كل محاولة. بعد النجاح بتفتح شهادتك.</p>\n')
     parts.append('  <div id="gate" class="gate" hidden></div>\n')
     parts.append('  <p class="dl-note" id="examNote" hidden></p>\n')
     parts.append('  <div id="exam-body"><p class="dl-note">بيحمّل الامتحان…</p></div>\n')
     parts.append('  <p class="dl-note" id="examCert" hidden><a class="btn primary" href="certificate.html">افتح شهادتك 🎓</a></p>\n')
-    parts.append(TAIL('<script src="exam.js?v=7"></script>\n'))
+    parts.append(TAIL('<script src="exam.js?v=8"></script>\n'))
     return ''.join(parts)
 
 open(OUT + 'exam.html', 'w', encoding='utf-8').write(exam_page())
