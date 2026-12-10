@@ -39,3 +39,13 @@ Notes
 - `build_new_levels.py` and `nl2.py` were the temporary patch scripts that first added levels 31-34.
   Their content now lives in `data.py` / `quiz_data.py`, `build.py` reproduces every page byte for byte
   without them, and they were deleted. Do not bring them back into the chain.
+
+## شات المدربين
+
+- `python3 build_chat.py` — بيبني `chat.html` لوحده من قالبه في نفس الملف. مش بيعيد بناء أي صفحة تانية.
+- المنطق في `trainer-chat.js`، والستايل في `chat.css` (مستقل تماماً، مش بيلمس `style.css`).
+- السكيمة والصلاحيات في `sql/2026-12-10_trainer_chat.sql`: `bm_chat_threads` و`bm_chat_messages`
+  و`bm_trainer_heads` (مين رئيس المدربين)، وكل الحماية بـ RLS.
+- لينك الشات في القايمة والتبويب بيتضاف من `shell.js` للمدربين ورئيس المدربين بس،
+  والإخفاء ده شكلي — RLS هي اللي بتمنع الباقي.
+- لو غيّرت `chat.css` أو `trainer-chat.js` زوّد `?v=` في `build_chat.py`.

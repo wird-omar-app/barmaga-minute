@@ -142,3 +142,38 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   window.BM_compute = compute;
 })();
+
+/* شات المدربين: لينك في القايمة والتبويب للمدربين ورئيس المدربين بس.
+   الإخفاء هنا شكلي — RLS في الداتابيز هي اللي بتمنع أي حد تاني، حتى لو فتح اللينك بنفسه. */
+(function () {
+  'use strict';
+  var A = window.BM_auth;
+  if (!A || !A.rpc) return;
+  var s = null;
+  try { s = A.getSession ? A.getSession() : null; } catch (e) { s = null; }
+  if (!s) return; /* الزائر من غير حساب مش بندفعله أي request */
+  A.rpc('rpc/bm_chat_whoami', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+    .then(function (w) {
+      if (!w || !(w.is_trainer || w.is_head)) return;
+      var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+      var menu = document.querySelector('.mk-menu .drawer-panel');
+      if (menu && !menu.querySelector('[data-chat-link]')) {
+        var a = document.createElement('a');
+        a.href = 'chat.html';
+        a.setAttribute('data-chat-link', '1');
+        a.innerHTML = '<span class="n">💬</span><span>شات المدربين</span>';
+        menu.appendChild(a);
+      }
+      var tabs = document.querySelector('.mk-tabs-in');
+      if (tabs && !tabs.querySelector('[data-chat-link]')) {
+        var t = document.createElement('a');
+        t.href = 'chat.html';
+        t.setAttribute('data-chat-link', '1');
+        t.setAttribute('data-tab', 'chat');
+        t.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg><span>المدربين</span>';
+        if (page === 'chat.html') { t.classList.add('on'); t.setAttribute('aria-current', 'page'); }
+        tabs.appendChild(t);
+      }
+    })
+    .catch(function () {});
+})();
