@@ -1,6 +1,6 @@
 /* صفحة المحرّر لوحدها (editor.html) — الصفحة فاضية: مافيش هيدر ولا فوتر ولا تاب بار.
    ستايل المحرّر نفسه في try.css (نفس المكوّن اللي في try.html)،
-   والملف ده بس بيظبط الصفحة: الخطوط، الخلفية، وإن المحرّر ياخد طول الشاشة. */
+   والملف ده بس بيظبط الصفحة: الخطوط، الخلفية، والتقسيم — الكود على الشمال والناتج على اليمين. */
 @font-face{font-family:"PlexAr";src:url(fonts/PlexSansArabic-400.ttf) format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:"PlexAr";src:url(fonts/PlexSansArabic-500.ttf) format("truetype");font-weight:500;font-display:swap}
 @font-face{font-family:"PlexAr";src:url(fonts/PlexSansArabic-600.ttf) format("truetype");font-weight:600;font-display:swap}
@@ -9,20 +9,45 @@
 @font-face{font-family:"PlexMon";src:url(fonts/PlexMono-500.ttf) format("truetype");font-weight:500;font-display:swap}
 
 html,body{margin:0;padding:0;background:#0B0C0E}
-body{color:#E7EAEE;font-family:"PlexAr",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;-webkit-text-size-adjust:100%;min-height:100dvh;overflow-x:hidden}
+body{color:#E7EAEE;font-family:"PlexAr",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;-webkit-text-size-adjust:100%;min-height:100dvh;overflow:hidden}
 
-/* عمود واحد بيملا الشاشة: الشريط فوق، المحرّر ياخد الباقي، والناتج/الغلط تحته */
-.ed-main{display:flex;flex-direction:column;min-height:100dvh;min-height:100svh}
-.ed-main .try-wrap{flex:1 1 auto;display:flex;flex-direction:column;width:100%;max-width:900px;margin:0 auto;padding:10px 10px 16px;box-sizing:border-box}
-.ed-main .try-box{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
-.ed-main .try-bar{margin-bottom:10px}
-.ed-main .try-edit{height:auto;flex:1 1 auto;min-height:220px}
-.ed-main .try-status{margin-top:8px}
-.ed-main .try-out{max-height:34dvh}
+/* الشاشة كلها مقسومة نصين: المحرّر شمال والناتج يمين، ومفيش سكرول للصفحة.
+   الصفحة RTL، فـ row-reverse بيحط أول عنصر (المحرّر) على الشمال. */
+.ed-main{display:flex;flex-direction:column;height:100dvh;height:100svh;overflow:hidden}
+.ed-main .try-wrap{flex:1 1 auto;display:flex;flex-direction:row-reverse;width:100%;max-width:none;margin:0;padding:0;min-height:0}
 
-@media (max-width:520px){
-  .ed-main .try-wrap{padding:8px 8px 12px}
-  .ed-main .try-box{padding:10px}
-  .ed-main .try-edit{min-height:200px}
-  .ed-main .try-out{max-height:30dvh}
+.ed-pane{display:flex;flex-direction:column;min-width:0;min-height:0}
+
+/* شمال: شريط الأزرار فوق، المحرّر ياخد الباقي، سطر الحالة تحت */
+.ed-pane-code{flex:1 1 58%;padding:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom));background:#111316;border-inline-end:1px solid #242830}
+.ed-pane-code .try-bar{margin:0 0 8px}
+.ed-pane-code .try-edit{flex:1 1 auto;height:auto;min-height:0}
+.ed-pane-code .try-status{margin:8px 0 0}
+
+/* يمين: الناتج (وكارت الغلط لو فيه) */
+.ed-pane-out{flex:1 1 42%;background:#0E1012;overflow:auto;padding-bottom:env(safe-area-inset-bottom)}
+.ed-pane-out .try-outhead{flex:0 0 auto;padding:10px 12px;border-bottom:1px solid #242830}
+.ed-pane-out .try-outwrap{flex:0 0 auto;margin:0;border:0;background:transparent}
+.ed-pane-out .try-out{max-height:none;padding:12px;min-height:0}
+.ed-pane-out .try-err{margin:0;border:0;border-bottom:1px solid #5A2A26;background:#12100F}
+
+/* اللي بيتكتب مكان الناتج قبل ما حد يشغّل */
+.ed-placeholder{margin:auto;padding:20px 16px;color:#5A616A;font-size:.8rem;line-height:1.9;text-align:center}
+.ed-pane-out .try-outwrap:not([hidden]) ~ .ed-placeholder,
+.ed-pane-out .try-err:not([hidden]) ~ .ed-placeholder{display:none}
+
+/* موبايل: نفس التقسيم، بس كل حاجة أصغر عشان يبان كود كفاية */
+@media (max-width:640px){
+  .ed-pane-code{flex:1 1 60%;padding:6px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+  .ed-pane-out{flex:1 1 40%}
+  .ed-pane-code .try-actions{width:100%;gap:6px}
+  .ed-pane-code .try-btn{flex:1 1 auto;text-align:center;font-size:.76rem;padding:8px 6px}
+  .ed-pane-code .try-gutter{width:24px;padding:8px 4px 8px 0;font-size:.66rem;line-height:1.6}
+  .ed-pane-code .try-code{font-size:.72rem;padding:8px;line-height:1.6}
+  .ed-pane-code .try-status{font-size:.7rem;line-height:1.7;margin-top:6px}
+  .ed-pane-out .try-outhead{padding:8px;font-size:9px;letter-spacing:.1em}
+  .ed-pane-out .try-out{font-size:.72rem;padding:8px;line-height:1.6}
+  .ed-pane-out .try-err{padding:10px}
+  .ed-pane-out .try-err-why,.ed-pane-out .try-err-hint{font-size:.78rem;line-height:1.7}
+  .ed-pane-out .try-err-code{font-size:.7rem}
 }
