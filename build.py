@@ -909,6 +909,16 @@ def rights_page():
     return ''.join(parts)
 
 
+BANNER = '''  <section class="hh-banner" aria-label="برمجة في دقيقة — Learn · Code · Fast">
+    <video id="bmBanner" autoplay muted loop playsinline preload="auto" poster="assets/hero-badge.jpg" width="1600" height="900">
+      <source src="assets/hero-badge.mp4" type="video/mp4">
+      <img src="assets/hero-badge.jpg" alt="برمجة في دقيقة — Learn · Code · Fast" width="1600" height="900">
+    </video>
+  </section>
+  <script>try{var v=document.getElementById('bmBanner'),m=matchMedia('(prefers-reduced-motion: reduce)');function f(){try{m.matches?v.pause():v.play().catch(function(){})}catch(e){}}f();m.addEventListener&&m.addEventListener('change',f)}catch(e){}</script>
+'''
+
+
 def home_page():
     title = 'برمجة في دقيقة — اتعلم البرمجة بالمصري'
     desc = 'كورسات برمجة بالعربي المصري: بايثون من الصفر وتحليل البيانات، مستوى ورا مستوى، مع فيديو وشرح وكويز في كل درس.'
@@ -922,8 +932,11 @@ def home_page():
     n_lessons = sum(int(c.get('levels') or 0) for c in COURSES)  # من بيانات الكورسات نفسها
     n_certs = sum(1 for c in COURSES if c.get('cert'))
     art = 'assets/art/'
-    parts = [HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/', header=site_header(0), lesson=0, total=len(LESSONS), need=0)]
+    _head = HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/', header=site_header(0), lesson=0, total=len(LESSONS), need=0)
+    _head = _head.replace('</head>', '<link rel="stylesheet" href="hero-badge.css">\n</head>')
+    parts = [_head]
     parts.append(ld(ld_site()) + '\n')
+    parts.append(BANNER)
     parts.append('''  <section class="hh-hero">
     <div class="hh-art"><img src="''' + art + '''hero-laptop.svg" alt="لابتوب على الشاشة شعار بايثون" width="360" height="240"></div>
     <div class="hh-copy">

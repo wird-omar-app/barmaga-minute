@@ -1,0 +1,6 @@
+/* ===================== HOME: the brand banner video, at the very top =====================
+   The 10s looping badge banner (Omar's artwork: the stopwatch badge zooms in and comes back).
+   Flat like the rest of the theme: hairline frame, no radius, no shadow. */
+.hh-banner{margin:0 0 1px;background:#0E1012;border:1px solid #242830;overflow:hidden;line-height:0}
+.hh-banner video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0E1012}
+.hh-banner img{display:block;width:100%;height:auto}
