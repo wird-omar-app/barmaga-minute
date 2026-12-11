@@ -1,0 +1,54 @@
+/* =====================================================================
+   progress.css — كارت المستوى والشارات (نظام النقاط على طريقة Coddy)
+   بنفس لغة «المحرر»: مسطّح، خطوط رفيعة، أخضر للحالة بس، أرقام مونو.
+   ===================================================================== */
+
+.rb-lvl{
+  border:1px solid #242830;background:#111316;padding:14px 16px;margin:18px 0 0;
+  display:block;
+}
+.rb-lvl-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.rb-lvl-k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#6D757E}
+.rb-lvl-n{font-family:"PlexMon",ui-monospace,monospace;font-size:22px;line-height:1;color:#5FD08A;font-weight:500}
+.rb-lvl-name{font-size:13px;color:#E7EAEE}
+.rb-lvl-xp{margin-inline-start:auto;font-size:11.5px;color:#9AA3AD;font-family:"PlexMon",ui-monospace,monospace}
+.rb-lvl-xp b{color:#E7EAEE;font-weight:500}
+.rb-lvl .rb-bar{height:4px;background:#242830;overflow:hidden;margin:0 0 9px}
+.rb-lvl .rb-bar i{display:block;height:100%;width:0;background:#5FD08A}
+.rb-lvl-f{font-size:11.5px;color:#6D757E;margin:0 0 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rb-lvl-f span{display:inline-flex;align-items:center;gap:5px}
+.rb-lvl-f b{color:#9AA3AD;font-weight:500;font-family:"PlexMon",ui-monospace,monospace}
+.rb-lvl-f .rb-dot{width:3px;height:3px;background:#3A414B;display:inline-block}
+
+.rb-badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:520px){.rb-badges{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rb-b{display:flex;align-items:center;gap:8px;border:1px solid #1A1E23;padding:7px 9px;min-width:0}
+.rb-b i{font-family:"PlexMon",ui-monospace,monospace;font-style:normal;font-size:13px;
+  width:24px;height:24px;display:flex;align-items:center;justify-content:center;
+  border:1px solid #242830;color:#4E555E;flex:0 0 auto}
+.rb-b em{font-style:normal;font-size:11px;color:#6D757E;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rb-b.on{border-color:#2F6B4B}
+.rb-b.on i{border-color:#2F6B4B;color:#5FD08A}
+.rb-b.on em{color:#C8D0D8}
+.rb-more{display:inline-block;margin:12px 0 0;font-size:12px;color:#5FD08A;text-decoration:none}
+.rb-more:hover{text-decoration:underline}
+
+/* كارت الزائر */
+.rb-lvl.guest .rb-lvl-name{color:#9AA3AD}
+.rb-lvl .rb-join{border:1px solid #2F6B4B;background:transparent;color:#5FD08A;
+  font:inherit;font-size:12.5px;padding:8px 14px;cursor:pointer;margin-top:2px}
+.rb-lvl .rb-join:hover{background:#122018}
+
+/* بانر طلوع المستوى */
+.rb-up{position:fixed;inset-inline:12px;bottom:88px;z-index:9997;margin:0 auto;max-width:420px;
+  border:1px solid #2F6B4B;background:#0E1012;padding:12px 14px;display:flex;align-items:center;gap:12px;
+  transform:translateY(16px);opacity:0;transition:opacity .3s ease,transform .3s ease}
+.rb-up.on{opacity:1;transform:none}
+.rb-up-n{font-family:"PlexMon",ui-monospace,monospace;font-size:26px;line-height:1;color:#5FD08A;font-weight:500}
+.rb-up-t{font-size:12px;color:#9AA3AD;line-height:1.5}
+.rb-up-t b{display:block;color:#E7EAEE;font-size:13.5px;font-weight:600}
+@media(max-width:560px){.rb-up{bottom:78px}}
+
+/* شارة المستوى في الهيدر */
+.mk-ut em#mkLevel{font-style:normal;font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:#5FD08A;border:1px solid #2F6B4B;padding:1px 6px;margin-top:2px;display:inline-block;line-height:1.5}

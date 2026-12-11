@@ -67,3 +67,47 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
+/* ---------- رابط «أدوات المبرمج» ----------
+   زي «جرّب بنفسك» و«كورس المونتاج»: بيتحط من هنا عشان يظهر في القايمة
+   الجانبية في كل الصفحات من غير ما نلمس أي صفحة HTML مولّدة. */
+(function () {
+  'use strict';
+  function boot() {
+    try {
+      var panel = document.querySelector('.drawer-panel');
+      if (!panel || panel.querySelector('a[href^="tools.html"]')) return;
+      var a = document.createElement('a');
+      a.href = 'tools.html';
+      a.innerHTML = '<span class="n">\u2318</span><span>أدوات المبرمج</span>';
+      var st = panel.querySelector('a[href^="settings.html"]');
+      if (st) panel.insertBefore(a, st); else panel.appendChild(a);
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+/* ---------- طبقة الحركة والنقاط ----------
+   bits.css/bits.js: حركة الواجهة (زي React Bits) بنفس لغة الموقع.
+   progress.css/progress.js: النقاط والمستويات والشارات.
+   بيتحمّلوا من هنا مرة واحدة على كل الصفحات. */
+(function () {
+  'use strict';
+  if (window.BM_fx_loader) return;
+  window.BM_fx_loader = 1;
+  function css(href) {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet'; l.href = href;
+    document.head.appendChild(l);
+  }
+  function js(src) {
+    var s = document.createElement('script');
+    s.src = src; s.async = false;
+    document.head.appendChild(s);
+  }
+  css('bits.css?v=1');
+  css('progress.css?v=1');
+  js('bits.js?v=1');
+  js('progress.js?v=1');
+})();

@@ -275,6 +275,7 @@ MENU_HTML = '\n'.join([
     '        <a href="courses.html"><span class="n">\U0001F393</span><span>\u0627\u0644\u0643\u0648\u0631\u0633\u0627\u062a</span></a>',
     '        <a href="my-courses.html"><span class="n">\U0001F4DA</span><span>\u062f\u0631\u0648\u0633\u064a</span></a>',
     '        <a href="favorites.html"><span class="n">\u2605</span><span>\u0627\u0644\u0645\u0641\u0636\u0644\u0629</span></a>',
+    '        <a href="tools.html"><span class="n">\u2318</span><span>\u0623\u062f\u0648\u0627\u062a \u0627\u0644\u0645\u0628\u0631\u0645\u062c</span></a>',
     '        <a href="settings.html"><span class="n">\u2699\ufe0f</span><span>\u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a</span></a>',
 ])
 
