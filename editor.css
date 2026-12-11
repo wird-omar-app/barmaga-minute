@@ -1,0 +1,28 @@
+/* صفحة المحرّر لوحدها (editor.html) — الصفحة فاضية: مافيش هيدر ولا فوتر ولا تاب بار.
+   ستايل المحرّر نفسه في try.css (نفس المكوّن اللي في try.html)،
+   والملف ده بس بيظبط الصفحة: الخطوط، الخلفية، وإن المحرّر ياخد طول الشاشة. */
+@font-face{font-family:"PlexAr";src:url(fonts/PlexSansArabic-400.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"PlexAr";src:url(fonts/PlexSansArabic-500.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"PlexAr";src:url(fonts/PlexSansArabic-600.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"PlexAr";src:url(fonts/PlexSansArabic-700.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"PlexMon";src:url(fonts/PlexMono-400.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"PlexMon";src:url(fonts/PlexMono-500.ttf) format("truetype");font-weight:500;font-display:swap}
+
+html,body{margin:0;padding:0;background:#0B0C0E}
+body{color:#E7EAEE;font-family:"PlexAr",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;-webkit-text-size-adjust:100%;min-height:100dvh;overflow-x:hidden}
+
+/* عمود واحد بيملا الشاشة: الشريط فوق، المحرّر ياخد الباقي، والناتج/الغلط تحته */
+.ed-main{display:flex;flex-direction:column;min-height:100dvh;min-height:100svh}
+.ed-main .try-wrap{flex:1 1 auto;display:flex;flex-direction:column;width:100%;max-width:900px;margin:0 auto;padding:10px 10px 16px;box-sizing:border-box}
+.ed-main .try-box{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+.ed-main .try-bar{margin-bottom:10px}
+.ed-main .try-edit{height:auto;flex:1 1 auto;min-height:220px}
+.ed-main .try-status{margin-top:8px}
+.ed-main .try-out{max-height:34dvh}
+
+@media (max-width:520px){
+  .ed-main .try-wrap{padding:8px 8px 12px}
+  .ed-main .try-box{padding:10px}
+  .ed-main .try-edit{min-height:200px}
+  .ed-main .try-out{max-height:30dvh}
+}
