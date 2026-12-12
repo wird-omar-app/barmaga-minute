@@ -2,12 +2,14 @@ window.BM_VIDEO_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
 /* فيديو المستوى: لازم يتفرج عليه لآخره — والتقدم محفوظ في المتصفح */
 (function () {
   'use strict';
-  var DONE = 'bm_vid_done_', POS = 'bm_vid_';
+  var POS = 'bm_vid_';
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function read(n) { try { return JSON.parse(get(POS + n) || '{}') || {}; } catch (e) { return {}; } }
   function arNum(n) { return String(n).replace(/[0-9]/g, function (d) { return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d]; }); }
-  window.BM_videoDone = function (n) { return get(DONE + n) === '1'; };
+  /* «اتفرجت لآخره» بقى على السيرفر، والمتصفح مش مصدر الحقيقة */
+  function serverDone(n) { return !!(window.BM_marks && window.BM_marks.get(n).video); }
+  window.BM_videoDone = serverDone;
   var LEVELS = window.BM_VIDEO_LEVELS || [];
   function hasVideo(n) { for (var i = 0; i < LEVELS.length; i++) if (+LEVELS[i] === n) return true; return false; }
   window.BM_hasVideo = hasVideo;
@@ -41,7 +43,7 @@ window.BM_VIDEO_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
     var st = read(n);
     if (typeof st.w !== 'number') st.w = 0;
     if (typeof st.m !== 'number') st.m = 0;
-    var last = null, lastSave = 0, done = window.BM_videoDone(n);
+    var last = null, lastSave = 0, done = window.BM_videoDone(n), marking = false;
 
     function pct() {
       var d = v.duration || 0;
@@ -64,12 +66,20 @@ window.BM_VIDEO_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
       set(POS + n, JSON.stringify({ w: Math.round(st.w * 10) / 10, m: Math.round(st.m * 10) / 10 }));
     }
     function markDone() {
-      if (done) return;
-      done = true;
-      set(DONE + n, '1');
-      save(true);
-      paint();
-      try { window.dispatchEvent(new CustomEvent('bm-video-done', { detail: { lesson: n } })); } catch (e) {}
+      if (done || marking) return;
+      marking = true;
+      var send = window.BM_marks ? window.BM_marks.markVideo(n) : Promise.resolve({ ok: false });
+      send.then(function (r) {
+        marking = false;
+        if (!r || !r.ok) {
+          note.textContent = 'خلصت الفيديو، بس مش قادرين نسجّله على حسابك دلوقتي. اتأكد إنك مسجل دخول ومن النت، واضغط تحديث للصفحة.';
+          return;
+        }
+        done = true;
+        save(true);
+        paint();
+        try { window.dispatchEvent(new CustomEvent('bm-video-done', { detail: { lesson: n } })); } catch (e) {}
+      });
     }
     function tick() {
       var t = v.currentTime || 0, d = v.duration || 0;
@@ -90,6 +100,10 @@ window.BM_VIDEO_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
     v.addEventListener('timeupdate', tick);
     v.addEventListener('ended', function () { last = null; tick(); save(true); if (!done) paint(); });
     window.addEventListener('pagehide', function () { save(true); });
+    document.addEventListener('bm-marks-loaded', function () {
+      var s1 = serverDone(n);
+      if (s1 !== done) { done = s1; paint(); }
+    });
     paint();
   }
   if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(boot, 0);

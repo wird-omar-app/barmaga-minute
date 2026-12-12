@@ -3,7 +3,6 @@
 (function () {
   'use strict';
 
-  var HW_OK = 'bm_hw_ok_';
   var GENERIC_HINTS = [
     'شوف الاختبار اللي فشل: المتوقع كام، واللي طلع من كودك كام؟ الفرق بينهم هو اللي محتاج تصلّحه.',
     'ارجع للشرح فوق وشوف الأمر اللي بيعمل الحاجة دي بالظبط، وطبّقه على الاختبار اللي فشل.',
@@ -47,8 +46,9 @@
     return String(src).split('\n').map(function (l) { return l.replace(/#.*$/, '').trim(); })
       .filter(Boolean).join('\n');
   }
-  function hwPassed(n) { try { return localStorage.getItem(HW_OK + n) === '1'; } catch (e) { return false; } }
-  function markHwPassed(n) { try { localStorage.setItem(HW_OK + n, '1'); } catch (e) {} }
+  /* الواجب بيتسجل على السيرفر (bm_lesson_marks)، والمتصفح مابقاش مصدر الحقيقة */
+  function hwPassed(n) { return !!(window.BM_marks && window.BM_marks.get(n).hw); }
+  function markHwPassed(n) { return window.BM_marks ? window.BM_marks.markHw(n) : Promise.resolve({ ok: false }); }
 
   /* ---------------- plan / problems / debug / trace ---------------- */
   function planHtml(p) {
@@ -213,10 +213,17 @@
       list.innerHTML = rowsHtml;
 
       if (pass === tests.length) {
-        markHwPassed(n);
-        unlockQuiz();
         fb.className = 'feedback hw-fb show ok';
-        fb.textContent = 'الواجب تمام: نجحت في ' + tests.length + ' من ' + tests.length + ' اختبار. الكويز اتفتح — كمّل الدرس. لو عايز تتأكد إنك فهمت، شيل الحل واكتبه تاني من دماغك.';
+        fb.textContent = 'الواجب تمام: نجحت في ' + tests.length + ' من ' + tests.length + ' اختبار. بنسجّله على حسابك…';
+        markHwPassed(n).then(function (r) {
+          if (r && r.ok) {
+            unlockQuiz();
+            fb.textContent = 'الواجب تمام: نجحت في ' + tests.length + ' من ' + tests.length + ' اختبار. الكويز اتفتح — كمّل الدرس. لو عايز تتأكد إنك فهمت، شيل الحل واكتبه تاني من دماغك.';
+          } else {
+            fb.className = 'feedback hw-fb show bad';
+            fb.textContent = 'حلّك صح في كل الاختبارات، بس مش قادرين نسجّله على حسابك دلوقتي. اتأكد إنك مسجل دخول ومن النت، واضغط «صحّح الواجب» تاني.';
+          }
+        });
       } else {
         state.attempts++;
         fb.className = 'feedback hw-fb show bad';
@@ -308,6 +315,8 @@
         hw.querySelector('.hw-hint').className = 'hw-hint';
       });
       if (hwPassed(n)) unlockQuiz(); else lockQuiz();
+      /* الحالة بتيجي من السيرفر بعد تحميل الصفحة، فبنعيد التقييم لما توصل */
+      document.addEventListener('bm-marks-loaded', function () { if (hwPassed(n)) unlockQuiz(); });
     }
   }
 

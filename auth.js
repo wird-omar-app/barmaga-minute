@@ -288,15 +288,55 @@
       a.classList.add('off');
     });
   }
-  var VID_DONE = 'bm_vid_done_';
-  var HW_OK = 'bm_hw_ok_';
-  function vidDone(n) { try { return localStorage.getItem(VID_DONE + n) === '1'; } catch (e) { return false; } }
-  function hwDone(n) { try { return localStorage.getItem(HW_OK + n) === '1'; } catch (e) { return false; } }
+  /* حالة الدرس (الفيديو لآخره + الواجب) بقت على السيرفر في bm_lesson_marks.
+     المتصفح مابقاش مصدر الحقيقة: مسح بيانات المتصفح مابيفتحش الدروس، والتقدم
+     بيتنقل مع الحساب على أي جهاز. القراءة من الجدول، والكتابة بس عن طريق
+     دالتين على السيرفر (مفيش insert/update من المتصفح). */
+  var MARKS = { rows: {}, ok: false };
+  function loadMarks() {
+    return rest('bm_lesson_marks?select=lesson,video_done,hw_done').then(function (rows) {
+      var m = {};
+      (rows || []).forEach(function (r) { m[parseInt(r.lesson, 10)] = { v: !!r.video_done, h: !!r.hw_done }; });
+      MARKS.rows = m;
+      MARKS.ok = true;
+      try { document.dispatchEvent(new CustomEvent('bm-marks-loaded')); } catch (e) {}
+      return m;
+    }, function () { MARKS.ok = false; return {}; });
+  }
+  function markRemote(fn, n, key) {
+    return rest('rpc/' + fn, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_lesson: n })
+    }).then(function (d) {
+      if (!d || !d.ok) return { ok: false, error: (d && d.error) || 'rpc' };
+      var r = MARKS.rows[n] || { v: false, h: false };
+      r[key] = true;
+      MARKS.rows[n] = r;
+      try { document.dispatchEvent(new CustomEvent('bm-marks-loaded')); } catch (e) {}
+      return { ok: true };
+    }, function (e) { return { ok: false, error: String((e && e.message) || e) }; });
+  }
+  function marksOf(n) {
+    var r = MARKS.rows[parseInt(n, 10)] || {};
+    return { video: !!r.v, hw: !!r.h };
+  }
+  /* الواجهة اللي video-gate.js وcoursework.js بيستخدموها */
+  window.BM_marks = {
+    ready: function () { return MARKS.ok; },
+    get: marksOf,
+    reload: loadMarks,
+    markVideo: function (n) { return markRemote('bm_mark_video', n, 'v'); },
+    markHw: function (n) { return markRemote('bm_mark_hw', n, 'h'); }
+  };
   function hasVideo(n) {
     var L = window.BM_VIDEO_LEVELS || [];
     for (var i = 0; i < L.length; i++) if (+L[i] === n) return true;
     return false;
   }
+  /* الكورسات اللي فيها واجب مكتوب (coursework.js + BM_EXTRA). الباقي كويز وبس،
+     فمينفعش نطلب واجب في كورس مالوش واجب وإلا الدروس بعده تقفل للأبد. */
+  function hasHw(course) { return course === 'python' || course === 'data' || course === 'exp'; }
   function lockForOrder(prev, why) {
     stripLocked();
     var g = document.getElementById('gate');
@@ -308,7 +348,8 @@
         var missing = [];
         if (why.vid) missing.push('الفيديو لآخره');
         if (why.hw) missing.push('حلّ الواجب');
-        msg = '<p>المستوى ده بيفتح لما تخلّص المستوى اللي فات كامل: ' + missing.join(' و') + '. اتفرج على الفيديو من الأول لآخره (الموقع فاكر آخر نقطة وصلت لها) وحلّ الواجب، وبعدها المستوى ده يفتح لوحده.</p>';
+        msg = '<p>المستوى ده بيفتح لما تخلّص المستوى اللي فات كامل: ' + missing.join(' و') + '. اتفرج على الفيديو من الأول لآخره وحلّ الواجب، وبعدها المستوى ده يفتح لوحده.</p>' +
+          '<p class="dl-note">لو كنت خلّصت المستوى ده قبل كده ومش فاتح، اضغط تحديث للصفحة.</p>';
       } else {
         msg = '<p>\u0627\u0644\u062f\u0631\u0633 \u062f\u0647 \u0628\u064a\u0641\u062a\u062d \u0628\u0639\u062f \u0645\u0627 \u062a\u062e\u0644\u0651\u0635 \u0627\u0644\u062f\u0631\u0633 ' + arNum(prev) + ' \u0627\u0644\u0623\u0648\u0644. \u0627\u0644\u0643\u0648\u0631\u0633 \u0628\u0627\u0644\u062a\u0631\u062a\u064a\u0628\u060c \u062f\u0631\u0633 \u0648\u0631\u0627 \u062f\u0631\u0633.</p>';
       }
@@ -556,7 +597,7 @@
         loadProgress().then(function (rows) { markProgress(mine(rows), lesson); });
         return;
       }
-      Promise.all([loadEnrollments(), loadProgress()]).then(function (res) {
+      Promise.all([loadEnrollments(), loadProgress(), loadMarks()]).then(function (res) {
         var list = res[0] || [];
         var own = mine(res[1] || []);
         var enrolled = list.indexOf(course) !== -1 || own.length > 0;
@@ -564,9 +605,10 @@
         var done = own.map(function (r) { return r.lesson; });
         if (lesson > firstOfCourse) {
           var prev = lesson - 1;
+          var mk = marksOf(prev);
           var noRow = done.indexOf(prev) === -1;
-          var noVid = hasVideo(prev) && !vidDone(prev);
-          var noHw = !hwDone(prev);
+          var noVid = hasVideo(prev) && !mk.video;
+          var noHw = hasHw(course) && !mk.hw;
           if (noRow || noVid || noHw) { lockForOrder(prev, { row: noRow, vid: noVid, hw: noHw }); return; }
         }
         unlock();
