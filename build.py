@@ -612,7 +612,7 @@ def page(L):
     has_player = False
     if L.get('nofilm'):
         parts.append('  <div class="m-note">المستوى ده شرح مكتوب ومحرّر كود، من غير فيديو لسه.</div>\n')
-    elif os.path.exists(OUT + 'media/ep%d.mp4' % n):
+    elif mp4_plays(OUT + 'media/ep%d-marked.mp4' % n) or os.path.exists(OUT + 'media/ep%d.mp4' % n):
         poster = (' poster="media/ep%d.jpg"' % n) if os.path.exists(OUT + 'media/ep%d.jpg' % n) else ''
         cap = '<div class="player-cap"><h1 class="lesson-h1">%s</h1>%s</div>' % (esc(L['title']), ('<p class="lesson-lede">%s</p>' % esc(lead)) if lead else '')
         marked = OUT + 'media/ep%d-marked.mp4' % n

@@ -117,12 +117,16 @@ def da_page(L):
     p.append('  <div class="lesson-wrap">\n  <div class="lesson-main">\n')
     p.append('  <div id="gate" class="gate" hidden><p>المستوى ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الشرح والمحرّرين والواجب بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>\n')
     slug = 'da-%02d' % (n - FIRST + 1)
-    if os.path.exists(OUT + 'media/%s.mp4' % slug):
+    clean = OUT + 'media/%s.mp4' % slug
+    marked = OUT + 'media/%s-marked.mp4' % slug
+    # المشغّل بيلعب نسخة العلامة، والتنزيل نفس الملف، فالبوابة على اللي بيتلعب فعلاً
+    vsrc = ('%s-marked.mp4' % slug if mp4_plays(marked)
+            else ('%s.mp4' % slug if mp4_plays(clean) else None))
+    if vsrc:
         poster = (' poster="media/%s.jpg"' % slug) if os.path.exists(OUT + 'media/%s.jpg' % slug) else ''
         cap = '<b class="lesson-h1">%s</b>%s' % (esc(L['title']), ('<p class="lesson-lede">%s</p>' % esc(L['lede'])) if L.get('lede') else '')
-        p.append('  <div class="player"><div class="video"><video controls playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture oncontextmenu="return false"%s src="media/%s.mp4" aria-label="%s"></video><span class="vwm" aria-hidden="true">برمجة في دقيقة | Omar Hani</span><button class="play-big" type="button" aria-label="\u062a\u0634\u063a\u064a\u0644 \u0627\u0644\u0641\u064a\u062f\u064a\u0648"><span>\u25b6</span></button><span class="hd">HD</span></div><div class="player-cap">%s</div></div>\n' % (poster, slug, esc(L['title']), cap))
-        marked = OUT + 'media/%s-marked.mp4' % slug
-        if mp4_plays(marked):
+        p.append('  <div class="player"><div class="video"><video controls playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture oncontextmenu="return false"%s src="media/%s" aria-label="%s"></video><span class="vwm" aria-hidden="true">برمجة في دقيقة | Omar Hani</span><button class="play-big" type="button" aria-label="\u062a\u0634\u063a\u064a\u0644 \u0627\u0644\u0641\u064a\u062f\u064a\u0648"><span>\u25b6</span></button><span class="hd">HD</span></div><div class="player-cap">%s</div></div>\n' % (poster, vsrc, esc(L['title']), cap))
+        if vsrc.endswith('-marked.mp4'):
             p.append('  <div class="dl"><a class="btn" href="media/%s-marked.mp4" download="barmaga-%s.mp4">⬇️ حمّل الفيديو (عليه علامة القناة)</a></div>\n' % (slug, slug))
             p.append('  <div class="dl-note">النسخة اللي بتتحمّل عليها علامة «برمجة في دقيقة».</div>\n')
         elif os.path.exists(marked):
