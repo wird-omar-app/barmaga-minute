@@ -1,82 +1,82 @@
 /* شات المدربين — ستايل مستقل تحت .tc عشان ميتعارضش مع أي حاجة.
    مبني على نفس لغة theme.css: أسطح مسطحة، خط ١px، من غير زوايا ولا جلو ولا تدرجات.
-   الأخضر (#5FD08A) للحالة بس: رسايلي أنا، والنقطة اللي فيها رسايل جديدة. */
+   الأخضر (#BE5527) للحالة بس: رسايلي أنا، والنقطة اللي فيها رسايل جديدة. */
 
 .tc{max-width:1040px;margin:0 auto;padding:18px 20px 10px;font-family:inherit}
 @media(max-width:560px){.tc{padding:12px 14px 6px}}
 
 .tc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
-.tc-top h1{margin:0;font-size:1.05rem;font-weight:700;letter-spacing:-.2px;color:#E7EAEE;display:flex;align-items:center;gap:6px}
-.tc-top h1 .tc-ico{width:18px;height:18px;flex:none;fill:#5FD08A}
+.tc-top h1{margin:0;font-size:1.05rem;font-weight:700;letter-spacing:-.2px;color:#3B2C1F;display:flex;align-items:center;gap:6px}
+.tc-top h1 .tc-ico{width:18px;height:18px;flex:none;fill:#BE5527}
 .tc-tag{font-family:"PlexMon",ui-monospace,monospace;font-size:10px;letter-spacing:.12em;
-  color:#5FD08A;border:1px solid #2F7D4F;padding:4px 8px;text-transform:uppercase;white-space:nowrap}
+  color:#BE5527;border:1px solid #7A3517;padding:4px 8px;text-transform:uppercase;white-space:nowrap}
 
-.tc-card{background:#111316;border:1px solid #242830;padding:20px 18px}
-.tc-card p{margin:0 0 12px;color:#9AA3AD;font-size:.9375rem;line-height:1.85}
-.tc-card .tc-h{font-weight:700;color:#E7EAEE;font-size:1rem;margin:0 0 8px}
+.tc-card{background:#FFF9EA;border:1px solid #D8C6A4;padding:20px 18px}
+.tc-card p{margin:0 0 12px;color:#6B5641;font-size:.9375rem;line-height:1.85}
+.tc-card .tc-h{font-weight:700;color:#3B2C1F;font-size:1rem;margin:0 0 8px}
 
 .tc-body{display:grid;grid-template-columns:1fr;gap:14px}
 
 /* ---------- قايمة المحادثات (رئيس المدربين) ---------- */
-.tc-list{background:#111316;border:1px solid #242830;overflow:hidden}
+.tc-list{background:#FFF9EA;border:1px solid #D8C6A4;overflow:hidden}
 .tc-list-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;
-  border-bottom:1px solid #242830;font-weight:600;color:#E7EAEE;font-size:.875rem}
-.tc-badge{font-family:"PlexMon",monospace;font-size:11px;font-weight:600;color:#08130C;background:#5FD08A;padding:1px 7px}
+  border-bottom:1px solid #D8C6A4;font-weight:600;color:#3B2C1F;font-size:.875rem}
+.tc-badge{font-family:"PlexMon",monospace;font-size:11px;font-weight:600;color:#FFF6E6;background:#BE5527;padding:1px 7px}
 .tc-threads{display:flex;flex-direction:column;max-height:62vh;overflow:auto}
 .tc-thread-row{display:flex;align-items:center;gap:10px;padding:12px 14px;border:0;
-  border-bottom:1px solid #242830;background:transparent;color:inherit;
+  border-bottom:1px solid #D8C6A4;background:transparent;color:inherit;
   text-align:start;cursor:pointer;font:inherit;width:100%}
-.tc-thread-row:hover{background:#15181C}
-.tc-thread-row.on{background:#15181C;border-inline-start:2px solid #5FD08A;padding-inline-start:12px}
+.tc-thread-row:hover{background:#F7EBD4}
+.tc-thread-row.on{background:#F7EBD4;border-inline-start:2px solid #BE5527;padding-inline-start:12px}
 .tc-av{width:34px;height:34px;flex:0 0 34px;display:flex;align-items:center;justify-content:center;
-  border:1px solid #2C313A;color:#9AA3AD;font-family:"PlexMon",monospace;
+  border:1px solid #CDB994;color:#6B5641;font-family:"PlexMon",monospace;
   font-size:13px;font-weight:600}
 .tc-row-t{flex:1;min-width:0}
-.tc-row-t b{display:block;color:#E7EAEE;font-size:.875rem;font-weight:600;
+.tc-row-t b{display:block;color:#3B2C1F;font-size:.875rem;font-weight:600;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tc-row-t small{display:block;color:#9AA3AD;font-size:.78rem;margin-top:3px;
+.tc-row-t small{display:block;color:#6B5641;font-size:.78rem;margin-top:3px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tc-row-m{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:0 0 auto}
-.tc-row-m time{color:#6D757E;font-size:.68rem;font-family:"PlexMon",monospace}
-.tc-dot{font-family:"PlexMon",monospace;font-size:10px;font-weight:600;color:#08130C;background:#5FD08A;padding:0 6px}
+.tc-row-m time{color:#8A7561;font-size:.68rem;font-family:"PlexMon",monospace}
+.tc-dot{font-family:"PlexMon",monospace;font-size:10px;font-weight:600;color:#FFF6E6;background:#BE5527;padding:0 6px}
 
 /* ---------- المحادثة ---------- */
-.tc-thread{background:#0E1012;border:1px solid #242830;
+.tc-thread{background:#FFFBF1;border:1px solid #D8C6A4;
   display:flex;flex-direction:column;min-height:400px;overflow:hidden}
-.tc-th{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid #242830;
-  background:#111316}
-.tc-th b{display:block;color:#E7EAEE;font-size:.9rem;font-weight:600}
-.tc-th small{display:block;color:#6D757E;font-size:.72rem;margin-top:2px}
-.tc-back{display:none;border:1px solid #2C313A;background:transparent;color:#E7EAEE;
+.tc-th{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid #D8C6A4;
+  background:#FFF9EA}
+.tc-th b{display:block;color:#3B2C1F;font-size:.9rem;font-weight:600}
+.tc-th small{display:block;color:#8A7561;font-size:.72rem;margin-top:2px}
+.tc-back{display:none;border:1px solid #CDB994;background:transparent;color:#3B2C1F;
   width:32px;height:32px;font-size:1rem;line-height:1;cursor:pointer;flex:0 0 32px;font-family:inherit}
 
 .tc-msgs{padding:16px 14px 8px;display:flex;flex-direction:column;gap:10px;
   min-height:260px;max-height:58vh;overflow-y:auto;overscroll-behavior:contain}
-.tc-day{align-self:center;color:#6D757E;font-size:.7rem;font-weight:500;
+.tc-day{align-self:center;color:#8A7561;font-size:.7rem;font-weight:500;
   font-family:"PlexMon",monospace;letter-spacing:.06em;padding:2px 0;margin:2px 0 4px}
 .tc-b{max-width:78%;padding:9px 12px;font-size:.9375rem;line-height:1.8;word-break:break-word;
-  white-space:pre-wrap;border:1px solid #242830;background:#15181C;color:#E7EAEE}
-.tc-b small{display:block;font-size:.66rem;margin-top:4px;color:#6D757E;
+  white-space:pre-wrap;border:1px solid #D8C6A4;background:#F7EBD4;color:#3B2C1F}
+.tc-b small{display:block;font-size:.66rem;margin-top:4px;color:#8A7561;
   font-family:"PlexMon",monospace;font-variant-numeric:tabular-nums}
 .tc-b.them{align-self:flex-start}
-.tc-b.mine{align-self:flex-end;background:#0F1A13;border-color:#3FAE6C;color:#E7EAEE}
-.tc-b.mine small{color:#5FD08A;opacity:.75}
+.tc-b.mine{align-self:flex-end;background:#0F1A13;border-color:#9E4520;color:#3B2C1F}
+.tc-b.mine small{color:#BE5527;opacity:.75}
 
-.tc-empty{padding:28px 18px;text-align:center;color:#6D757E;font-size:.875rem;line-height:1.9}
+.tc-empty{padding:28px 18px;text-align:center;color:#8A7561;font-size:.875rem;line-height:1.9}
 .tc-empty[hidden]{display:none}
 
 .tc-form{display:flex;align-items:flex-end;gap:10px;padding:12px 14px;
-  border-top:1px solid #242830;background:#111316;position:sticky;bottom:0}
-.tc-form textarea{flex:1;min-height:44px;max-height:132px;resize:none;background:#0B0C0E;
-  border:1px solid #2C313A;color:#E7EAEE;font:inherit;font-size:.9375rem;
+  border-top:1px solid #D8C6A4;background:#FFF9EA;position:sticky;bottom:0}
+.tc-form textarea{flex:1;min-height:44px;max-height:132px;resize:none;background:#FBF2DE;
+  border:1px solid #CDB994;color:#3B2C1F;font:inherit;font-size:.9375rem;
   padding:11px 12px;line-height:1.6}
-.tc-form textarea:focus{outline:none;border-color:#5FD08A}
-.tc-form textarea::placeholder{color:#6D757E}
-.tc-send{border:1px solid #5FD08A;background:#5FD08A;color:#08130C;font:inherit;font-weight:600;
+.tc-form textarea:focus{outline:none;border-color:#BE5527}
+.tc-form textarea::placeholder{color:#8A7561}
+.tc-send{border:1px solid #BE5527;background:#BE5527;color:#FFF6E6;font:inherit;font-weight:600;
   font-size:.875rem;padding:0 18px;min-height:44px;cursor:pointer;white-space:nowrap}
-.tc-send:hover{background:#7CDFA2;border-color:#7CDFA2}
+.tc-send:hover{background:#D9803F;border-color:#D9803F}
 .tc-send:disabled{opacity:.5;cursor:default}
-.tc-err{color:#E8705F;font-size:.8rem;padding:0 14px 10px;margin:0}
+.tc-err{color:#A33A2A;font-size:.8rem;padding:0 14px 10px;margin:0}
 
 /* ---------- شاشة كبيرة ---------- */
 @media (min-width:900px){
