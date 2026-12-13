@@ -1,15 +1,15 @@
 /* صفحة المحرّر لوحدها (editor.html) — الصفحة فاضية: مافيش هيدر ولا فوتر ولا تاب بار.
    ستايل المحرّر نفسه في try.css (نفس المكوّن اللي في try.html)،
    والملف ده بس بيظبط الصفحة: الخطوط، الخلفية، والتقسيم — الكود على الشمال والناتج على اليمين. */
-@font-face{font-family:"Baloo Bhaijaan 2";src:url(fonts/PlexSansArabic-400.ttf) format("truetype");font-weight:400;font-display:swap}
-@font-face{font-family:"Baloo Bhaijaan 2";src:url(fonts/PlexSansArabic-500.ttf) format("truetype");font-weight:500;font-display:swap}
-@font-face{font-family:"Baloo Bhaijaan 2";src:url(fonts/PlexSansArabic-600.ttf) format("truetype");font-weight:600;font-display:swap}
-@font-face{font-family:"Baloo Bhaijaan 2";src:url(fonts/PlexSansArabic-700.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"PlexAr";src:url(fonts/PlexSansArabic-400.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"PlexAr";src:url(fonts/PlexSansArabic-500.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"PlexAr";src:url(fonts/PlexSansArabic-600.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"PlexAr";src:url(fonts/PlexSansArabic-700.ttf) format("truetype");font-weight:700;font-display:swap}
 @font-face{font-family:"PlexMon";src:url(fonts/PlexMono-400.ttf) format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:"PlexMon";src:url(fonts/PlexMono-500.ttf) format("truetype");font-weight:500;font-display:swap}
 
-html,body{margin:0;padding:0;background:#FBF2DE}
-body{color:#3B2C1F;font-family:"Baloo Bhaijaan 2",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;-webkit-text-size-adjust:100%;min-height:100dvh;overflow:hidden}
+html,body{margin:0;padding:0;background:#0B0C0E}
+body{color:#E7EAEE;font-family:"PlexAr",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;-webkit-text-size-adjust:100%;min-height:100dvh;overflow:hidden}
 
 /* الشاشة كلها مقسومة نصين: المحرّر شمال والناتج يمين، ومفيش سكرول للصفحة.
    الصفحة RTL، فـ row-reverse بيحط أول عنصر (المحرّر) على الشمال. */
@@ -19,20 +19,20 @@ body{color:#3B2C1F;font-family:"Baloo Bhaijaan 2",system-ui,-apple-system,"Segoe
 .ed-pane{display:flex;flex-direction:column;min-width:0;min-height:0}
 
 /* شمال: شريط الأزرار فوق، المحرّر ياخد الباقي، سطر الحالة تحت */
-.ed-pane-code{flex:1 1 58%;padding:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom));background:#FFF9EA;border-inline-end:1px solid #D8C6A4}
+.ed-pane-code{flex:1 1 58%;padding:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom));background:#111316;border-inline-end:1px solid #242830}
 .ed-pane-code .try-bar{margin:0 0 8px}
 .ed-pane-code .try-edit{flex:1 1 auto;height:auto;min-height:0}
 .ed-pane-code .try-status{margin:8px 0 0}
 
 /* يمين: الناتج (وكارت الغلط لو فيه) */
-.ed-pane-out{flex:1 1 42%;background:#FFFBF1;overflow:auto;padding-bottom:env(safe-area-inset-bottom)}
-.ed-pane-out .try-outhead{flex:0 0 auto;padding:10px 12px;border-bottom:1px solid #D8C6A4}
+.ed-pane-out{flex:1 1 42%;background:#0E1012;overflow:auto;padding-bottom:env(safe-area-inset-bottom)}
+.ed-pane-out .try-outhead{flex:0 0 auto;padding:10px 12px;border-bottom:1px solid #242830}
 .ed-pane-out .try-outwrap{flex:0 0 auto;margin:0;border:0;background:transparent}
 .ed-pane-out .try-out{max-height:none;padding:12px;min-height:0}
-.ed-pane-out .try-err{margin:0;border:0;border-bottom:1px solid #8A3B2A;background:#12100F}
+.ed-pane-out .try-err{margin:0;border:0;border-bottom:1px solid #5A2A26;background:#12100F}
 
 /* اللي بيتكتب مكان الناتج قبل ما حد يشغّل */
-.ed-placeholder{margin:auto;padding:20px 16px;color:#A89372;font-size:.8rem;line-height:1.9;text-align:center}
+.ed-placeholder{margin:auto;padding:20px 16px;color:#5A616A;font-size:.8rem;line-height:1.9;text-align:center}
 .ed-pane-out .try-outwrap:not([hidden]) ~ .ed-placeholder,
 .ed-pane-out .try-err:not([hidden]) ~ .ed-placeholder{display:none}
 
