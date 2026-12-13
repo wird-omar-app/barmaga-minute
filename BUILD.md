@@ -92,3 +92,44 @@ Notes
 - الصفحة بتتولّد من `build_editor.py` (مش `build.py`): `python3 build_editor.py`، أو
   `BM_OUT=/tmp/site python3 build_editor.py` تكتبها في مكان تاني. الملف بيطلع مطابق لـ`editor.html`
   حرف بحرف، فأي تعديل في الصفحة يتعمل في الاتنين.
+
+## Deploy: how the site is published, and the fallback switch
+
+- The site publishes through GitHub Actions: every push to `main` runs "pages build and deployment",
+  which builds a Jekyll artifact and deploys it. The repo is about 490 MB, of which ~448 MB is lesson
+  video the pages play themselves, so each deploy uploads and publishes that whole artifact. That is the
+  price of hosting the videos here, and it is the reason a deploy can take several minutes.
+- On Dec 13, 2026 one deploy published `style.css` and `shell.js` as 0-byte objects: the CDN answered
+  `content-length: 0` with an etag ending in `-0` and a Range request answered `bytes */0`, while the repo
+  copies were 79,118 and 5,180 bytes. Visitors got an unstyled page. The objects came back correct on
+  their own, with no commit and no new deploy, so nothing in the repo was wrong.
+- A queued or failed deploy is not a repo problem. Check the run first, re-run the failed job from the
+  Actions page, and re-measure before changing anything.
+
+### Fallback: serve the branch directly (no Actions artifact)
+
+Use this only if a public asset serves 0 bytes while the repo copy has its real size, and a fresh deploy
+does not fix it. Serving the branch root takes Actions out of the path, so Pages publishes the repo bytes
+as they are.
+
+1. Add an empty `.nojekyll` file at the repo root. It stops Jekyll preprocessing, so files and folders
+   that start with `_` are published as they are.
+2. Repo Settings → Pages → Build and deployment → Source: switch "GitHub Actions" to "Deploy from a
+   branch", Branch `main`, Folder `/ (root)`. Save.
+3. Wait for the "pages build and deployment" run for that change to finish.
+4. Verify from outside, with a cache-buster so you are not reading a cached copy:
+
+   ```
+   curl -s -o /dev/null -w "%{size_download}\n" "https://wird-omar-app.github.io/barmaga-minute/style.css?cb=$(date +%s)"
+   curl -s -o /dev/null -w "%{size_download}\n" "https://wird-omar-app.github.io/barmaga-minute/shell.js?cb=$(date +%s)"
+   ```
+
+   `style.css` must print 79118 and `shell.js` 5180 (compare any file against
+   `https://raw.githubusercontent.com/wird-omar-app/barmaga-minute/main/<file>`). Then open `index.html`
+   and one lesson page at phone width: dark background, green CTA, cards laid out. Check `lesson-32.html`
+   and one `da-*.html` page load too.
+5. Nothing in the pages or the CSS changes for the switch: every asset is linked with a relative path.
+6. To go back to Actions later: Settings → Pages → Source: "GitHub Actions".
+
+Do not re-point pages at `raw.githubusercontent.com` URLs to work around a bad deploy. Raw serves
+`text/plain`, so the CSS would not apply, and the site would then depend on a second host.
