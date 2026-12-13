@@ -30,7 +30,7 @@
 .rb-num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
 
 /* ٥) ضغطة: مربع رفيع بيتمدد من مكان الضغط */
-.rb-ring{position:fixed;top:0;left:0;width:12px;height:12px;border:1px solid #BE5527;
+.rb-ring{position:fixed;top:0;left:0;width:12px;height:12px;border:1px solid #5FD08A;
   pointer-events:none;z-index:9998;opacity:.85;
   transform:translate(-50%,-50%) scale(.35);
   animation:rb-ring .52s ease-out forwards}
