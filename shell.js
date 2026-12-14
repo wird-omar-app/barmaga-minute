@@ -112,3 +112,74 @@
   js('progress.js?v=1');
 })();
 
+
+/* ---------- المسابقات، شبكة الشارات، وتوقيع المدرب ----------
+   بيتحطوا من هنا عشان يظهروا على كل الصفحات من غير ما نلمس أي HTML مولّد. */
+(function () {
+  'use strict';
+  function boot() {
+    try {
+      /* ١) خط التوقيع + توقيع صغير في أول الصفحة */
+      if (!document.getElementById('bmSigFont')) {
+        var l = document.createElement('link');
+        l.id = 'bmSigFont'; l.rel = 'stylesheet';
+        l.href = 'https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap';
+        document.head.appendChild(l);
+        var st = document.createElement('style');
+        st.id = 'bmSigCss';
+        st.textContent =
+          '.bm-sig-top{text-align:center;padding:7px 0 1px;font-family:"Great Vibes",cursive;font-size:13.5px;letter-spacing:.3px;opacity:.62;color:#e7ecf5}' +
+          '.bm-wisdom{text-align:center;padding:0 12px 14px}' +
+          '.bm-wisdom p{margin:0 0 6px;font-size:.82rem;opacity:.72}' +
+          '.bm-wisdom .bm-wisdom-sig{font-size:.82rem;opacity:.8}' +
+          '.bm-wisdom .bm-wisdom-name{font-family:"Great Vibes",cursive;font-size:16px;letter-spacing:.3px;margin-inline-start:4px}';
+        document.head.appendChild(st);
+      }
+      var page = document.querySelector('.page');
+      if (page && !document.querySelector('.bm-sig-top')) {
+        var top = document.createElement('div');
+        top.className = 'bm-sig-top';
+        top.textContent = 'Trainer Omar Hani';
+        page.insertBefore(top, page.firstChild);
+      }
+      var f = document.querySelector('footer.sig');
+      if (f && !document.getElementById('bmWisdom')) {
+        var w = document.createElement('div');
+        w.id = 'bmWisdom'; w.className = 'bm-wisdom';
+        w.innerHTML = '<p>«الكود بيتكتب مرة وبيتقرأ مية مرة، فاكتبه للي جاي بعدك.»</p>' +
+                      '<p class="bm-wisdom-sig">الحقوق محفوظة — <span class="bm-wisdom-name">Omar Hani</span></p>';
+        f.insertBefore(w, f.firstChild);
+      }
+
+      /* ٢) لينك المسابقات في القايمة والتبويب */
+      var pageName = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+      var menu = document.querySelector('.drawer-panel');
+      if (menu && !menu.querySelector('a[href^="contest.html"]')) {
+        var a = document.createElement('a');
+        a.href = 'contest.html';
+        a.innerHTML = '<span class="n">🏁</span><span>المسابقات</span>';
+        var before = menu.querySelector('a[href^="favorites.html"]');
+        if (before) menu.insertBefore(a, before); else menu.appendChild(a);
+      }
+      var tabs = document.querySelector('.mk-tabs-in');
+      if (tabs && !tabs.querySelector('a[href^="contest.html"]')) {
+        var t = document.createElement('a');
+        t.href = 'contest.html';
+        t.setAttribute('data-tab', 'contest');
+        t.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v2h3v3a4 4 0 0 1-4 4h-.3A6 6 0 0 1 13 16v2h4v3H7v-3h4v-2a6 6 0 0 1-4.7-4H6a4 4 0 0 1-4-4V5h3zm0 4H4v1a2 2 0 0 0 1 1.7zm14 0v2.7A2 2 0 0 0 20 8V7z"/></svg><span>المسابقات</span>';
+        if (pageName === 'contest.html') t.classList.add('on');
+        var set = tabs.querySelector('a[href^="settings.html"]');
+        if (set) tabs.insertBefore(t, set); else tabs.appendChild(t);
+      }
+
+      /* ٣) شبكة الشارات */
+      if (!document.querySelector('script[src^="badges.js"]')) {
+        var s = document.createElement('script');
+        s.src = 'badges.js?v=1';
+        document.head.appendChild(s);
+      }
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();

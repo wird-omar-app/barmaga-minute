@@ -602,6 +602,24 @@
         var own = mine(res[1] || []);
         var enrolled = list.indexOf(course) !== -1 || own.length > 0;
         if (!enrolled) { stripLocked(); subscribePanel(course, true); return; }
+        /* بوابة بناء الخبرات: كل الكورسات وكل الشارات الأول، وبعدها المسار بيفتح لوحده */
+        if (course === 'exp') {
+          rest('rpc/bm_exp_state', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+            .then(function (s) {
+              if (s && s.unlocked) { unlock(); loadProgress().then(function (rows) { markProgress(mine(rows), lesson); }); return; }
+              stripLocked();
+              var g = document.getElementById('gate');
+              if (g) {
+                g.innerHTML = '<b>بناء الخبرات بيفتح لما تخلص كل حاجة على الموقع.</b><br>' +
+                  'باقي عليك ' + arNum((s && s.lessons_left) || 0) + ' درس و' +
+                  arNum((s && s.badges_left) || 0) + ' شارة. خلّص الكورسات كلها والشارات كلها، ' +
+                  'وساعتها الموقع هيقولك إنك بقيت جاهز لبناء الخبرات ويفتح المسار ده لوحده. ' +
+                  '<a href="courses.html">روح للكورسات</a>';
+                g.hidden = false;
+              }
+            }).catch(function () { unlock(); });
+          return;
+        }
         var done = own.map(function (r) { return r.lesson; });
         if (lesson > firstOfCourse) {
           var prev = lesson - 1;
