@@ -1268,3 +1268,7 @@ body .seal .wm b{color:#E7D6B6!important}
 
 /* tip cards: heading <b> was #FFD24A on paper */
 .lcard.tip .lcard-head b,.lcard-head b{color:#A8451C!important}
+
+/* header download chip (.mk-app): gold on dark was left over from the old skin */
+.mk-app{background:#FBEFD9!important;border:1.5px solid #D9C6A6!important;color:#A8451C!important}
+.mk-app:hover{background:#F3DCC4!important;border-color:#BE5527!important;color:#8F3A1A!important}
