@@ -1257,3 +1257,14 @@ body:not(.home)::before{background:none!important}
 
 /* exp-submit: .fbtn was light-blue text on a translucent light chip (unreadable on paper) */
 .fbtn{background:#FBEFD9!important;border-color:#D9C6A6!important;color:#3B2C1F!important}
+
+/* lesson templates: .mk-sub small was #8F9AC0 (2.6:1 on paper) */
+.mk-sub small{color:#6B5641!important}
+
+/* exp-submit file chip, exam watermark, points badge: unreadable light text on paper */
+.fname{color:#8A6A4F!important}
+body .seal .wm b{color:#E7D6B6!important}
+#mkPts{color:#A8451C!important}
+
+/* tip cards: heading <b> was #FFD24A on paper */
+.lcard.tip .lcard-head b,.lcard-head b{color:#A8451C!important}
