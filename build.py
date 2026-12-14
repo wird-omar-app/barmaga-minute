@@ -76,7 +76,7 @@ HEAD = """<!doctype html>
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
 <link rel="stylesheet" href="style.css?v=54">
-<link rel="stylesheet" href="mock.css?v=16">
+<link rel="stylesheet" href="mock.css?v=20">
 <link rel="stylesheet" href="theme.css?v=4">
 </head>
 <body data-lesson="{lesson}" data-total="{total}">
@@ -237,6 +237,7 @@ SITE_HEADER = """<header class="mk-top">
     <details class="drawer mk-menu"><summary class="burger" aria-label="القائمة">☰</summary><nav class="drawer-panel">{menu}</nav></details>
     <div class="mk-logo"><a href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى"><img src="assets/mock/logo.webp" alt="برمجة في دقيقة by Omar Hani" width="190" height="52"></a><span class="mk-coach"><i>المدرب</i><b>عمر هاني</b></span></div>
     <button class="mk-user user-chip" id="authBtn" type="button"><span class="mk-av"><img src="assets/mock/avatar.png" alt="" width="44" height="44" id="mkAv"></span><span class="mk-ut"><small id="mkHi">أهلاً بك</small><b id="authName">دخول بجوجل</b><em id="mkLevel" hidden></em></span></button>
+    <a class="mk-app" href="{app_url}" download aria-label="حمّل برنامج برمجة في دقيقة على الموبايل" title="حمّل البرنامج على الموبايل"><span class="mk-app-ic" aria-hidden="true">⬇</span><span class="mk-app-tx">حمّل البرنامج</span></a>
     <a class="mk-pts" href="profile.html" aria-label="النقاط الحالية"><img src="assets/mock/trophy.webp" alt="" width="30" height="32"><span><small>النقاط الحالية</small><b id="mkPts">—</b></span></a>
   </div>
 </header>
@@ -263,8 +264,11 @@ def nav_html(cur):
         out.append('<a class="nav-pill%s" href="%s"><span class="ni">%s</span>%s</a>' % (on, href, icon, label))
     return ''.join(out)
 
+APP_URL = 'https://wird-omar-app.github.io/tareeqak/barmaga.apk'
+
 def site_header(cur=None, back=''):
-    return SITE_HEADER.format(back=back, nav=nav_html(cur), menu=menu_html(cur if cur is not None else 0))
+    return SITE_HEADER.format(back=back, nav=nav_html(cur), app_url=APP_URL,
+                              menu=menu_html(cur if cur is not None else 0))
 
 def lesson_header(n):
     back = '<a class="back" href="lessons.html" aria-label="كل الدروس">&#8592;</a>'
