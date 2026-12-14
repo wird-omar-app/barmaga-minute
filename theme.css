@@ -1234,3 +1234,14 @@ body .rb-lvl,.rb-lvl{background:#F7E9CE!important;border:1.5px dashed #C9A97A!im
 
 /* code surfaces stay paper, with the ink of a handwritten notebook */
 pre,code,.tl-out,.ed-code,.editor textarea{font-family:"PlexMon",ui-monospace,monospace!important}
+
+/* الدفتر: the legacy non-home palette in style.css re-declares a dark scheme on
+   body:not(.home). Put it back on paper so inner pages inherit the cream ink. */
+body:not(.home){
+  color-scheme:light;
+  --bg:#FBF2DE; --bg2:#FFF9EA; --card:#FFF9EA; --card2:#FFFBF1;
+  --line:#D8C6A4; --text:#3B2C1F; --muted:#6B5641;
+  --yellow:#A8451C; --yellow-ink:#9E4520; --blue:#A8451C; --ok:#6C7845; --err:#A33A2A;
+  background:#FBF2DE; color:#3B2C1F;
+}
+body:not(.home)::before{background:none!important}
