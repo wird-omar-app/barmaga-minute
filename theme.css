@@ -1249,3 +1249,8 @@ body:not(.home)::before{background:none!important}
 /* الدفتر: style.css paints these note/intro blocks with a literal light blue. */
 .m-intro,.m-note,.m-ask,.quiz-lock{color:#6B5641!important}
 .links a{color:#A8451C!important}
+
+/* الدفتر: verify.html carries an inline dark input; put it on paper too. */
+.vf-row input{background:#FFFBF1!important;color:#3B2C1F!important;border:1px solid #D8C6A4!important}
+.vf-ok{background:rgba(108,120,69,.10)!important;border-color:rgba(108,120,69,.45)!important;color:#3B2C1F!important}
+.vf-bad{background:rgba(163,58,42,.08)!important;border-color:rgba(163,58,42,.45)!important;color:#3B2C1F!important}
