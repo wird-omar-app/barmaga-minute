@@ -1254,3 +1254,6 @@ body:not(.home)::before{background:none!important}
 .vf-row input{background:#FFFBF1!important;color:#3B2C1F!important;border:1px solid #D8C6A4!important}
 .vf-ok{background:rgba(108,120,69,.10)!important;border-color:rgba(108,120,69,.45)!important;color:#3B2C1F!important}
 .vf-bad{background:rgba(163,58,42,.08)!important;border-color:rgba(163,58,42,.45)!important;color:#3B2C1F!important}
+
+/* exp-submit: .fbtn was light-blue text on a translucent light chip (unreadable on paper) */
+.fbtn{background:#FBEFD9!important;border-color:#D9C6A6!important;color:#3B2C1F!important}
