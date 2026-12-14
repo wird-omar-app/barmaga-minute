@@ -50,7 +50,7 @@
 .try-err-why{margin:0 0 10px;color:#3B2C1F;font-size:.92rem;line-height:1.9}
 .try-err-hint{margin:0;color:#3B2C1F;font-size:.9rem;line-height:1.9;border-inline-start:2px solid #BE5527;padding:2px 10px}
 .try-err-hint b{color:#BE5527;font-weight:600}
-.try-err-code{margin:12px 0 0;background:#FBF2DE;border:1px solid #D8C6A4;padding:10px 12px;direction:ltr;text-align:left;font-family:"PlexMon",ui-monospace,monospace;font-size:.82rem;line-height:1.75;overflow:auto;color:#C8CED6}
+.try-err-code{margin:12px 0 0;background:#FBF2DE;border:1px solid #D8C6A4;padding:10px 12px;direction:ltr;text-align:left;font-family:"PlexMon",ui-monospace,monospace;font-size:.82rem;line-height:1.75;overflow:auto;color:#3B2C1F}
 .try-err-code .try-ln{display:block;white-space:pre}
 .try-err-code .try-ln i{display:inline-block;width:2.4em;color:#A89372;font-style:normal;margin-right:10px;-webkit-user-select:none;user-select:none}
 .try-err-code .try-ln.bad{background:#FBE3DA;color:#C4654F;border-inline-start:2px solid #A33A2A}
