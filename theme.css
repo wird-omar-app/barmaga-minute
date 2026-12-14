@@ -557,8 +557,11 @@ body:not(.home) .pager a svg,body:not(.home) .mk-pager svg{display:none!importan
 body:not(.home) .pager a.next,body:not(.home) .mk-pager a.next{background:#BE5527!important;
   border-color:#BE5527!important;color:#FFF6E6!important}
 
-/* courses page: same editorial system, no cartoon art */
-body:not(.home) .mk-c .art,.mk-c .art,.mk-mc .art{display:none!important}
+/* course cards: paper cover stamp above the title */
+body:not(.home) .mk-c .art,.mk-c .art,.mk-mc .art{display:block!important;flex:0 0 auto;max-width:100%;width:120px;margin:8px auto 12px;align-self:center}
+.mk-c .art img,.mk-mc .art img{mask-image:none!important;-webkit-mask-image:none!important;border-radius:0}
+.mk-c .top,.mk-mc .top{flex-direction:column;align-items:center}
+.mk-c .top .tx,.mk-mc .top .tx{text-align:center}
 .mk-h h2 svg{display:none!important}
 .mk-h{border-bottom:1px solid #D8C6A4!important;padding-bottom:10px!important;margin:0 0 18px!important;
   display:flex!important;align-items:baseline!important}
