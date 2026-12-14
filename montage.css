@@ -57,10 +57,10 @@
 .mg-task{background:#FBEFD9;border-right:3px solid var(--mk-gold)}
 .mg-task b{color:var(--mk-gold);font-family:"PlexMon",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:3px;font-weight:500}
 .mg-ship{background:#F1F4E6;border:1px solid var(--line-1);border-right:3px solid #4A90D9}
-.mg-ship b{color:#7FB6EA;font-family:"PlexMon",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:3px;font-weight:500}
+.mg-ship b{color:#A8451C;font-family:"PlexMon",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:3px;font-weight:500}
 
 /* ---- mono / code ---- */
-.mg-mono{font-family:"PlexMon",ui-monospace,monospace;font-size:.88em;background:#EFE0C2;border:1px solid #D8C6A4;padding:1px 5px;direction:ltr;unicode-bidi:embed;display:inline-block;line-height:1.7;color:#D8DEE5}
+.mg-mono{font-family:"PlexMon",ui-monospace,monospace;font-size:.88em;background:#EFE0C2;border:1px solid #D8C6A4;padding:1px 5px;direction:ltr;unicode-bidi:embed;display:inline-block;line-height:1.7;color:#3B2C1F}
 .mg-tree{font-family:"PlexMon",ui-monospace,monospace;direction:ltr;text-align:left;font-size:11.5px;line-height:1.75;background:#FBF2DE;border:1px solid var(--line-1);padding:12px 14px;margin:0 16px 12px;overflow-x:auto;color:#6B5641;white-space:pre}
 
 /* ---- wireframe ---- */
