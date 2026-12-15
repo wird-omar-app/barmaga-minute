@@ -153,9 +153,9 @@
     api('/rest/v1/rpc/bm_exp_state', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
       .then(function (s) {
         if (s && s.signed_in && !s.unlocked) {
-          gate('<b>المسار ده بيفتح لما تخلص كل حاجة على الموقع.</b><br>باقي عليك ' +
-            ar(s.lessons_left || 0) + ' درس و' + ar(s.badges_left || 0) + ' شارة. ' +
-            'خلّص الكورسات كلها والشارات كلها، وساعتها الموقع هيفتح المسار ده لوحده. ' +
+          gate('<b>المسار ده بيفتح لما تخلص دروس الكورسات كلها وتعدّي امتحاناتها.</b><br>باقي عليك ' +
+            ar(s.lessons_left || 0) + ' درس و' + ar(s.exams_left || 0) + ' امتحان. ' +
+            'خلّص الدروس والامتحانات، وساعتها المسار ده يفتح لوحده. ' +
             '<a href="courses.html">روح للكورسات</a>');
           return;
         }

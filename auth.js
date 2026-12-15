@@ -624,7 +624,7 @@
         var own = mine(res[1] || []);
         var enrolled = list.indexOf(course) !== -1 || own.length > 0;
         if (!enrolled) { stripLocked(); subscribePanel(course, true); return; }
-        /* بوابة بناء الخبرات: كل الكورسات وكل الشارات الأول، وبعدها المسار بيفتح لوحده */
+        /* بوابة بناء الخبرات: دروس الكورسات كلها + امتحاناتها. مفيش شارات ولا انتظار أيام في الشرط */
         if (course === 'exp') {
           rest('rpc/bm_exp_state', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
             .then(function (s) {
@@ -632,10 +632,10 @@
               stripLocked();
               var g = document.getElementById('gate');
               if (g) {
-                g.innerHTML = '<b>بناء الخبرات بيفتح لما تخلص كل حاجة على الموقع.</b><br>' +
+                g.innerHTML = '<b>بناء الخبرات بيفتح لما تخلص دروس الكورسات كلها وتعدّي امتحاناتها.</b><br>' +
                   'باقي عليك ' + arNum((s && s.lessons_left) || 0) + ' درس و' +
-                  arNum((s && s.badges_left) || 0) + ' شارة. خلّص الكورسات كلها والشارات كلها، ' +
-                  'وساعتها الموقع هيقولك إنك بقيت جاهز لبناء الخبرات ويفتح المسار ده لوحده. ' +
+                  arNum((s && s.exams_left) || 0) + ' امتحان. خلّص الدروس والامتحانات، ' +
+                  'وساعتها المسار ده يفتح لوحده. ' +
                   '<a href="courses.html">روح للكورسات</a>';
                 g.hidden = false;
               }
