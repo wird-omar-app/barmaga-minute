@@ -283,9 +283,12 @@ begin
       select l.course, min(g.completed_at) f, max(g.completed_at) l, count(*) n,
              (select count(*) from public.bm_lessons ll where ll.course = l.course) tot
       from public.bm_progress g join public.bm_lessons l on l.lesson = g.lesson
-      where g.user_id = p_uid group by l.course)
-    select exists (select 1 from c where tot > 0 and n >= tot and (l - f) <= make_interval(days => v_days)) into v_ok;
-    select coalesce(min(case when tot > 0 and n >= tot then extract(epoch from (l - f))/86400 end), 0)::int into v_cur from c;
+      where g.user_id = p_uid group by l.course),
+    agg as (
+      select coalesce(bool_or(tot > 0 and n >= tot and (l - f) <= make_interval(days => v_days)), false) as ok,
+             coalesce(min(case when tot > 0 and n >= tot then extract(epoch from (l - f))/86400 end), 0)::int as days
+      from c)
+    select agg.ok, agg.days into v_ok, v_cur from agg;
     v_tgt := v_days; if v_ok then v_cur := v_days; end if;
   elsif k = 'start_after_done' then
     with c as (
