@@ -144,7 +144,7 @@ def trim(text, n):
     return ' '.join(words[:n]).rstrip('،,') + '…'
 
 
-def code_frames(bg_png, lines, outdir, seconds, fps=12):
+def code_frames(bg_png, lines, outdir, seconds, fps=6):
     """بيكتب الكود حرف حرف على خلفية الشريحة — إطار بإطار.
     الصندوق على قد الكود، والكتابة بتكبر جواه."""
     from PIL import Image, ImageDraw, ImageFont
@@ -155,22 +155,22 @@ def code_frames(bg_png, lines, outdir, seconds, fps=12):
     nframes = max(int(seconds * fps), 12)
     x0, y0 = 106, 262
     lh = 42
-    box = (78, y0 - 26, 1202, y0 + len(lines) * lh + 20)
     frames_dir = os.path.join(outdir, 'frames')
     os.makedirs(frames_dir, exist_ok=True)
     for i in range(nframes):
         k = min(total, int(total * (i + 1) / nframes))
         img = base.copy()
         dd = ImageDraw.Draw(img)
-        dd.rounded_rectangle(box, radius=14, fill=(11, 16, 32), outline=(38, 48, 77), width=2)
         shown = text[:k].split('\n')
+        box = (78, y0 - 26, 1202, y0 + max(1, len(shown)) * lh + 20)
+        dd.rounded_rectangle(box, radius=14, fill=(11, 16, 32), outline=(38, 48, 77), width=2)
         for li, line in enumerate(shown):
             dd.text((x0, y0 + li * lh), line, font=font, fill=(201, 230, 255))
         last_line = shown[-1] if shown else ''
         cx = x0 + int(len(last_line) * 15.6) + 2
         cy = y0 + (len(shown) - 1) * lh
         dd.rectangle([cx, cy, cx + 11, cy + 30], fill=(216, 165, 58))
-        img.save(os.path.join(frames_dir, 'f%04d.png' % i))
+        img.save(os.path.join(frames_dir, 'f%04d.png' % i), compress_level=1)
     return frames_dir, nframes, fps
 
 
@@ -194,6 +194,33 @@ def slides_for(L, idx, total):
     return out
 
 
+
+def tts_many(texts, paths):
+    """كل الشرائح بصوت واحد بالتوازي (أسرع بكتير)."""
+    import edge_tts
+    todo = [(t, p) for t, p in zip(texts, paths)
+            if not (os.path.exists(p) and os.path.getsize(p) > 2000)]
+    if not todo:
+        return paths
+
+    async def one(t, p):
+        for attempt in range(6):
+            try:
+                await edge_tts.Communicate(t, VOICE, rate=RATE).save(p)
+                if os.path.getsize(p) > 2000:
+                    return
+            except Exception:
+                pass
+            await asyncio.sleep(2 + attempt * 3)
+        raise RuntimeError('tts failed: %s' % p[:40])
+
+    async def all_():
+        await asyncio.gather(*[one(t, p) for t, p in todo])
+
+    asyncio.run(all_())
+    return paths
+
+
 def build(course, n, outroot):
     C = [c for c in COURSES if c['id'] == course][0]
     L = [x for x in C['lessons'] if x['n'] == n][0]
@@ -208,45 +235,60 @@ def build(course, n, outroot):
                                 s['level'], s['total'], codebox=False))
     want = [os.path.join(outdir, 's%02d.png' % i) for i in range(len(slides))]
     src_m = max([os.path.getmtime(os.path.join(SRC, f)) for f in os.listdir(SRC)
-                 if f.endswith('.py')] or [0])
+                 if f.startswith('nd_') or f in ('newdata.py', 'fix_data.py')] or [0])
     if all(os.path.exists(x) and os.path.getmtime(x) > src_m for x in want):
         pngs = want
     else:
         pngs = shoot(page(htmls), outdir, len(slides))
-    segs = []
+    mp3s = [os.path.join(outdir, 's%02d.mp3' % i) for i in range(len(slides))]
+    tts_many([s['nar'] for s in slides], mp3s)
+    jobs = []
     for i, s in enumerate(slides):
-        mp3 = tts(s['nar'], os.path.join(outdir, 's%02d.mp3' % i))
+        mp3 = mp3s[i]
         d = max(dur(mp3) + 0.3, 2.2)
         seg = os.path.join(outdir, 's%02d.mp4' % i)
         if (os.path.exists(seg) and os.path.getsize(seg) > 20000
                 and os.path.getmtime(seg) >= os.path.getmtime(pngs[i])
                 and os.path.getmtime(seg) >= os.path.getmtime(mp3)):
-            segs.append(seg)
             continue
+        jobs.append((i, s, mp3, d, seg, pngs[i]))
+
+    from concurrent.futures import ThreadPoolExecutor
+
+    def make(job):
+        i, s, mp3, d, seg, png = job
         if s['kind'] == 'code':
-            fdir, nf, fps = code_frames(pngs[i], s['code'], outdir, d)
+            fdir, nf, fps = code_frames(png, s['code'], outdir, d)
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(fps), '-i',
                             os.path.join(fdir, 'f%04d.png'), '-i', mp3, '-t', '%.2f' % d,
-                            '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '23',
+                            '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23',
                             '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', '-ar', '44100',
                             '-ac', '2', '-shortest', seg], check=True)
         else:
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-i', pngs[i], '-i', mp3,
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-i', png, '-i', mp3,
                             '-t', '%.2f' % d, '-r', '25', '-c:v', 'libx264', '-preset', 'ultrafast',
-                            '-crf', '23', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k',
+                            '-tune', 'stillimage', '-crf', '24', '-pix_fmt', 'yuv420p',
+                            '-c:a', 'aac', '-b:a', '96k',
                             '-ar', '44100', '-ac', '2', '-shortest', seg], check=True)
-        segs.append(seg)
-        time.sleep(1.0)
+        return seg
+
+    with ThreadPoolExecutor(max_workers=2) as ex:
+        list(ex.map(make, jobs))
+    segs = [os.path.join(outdir, 's%02d.mp4' % i) for i in range(len(slides))]
     listf = os.path.join(outdir, 'list.txt')
     with open(listf, 'w') as f:
         f.write("file '%s'\n" % INTRO)
         for x in segs:
             f.write("file '%s'\n" % x)
     clean = os.path.join(outdir, 'clean.mp4')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', listf,
-                    '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '23', '-pix_fmt', 'yuv420p',
-                    '-r', '25', '-c:a', 'aac', '-b:a', '96k', '-ar', '44100', '-ac', '2',
-                    '-movflags', '+faststart', clean], check=True)
+    # الأول بلا إعادة ترميز (أسرع بكتير) — ولو فشل نعيد الترميز
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', listf,
+                        '-c', 'copy', '-movflags', '+faststart', clean], capture_output=True)
+    if r.returncode != 0 or not os.path.exists(clean) or dur(clean) < 20:
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', listf,
+                        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p',
+                        '-r', '25', '-c:a', 'aac', '-b:a', '96k', '-ar', '44100', '-ac', '2',
+                        '-movflags', '+faststart', clean], check=True)
     return clean, len(slides)
 
 
