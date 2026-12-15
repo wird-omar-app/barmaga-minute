@@ -52,7 +52,6 @@ MOB = [
           'وقسم Data safety لازم يتطابق مع اللي التطبيق بيجمعه فعلًا.'],
          ['A developer account (25 USD once), a privacy policy at a URL, a 512 icon, a 1024x500 feature graphic, and 4-8 screenshots. '
           'The Data safety section must match what the app actually collects.']),
-       S('المراجعة', 'Review'),
        S('بعد النشر', 'After publishing',
          ['المراجعة بتاخد من ساعات لأيام. أول رفض شائع: سياسة خصوصية ناقصة أو صلاحيات مش مبررة. '
           'بعد القبول، راقب التعليقات ورد عليها — التقييم بيأثر على الظهور.'],
@@ -85,7 +84,7 @@ MOB = [
       'iOS and TestFlight',
       'نفس كود Flutter بيشتغل على iOS، بس البناء والنشر محتاج جهاز Mac وXcode وحساب Apple (٩٩ دولار سنويًا).',
       'The same Flutter code runs on iOS, but building and shipping needs a Mac, Xcode and an Apple account (99 USD a year).',
-      [S('الحدود', 'The limits'),
+      [S('الحدود', 'The limits',
          ['بناء iOS مش ممكن على ويندوز أو لينكس. محتاج Mac أو خدمة بناء سحابية (Codemagic فيه دقايق مجانية). '
           'الشهادة (certificate) والـprovisioning profile هما أهم عقبتين.'],
          ['iOS builds are impossible on Windows or Linux. You need a Mac or a cloud build service (Codemagic has free minutes). '
@@ -122,12 +121,12 @@ MOB = [
       'Final project: idea to store',
       'المشروع بيجمع الكورس: فكرة واضحة، شاشات، حالة، Firebase، إشعارات، اختبارات، وتوقيع ونشر.',
       'The project assembles the course: a clear idea, screens, state, Firebase, notifications, tests, signing and shipping.',
-      [S('المواصفات', 'The spec'),
+      [S('المواصفات', 'The spec',
          ['تطبيق فيه: تسجيل دخول، قائمة بيانات من Firestore، إضافة عنصر مع صورة مرفوعة، إشعار، شاشة إعدادات، '
           'وتعامل مع مفيش نت. ٤ شاشات على الأقل.'],
          ['An app with login, a Firestore list, adding an item with an uploaded image, a notification, a settings screen, '
           'and offline handling. At least four screens.']),
-       S('التسليم', 'What you hand in'),
+       S('التسليم', 'What you hand in',
          ['الـAPK الموقّع، ريبو GitHub فيه README، صور شاشة، وفيديو دقيقة بيجرّب التطبيق. '
           'والـREADME بيقول: إيه اللي اتعمل، إيه اللي لسه ناقص، وإزاي تشغّل المشروع.'],
          ['The signed APK, a GitHub repo with a README, screenshots, and a one-minute demo video. '

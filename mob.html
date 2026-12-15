@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-bm="2026-12-09q">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://accounts.google.com/gsi/client; connect-src 'self' https://qvsyozhqpjgipdcqisux.supabase.co wss://qvsyozhqpjgipdcqisux.supabase.co https://accounts.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://accounts.google.com https://qvsyozhqpjgipdcqisux.supabase.co; base-uri 'self'; form-action 'self' https://accounts.google.com; object-src 'none'">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مطور الموبايل — برمجة في دقيقة</title>
+<meta name="description" content="كورس تطبيقات الموبايل: Flutter وDart من الصفر، واجهات وحالة وتنقل، Firebase وFirestore والإشعارات، وبناء APK ونشر على Google Play، بمشروع كامل من الفكرة للنشر.">
+<meta name="theme-color" content="#070b1f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="مطور الموبايل — برمجة في دقيقة">
+<meta property="og:description" content="كورس تطبيقات الموبايل: Flutter وDart من الصفر، واجهات وحالة وتنقل، Firebase وFirestore والإشعارات، وبناء APK ونشر على Google Play، بمشروع كامل من الفكرة للنشر.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<meta name="author" content="OMAR HANI">
+<meta name="copyright" content="جميع الحقوق محفوظة — عمر هاني — ٢٠٢٦">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=54">
+<link rel="stylesheet" href="mock.css?v=20">
+<link rel="stylesheet" href="theme.css?v=4">
+</head>
+<body data-course="mobile" data-lesson="0" data-total="30">
+<script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="mk-top">
+  <div class="mk-in">
+    <a class="back" href="courses.html" aria-label="كل المستويات">&#8592;</a>
+    <details class="drawer mk-menu"><summary class="burger" aria-label="القائمة">☰</summary><nav class="drawer-panel">        <a href="index.html"><span class="n">🏠</span><span>الرئيسية</span></a>
+        <a href="courses.html"><span class="n">🎓</span><span>الكورسات</span></a>
+        <a href="my-courses.html"><span class="n">📚</span><span>دروسي</span></a>
+        <a href="favorites.html"><span class="n">★</span><span>المفضلة</span></a>
+        <a href="tools.html"><span class="n">⌘</span><span>أدوات المبرمج</span></a>
+        <a href="settings.html"><span class="n">⚙️</span><span>الإعدادات</span></a></nav></details>
+    <div class="mk-logo"><a href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى"><img src="assets/mock/logo.webp" alt="برمجة في دقيقة by Omar Hani" width="190" height="52"></a><span class="mk-coach"><i>المدرب</i><b>عمر هاني</b></span></div>
+    <button class="mk-user user-chip" id="authBtn" type="button"><span class="mk-av"><img src="assets/mock/avatar.png" alt="" width="44" height="44" id="mkAv"></span><span class="mk-ut"><small id="mkHi">أهلاً بك</small><b id="authName">دخول بجوجل</b><em id="mkLevel" hidden></em></span></button>
+    <a class="mk-app" href="https://wird-omar-app.github.io/tareeqak/barmaga.apk" download aria-label="حمّل برنامج برمجة في دقيقة على الموبايل" title="حمّل البرنامج على الموبايل"><span class="mk-app-ic" aria-hidden="true">⬇</span><span class="mk-app-tx">حمّل البرنامج</span></a>
+    <a class="mk-pts" href="profile.html" aria-label="النقاط الحالية"><img src="assets/mock/trophy.webp" alt="" width="30" height="32"><span><small>النقاط الحالية</small><b id="mkPts">—</b></span></a>
+  </div>
+</header>
+<main>
+<style>
+.nw-lang{display:flex;gap:6px;margin:0 0 14px}
+.nw-lang button{border:1.5px solid var(--line-2);background:var(--card);color:var(--t-mid);
+  font:inherit;font-size:13px;padding:6px 14px;cursor:pointer}
+.nw-lang button.on{background:var(--mk-cy);border-color:var(--mk-cy);color:#FFF9EA;font-weight:700}
+.nw-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.nw-tools b{font-size:13px;color:var(--t-low);align-self:center}
+.nw-tools span{border:1px dashed var(--line-3);color:var(--mk-cy);border-radius:2px;
+  padding:3px 10px;font-size:13px;direction:ltr}
+.nw-ex{border-right:4px solid var(--mk-cy);background:rgba(190,85,39,.06);padding:12px 14px;margin:14px 0}
+.nw-ex b{color:var(--mk-cy)}
+ol.steps{list-style-type:arabic-indic}
+ol.steps li::marker{color:var(--mk-cy);font-weight:700}
+[data-l]{display:block}
+[data-l="en"]{direction:ltr;text-align:left}
+[data-l="en"] .lcard-head,[data-l="en"] .lcard-head b{text-align:left}
+[data-l="en"] .panel-head{justify-content:flex-start}
+[data-l][hidden]{display:none!important}
+</style>  <h1>مطور الموبايل</h1>
+  <p class="lede">كورس تطبيقات الموبايل: Flutter وDart من الصفر، واجهات وحالة وتنقل، Firebase وFirestore والإشعارات، وبناء APK ونشر على Google Play، بمشروع كامل من الفكرة للنشر.</p>
+  <div class="lesson-wrap">
+  <div class="lesson-main">
+  <div class="m-note">كل مستوى: شرح مكتوب بالعربي والإنجليزي، أدوات مسمّاة بالاسم، تمرين عملي، وكويز. الفيديوهات بتنزل مستوى مستوى.</div>
+  <ul class="lessons-list">
+    <li><a href="mob-01.html" data-lesson="801"><span class="ln">١</span><span class="lt"><b>خريطة الموبايل</b><small>مستوى ١ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="mob-02.html" data-lesson="802"><span class="ln">٢</span><span class="lt"><b>بيئة Flutter</b><small>مستوى ٢ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="mob-03.html" data-lesson="803"><span class="ln">٣</span><span class="lt"><b>أول تطبيق</b><small>مستوى ٣ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="mob-04.html" data-lesson="804"><span class="ln">٤</span><span class="lt"><b>Dart</b><small>مستوى ٤ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="mob-05.html" data-lesson="805"><span class="ln">٥</span><span class="lt"><b>Widgets</b><small>مستوى ٥ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="mob-06.html" data-lesson="806"><span class="ln">٦</span><span class="lt"><b>الحالة</b><small>مستوى ٦ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="mob-07.html" data-lesson="807"><span class="ln">٧</span><span class="lt"><b>التخطيط</b><small>مستوى ٧ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="mob-08.html" data-lesson="808"><span class="ln">٨</span><span class="lt"><b>القوائم</b><small>مستوى ٨ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="mob-09.html" data-lesson="809"><span class="ln">٩</span><span class="lt"><b>التنقل</b><small>مستوى ٩ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="mob-10.html" data-lesson="810"><span class="ln">١٠</span><span class="lt"><b>المدخلات</b><small>مستوى ١٠ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="mob-11.html" data-lesson="811"><span class="ln">١١</span><span class="lt"><b>الأصول</b><small>مستوى ١١ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="mob-12.html" data-lesson="812"><span class="ln">١٢</span><span class="lt"><b>الحزم</b><small>مستوى ١٢ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="mob-13.html" data-lesson="813"><span class="ln">١٣</span><span class="lt"><b>التخزين المحلي</b><small>مستوى ١٣ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="mob-14.html" data-lesson="814"><span class="ln">١٤</span><span class="lt"><b>HTTP وAPI</b><small>مستوى ١٤ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="mob-15.html" data-lesson="815"><span class="ln">١٥</span><span class="lt"><b>Provider</b><small>مستوى ١٥ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="mob-16.html" data-lesson="816"><span class="ln">١٦</span><span class="lt"><b>Riverpod</b><small>مستوى ١٦ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="mob-17.html" data-lesson="817"><span class="ln">١٧</span><span class="lt"><b>Firebase</b><small>مستوى ١٧ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="mob-18.html" data-lesson="818"><span class="ln">١٨</span><span class="lt"><b>تسجيل الدخول</b><small>مستوى ١٨ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="mob-19.html" data-lesson="819"><span class="ln">١٩</span><span class="lt"><b>Firestore</b><small>مستوى ١٩ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="mob-20.html" data-lesson="820"><span class="ln">٢٠</span><span class="lt"><b>رفع الصور</b><small>مستوى ٢٠ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="mob-21.html" data-lesson="821"><span class="ln">٢١</span><span class="lt"><b>الإشعارات</b><small>مستوى ٢١ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="mob-22.html" data-lesson="822"><span class="ln">٢٢</span><span class="lt"><b>الكاميرا والموقع</b><small>مستوى ٢٢ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="mob-23.html" data-lesson="823"><span class="ln">٢٣</span><span class="lt"><b>تصميم متجاوب</b><small>مستوى ٢٣ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="mob-24.html" data-lesson="824"><span class="ln">٢٤</span><span class="lt"><b>الأداء</b><small>مستوى ٢٤ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="mob-25.html" data-lesson="825"><span class="ln">٢٥</span><span class="lt"><b>الاختبارات</b><small>مستوى ٢٥ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="mob-26.html" data-lesson="826"><span class="ln">٢٦</span><span class="lt"><b>العربي وRTL</b><small>مستوى ٢٦ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="mob-27.html" data-lesson="827"><span class="ln">٢٧</span><span class="lt"><b>بناء APK</b><small>مستوى ٢٧ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="mob-28.html" data-lesson="828"><span class="ln">٢٨</span><span class="lt"><b>النشر على Play</b><small>مستوى ٢٨ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="mob-29.html" data-lesson="829"><span class="ln">٢٩</span><span class="lt"><b>iOS</b><small>مستوى ٢٩ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="mob-30.html" data-lesson="830"><span class="ln">٣٠</span><span class="lt"><b>المشروع النهائي</b><small>مستوى ٣٠ · مطور الموبايل</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+  </ul>
+  </div>
+  <aside class="side" id="side">
+    <div class="side-card">
+      <div class="side-head"><b>مطور الموبايل</b><small>٣٠ مستوى · شرح وتطبيق وكويز</small></div>
+      <div class="side-bar"><span id="sideFill"></span></div>
+      <div class="side-count" id="sideCount">المستوى ١ من ٣٠</div>
+      <nav class="side-list">
+        <a href="mob-01.html" data-lesson="801"><span class="sn">١</span><span class="st">خريطة الموبايل</span></a>
+        <a href="mob-02.html" data-lesson="802"><span class="sn">٢</span><span class="st">بيئة Flutter</span></a>
+        <a href="mob-03.html" data-lesson="803"><span class="sn">٣</span><span class="st">أول تطبيق</span></a>
+        <a href="mob-04.html" data-lesson="804"><span class="sn">٤</span><span class="st">Dart</span></a>
+        <a href="mob-05.html" data-lesson="805"><span class="sn">٥</span><span class="st">Widgets</span></a>
+        <a href="mob-06.html" data-lesson="806"><span class="sn">٦</span><span class="st">الحالة</span></a>
+        <a href="mob-07.html" data-lesson="807"><span class="sn">٧</span><span class="st">التخطيط</span></a>
+        <a href="mob-08.html" data-lesson="808"><span class="sn">٨</span><span class="st">القوائم</span></a>
+        <a href="mob-09.html" data-lesson="809"><span class="sn">٩</span><span class="st">التنقل</span></a>
+        <a href="mob-10.html" data-lesson="810"><span class="sn">١٠</span><span class="st">المدخلات</span></a>
+        <a href="mob-11.html" data-lesson="811"><span class="sn">١١</span><span class="st">الأصول</span></a>
+        <a href="mob-12.html" data-lesson="812"><span class="sn">١٢</span><span class="st">الحزم</span></a>
+        <a href="mob-13.html" data-lesson="813"><span class="sn">١٣</span><span class="st">التخزين المحلي</span></a>
+        <a href="mob-14.html" data-lesson="814"><span class="sn">١٤</span><span class="st">HTTP وAPI</span></a>
+        <a href="mob-15.html" data-lesson="815"><span class="sn">١٥</span><span class="st">Provider</span></a>
+        <a href="mob-16.html" data-lesson="816"><span class="sn">١٦</span><span class="st">Riverpod</span></a>
+        <a href="mob-17.html" data-lesson="817"><span class="sn">١٧</span><span class="st">Firebase</span></a>
+        <a href="mob-18.html" data-lesson="818"><span class="sn">١٨</span><span class="st">تسجيل الدخول</span></a>
+        <a href="mob-19.html" data-lesson="819"><span class="sn">١٩</span><span class="st">Firestore</span></a>
+        <a href="mob-20.html" data-lesson="820"><span class="sn">٢٠</span><span class="st">رفع الصور</span></a>
+        <a href="mob-21.html" data-lesson="821"><span class="sn">٢١</span><span class="st">الإشعارات</span></a>
+        <a href="mob-22.html" data-lesson="822"><span class="sn">٢٢</span><span class="st">الكاميرا والموقع</span></a>
+        <a href="mob-23.html" data-lesson="823"><span class="sn">٢٣</span><span class="st">تصميم متجاوب</span></a>
+        <a href="mob-24.html" data-lesson="824"><span class="sn">٢٤</span><span class="st">الأداء</span></a>
+        <a href="mob-25.html" data-lesson="825"><span class="sn">٢٥</span><span class="st">الاختبارات</span></a>
+        <a href="mob-26.html" data-lesson="826"><span class="sn">٢٦</span><span class="st">العربي وRTL</span></a>
+        <a href="mob-27.html" data-lesson="827"><span class="sn">٢٧</span><span class="st">بناء APK</span></a>
+        <a href="mob-28.html" data-lesson="828"><span class="sn">٢٨</span><span class="st">النشر على Play</span></a>
+        <a href="mob-29.html" data-lesson="829"><span class="sn">٢٩</span><span class="st">iOS</span></a>
+        <a href="mob-30.html" data-lesson="830"><span class="sn">٣٠</span><span class="st">المشروع النهائي</span></a>
+      </nav>
+    </div>
+  </aside>
+  </div>
+</main>
+<script>/* حماية المحتوى: منع النسخ والقص والقائمة اليمين، ما عدا الكود والمحرر */
+(function(){var ok=function(t){return !!(t&&t.closest&&t.closest('pre,code,textarea,.code,.editor,.ht-editor,input,[contenteditable="true"]'));};
+["copy","cut"].forEach(function(ev){document.addEventListener(ev,function(e){if(!ok(e.target)){e.preventDefault();}},true);});
+document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventDefault();}},true);})();</script>
+<footer class="sig"><div class="sig-in"><span class="sig-name">OMAR HANI</span><span class="sig-tag">تعلم .. طور نفسك .. حقق أحلامك</span><span class="sig-bars"><i></i><i></i><i></i></span></div><div class="sig-links"><a href="privacy.html">سياسة الخصوصية</a><a href="rights.html">حقوق المحتوى والشروط</a><span class="sig-cr">جميع الحقوق محفوظة — عمر هاني — ٢٠٢٦</span></div></footer>
+</div>
+<nav class="mk-tabs" aria-label="التنقل الرئيسي"><div class="mk-tabs-in">
+<a href="index.html" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 11h2.5v9h5v-6h3v6h5v-9H21z"/></svg><span>الرئيسية</span></a>
+<a href="courses.html" data-tab="courses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 8.5l11 5.5 9-4.5V15h2V8.5zM5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.5z"/></svg><span>الكورسات</span></a>
+<a href="my-courses.html" data-tab="lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm6 4v8l6-4z"/></svg><span>دروسي</span></a>
+<a href="favorites.html" data-tab="favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg><span>المفضلة</span></a>
+<a href="settings.html" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.400 13a7.500 7.500 0 0 0 0-2l2.100-1.600-2-3.500-2.500 1a7.600 7.600 0 0 0-1.700-1L15 3.200h-4l-.4 2.700a7.600 7.600 0 0 0-1.700 1l-2.500-1-2 3.500L6.600 11a7.500 7.500 0 0 0 0 2l-2.100 1.600 2 3.500 2.500-1c.5.400 1.100.7 1.700 1l.4 2.700h4l.4-2.700c.6-.3 1.200-.6 1.700-1l2.500 1 2-3.500zM13 15.500a3.500 3.500 0 1 1 0-7 3.500 3.500 0 0 1 0 7z" transform="translate(-1 0)"/></svg><span>الإعدادات</span></a>
+</div></nav>
+<script src="config.js?v=3"></script>
+<script src="hints.js?v=4"></script>
+<script src="video-gate.js?v=8"></script>
+<script src="auth.js?v=36"></script>
+<script src="checks.js?v=5"></script>
+<script src="app.js?v=11"></script>
+<script src="path.js?v=1"></script>
+<script src="path-ui.js?v=1"></script>
+<script src="shell.js?v=6"></script>
+</body>
+</html>
