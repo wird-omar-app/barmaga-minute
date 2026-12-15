@@ -21,6 +21,13 @@
   };
   var BM_SLUG = (new URLSearchParams(location.search).get('course') || 'python').toLowerCase();
   var BM_META = BM_COURSES[BM_SLUG] || BM_COURSES.python;
+  /* رابط الشهادة لازم يروح لكورس الامتحان نفسه، مش لبايثون */
+  (function () {
+    if (BM_SLUG === 'python') return;
+    var c = document.getElementById('examCert');
+    var a = c && c.querySelector('a');
+    if (a) a.href = 'certificate.html?course=' + BM_SLUG;
+  })();
   /* العنوان والكورس في الصفحة يتبعوا ?course= */
   (function () {
     try {
