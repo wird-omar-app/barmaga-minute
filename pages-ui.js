@@ -130,5 +130,14 @@
     if (window.BM_STATS) paint(window.BM_STATS);
     var got = !!window.BM_STATS;
     document.addEventListener('bm:stats', function (ev) { got = true; paint(ev.detail); });
+    /* لو الإحصائيات وصلت قبل ما نسمع الحدث، أو وصلت متأخرة: نرسمها برضه */
+    if (!got && window.BM_STATS) { got = true; paint(window.BM_STATS); }
+    var tries = 0;
+    var iv = setInterval(function () {
+      if (window.BM_STATS) {
+        clearInterval(iv);
+        if (!got) { got = true; paint(window.BM_STATS); }
+      } else if (++tries > 40) { clearInterval(iv); }
+    }, 250);
   }
 })();
