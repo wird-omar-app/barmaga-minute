@@ -352,4 +352,162 @@ CODE = {
         'git add . && git commit -m \'v1\'',
         '# Play Console -> internal test',
     ],
+    901: [
+        'aws = \'EC2, S3, RDS\'',
+        'gcp = \'Cloud Run, Cloud SQL\'',
+        'print(aws, \'|\', gcp)',
+        'print(\'front: Supabase + Cloud Run\')',
+    ],
+    902: [
+        'gcloud auth login',
+        'gcloud config set project my-proj',
+        'gcloud projects list',
+    ],
+    903: [
+        'systemctl status nginx',
+        'journalctl -u nginx -n 50 --no-pager',
+        'df -h && free -m',
+    ],
+    904: [
+        'ssh ubuntu@1.2.3.4',
+        'sudo apt update && sudo apt install -y nginx',
+        'sudo ufw allow 22 && sudo ufw enable',
+    ],
+    905: [
+        'ssh-keygen -t ed25519 -C \'omar\'',
+        'ssh-copy-id ubuntu@1.2.3.4',
+        'ssh -i ~/.ssh/id_ed25519 ubuntu@1.2.3.4',
+    ],
+    906: [
+        'server {',
+        '  listen 80;',
+        '  server_name app.example.com;',
+        '  location / { proxy_pass http://127.0.0.1:8000; }',
+        '}',
+    ],
+    907: [
+        'dig app.example.com +short',
+        'dig NS example.com +short',
+        '# A record -> server IP, TTL 300',
+    ],
+    908: [
+        'sudo certbot --nginx -d app.example.com',
+        'sudo systemctl status certbot.timer',
+        'curl -I https://app.example.com',
+    ],
+    909: [
+        'FROM python:3.12-slim',
+        'WORKDIR /app',
+        'COPY . .',
+        'RUN pip install -r requirements.txt',
+        'CMD [\'python\', \'app.py\']',
+    ],
+    910: [
+        'services:',
+        '  db:',
+        '    image: postgres:16',
+        '    environment:',
+        '      POSTGRES_PASSWORD: secret',
+    ],
+    911: [
+        'psql \'$DATABASE_URL\' -c \'select version();\'',
+        'psql \'$DATABASE_URL\' -c \'\\dt\'',
+    ],
+    912: [
+        'import boto3',
+        's3 = boto3.client(\'s3\')',
+        's3.upload_file(\'a.txt\', \'my-bucket\', \'a.txt\')',
+        'print(s3.list_objects_v2(Bucket=\'my-bucket\')[\'KeyCount\'])',
+    ],
+    913: [
+        '{',
+        '  \'Effect\': \'Allow\',',
+        '  \'Action\': [\'s3:GetObject\'],',
+        '  \'Resource\': \'arn:aws:s3:::my-bucket/*\'',
+        '}',
+    ],
+    914: [
+        'aws ec2 authorize-security-group-ingress \\',
+        '  --group-id sg-123 --protocol tcp --port 443 \\',
+        '  --cidr 0.0.0.0/0',
+    ],
+    915: [
+        'curl -s -o /dev/null -w \'%{http_code}\' https://app.example.com',
+        'journalctl -u myapp --since \'1 hour ago\'',
+    ],
+    916: [
+        'pg_dump \'$DATABASE_URL\' -Fc -f db.dump',
+        'aws s3 cp db.dump s3://my-bucket/backups/',
+        '# cron: 0 3 * * * /home/ubuntu/backup.sh',
+    ],
+    917: [
+        'name: deploy',
+        'on: [push]',
+        'jobs:',
+        '  build:',
+        '    runs-on: ubuntu-latest',
+        '    steps:',
+        '      - uses: actions/checkout@v4',
+    ],
+    918: [
+        'npm run build',
+        'npx vercel --prod',
+        '# or: netlify deploy --prod --dir=dist',
+    ],
+    919: [
+        'export default {',
+        '  async fetch(req) {',
+        '    return new Response(\'hi\');',
+        '  }',
+        '}',
+    ],
+    920: [
+        'gcloud run deploy api --source . --region europe-west1',
+        'gcloud run services list',
+    ],
+    921: [
+        'upstream app { server 10.0.0.1:8000; server 10.0.0.2:8000; }',
+        'sudo nginx -s reload',
+    ],
+    922: [
+        'Cache-Control: public, max-age=3600',
+        'redis-cli set user:1 \'omar\' EX 60',
+        'redis-cli get user:1',
+    ],
+    923: [
+        'gcloud billing budgets create --budget-amount=10USD',
+        '# aws: Billing -> Budgets -> alert at 80%',
+    ],
+    924: [
+        'gitleaks detect --source . -v',
+        'gcloud secrets versions access latest --secret=db-pass',
+    ],
+    925: [
+        '# UptimeRobot: HTTP(s) monitor, 5 min, alert email',
+        'curl -s https://app.example.com/health',
+    ],
+    926: [
+        'gcloud run deploy api --set-env-vars ENV=prod',
+        'docker run --env-file .env.prod api',
+    ],
+    927: [
+        'prowler aws -M csv -o out/',
+        'aws securityhub get-findings --max-results 5',
+    ],
+    928: [
+        'vercel --prod',
+        'gcloud run deploy api --source .',
+        'supabase db push',
+    ],
+    929: [
+        '- name: build',
+        '  run: docker build -t ghcr.io/me/api:sha .',
+        '- name: push',
+        '  run: docker push ghcr.io/me/api:sha',
+    ],
+    930: [
+        'terraform init',
+        'terraform plan -out tf.plan',
+        'terraform apply tf.plan',
+    ],
 }
