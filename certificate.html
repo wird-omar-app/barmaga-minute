@@ -52,7 +52,7 @@
 <footer>برمجة في دقيقة — Omar Hani · <a href="privacy.html">سياسة الخصوصية</a></footer>
 </div>
 <script src="config.js?v=3"></script>
-<script src="auth.js?v=43"></script>
+<script src="auth.js?v=44"></script>
 <script src="app.js?v=11"></script>
 <script>
 (function () {
@@ -206,7 +206,11 @@
       issueNumber(name).then(function (num) {
         /* مفيش رقم من السيرفر = الشهادة ما اتصدرتش، فمينفعش نعرض رقم مزيف */
         if (!num) { say('الشهادة ما اتصدرتش دلوقتي. اتأكد إنك نجحت في امتحان الكورس، وحدّث الصفحة.'); return; }
-        show(name, NAMES[COURSE.id] || COURSE.name, dateStr, num);
+        var goShow = function (nm) { show(nm, NAMES[COURSE.id] || COURSE.name, dateStr, num); };
+        /* الشهادة اللي اتصدرت قبل كده بتفضل بالاسم اللي طلعت بيه */
+        if (window.BM_auth && window.BM_auth.certHolder) {
+          window.BM_auth.certHolder(COURSE.id).then(function (h) { goShow(h || name); }, function () { goShow(name); });
+        } else { goShow(name); }
       });
     });
   });

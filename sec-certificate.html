@@ -52,7 +52,7 @@
 <footer>برمجة في دقيقة — Omar Hani · <a href="privacy.html">سياسة الخصوصية</a></footer>
 </div>
 <script src="config.js?v=3"></script>
-<script src="auth.js?v=43"></script>
+<script src="auth.js?v=44"></script>
 <script src="app.js?v=11"></script>
 <script>
 (function () {
@@ -181,7 +181,11 @@
       var z = function (n) { return (n < 10 ? '0' : '') + n; };
       var dateStr = d.getFullYear() + '/' + z(d.getMonth() + 1) + '/' + z(d.getDate());
       issueNumber(name).then(function (num) {
-        show(name, NAMES[COURSE.id] || COURSE.name, dateStr, num || certNo(u.id));
+        var goShow = function (nm) { show(nm, NAMES[COURSE.id] || COURSE.name, dateStr, num || certNo(u.id)); };
+        /* الشهادة اللي اتصدرت قبل كده بتفضل بالاسم اللي طلعت بيه */
+        if (window.BM_auth && window.BM_auth.certHolder) {
+          window.BM_auth.certHolder(COURSE.id).then(function (h) { goShow(h || name); }, function () { goShow(name); });
+        } else { goShow(name); }
       });
     });
   });

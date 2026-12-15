@@ -758,7 +758,9 @@
       var ph = o.querySelector('#bmPh').value.trim();
       var digits = ph.replace(/[^0-9]/g, '');
       err.textContent = '';
-      if (fn.length < 2) { err.textContent = '\u0627\u0643\u062a\u0628 \u0627\u0633\u0645\u0643 \u0627\u0644\u0623\u0648\u0644.'; return; }
+      var nmErr = checkName((fn + ' ' + ln).trim());
+      if (!nmErr && fn.length < 2) nmErr = 'اكتب اسمك الأول.';
+      if (nmErr) { err.textContent = nmErr; return; }
       if (ph && digits.length < 8) { err.textContent = '\u0631\u0642\u0645 \u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644 \u0645\u0634 \u0645\u0638\u0628\u0648\u0637\u060c \u0627\u0643\u062a\u0628\u0647 \u0628\u0627\u0644\u0623\u0631\u0642\u0627\u0645.'; return; }
       btn.disabled = true;
       btn.textContent = '\u0628\u0646\u062d\u0641\u0638...';
@@ -779,5 +781,20 @@
       });
     };
   }
-  window.BM_auth = { leaderboard: leaderboard, awards: awards, getSession: getSession, signIn: signIn, signOut: signOut, authUser: authUser, loadProgress: loadProgress, profile: loadProfile, save: saveProgress, toast: toast, rpc: rest, displayName: displayName, setCachedName: setCachedName, cachedName: cachedName };
+  /* تحقق الاسم: مش فاضي، مش إيميل، مش يوزرنيم */
+  function checkName(v) {
+    var t = String(v || '').replace(/\s+/g, ' ').trim();
+    if (t.length < 2) return 'اكتب الاسم.';
+    if (t.indexOf('@') !== -1) return 'الاسم مش إيميل.';
+    if (!/[\u0600-\u06FFA-Za-z]/.test(t)) return 'اكتب الاسم بحروف.';
+    if (/^[A-Za-z0-9._-]+$/.test(t) && /[0-9._-]/.test(t)) return 'الاسم مش يوزرنيم.';
+    return '';
+  }
+  /* اسم صاحب الشهادة المسجّل وقت الإصدار (لو الشهادة اتصدرت قبل كده) */
+  function certHolder(course) {
+    return rest('bm_certificates?select=holder&course=eq.' + encodeURIComponent(course) + '&limit=1')
+      .then(function (rows) { return (rows && rows[0] && rows[0].holder) || ''; })
+      .catch(function () { return ''; });
+  }
+  window.BM_auth = { leaderboard: leaderboard, awards: awards, getSession: getSession, signIn: signIn, signOut: signOut, authUser: authUser, loadProgress: loadProgress, profile: loadProfile, save: saveProgress, toast: toast, rpc: rest, displayName: displayName, setCachedName: setCachedName, cachedName: cachedName, checkName: checkName, certHolder: certHolder };
 })();
