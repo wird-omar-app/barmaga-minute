@@ -112,7 +112,7 @@
       'style="border-color:' + (a ? col : rgb(col, .35)) + '">' +
       (a ? '<span class="rk">#' + ar(a.rank) + '</span>' : '') +
       (b.soon ? '<span class="lock">🔒</span>' : '') +
-      '<img src="' + esc((b.img || '').replace('/badges-60/', '/badges-60/t/')) + '" alt="" loading="lazy">' +
+      '<img src="' + esc(b.img || '') + '" alt="" loading="lazy">' +
       '<span class="nm">' + esc(b.name) + '</span>' +
       '<span class="cd">' + esc(b.hint) + '</span>' + pb + '</div>';
   }
@@ -161,7 +161,7 @@
            : (a ? '<span class="st on">خدتها' + (a.rank ? ' — #' + ar(a.rank) : '') + '</span>'
                 : '<span class="st off">لسه ما خدتهاش</span>');
     ov.innerHTML = '<div class="bm-ov-c">' + st +
-      '<img src="' + esc((b.img || '').replace('/badges-60/', '/badges-60/t/')) + '" alt="">' +
+      '<img src="' + esc(b.img || '') + '" alt="">' +
       '<h4>' + esc(b.name) + '</h4>' +
       '<p>' + esc(b.hint) + '</p>' +
       (b.soon ? '' :
