@@ -818,4 +818,130 @@ CODE = {
         'select count(*) from orders;',
         'pg_dump \"$DATABASE_URL\" -Fc -f final.dump',
     ],
+    1201: [
+        "# lab only: tryhackme, htb, dvwa",
+        "print(\"scope:\", \"own lab only\")",
+    ],
+    1202: [
+        "# VirtualBox: Kali + DVWA VM",
+        "ip a | grep 192.168",
+        "curl -s http://dvwa.local | head -3",
+    ],
+    1203: [
+        "sudo tshark -i eth0 -c 5",
+        "sudo tshark -i eth0 -Y http.request",
+    ],
+    1204: [
+        "nmap -sV -p- 192.168.56.10",
+        "nmap -sC -sV -oN scan.txt 10.0.0.5",
+    ],
+    1205: [
+        "nikto -h http://10.0.0.5",
+        "gobuster dir -u http://10.0.0.5 -w list.txt",
+        "nmap --script http-title 10.0.0.5",
+    ],
+    1206: [
+        "# Burp: proxy 8080, intercept on",
+        "curl -x http://127.0.0.1:8080 http://dvwa.local",
+    ],
+    1207: [
+        "# OWASP Top 10: A01..A10",
+        "print(\"A03 injection is the classic\")",
+    ],
+    1208: [
+        "sqlmap -u \"http://dvwa.local/?id=1\" --batch --dbs",
+        "sqlmap -u \"http://dvwa.local/?id=1\" -D app --dump",
+    ],
+    1209: [
+        "payload = \"<script>alert(1)</script>\"",
+        "print(payload)",
+        "# DVWA XSS: input reflected unescaped",
+    ],
+    1210: [
+        "# CSRF: form posts without token",
+        "curl -X POST http://dvwa.local/change -d \"pass=x\"",
+    ],
+    1211: [
+        "hydra -l admin -P rockyou.txt http-post-form",
+        "  \"/login:u=^USER^&p=^PASS^:F=invalid\"",
+    ],
+    1212: [
+        "curl -F \"file=@shell.php\" http://dvwa.local/upload",
+        "# then: curl http://dvwa.local/hackable/shell.php",
+    ],
+    1213: [
+        "curl \"http://shop.local/?url=http://169.254.169.254/\"",
+        "curl \"http://shop.local/order/7\"   # IDOR: try 8",
+    ],
+    1214: [
+        "zap-cli quick-scan -s xss,sqli http://10.0.0.5",
+        "zap-cli report -o zap.html -f html",
+    ],
+    1215: [
+        "./linpeas.sh | tee pe.txt",
+        "sudo -l   # check sudo rights",
+    ],
+    1216: [
+        "hashcat -m 0 hashes.txt rockyou.txt",
+        "python3 -c \"import bcrypt as b;print(b.hashpw(b'x',b.gensalt()))\"",
+    ],
+    1217: [
+        "openssl s_client -connect example.com:443 -tls1_3",
+        "openssl x509 -in cert.pem -noout -dates",
+    ],
+    1218: [
+        "sudo airmon-ng start wlan0",
+        "sudo airodump-ng wlan0mon",
+        "# WPA3: no handshake replay attack",
+    ],
+    1219: [
+        "# GoPhish: campaign + landing page",
+        "dig TXT _dmarc.example.com +short",
+    ],
+    1220: [
+        "strings -n 8 sample.exe | head",
+        "sha256sum sample.exe",
+        "# then check VirusTotal by hash",
+    ],
+    1221: [
+        "volatility -f mem.raw pslist",
+        "autopsy   # open image, list files",
+    ],
+    1222: [
+        "# NIST IR: prepare, detect, contain, recover",
+        "print(\"1 contain 2 evidence 3 report\")",
+    ],
+    1223: [
+        "sudo systemctl status wazuh-manager",
+        "tail -f /var/ossec/logs/alerts/alerts.log",
+    ],
+    1224: [
+        "semgrep --config auto .",
+        "gitleaks detect --source . -v",
+    ],
+    1225: [
+        "# NVD API: search CVE by product",
+        "curl -s https://services.nvd.nist.gov/rest/json/cves/2.0",
+    ],
+    1226: [
+        "# report: summary, scope, findings, CVSS, fix",
+        "print(\"CVSS 9.8 critical -> fix in 24h\")",
+    ],
+    1227: [
+        "scope = {\"targets\": [\"10.0.0.5\"], \"dates\": \"2026-12-01..05\"}",
+        "print(\"written permission first\")",
+    ],
+    1228: [
+        "# picoCTF: start with General Skills",
+        "python3 -c \"print(bytes.fromhex('68 69').decode())\"",
+    ],
+    1229: [
+        "msfconsole -q",
+        "use auxiliary/scanner/portscan/tcp",
+        "set RHOSTS 192.168.56.20",
+    ],
+    1230: [
+        "# final: test, report, retest",
+        "print(\"retest fixed issues only\")",
+    ],
 }
