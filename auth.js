@@ -792,8 +792,8 @@
   }
   /* اسم صاحب الشهادة المسجّل وقت الإصدار (لو الشهادة اتصدرت قبل كده) */
   function certHolder(course) {
-    return rest('bm_certificates?select=holder&course=eq.' + encodeURIComponent(course) + '&limit=1')
-      .then(function (rows) { return (rows && rows[0] && rows[0].holder) || ''; })
+    return rest('rpc/bm_cert_holder', { method: 'POST', body: JSON.stringify({ p_course: course }) })
+      .then(function (h) { return (typeof h === 'string' && h) || ''; })
       .catch(function () { return ''; });
   }
   window.BM_auth = { leaderboard: leaderboard, awards: awards, getSession: getSession, signIn: signIn, signOut: signOut, authUser: authUser, loadProgress: loadProgress, profile: loadProfile, save: saveProgress, toast: toast, rpc: rest, displayName: displayName, setCachedName: setCachedName, cachedName: cachedName, checkName: checkName, certHolder: certHolder };
