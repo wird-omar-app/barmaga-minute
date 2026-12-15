@@ -264,13 +264,7 @@
   /* مدى أرقام دروس كل كورس: بايثون 0-100، تحليل البيانات 101-200، بناء الخبرات 201-300.
      من غير حالة الخبرات، دروسها (201-216) كانت بتقع من فلتر التقدم وتظهر كأنها مش متسجلة. */
   function courseRange(course) {
-    if (course === 'data') return [101, 200];
-    if (course === 'exp') return [201, 300];
-    if (course === 'html') return [301, 400];
-    if (course === 'security') return [401, 500];
-    if (course === 'art') return [501, 600];
-    if (course === 'video') return [601, 700];
-    return [0, 100];
+    return COURSE_RANGES[course] || [0, 100];
   }
   function stripLocked() {
     document.documentElement.classList.add('locked');
