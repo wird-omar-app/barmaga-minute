@@ -29,10 +29,23 @@ ranges = m.group(1)
 names = re.search(r'var COURSE_NAMES = \{(.*?)\};', s, re.S).group(1)
 for c in LIVE:
     last = c['first'] + 30
-    if "'%s':" % c['id'] not in ranges:
+    if not re.search(r'(^|[\s{,])%s\s*:', ranges):
         ranges = ranges.rstrip() + (" " if ranges.rstrip().endswith(',') else ", ") + "%s: [%d, %d]" % (c['id'], c['first'], last)
-    if "'%s':" % c['id'] not in names:
+    if not re.search(r'(^|[\s{,])%s\s*:', names):
         names = names.rstrip() + (" " if names.rstrip().endswith(',') else ", ") + "%s: '%s'" % (c['id'], c['name'])
+def _dedupe(body):
+    """يشيل التكرار ويحتفظ بآخر قيمة لكل مفتاح."""
+    pairs = re.findall(r"([A-Za-z_]+)\s*:\s*(\[[^\]]*\]|'[^']*')", body)
+    seen = {}
+    order = []
+    for k, v in pairs:
+        if k not in seen:
+            order.append(k)
+        seen[k] = v
+    return ', '.join('%s: %s' % (k, seen[k]) for k in order)
+
+ranges = _dedupe(ranges)
+names = _dedupe(names)
 s = re.sub(r'var COURSE_RANGES = \{.*?\};', 'var COURSE_RANGES = {%s};' % ranges, s, flags=re.S)
 s = re.sub(r'var COURSE_NAMES = \{.*?\};', 'var COURSE_NAMES = {%s};' % names, s, flags=re.S)
 s = s.replace("function courseStart(c) { return c === 'data' ? 101 : (c === 'exp' ? 201 : (c === 'html' ? 301 : (c === 'security' ? 401 : (c === 'art' ? 501 : (c === 'video' ? 601 : 1))))); }",

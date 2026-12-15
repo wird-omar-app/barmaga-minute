@@ -4,7 +4,7 @@
 from newdata import L, S, Q
 
 AI = [
-    L(701, 'یعنی إیه ذكاء اصطناعي', 'يعني إيه ذكاء اصطناعي؟ وخريطة الأدوات',
+    L(701, 'يعني إيه ذكاء اصطناعي', 'يعني إيه ذكاء اصطناعي؟ وخريطة الأدوات',
       'What AI actually is, and the tools map',
       'الذكاء الاصطناعي مش سحر ومش روبوت بيفكر. هو برامج بتتعلم من أمثلة كتير، وبتطلع نتيجة بتشبه الأمثلة اللي شافتها.',
       'AI is not magic and not a thinking robot. It is software trained on many examples that produces output similar to what it has seen.',
