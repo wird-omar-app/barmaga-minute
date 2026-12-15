@@ -69,11 +69,12 @@
 
   /* ---------- الملف الشخصي ---------- */
   if ($('pfName') && A) {
+    try { var cn = A.cachedName && A.cachedName(); if (cn) $('pfName').textContent = cn; } catch (e) {}
     $('pfBell').addEventListener('click', function () { var p = $('pfPop'); p.hidden = !p.hidden; });
     var ACH = { trophy: function (s) { return s.finished >= 1; }, py: function (s) { return !!(s.per.python && s.per.python.passed); },
       dev: function (s) { return s.lessons >= 10; }, fire: function (s) { return s.lessons >= 20; } };
     var paint = function (st) {
-      if (!st) { show('pfIn', true); $('pfName').textContent = 'متعلم برمجة في دقيقة'; Array.prototype.forEach.call(document.querySelectorAll('.pf-tiles,.pf-box,.pf-rows'), function (e) { e.style.opacity = .45; }); return; }
+      if (!st) { show('pfIn', true); $('pfName').textContent = (A.cachedName && A.cachedName()) || 'متعلم برمجة في دقيقة'; Array.prototype.forEach.call(document.querySelectorAll('.pf-tiles,.pf-box,.pf-rows'), function (e) { e.style.opacity = .45; }); return; }
       var u = st.user, m = u.user_metadata || {};
       show('pfOut', true); $('pfOut').addEventListener('click', function () { A.signOut(); });
       $('pfLessons').textContent = ar(st.lessons); $('pfCourses').textContent = ar(st.finished);
@@ -137,7 +138,7 @@
       if (window.BM_STATS) {
         clearInterval(iv);
         if (!got) { got = true; paint(window.BM_STATS); }
-      } else if (++tries > 40) { clearInterval(iv); }
+      } else if (++tries > 240) { clearInterval(iv); }
     }, 250);
   }
 })();
