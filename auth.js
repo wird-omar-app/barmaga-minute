@@ -737,8 +737,8 @@
     o.innerHTML = '<div class="bm-pm-card">' +
       '<p class="bm-pm-t">\u0623\u0648\u0644 \u062d\u0627\u062c\u0629: \u0627\u0633\u0645\u0643</p>' +
       '<p class="bm-pm-s">\u0627\u0644\u0627\u0633\u0645 \u0628\u064a\u0638\u0647\u0631 \u0641\u064a \u0635\u0641\u062d\u0629 \u0627\u0644\u0623\u0648\u0627\u0626\u0644\u060c \u0648\u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644 \u0628\u0646\u0633\u062a\u062e\u062f\u0645\u0647 \u0639\u0634\u0627\u0646 \u0646\u062a\u0623\u0643\u062f \u0645\u0646 \u0627\u0644\u062d\u0633\u0627\u0628\u060c \u0648\u0645\u0634 \u0628\u0646\u0634\u0631\u0647.</p>' +
-      '<label class="bm-pm-l">\u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0623\u0648\u0644<input id="bmFn" type="text" autocomplete="given-name" value="' + esc(m.given_name || '') + '"></label>' +
-      '<label class="bm-pm-l">\u0627\u0633\u0645 \u0627\u0644\u0639\u064a\u0644\u0629<input id="bmLn" type="text" autocomplete="family-name" value="' + esc(m.family_name || '') + '"></label>' +
+      '<label class="bm-pm-l">\u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0623\u0648\u0644<input id="bmFn" type="text" autocomplete="given-name" maxlength="40" value="' + esc(m.given_name || '') + '"></label>' +
+      '<label class="bm-pm-l">\u0627\u0633\u0645 \u0627\u0644\u0623\u0628 \u0648\u0627\u0644\u062c\u062f<input id="bmLn" type="text" autocomplete="family-name" maxlength="60" placeholder="\u0627\u0644\u0627\u0633\u0645 \u0643\u0627\u0645\u0644 \u0632\u064a \u0645\u0627 \u0647\u0648 \u0641\u064a \u0627\u0644\u0628\u0637\u0627\u0642\u0629" value="' + esc(m.family_name || '') + '"></label>' +
       '<label class="bm-pm-l">\u0631\u0642\u0645 \u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644<input id="bmPh" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" value="' + esc((p && p.phone) || '') + '"></label>' +
       '<p class="bm-pm-mail">\u0627\u0644\u0625\u064a\u0645\u064a\u0644: ' + esc((u && u.email) || '') + ' <b>\u0645\u062a\u0623\u0643\u062f \u2713</b></p>' +
       '<div class="bm-pm-err" id="bmPmErr"></div>' +
@@ -765,7 +765,7 @@
       rest('bm_profiles?on_conflict=id', {
         method: 'POST',
         headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
-        body: JSON.stringify([{ id: u.id, display_name: (fn + ' ' + ln).trim().slice(0, 40), first_name: fn.slice(0, 30), last_name: ln.slice(0, 30) || null, phone: digits || null }])
+        body: JSON.stringify([{ id: u.id, display_name: (fn + ' ' + ln).trim().slice(0, 100), first_name: fn.slice(0, 40), last_name: ln.slice(0, 60) || null, phone: digits || null }])
       }).then(function () {
         try { localStorage.removeItem(PROFILE_LATER); } catch (e) {}
         closeProfile();

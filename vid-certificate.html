@@ -52,7 +52,7 @@
 <footer>برمجة في دقيقة — Omar Hani · <a href="privacy.html">سياسة الخصوصية</a></footer>
 </div>
 <script src="config.js?v=3"></script>
-<script src="auth.js?v=42"></script>
+<script src="auth.js?v=43"></script>
 <script src="app.js?v=11"></script>
 <script>
 (function () {
@@ -71,7 +71,7 @@
     var s = String(raw || '');
     s = s.replace(/[^\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFFA-Za-z0-9 .'\-]/g, ' ');
     s = s.replace(/\s+/g, ' ').trim();
-    if (s.length > 40) s = s.slice(0, 40).trim();
+    if (s.length > 60) s = s.slice(0, 60).trim();
     return s;
   }
   // الرقم الرسمي من السيرفر (يتسجل مرة واحدة لكل متعلم وكورس) ولو الشبكة وقعت بنستخدم رقم محلي
@@ -175,7 +175,7 @@
         say('خلّصت الـ٣٠ مستوى كلهم، فاضل الامتحان النهائي. الشهادة بتطلع بعد ما تنجح فيه.<br><a class="btn primary" href="vid-exam.html" style="margin-top:10px">ابدأ الامتحان</a>');
         return;
       }
-      var name = cleanName(p.first_name ? (p.first_name + ' ' + (p.last_name || '')) : (p.display_name || ''));
+      var name = cleanName((((p.first_name || '') + ' ' + (p.last_name || '')).trim()) || p.display_name || '');
       if (!name) name = 'متعلم برمجة في دقيقة';
       var d = new Date();
       var z = function (n) { return (n < 10 ? '0' : '') + n; };
