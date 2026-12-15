@@ -1,118 +1,99 @@
-/* مراجعة تسليمات المشروع النهائي — لعمر بس. الحماية الحقيقية في RLS على الجدول والـbucket،
-   والفحص هنا بيمنع الشاشة إنها تبان لحد تاني. */
+/* مراجعة مشاريع بناء الخبرات — للمدرب الكبير بس.
+   الحماية الحقيقية في الداتابيز: الدالة bm_project_review بترفض أي حد مش مدرب كبير،
+   وسياسة القراءة بتسمح للمدربين بس. الفحص هنا بيمنع الشاشة إنها تبان لحد تاني. */
 (function () {
   'use strict';
   var C = window.BM_CONFIG || {};
-  var ADMIN = 'omarhani572011@gmail.com';
+  var A = window.BM_auth;
 
   function $(s, r) { return (r || document).querySelector(s); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d]; }); }
+  var AR = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
   function tok() {
-    var s = window.BM_auth && window.BM_auth.getSession ? window.BM_auth.getSession() : null;
+    var s = A && A.getSession ? A.getSession() : null;
     return s && s.access_token ? s.access_token : null;
   }
   function api(path, opts) {
     var o = opts || {};
-    o.headers = Object.assign({ apikey: C.supabaseKey, Authorization: 'Bearer ' + tok() }, o.headers || {});
+    o.headers = Object.assign({ apikey: C.supabaseKey, Authorization: 'Bearer ' + (tok() || C.supabaseKey) }, o.headers || {});
     return fetch(C.supabaseUrl + path, o).then(function (r) {
       return r.text().then(function (t) {
-        if (!r.ok) throw new Error('HTTP ' + r.status + ' — ' + (t || ''));
+        if (!r.ok) { var e = new Error(t || ('HTTP ' + r.status)); e.body = t; throw e; }
         return t ? JSON.parse(t) : null;
       });
     });
   }
-  function sign(path) {
-    return api('/storage/v1/object/sign/bm-submissions/' + encodeURI(path), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ expiresIn: 3600 })
-    }).then(function (r) {
-      return C.supabaseUrl + '/storage/v1' + (r && r.signedURL ? r.signedURL : '');
-    });
+  function fmt(t) {
+    try { var d = new Date(t); return ar(d.getFullYear()) + '/' + ar(d.getMonth() + 1) + '/' + ar(d.getDate()); }
+    catch (e) { return ''; }
   }
-  function text(url) { return fetch(url).then(function (r) { return r.text(); }); }
 
   function card(row) {
-    var el = document.createElement('section');
-    el.className = 'editor';
-    var files = row.files || [];
-    var py = files.filter(function (f) { return f.kind === 'py'; })[0];
-    var csvs = files.filter(function (f) { return f.kind === 'csv'; });
+    var el = document.createElement('article');
+    el.className = 'pj-item';
+    el.style.cssText = 'border:1.5px solid #e8dcc4;border-radius:12px;padding:14px 16px;margin:12px 0;background:#FFFDF7';
+    var state = row.verdict === 'passed' ? 'مقبول ✓'
+              : row.verdict === 'sent_back' ? 'رجع للطالب'
+              : 'مستني المراجعة';
     el.innerHTML =
-      '<div class="card-head"><span>تسليم ' + esc(String(row.id).slice(0, 8)) + '</span><span dir="ltr">' + esc(new Date(row.created_at).toLocaleString('ar-EG')) + '</span></div>' +
-      '<p class="dl-note">المستخدم <b dir="ltr">' + esc(String(row.user_id).slice(0, 8)) + '</b> · الحالة: ' + (row.status === 'reviewed' ? 'متراجع' : 'جديد') + '</p>' +
-      (row.note ? '<p class="dl-note">ملاحظة الطالب: ' + esc(row.note) + '</p>' : '') +
-      '<div class="pybox"><div class="card-head"><span>الكود — الأثقل في التقييم</span><span dir="ltr">' + esc(py ? py.name : 'مفيش') + '</span></div><pre class="out" dir="ltr"></pre></div>' +
-      '<div class="csvbox"></div>' +
-      '<div class="row"><input class="in" type="number" min="0" max="100" placeholder="الدرجة من ١٠٠" value="' + (row.score == null ? '' : row.score) + '"></div>' +
-      '<textarea class="code" dir="rtl" placeholder="التقييم: الكود الأول، وبعده جودة البيانات والنتيجة. اكتب اللي يتصلح إزاي.">' + esc(row.feedback || '') + '</textarea>' +
-      '<div class="row"><button class="btn primary save" type="button">حفظ التقييم</button></div>' +
-      '<div class="feedback"></div>';
-
-    var pre = el.querySelector('.pybox pre');
-    if (py) sign(py.path).then(text).then(function (t) { pre.textContent = t; })
-      .catch(function (e) { pre.textContent = 'مش قادر أقرا الملف: ' + e.message; });
-    else pre.textContent = 'مفيش ملف بايثون.';
-
-    var csvBox = el.querySelector('.csvbox');
-    csvs.forEach(function (f) {
-      var d = document.createElement('div');
-      d.className = 'csvone';
-      d.innerHTML = '<p class="dl-note" dir="ltr">' + esc(f.name) + ' · ' + ar(Math.round((f.size || 0) / 1024)) + ' كيلو</p><pre class="out" dir="ltr">…</pre>';
-      csvBox.appendChild(d);
-      sign(f.path).then(text).then(function (t) {
-        var lines = t.split('\n');
-        d.querySelector('pre').textContent = lines.slice(0, 12).join('\n') + (lines.length > 12 ? '\n… (' + ar(lines.length) + ' سطر)' : '');
-      }).catch(function (e) { d.querySelector('pre').textContent = 'مش قادر أقرا الملف: ' + e.message; });
-    });
-
-    var fb = el.querySelector('.feedback');
-    el.querySelector('.save').addEventListener('click', function () {
-      var score = parseInt(el.querySelector('.in').value, 10);
-      var text2 = el.querySelector('textarea').value.trim();
-      if (isNaN(score) || score < 0 || score > 100) { fb.className = 'feedback show bad'; fb.textContent = 'الدرجة لازم تكون رقم من ٠ لـ١٠٠.'; return; }
-      if (!text2) { fb.className = 'feedback show bad'; fb.textContent = 'اكتب تقييم مكتوب — الطالب محتاج يعرف يتصلح إيه.'; return; }
-      var btn = el.querySelector('.save');
-      btn.disabled = true;
-      api('/rest/v1/bm_submissions?id=eq.' + row.id, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' },
-        body: JSON.stringify({ score: score, feedback: text2, status: 'reviewed', reviewed_at: new Date().toISOString() })
-      }).then(function (rows) {
-        if (!rows || !rows.length) throw new Error('مفيش صف اتحدّث — يمكن الصلاحية مش مظبوطة.');
-        fb.className = 'feedback show ok';
-        fb.textContent = 'اتحفظ. الطالب هيشوف الدرجة والتقييم أول ما يفتح الصفحة.';
-      }).catch(function (e) {
-        fb.className = 'feedback show bad';
-        fb.textContent = 'مش اتحفظ: ' + e.message;
-      }).then(function () { btn.disabled = false; });
-    });
+      '<b style="display:block;margin-bottom:6px">محاولة ' + ar(row.attempt) + ' — ' + state + '</b>' +
+      '<small style="opacity:.7">' + fmt(row.created_at) + ' · الطالب <span dir="ltr">' + esc(String(row.user_id).slice(0, 8)) + '</span></small>' +
+      (row.link ? '<div style="margin-top:8px">لينك المشروع: <a href="' + esc(row.link) + '" target="_blank" rel="noopener" dir="ltr">' + esc(row.link) + '</a></div>' : '<div style="margin-top:8px;opacity:.7">مفيش لينك</div>') +
+      (row.recording_url ? '<div>فيديو: <a href="' + esc(row.recording_url) + '" target="_blank" rel="noopener" dir="ltr">' + esc(row.recording_url) + '</a></div>' : '') +
+      (row.note ? '<div style="margin-top:8px;line-height:1.9;white-space:pre-wrap">' + esc(row.note) + '</div>' : '') +
+      (row.feedback ? '<div style="margin-top:8px;opacity:.85">تعليقك السابق: ' + esc(row.feedback) + '</div>' : '') +
+      (row.verdict === 'passed' ? '' :
+        '<div style="margin-top:12px"><textarea class="rv-note" dir="rtl" rows="3" placeholder="لو هترجّعه: اكتب الناقص بالظبط (إلزامي). ولو بتقبل، ممكن تكتب ملاحظة." style="width:100%;padding:10px 12px;border:1.5px solid #d9cbb2;border-radius:10px;font:inherit;line-height:1.8"></textarea>' +
+        '<div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">' +
+        '<button class="rv-pass" type="button" style="background:#2f8f63;color:#fff;border:0;border-radius:10px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer">قبول</button>' +
+        '<button class="rv-back" type="button" style="background:#BE5527;color:#fff;border:0;border-radius:10px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer">رجّع بتعليق</button>' +
+        '</div><div class="rv-msg" style="margin-top:8px"></div></div>');
+    if (row.verdict !== 'passed') {
+      var box = el.querySelector('.rv-msg');
+      function review(verdict) {
+        var note = (el.querySelector('.rv-note').value || '').trim();
+        if (verdict === 'sent_back' && !note) { box.textContent = 'الرجوع لازم يكون بتعليق مكتوب.'; return; }
+        el.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+        api('/rest/v1/rpc/bm_project_review', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_id: row.id, p_verdict: verdict, p_note: note || null })
+        }).then(function (r) {
+          if (r && r.ok) { box.textContent = verdict === 'passed' ? 'اتقبل ✓' : 'رجع للطالب ✓'; setTimeout(load, 700); }
+          else box.textContent = 'مش حصل: ' + ((r && r.error) || 'خطأ');
+        }).catch(function (e) {
+          var b = String((e && e.body) || '');
+          box.textContent = b.indexOf('not_reviewer') > -1 ? 'الحساب ده مش مدرب كبير.' : 'مش قادرين نسجل المراجعة دلوقتي.';
+          el.querySelectorAll('button').forEach(function (x) { x.disabled = false; });
+        });
+      }
+      el.querySelector('.rv-pass').addEventListener('click', function () { review('passed'); });
+      el.querySelector('.rv-back').addEventListener('click', function () { review('sent_back'); });
+    }
     return el;
   }
 
-  function boot() {
+  function load() {
     var box = $('#reviewList');
     if (!box) return;
-    window.BM_auth.authUser().then(function (u) {
-      var email = (u && u.email ? u.email : '').toLowerCase();
-      if (!u || email !== ADMIN) {
-        box.innerHTML = '<p class="dl-note">الصفحة دي للمراجعة بس. لو إنت صاحب الموقع سجّل دخول بالحساب الصح.</p>';
-        return;
-      }
-      api('/rest/v1/bm_submissions?course=eq.exp&select=id,user_id,level,note,files,status,score,feedback,created_at&order=created_at.desc').then(function (rows) {
-        if (!rows || !rows.length) { box.innerHTML = '<p class="dl-note">مفيش تسليمات لسه.</p>'; return; }
+    if (!tok()) { box.innerHTML = '<p class="dl-note">سجّل دخولك بحساب المدرب.</p>'; return; }
+    api('/rest/v1/bm_submissions?course=eq.exp&select=id,user_id,created_at,note,link,recording_url,verdict,status,feedback,attempt&order=created_at.desc&limit=100')
+      .then(function (rows) {
         box.innerHTML = '';
+        if (!rows || !rows.length) { box.innerHTML = '<p class="dl-note">مفيش تسليمات لسه.</p>'; return; }
         rows.forEach(function (r) { box.appendChild(card(r)); });
-      }).catch(function (e) {
-        box.innerHTML = '<p class="dl-note">مش قادر أجيب التسليمات: ' + esc(e.message) + '</p>';
-      });
-    });
+      })
+      .catch(function () { box.innerHTML = '<p class="dl-note">مش قادرين نجيب التسليمات. لو حسابك مش مدرب كبير، الصفحة دي مش لك.</p>'; });
   }
-  if (document.readyState === 'complete') boot();
-  else window.addEventListener('load', boot);
+
+  function boot() {
+    if (!A) return;
+    load();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();

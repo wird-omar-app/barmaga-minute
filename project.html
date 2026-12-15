@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-bm="2026-12-09q">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://accounts.google.com/gsi/client; connect-src 'self' https://qvsyozhqpjgipdcqisux.supabase.co wss://qvsyozhqpjgipdcqisux.supabase.co https://accounts.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://accounts.google.com https://qvsyozhqpjgipdcqisux.supabase.co; base-uri 'self'; form-action 'self' https://accounts.google.com; object-src 'none'">
+<link rel="canonical" href="https://wird-omar-app.github.io/barmaga-minute/project.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المشروع النهائي — بناء الخبرات</title>
+<meta name="description" content="المشروع النهائي في بناء الخبرات: برنامج بايثون على ملف المبيعات، تسليم لينك وشرح، ومراجعة من المدرب.">
+<meta name="theme-color" content="#070b1f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="المشروع النهائي — بناء الخبرات">
+<meta property="og:description" content="سلّم ملف البايثون وملفات CSV، والتقييم بيرجع لك على نفس الصفحة.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<meta name="author" content="OMAR HANI">
+<meta name="copyright" content="جميع الحقوق محفوظة — عمر هاني — ٢٠٢٦">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=54">
+<link rel="stylesheet" href="mock.css?v=20">
+<link rel="stylesheet" href="theme.css?v=4">
+</head>
+<body data-course="exp" data-lesson="0" data-total="16">
+<script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="mk-top">
+  <div class="mk-in">
+    <a class="back" href="exp.html" aria-label="كل المستويات">&#8592;</a>
+    <details class="drawer mk-menu"><summary class="burger" aria-label="القائمة">☰</summary><nav class="drawer-panel">        <a href="index.html"><span class="n">🏠</span><span>الرئيسية</span></a>
+        <a href="courses.html"><span class="n">🎓</span><span>الكورسات</span></a>
+        <a href="my-courses.html"><span class="n">📚</span><span>دروسي</span></a>
+        <a href="favorites.html"><span class="n">★</span><span>المفضلة</span></a>
+        <a href="settings.html"><span class="n">⚙️</span><span>الإعدادات</span></a></nav></details>
+    <div class="mk-logo"><a href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى"><img src="assets/mock/logo.webp" alt="برمجة في دقيقة by Omar Hani" width="190" height="52"></a><span class="mk-coach"><i>المدرب</i><b>عمر هاني</b></span></div>
+    <button class="mk-user user-chip" id="authBtn" type="button"><span class="mk-av"><img src="assets/mock/avatar.png" alt="" width="44" height="44" id="mkAv"></span><span class="mk-ut"><small id="mkHi">أهلاً بك</small><b id="authName">دخول بجوجل</b><em id="mkLevel" hidden></em></span></button>
+    <a class="mk-app" href="https://wird-omar-app.github.io/tareeqak/barmaga.apk" download aria-label="حمّل برنامج برمجة في دقيقة على الموبايل" title="حمّل البرنامج على الموبايل"><span class="mk-app-ic" aria-hidden="true">⬇</span><span class="mk-app-tx">حمّل البرنامج</span></a>
+    <a class="mk-pts" href="profile.html" aria-label="النقاط الحالية"><img src="assets/mock/trophy.webp" alt="" width="30" height="32"><span><small>النقاط الحالية</small><b id="mkPts">—</b></span></a>
+  </div>
+</header>
+<main>
+<div class="pj">
+  <h1>المشروع النهائي</h1>
+  <p class="pj-lede">برنامج بايثون بيقرا ملف المبيعات، بينضّفه، ويطلع منه تقرير ورسم بياني.</p>
+
+  <section class="pj-rule">
+    <b>قاعدة المشروع: الكود من كتابتك إنت.</b>
+    ممنوع تخلي أي AI يكتب لك المشروع. المدرب هو اللي بيقرأ المشروع ويقيّمه، ولو المشروع بان إنه مكتوب بـAI بيرجع لك والدرجة بتتأثر.
+    ولو استعنت بأي مساعدة، اكتبها في سطر واحد في الشرح.
+  </section>
+
+  <h2 class="sec">البريف</h2>
+  <p>البيانات جاهزة ومش محتاج تدور عليها، نزّلها من هنا:
+    <a href="sales.csv" download><b>sales.csv</b></a> — الملف فيه ٢٠٢ صف، والأعمدة: order_id, city, product, qty, price, date.</p>
+  <p>قبل ما تكتب أي كود اكتب التلاتة دول: هدف المشروع في جملة، وقايمة «مش هعمل إيه»، وشرط الخلاص.</p>
+  <p><b>المطلوب بالظبط:</b></p>
+  <ol class="pj-req">
+    <li>البرنامج بيقرا ملف sales.csv من غير أخطاء.</li>
+    <li>بيحسب الإيراد لكل صف: qty × price، والإجمالي كله. خد بالك فيه صفوف qty بتساوي صفر.</li>
+    <li>بيطبع أربع حاجات: إجمالي الإيراد، أعلى مدينة بالإيراد، أعلى منتج بالإيراد، وعدد الصفوف اللي qty فيها صفر.</li>
+    <li>رسم بياني واحد على الأقل: الإيراد لكل شهر أو لكل منتج، يتحفظ صورة أو يظهر على الشاشة.</li>
+    <li>الكود مقسّم دوال: قراءة، حساب، طباعة أو رسم، ومش بيانات مكتوبة جوه الكود.</li>
+    <li>لينك للكود (GitHub أو Colab أو Google Drive) متاح لأي حد باللينك.</li>
+    <li>شرح مكتوب من ٥ لـ١٠ سطور: إيه اللي اكتشفته في البيانات، وأصعب حاجة قابلتك وإزاي حليتها، وسطر واحد: استعنت بأي مساعدة (بما فيها AI) ولا لأ.</li>
+    <li>اختياري: فيديو دقيقة واحدة بيثبت إن البرنامج شغال.</li>
+  </ol>
+  <p class="pj-dim">يتحسب خلص لما المدرب ينزّل نفس الملف، يشغّل برنامجك، ويطلع نفس الأرقام اللي في شرحك، والكود يكون مفهوم ومقسم.</p>
+
+  <h2 class="sec">الخطوات</h2>
+  <img class="pj-steps" src="project-steps.png" alt="خطوات المشروع: نزّل الملف، اقرأه بـبايثون، نضّف البيانات، اعمل رسمة بيانية، اكتب خلاصة، ارفع لينك المشروع" width="1080" height="1310">
+
+  <h2 class="sec">سلّم مشروعك</h2>
+  <div id="pjGate" class="pj-gate" hidden></div>
+  <div id="pjBox">
+    <form id="pjForm" novalidate>
+      <label class="pj-l" for="pjLink">لينك المشروع (GitHub أو Colab أو Drive)</label>
+      <input id="pjLink" class="pj-in" type="url" dir="ltr" placeholder="https://github.com/username/project" required>
+      <label class="pj-l" for="pjNote">الشرح (٥ لـ١٠ سطور)</label>
+      <textarea id="pjNote" class="pj-in pj-ta" dir="rtl" rows="7" required placeholder="إيه اللي اكتشفته في البيانات، أصعب حاجة قابلتك، وإزاي حليتها، وأي مساعدة استعنت بيها."></textarea>
+      <label class="pj-l" for="pjVid">لينك فيديو (اختياري)</label>
+      <input id="pjVid" class="pj-in" type="url" dir="ltr" placeholder="https://...">
+      <div class="pj-row"><button class="pj-btn" id="pjGo" type="submit">سلّم المشروع</button><span class="pj-dim" id="pjCount"></span></div>
+    </form>
+    <div id="pjMsg" class="pj-msg" aria-live="polite" hidden></div>
+  </div>
+
+  <h2 class="sec">تسليماتك</h2>
+  <div id="pjList"><p class="pj-dim">بنشوف تسليماتك…</p></div>
+</div>
+<style>
+.pj{max-width:820px;margin:0 auto;padding:8px 4px 30px}
+.pj h1{margin:10px 0 6px;font-size:1.7rem}
+.pj-lede{margin:0 0 18px;opacity:.75;line-height:1.8}
+.pj-rule{margin:0 0 22px;padding:14px 16px;border:1.5px solid #BE5527;border-radius:14px;background:#F7EBD4;line-height:1.85;font-size:.95rem}
+.pj-rule b{color:#BE5527}
+.pj-req{margin:6px 0 14px;padding-inline-start:20px;line-height:2}
+.pj-dim{opacity:.7;font-size:.9rem;line-height:1.8}
+.pj-steps{display:block;width:100%;height:auto;border-radius:14px;margin:10px 0 4px}
+.pj-l{display:block;margin:16px 0 6px;font-weight:700;font-size:.92rem}
+.pj-in{width:100%;padding:12px 14px;border:1.5px solid #d9cbb2;border-radius:12px;background:#FFFDF7;color:#3B2C1F;font:inherit}
+.pj-ta{line-height:1.9;resize:vertical}
+.pj-row{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+.pj-btn{background:#BE5527;color:#fff;border:0;border-radius:12px;padding:13px 26px;font:inherit;font-weight:700;cursor:pointer}
+.pj-btn[disabled]{opacity:.6;cursor:default}
+.pj-msg{margin-top:14px;padding:14px 16px;border-radius:12px;line-height:1.85;border:1.5px solid #d9cbb2;background:#FFFDF7}
+.pj-msg.ok{border-color:#2f8f63;background:#EFF8F1}
+.pj-msg.bad{border-color:#BE5527;background:#FDF1EC}
+.pj-gate{padding:16px;border:1.5px solid #d9cbb2;border-radius:14px;background:#FFFDF7;line-height:1.9}
+.pj-item{border:1.5px solid #e8dcc4;border-radius:12px;padding:12px 14px;margin:10px 0;background:#FFFDF7}
+.pj-item b{display:block;margin-bottom:4px}
+.pj-item small{opacity:.7}
+</style>
+</main>
+<script>/* حماية المحتوى: منع النسخ والقص والقائمة اليمين، ما عدا الكود والمحرر */
+(function(){var ok=function(t){return !!(t&&t.closest&&t.closest('pre,code,textarea,.code,.editor,.ht-editor,input,[contenteditable="true"]'));};
+["copy","cut"].forEach(function(ev){document.addEventListener(ev,function(e){if(!ok(e.target)){e.preventDefault();}},true);});
+document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventDefault();}},true);})();</script>
+<footer class="sig"><div class="sig-in"><span class="sig-name">OMAR HANI</span><span class="sig-tag">تعلم .. طور نفسك .. حقق أحلامك</span><span class="sig-bars"><i></i><i></i><i></i></span></div><div class="sig-links"><a href="privacy.html">سياسة الخصوصية</a><a href="rights.html">حقوق المحتوى والشروط</a><span class="sig-cr">جميع الحقوق محفوظة — عمر هاني — ٢٠٢٦</span></div></footer>
+</div>
+<nav class="mk-tabs" aria-label="التنقل الرئيسي"><div class="mk-tabs-in">
+<a href="index.html" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 11h2.5v9h5v-6h3v6h5v-9H21z"/></svg><span>الرئيسية</span></a>
+<a href="courses.html" data-tab="courses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 8.5l11 5.5 9-4.5V15h2V8.5zM5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.5z"/></svg><span>الكورسات</span></a>
+<a href="my-courses.html" data-tab="lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm6 4v8l6-4z"/></svg><span>دروسي</span></a>
+<a href="favorites.html" data-tab="favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg><span>المفضلة</span></a>
+<a href="settings.html" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.400 13a7.500 7.500 0 0 0 0-2l2.100-1.600-2-3.500-2.500 1a7.600 7.600 0 0 0-1.700-1L15 3.200h-4l-.4 2.700a7.600 7.600 0 0 0-1.700 1l-2.500-1-2 3.500L6.600 11a7.500 7.500 0 0 0 0 2l-2.100 1.600 2 3.500 2.500-1c.5.400 1.100.7 1.700 1l.4 2.700h4l.4-2.700c.6-.3 1.200-.6 1.700-1l2.500 1 2-3.500zM13 15.500a3.500 3.500 0 1 1 0-7 3.500 3.500 0 0 1 0 7z" transform="translate(-1 0)"/></svg><span>الإعدادات</span></a>
+</div></nav>
+<script src="config.js?v=3"></script>
+<script src="exp-hints.js?v=9c8bcc73"></script>
+<script src="video-gate.js?v=8"></script>
+<script src="auth.js?v=37"></script>
+<script src="checks.js?v=5"></script>
+<script src="app.js?v=11"></script>
+<script src="path.js?v=1"></script>
+<script src="path-ui.js?v=1"></script>
+<script src="shell.js?v=8"></script>
+<script src="project.js?v=1"></script>
+</body>
+</html>

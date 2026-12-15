@@ -89,6 +89,8 @@
             if (!lab) return;
             lv.querySelector('b').textContent = lab;
             lv.classList.add('pf-trainer');
+            /* المدرب بيشوف لينك مراجعة المشاريع من ملفه */
+            show('pfAdmin', true);
           }).catch(function () {});
       }
       if (role && role.admin) { var rl = $('pfRole'); if (rl) { rl.querySelector('b').textContent = role.admin; rl.hidden = false; } show('pfAdmin', true); }
