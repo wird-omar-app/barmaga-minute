@@ -79,6 +79,8 @@
     try { document.title = 'شهادة إتمام ' + BM_META.name + ' — برمجة في دقيقة'; } catch (e) {}
   })();
   var COURSE = { id: BM_META.code, slug: BM_SLUG, name: BM_META.name, levels: BM_META.levels, examLesson: BM_META.examLesson, first: BM_META.first };
+  /* خلفية الشهادة: كل كورس من الستة الجداد له خلفية محايدة بشعاره ولونه، وبايثون بيفضل على خلفيته الأصلية */
+  var BM_BASE = { ai: 1, mob: 1, cld: 1, gam: 1, dbs: 1, adv: 1 };
   var NAMES = { python: 'بايثون', data: 'تحليل البيانات', html: 'HTML', css: 'CSS',
                 video: 'المونتاج', art: 'الرسم الرقمي', security: 'الأمن السيبراني' };
   var msg = document.getElementById('certMsg');
@@ -160,7 +162,7 @@
       if (COURSE.id !== 'python') { go(); return; }
       logoImg = new Image(); logoImg.onload = go; logoImg.onerror = go; logoImg.src = 'cert-py.png?v=1';
     };
-    art.src = 'cert-mock.jpg?v=1';
+    art.src = (BM_BASE[COURSE.id] ? 'cert-' + COURSE.id + '.jpg?v=1' : 'cert-mock.jpg?v=1');
     var nEl = document.getElementById('certNo');
     if (nEl) {
       nEl.textContent = '';
