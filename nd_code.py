@@ -510,4 +510,154 @@ CODE = {
         'terraform plan -out tf.plan',
         'terraform apply tf.plan',
     ],
+    1001: [
+        'engines = [\'Godot\', \'GDScript\']',
+        'art = \'Krita\'',
+        'print(engines, art, \'-> itch.io\')',
+    ],
+    1002: [
+        '# download Godot 4, no install',
+        'godot --version',
+        'godot --path my_game',
+    ],
+    1003: [
+        '# Main.tscn',
+        'Main',
+        '  Player (CharacterBody2D)',
+        '  Level (TileMapLayer)',
+    ],
+    1004: [
+        'extends CharacterBody2D',
+        'var speed = 200.0',
+        'func _ready():',
+        '    print(\'start\')',
+    ],
+    1005: [
+        'func _physics_process(d):',
+        '    var v = Input.get_vector(\'l\',\'r\',\'u\',\'d\')',
+        '    velocity = v * speed',
+        '    move_and_slide()',
+    ],
+    1006: [
+        '# CollisionShape2D on player + walls',
+        '# Area2D body_entered -> coin',
+        'print(\'hit\')',
+    ],
+    1007: [
+        'var layer = TileMapLayer.new()',
+        'layer.tile_set = load(\'res://tiles.tres\')',
+        'add_child(layer)',
+    ],
+    1008: [
+        'var spr = AnimatedSprite2D.new()',
+        'spr.play(\'run\')',
+        'spr.speed_scale = 1.2',
+    ],
+    1009: [
+        'var s = AudioStreamPlayer.new()',
+        's.stream = load(\'res://jump.wav\')',
+        's.play()',
+    ],
+    1010: [
+        'signal scored(points)',
+        'func add(n):',
+        '    scored.emit(n)',
+        '    score_label.text = str(n)',
+    ],
+    1011: [
+        'enum State { PLAY, PAUSE, OVER }',
+        'var state = State.PLAY',
+        'func pause():',
+        '    get_tree().paused = true',
+    ],
+    1012: [
+        'var nav = NavigationAgent2D.new()',
+        'nav.target_position = player.position',
+        'print(nav.get_next_path_position())',
+    ],
+    1013: [
+        '@export var enemy_speed = 80.0',
+        '@export var spawn_rate = 2.0',
+        '# tune in the Inspector',
+    ],
+    1014: [
+        'var cfg = ConfigFile.new()',
+        'cfg.set_value(\'save\', \'level\', 3)',
+        'cfg.save(\'user://save.cfg\')',
+    ],
+    1015: [
+        'var menu = Control.new()',
+        'menu.visible = false',
+        '# resume button -> menu.visible = false',
+    ],
+    1016: [
+        '# Piskel: 32x32 sprite, export PNG',
+        'var tex = load(\'res://hero.png\')',
+        'print(tex.get_size())',
+    ],
+    1017: [
+        'var ap = AnimationPlayer.new()',
+        'ap.play(\'attack\')',
+        'print(ap.current_animation)',
+    ],
+    1018: [
+        'var cam = Camera3D.new()',
+        'var light = DirectionalLight3D.new()',
+        'add_child(cam)',
+    ],
+    1019: [
+        'var env = WorldEnvironment.new()',
+        'env.environment.background_mode = 1',
+        'print(\'sky on\')',
+    ],
+    1020: [
+        '# Blender: rig + animate, export glTF',
+        'var scene = load(\'res://hero.glb\')',
+        'print(scene)',
+    ],
+    1021: [
+        'var p = GPUParticles2D.new()',
+        'p.amount = 32',
+        'p.emitting = true',
+    ],
+    1022: [
+        '# Debug -> Visible Collision Shapes off',
+        '# Monitors: FPS, draw calls, memory',
+        'print(Engine.get_frames_per_second())',
+    ],
+    1023: [
+        '# record 60s of play, watch for bugs',
+        'print(\'bugs:\', 0)',
+    ],
+    1024: [
+        '# Project -> Export -> Web (HTML5)',
+        'godot --export-release \'Web\' build/index.html',
+    ],
+    1025: [
+        '# itch.io -> New project -> Upload',
+        '# kind: HTML, embed in page',
+        'print(\'uploaded\')',
+    ],
+    1026: [
+        '# 3 screenshots + 1 gif',
+        '# cover 630x500, short description',
+    ],
+    1027: [
+        '# OBS: 1280x720, 30fps, 30s',
+        '# CapCut: cut to 20s, add captions',
+    ],
+    1028: [
+        '# post: gif + one line + link',
+        'print(\'post on r/godot and itch devlog\')',
+    ],
+    1029: [
+        'days = 7',
+        'for d in range(days):',
+        '    print(\'day\', d + 1, \'build\')',
+    ],
+    1030: [
+        '# final: build, export, publish',
+        'git add . && git commit -m \'v1\'',
+        'print(\'itch page live\')',
+    ],
 }
