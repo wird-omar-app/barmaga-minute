@@ -175,7 +175,7 @@
       /* ٣) شبكة الشارات */
       if (!document.querySelector('script[src^="badges.js"]')) {
         var s = document.createElement('script');
-        s.src = 'badges.js?v=1';
+        s.src = 'badges.js?v=2';
         document.head.appendChild(s);
       }
     } catch (e) {}
