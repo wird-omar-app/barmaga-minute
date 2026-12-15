@@ -104,7 +104,7 @@
     var pb = '';
     if (!b.soon) {
       pb = '<div class="pb"><i style="width:' + pct + '%;background:' + col + '"></i></div>' +
-           '<span class="pv">' + ar(p.cur || 0) + ' / ' + ar(p.target || 0) + '</span>';
+           '<span class="pv">' + ar(Math.min(p.cur || 0, p.target || 0)) + ' / ' + ar(p.target || 0) + '</span>';
     } else {
       pb = '<div class="pb" style="opacity:.25"></div><span class="pv">قريبًا بإذن الله</span>';
     }
@@ -165,7 +165,7 @@
       '<h4>' + esc(b.name) + '</h4>' +
       '<p>' + esc(b.hint) + '</p>' +
       (b.soon ? '' :
-        '<div class="big">' + ar(p.cur || 0) + ' من ' + ar(p.target || 0) + ' — ' + ar(pct) + '٪</div>' +
+        '<div class="big">' + ar(Math.min(p.cur || 0, p.target || 0)) + ' من ' + ar(p.target || 0) + ' — ' + ar(pct) + '٪</div>' +
         '<div class="pb bm-bd-bar" style="width:100%"><i style="width:' + pct + '%;background:' + col + '"></i></div>') +
       '<button type="button">تمام</button></div>';
     ov.addEventListener('click', function (e) {
