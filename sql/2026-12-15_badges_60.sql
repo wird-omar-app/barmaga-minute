@@ -301,7 +301,7 @@ begin
     select count(*)::int into v_cur from public.bm_badges x
       where x.active and not x.soon and x.code <> b.code
         and (public.bm_badge_calc(x.code, p_uid)->>'ok')::boolean;
-    v_tgt := 54;
+    v_tgt := 59;
   elsif k = 'soon' then
     return jsonb_build_object('cur',0,'target',0,'ok',false);
   end if;
