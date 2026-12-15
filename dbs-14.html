@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-bm="2026-12-09q">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://accounts.google.com/gsi/client; connect-src 'self' https://qvsyozhqpjgipdcqisux.supabase.co wss://qvsyozhqpjgipdcqisux.supabase.co https://accounts.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://accounts.google.com https://qvsyozhqpjgipdcqisux.supabase.co; base-uri 'self'; form-action 'self' https://accounts.google.com; object-src 'none'">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قواعد البيانات — المستوى ١٤: التطبيع 1NF-3NF</title>
+<meta name="description" content="مستوى ١٤ في قواعد البيانات: التطبيع 1NF-3NF — شرح مكتوب بالعربي والإنجليزي، أدوات مسمّاة، تمرين عملي، وكويز.">
+<meta name="theme-color" content="#070b1f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="قواعد البيانات — المستوى ١٤: التطبيع 1NF-3NF">
+<meta property="og:description" content="مستوى ١٤ في قواعد البيانات: التطبيع 1NF-3NF — شرح مكتوب بالعربي والإنجليزي، أدوات مسمّاة، تمرين عملي، وكويز.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<meta name="author" content="OMAR HANI">
+<meta name="copyright" content="جميع الحقوق محفوظة — عمر هاني — ٢٠٢٦">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=54">
+<link rel="stylesheet" href="mock.css?v=20">
+<link rel="stylesheet" href="theme.css?v=4">
+</head>
+<body data-course="db" data-lesson="1114" data-total="30">
+<script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="mk-top">
+  <div class="mk-in">
+    <a class="back" href="dbs.html" aria-label="كل المستويات">&#8592;</a>
+    <details class="drawer mk-menu"><summary class="burger" aria-label="القائمة">☰</summary><nav class="drawer-panel">        <a href="index.html"><span class="n">🏠</span><span>الرئيسية</span></a>
+        <a href="courses.html"><span class="n">🎓</span><span>الكورسات</span></a>
+        <a href="my-courses.html"><span class="n">📚</span><span>دروسي</span></a>
+        <a href="favorites.html"><span class="n">★</span><span>المفضلة</span></a>
+        <a href="tools.html"><span class="n">⌘</span><span>أدوات المبرمج</span></a>
+        <a href="settings.html"><span class="n">⚙️</span><span>الإعدادات</span></a></nav></details>
+    <div class="mk-logo"><a href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى"><img src="assets/mock/logo.webp" alt="برمجة في دقيقة by Omar Hani" width="190" height="52"></a><span class="mk-coach"><i>المدرب</i><b>عمر هاني</b></span></div>
+    <button class="mk-user user-chip" id="authBtn" type="button"><span class="mk-av"><img src="assets/mock/avatar.png" alt="" width="44" height="44" id="mkAv"></span><span class="mk-ut"><small id="mkHi">أهلاً بك</small><b id="authName">دخول بجوجل</b><em id="mkLevel" hidden></em></span></button>
+    <a class="mk-app" href="https://wird-omar-app.github.io/tareeqak/barmaga.apk" download aria-label="حمّل برنامج برمجة في دقيقة على الموبايل" title="حمّل البرنامج على الموبايل"><span class="mk-app-ic" aria-hidden="true">⬇</span><span class="mk-app-tx">حمّل البرنامج</span></a>
+    <a class="mk-pts" href="profile.html" aria-label="النقاط الحالية"><img src="assets/mock/trophy.webp" alt="" width="30" height="32"><span><small>النقاط الحالية</small><b id="mkPts">—</b></span></a>
+  </div>
+</header>
+<main>
+<style>
+.nw-lang{display:flex;gap:6px;margin:0 0 14px}
+.nw-lang button{border:1.5px solid var(--line-2);background:var(--card);color:var(--t-mid);
+  font:inherit;font-size:13px;padding:6px 14px;cursor:pointer}
+.nw-lang button.on{background:var(--mk-cy);border-color:var(--mk-cy);color:#FFF9EA;font-weight:700}
+.nw-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.nw-tools b{font-size:13px;color:var(--t-low);align-self:center}
+.nw-tools span{border:1px dashed var(--line-3);color:var(--mk-cy);border-radius:2px;
+  padding:3px 10px;font-size:13px;direction:ltr}
+.nw-ex{border-right:4px solid var(--mk-cy);background:rgba(190,85,39,.06);padding:12px 14px;margin:14px 0}
+.nw-ex b{color:var(--mk-cy)}
+ol.steps{list-style-type:arabic-indic}
+ol.steps li::marker{color:var(--mk-cy);font-weight:700}
+[data-l]{display:block}
+[data-l="en"]{direction:ltr;text-align:left}
+[data-l="en"] .lcard-head,[data-l="en"] .lcard-head b{text-align:left}
+[data-l="en"] .panel-head{justify-content:flex-start}
+[data-l][hidden]{display:none!important}
+</style>  <div class="course-card"><span class="cc-logo">🗄️</span><div class="cc-body"><b>قواعد البيانات</b><span class="cc-badge">متاح الآن ✓</span><div class="cc-prog"><span id="ccFill"></span></div><div class="cc-meta"><span id="ccCount">المستوى ١٤ من ٣٠</span><span class="cc-chart">▮▮▮</span></div></div></div>
+  <div class="crumb"><a class="bc" href="courses.html"><span class="bc-home">🏠</span><span>الكورسات</span><span class="bc-sep">‹</span><span>قواعد البيانات</span><span class="bc-sep">‹</span><span class="bc-cur">المستوى ١٤</span></a><span class="pill done" id="donePill" hidden></span></div>
+  <div class="lesson-wrap">
+  <div class="lesson-main">
+  <div id="gate" class="gate" hidden><p>المستوى ده محتاج تسجيل دخول بجوجل واشتراك في الكورس، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، والاشتراك مجاني.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
+  <div class="m-note">فيديو المستوى ده لسه بيتسجّل. الشرح المكتوب بالعربي والإنجليزي والتمرين والكويز شغالين دلوقتي.</div>
+  <div class="tabs" id="lessonTabs" hidden><button class="tab is-active" type="button" data-tab="sharh"><span class="ti">📖</span>شرح المستوى</button><button class="tab" type="button" data-tab="code"><span class="ti">🎯</span>التمرين</button><button class="tab" type="button" data-tab="quiz"><span class="ti">?</span>اختبر فهمك</button></div>
+  <div id="lesson-body">
+  <div class="tabpanel is-active" data-tab="sharh">
+<div class="nw-lang" id="nwLang"><button type="button" data-lang="ar" class="on">العربية</button><button type="button" data-lang="en">English</button></div>  <div data-l="ar">
+    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">التطبيع 1NF-3NF</h1></div><p class="panel-body">التطبيع بيمنع تكرار البيانات وتناقضها. القاعدة العامة: كل حقيقة تتخزن في مكان واحد.</p><div class="nw-tools"><b>الأدوات / Tools:</b><span>PostgreSQL </span><span> dbdiagram.io</span></div></div>
+  <section class="read">
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>المراحل</b></div><div class="lcard-body">    <p>1NF: كل خلية قيمة واحدة (مفيش قائمة في خلية). 2NF: كل عمود تابع للمفتاح كله مش لجزء منه. 3NF: مفيش عمود تابع لعمود غير المفتاح.</p>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>مثال</b></div><div class="lcard-body">    <p>جدول طلبات فيه اسم العميل وعنوانه مع كل طلب = تكرار. الحل: جدول customers وجدول orders بمفتاح أجنبي. لو العنوان اتغير، بيتغير في مكان واحد.</p>
+    <ul class="body-list">
+      <li>1NF: قيمة واحدة في الخلية</li>
+      <li>2NF: تبعية للمفتاح كامل</li>
+      <li>3NF: مفيش تبعية بين أعمدة غير المفتاح</li>
+    </ul>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>الخطوات</b></div><div class="lcard-body"><ol class="steps">
+    <li>خد جدول فيه تكرار.</li>
+    <li>حدّد الحقيقة المكررة.</li>
+    <li>اعمله جدولين بعلاقة.</li>
+    <li>انقل البيانات.</li>
+    <li>حدّث قيمة في الأصل واتأكد إنها ظهرت في التاني.</li>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">التطبيع الزايد في التقارير بيعمل JOINs كتير. القاعدة: طبّع للتشغيل، وفكّك للتقارير (views) لما تحتاج.</p></div></div></section>
+  </section>
+  </div>
+  <div data-l="en" hidden>
+    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1" dir="ltr">Normalisation 1NF-3NF</h1></div><p class="panel-body" dir="ltr">Normalisation prevents duplication and contradiction: every fact stored once.</p><div class="nw-tools"><b>الأدوات / Tools:</b><span>PostgreSQL </span><span> dbdiagram.io</span></div></div>
+  <section class="read">
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>The forms</b></div><div class="lcard-body">    <p>1NF: atomic cells. 2NF: every column depends on the whole key. 3NF: no column depends on a non-key column.</p>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>Example</b></div><div class="lcard-body">    <p>Storing customer name and address on every order duplicates. Split into customers and orders with a foreign key; an address change happens in one place.</p>
+    <ul class="body-list">
+      <li>1NF: one value per cell</li>
+      <li>2NF: depend on the whole key</li>
+      <li>3NF: no non-key dependency</li>
+    </ul>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>Steps</b></div><div class="lcard-body"><ol class="steps">
+    <li>Take a table with duplication.</li>
+    <li>Identify the repeated fact.</li>
+    <li>Split into two related tables.</li>
+    <li>Migrate the data.</li>
+    <li>Update the parent and confirm it reflects.</li>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>Remember</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">Over-normalising reports causes many joins. Normalise for operations, denormalise in views for reporting.</p></div></div></section>
+  </section>
+  </div>
+  </div>
+  <div class="tabpanel" data-tab="code">
+  <section class="read">
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">🎯</span><b>التمرين العملي</b></div><div class="lcard-body"><div class="nw-ex"><b>اعمل ده بنفسك:</b><br>طبّع جدول فيه تكرار لجدولين بعلاقة، وانقل البيانات، وأثبت إن التحديث مش بيتكرر.</div><div class="nw-ex" dir="ltr"><b>Do it yourself:</b><br>Normalise a duplicated table into two related tables, migrate data, and prove updates do not duplicate.</div></div></section>
+  </section>
+  </div>
+  <div class="tabpanel" data-tab="quiz">
+    <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>
+  <section class="quiz" data-lesson="1114">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <ol class="q-list">
+      <li class="q" data-a="0">
+        <p class="q-t">1NF بتمنع إيه؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q1114-0" value="0"><span>قائمة جوه خلية</span></label>
+          <label><input type="radio" name="q1114-0" value="1"><span>التكرار</span></label>
+          <label><input type="radio" name="q1114-0" value="2"><span>الفهارس</span></label>
+        </div>
+        <p class="q-why" hidden>قيمة واحدة للخلية.</p>
+      </li>
+      <li class="q" data-a="0">
+        <p class="q-t">3NF بتتكلم عن؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q1114-1" value="0"><span>تبعية عمود لعمود غير المفتاح</span></label>
+          <label><input type="radio" name="q1114-1" value="1"><span>الفهارس</span></label>
+          <label><input type="radio" name="q1114-1" value="2"><span>النسخ</span></label>
+        </div>
+        <p class="q-why" hidden>إزالة التبعيات غير المفتاحية.</p>
+      </li>
+      <li class="q" data-a="0">
+        <p class="q-t">التطبيع الزايد مشكلة في؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q1114-2" value="0"><span>التقارير (JOINs كتير)</span></label>
+          <label><input type="radio" name="q1114-2" value="1"><span>الكتابة</span></label>
+          <label><input type="radio" name="q1114-2" value="2"><span>النسخ</span></label>
+        </div>
+        <p class="q-why" hidden>التقارير بتتعقّد.</p>
+      </li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
+  </div>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="dbs-13.html"><small>المستوى اللي فات</small>الفهارس</a>
+    <a class="next" href="dbs-15.html"><small>المستوى الجاي</small>نمذجة متجر</a>
+  </nav>
+  </div>
+  <aside class="side" id="side">
+    <div class="side-card">
+      <div class="side-head"><b>قواعد البيانات</b><small>٣٠ مستوى · شرح وتطبيق وكويز</small></div>
+      <div class="side-bar"><span id="sideFill"></span></div>
+      <div class="side-count" id="sideCount">المستوى ١٤ من ٣٠</div>
+      <nav class="side-list">
+        <a href="dbs-01.html" data-lesson="1101"><span class="sn">١</span><span class="st">يعني إيه قاعدة بيانات</span></a>
+        <a href="dbs-02.html" data-lesson="1102"><span class="sn">٢</span><span class="st">تجهيز قاعدة</span></a>
+        <a href="dbs-03.html" data-lesson="1103"><span class="sn">٣</span><span class="st">الجداول والأنواع</span></a>
+        <a href="dbs-04.html" data-lesson="1104"><span class="sn">٤</span><span class="st">المفاتيح والقيود</span></a>
+        <a href="dbs-05.html" data-lesson="1105"><span class="sn">٥</span><span class="st">الإدخال والتعديل</span></a>
+        <a href="dbs-06.html" data-lesson="1106"><span class="sn">٦</span><span class="st">SELECT والفلترة</span></a>
+        <a href="dbs-07.html" data-lesson="1107"><span class="sn">٧</span><span class="st">الترتيب والتجميع</span></a>
+        <a href="dbs-08.html" data-lesson="1108"><span class="sn">٨</span><span class="st">العلاقات</span></a>
+        <a href="dbs-09.html" data-lesson="1109"><span class="sn">٩</span><span class="st">JOIN</span></a>
+        <a href="dbs-10.html" data-lesson="1110"><span class="sn">١٠</span><span class="st">التجميع المتقدم</span></a>
+        <a href="dbs-11.html" data-lesson="1111"><span class="sn">١١</span><span class="st">CTE وSubqueries</span></a>
+        <a href="dbs-12.html" data-lesson="1112"><span class="sn">١٢</span><span class="st">دوال النوافذ</span></a>
+        <a href="dbs-13.html" data-lesson="1113"><span class="sn">١٣</span><span class="st">الفهارس</span></a>
+        <a href="dbs-14.html" class="on" data-lesson="1114"><span class="sn">١٤</span><span class="st">التطبيع</span></a>
+        <a href="dbs-15.html" data-lesson="1115"><span class="sn">١٥</span><span class="st">نمذجة متجر</span></a>
+        <a href="dbs-16.html" data-lesson="1116"><span class="sn">١٦</span><span class="st">المعاملات</span></a>
+        <a href="dbs-17.html" data-lesson="1117"><span class="sn">١٧</span><span class="st">الصلاحيات</span></a>
+        <a href="dbs-18.html" data-lesson="1118"><span class="sn">١٨</span><span class="st">RLS</span></a>
+        <a href="dbs-19.html" data-lesson="1119"><span class="sn">١٩</span><span class="st">النسخ الاحتياطي</span></a>
+        <a href="dbs-20.html" data-lesson="1120"><span class="sn">٢٠</span><span class="st">Views</span></a>
+        <a href="dbs-21.html" data-lesson="1121"><span class="sn">٢١</span><span class="st">الدوال والمشغلات</span></a>
+        <a href="dbs-22.html" data-lesson="1122"><span class="sn">٢٢</span><span class="st">الاتصال من Python</span></a>
+        <a href="dbs-23.html" data-lesson="1123"><span class="sn">٢٣</span><span class="st">الاتصال من JavaScript</span></a>
+        <a href="dbs-24.html" data-lesson="1124"><span class="sn">٢٤</span><span class="st">التقسيم</span></a>
+        <a href="dbs-25.html" data-lesson="1125"><span class="sn">٢٥</span><span class="st">أخطاء الأداء</span></a>
+        <a href="dbs-26.html" data-lesson="1126"><span class="sn">٢٦</span><span class="st">الهجرات</span></a>
+        <a href="dbs-27.html" data-lesson="1127"><span class="sn">٢٧</span><span class="st">جودة البيانات</span></a>
+        <a href="dbs-28.html" data-lesson="1128"><span class="sn">٢٨</span><span class="st">مشروع المتجر</span></a>
+        <a href="dbs-29.html" data-lesson="1129"><span class="sn">٢٩</span><span class="st">التقارير</span></a>
+        <a href="dbs-30.html" data-lesson="1130"><span class="sn">٣٠</span><span class="st">المشروع النهائي</span></a>
+      </nav>
+    </div>
+  </aside>
+  </div>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في مستوى؟ ابعت إيميل، وهنرد عليك.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+    </div>
+  </section>
+<script>/* تبديل لغة نص الدرس: عربي / English */
+(function(){var K='bm_lang';
+function set(l){var ar=document.querySelectorAll('[data-l="ar"]'),en=document.querySelectorAll('[data-l="en"]');
+for(var i=0;i<ar.length;i++)ar[i].hidden=(l==='en');
+for(var j=0;j<en.length;j++)en[j].hidden=(l!=='en');
+var bs=document.querySelectorAll('#nwLang button');
+for(var k=0;k<bs.length;k++)bs[k].classList.toggle('on',bs[k].getAttribute('data-lang')===l);
+try{localStorage.setItem(K,l);}catch(e){}}
+var saved='ar';try{saved=localStorage.getItem(K)||'ar';}catch(e){}
+var bar=document.getElementById('nwLang');
+if(bar)bar.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.getAttribute('data-lang'));});
+set(saved);})();
+</script></main>
+<script>/* حماية المحتوى: منع النسخ والقص والقائمة اليمين، ما عدا الكود والمحرر */
+(function(){var ok=function(t){return !!(t&&t.closest&&t.closest('pre,code,textarea,.code,.editor,.ht-editor,input,[contenteditable="true"]'));};
+["copy","cut"].forEach(function(ev){document.addEventListener(ev,function(e){if(!ok(e.target)){e.preventDefault();}},true);});
+document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventDefault();}},true);})();</script>
+<footer class="sig"><div class="sig-in"><span class="sig-name">OMAR HANI</span><span class="sig-tag">تعلم .. طور نفسك .. حقق أحلامك</span><span class="sig-bars"><i></i><i></i><i></i></span></div><div class="sig-links"><a href="privacy.html">سياسة الخصوصية</a><a href="rights.html">حقوق المحتوى والشروط</a><span class="sig-cr">جميع الحقوق محفوظة — عمر هاني — ٢٠٢٦</span></div></footer>
+</div>
+<nav class="mk-tabs" aria-label="التنقل الرئيسي"><div class="mk-tabs-in">
+<a href="index.html" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 11h2.5v9h5v-6h3v6h5v-9H21z"/></svg><span>الرئيسية</span></a>
+<a href="courses.html" data-tab="courses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 8.5l11 5.5 9-4.5V15h2V8.5zM5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.5z"/></svg><span>الكورسات</span></a>
+<a href="my-courses.html" data-tab="lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm6 4v8l6-4z"/></svg><span>دروسي</span></a>
+<a href="favorites.html" data-tab="favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg><span>المفضلة</span></a>
+<a href="settings.html" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.400 13a7.500 7.500 0 0 0 0-2l2.100-1.600-2-3.500-2.500 1a7.600 7.600 0 0 0-1.700-1L15 3.200h-4l-.4 2.700a7.600 7.600 0 0 0-1.700 1l-2.500-1-2 3.500L6.600 11a7.500 7.500 0 0 0 0 2l-2.100 1.600 2 3.500 2.500-1c.5.400 1.100.7 1.700 1l.4 2.700h4l.4-2.700c.6-.3 1.200-.6 1.700-1l2.500 1 2-3.500zM13 15.500a3.500 3.500 0 1 1 0-7 3.500 3.500 0 0 1 0 7z" transform="translate(-1 0)"/></svg><span>الإعدادات</span></a>
+</div></nav>
+<script src="config.js?v=3"></script>
+<script src="hints.js?v=4"></script>
+<script src="video-gate.js?v=8"></script>
+<script src="auth.js?v=36"></script>
+<script src="checks.js?v=5"></script>
+<script src="app.js?v=11"></script>
+<script src="path.js?v=1"></script>
+<script src="path-ui.js?v=1"></script>
+<script src="shell.js?v=6"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-bm="2026-12-09q">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://accounts.google.com/gsi/client; connect-src 'self' https://qvsyozhqpjgipdcqisux.supabase.co wss://qvsyozhqpjgipdcqisux.supabase.co https://accounts.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://accounts.google.com https://qvsyozhqpjgipdcqisux.supabase.co; base-uri 'self'; form-action 'self' https://accounts.google.com; object-src 'none'">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قواعد البيانات — برمجة في دقيقة</title>
+<meta name="description" content="كورس قواعد البيانات: PostgreSQL وSQL من الصفر، علاقات وJOIN ونوافذ وفهارس، نمذجة وتطبيع، صلاحيات وRLS ونسخ احتياطي، ومشروع قاعدة متجر كاملة على Supabase.">
+<meta name="theme-color" content="#070b1f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="قواعد البيانات — برمجة في دقيقة">
+<meta property="og:description" content="كورس قواعد البيانات: PostgreSQL وSQL من الصفر، علاقات وJOIN ونوافذ وفهارس، نمذجة وتطبيع، صلاحيات وRLS ونسخ احتياطي، ومشروع قاعدة متجر كاملة على Supabase.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<meta name="author" content="OMAR HANI">
+<meta name="copyright" content="جميع الحقوق محفوظة — عمر هاني — ٢٠٢٦">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=54">
+<link rel="stylesheet" href="mock.css?v=20">
+<link rel="stylesheet" href="theme.css?v=4">
+</head>
+<body data-course="db" data-lesson="0" data-total="30">
+<script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="mk-top">
+  <div class="mk-in">
+    <a class="back" href="courses.html" aria-label="كل المستويات">&#8592;</a>
+    <details class="drawer mk-menu"><summary class="burger" aria-label="القائمة">☰</summary><nav class="drawer-panel">        <a href="index.html"><span class="n">🏠</span><span>الرئيسية</span></a>
+        <a href="courses.html"><span class="n">🎓</span><span>الكورسات</span></a>
+        <a href="my-courses.html"><span class="n">📚</span><span>دروسي</span></a>
+        <a href="favorites.html"><span class="n">★</span><span>المفضلة</span></a>
+        <a href="tools.html"><span class="n">⌘</span><span>أدوات المبرمج</span></a>
+        <a href="settings.html"><span class="n">⚙️</span><span>الإعدادات</span></a></nav></details>
+    <div class="mk-logo"><a href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى"><img src="assets/mock/logo.webp" alt="برمجة في دقيقة by Omar Hani" width="190" height="52"></a><span class="mk-coach"><i>المدرب</i><b>عمر هاني</b></span></div>
+    <button class="mk-user user-chip" id="authBtn" type="button"><span class="mk-av"><img src="assets/mock/avatar.png" alt="" width="44" height="44" id="mkAv"></span><span class="mk-ut"><small id="mkHi">أهلاً بك</small><b id="authName">دخول بجوجل</b><em id="mkLevel" hidden></em></span></button>
+    <a class="mk-app" href="https://wird-omar-app.github.io/tareeqak/barmaga.apk" download aria-label="حمّل برنامج برمجة في دقيقة على الموبايل" title="حمّل البرنامج على الموبايل"><span class="mk-app-ic" aria-hidden="true">⬇</span><span class="mk-app-tx">حمّل البرنامج</span></a>
+    <a class="mk-pts" href="profile.html" aria-label="النقاط الحالية"><img src="assets/mock/trophy.webp" alt="" width="30" height="32"><span><small>النقاط الحالية</small><b id="mkPts">—</b></span></a>
+  </div>
+</header>
+<main>
+<style>
+.nw-lang{display:flex;gap:6px;margin:0 0 14px}
+.nw-lang button{border:1.5px solid var(--line-2);background:var(--card);color:var(--t-mid);
+  font:inherit;font-size:13px;padding:6px 14px;cursor:pointer}
+.nw-lang button.on{background:var(--mk-cy);border-color:var(--mk-cy);color:#FFF9EA;font-weight:700}
+.nw-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.nw-tools b{font-size:13px;color:var(--t-low);align-self:center}
+.nw-tools span{border:1px dashed var(--line-3);color:var(--mk-cy);border-radius:2px;
+  padding:3px 10px;font-size:13px;direction:ltr}
+.nw-ex{border-right:4px solid var(--mk-cy);background:rgba(190,85,39,.06);padding:12px 14px;margin:14px 0}
+.nw-ex b{color:var(--mk-cy)}
+ol.steps{list-style-type:arabic-indic}
+ol.steps li::marker{color:var(--mk-cy);font-weight:700}
+[data-l]{display:block}
+[data-l="en"]{direction:ltr;text-align:left}
+[data-l="en"] .lcard-head,[data-l="en"] .lcard-head b{text-align:left}
+[data-l="en"] .panel-head{justify-content:flex-start}
+[data-l][hidden]{display:none!important}
+</style>  <h1>قواعد البيانات</h1>
+  <p class="lede">كورس قواعد البيانات: PostgreSQL وSQL من الصفر، علاقات وJOIN ونوافذ وفهارس، نمذجة وتطبيع، صلاحيات وRLS ونسخ احتياطي، ومشروع قاعدة متجر كاملة على Supabase.</p>
+  <div class="lesson-wrap">
+  <div class="lesson-main">
+  <div class="m-note">كل مستوى: شرح مكتوب بالعربي والإنجليزي، أدوات مسمّاة بالاسم، تمرين عملي، وكويز. الفيديوهات بتنزل مستوى مستوى.</div>
+  <ul class="lessons-list">
+    <li><a href="dbs-01.html" data-lesson="1101"><span class="ln">١</span><span class="lt"><b>يعني إيه قاعدة بيانات</b><small>مستوى ١ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="dbs-02.html" data-lesson="1102"><span class="ln">٢</span><span class="lt"><b>تجهيز قاعدة</b><small>مستوى ٢ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="dbs-03.html" data-lesson="1103"><span class="ln">٣</span><span class="lt"><b>الجداول والأنواع</b><small>مستوى ٣ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="dbs-04.html" data-lesson="1104"><span class="ln">٤</span><span class="lt"><b>المفاتيح والقيود</b><small>مستوى ٤ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="dbs-05.html" data-lesson="1105"><span class="ln">٥</span><span class="lt"><b>الإدخال والتعديل</b><small>مستوى ٥ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="dbs-06.html" data-lesson="1106"><span class="ln">٦</span><span class="lt"><b>SELECT والفلترة</b><small>مستوى ٦ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="dbs-07.html" data-lesson="1107"><span class="ln">٧</span><span class="lt"><b>الترتيب والتجميع</b><small>مستوى ٧ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="dbs-08.html" data-lesson="1108"><span class="ln">٨</span><span class="lt"><b>العلاقات</b><small>مستوى ٨ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="dbs-09.html" data-lesson="1109"><span class="ln">٩</span><span class="lt"><b>JOIN</b><small>مستوى ٩ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="dbs-10.html" data-lesson="1110"><span class="ln">١٠</span><span class="lt"><b>التجميع المتقدم</b><small>مستوى ١٠ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="dbs-11.html" data-lesson="1111"><span class="ln">١١</span><span class="lt"><b>CTE وSubqueries</b><small>مستوى ١١ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="dbs-12.html" data-lesson="1112"><span class="ln">١٢</span><span class="lt"><b>دوال النوافذ</b><small>مستوى ١٢ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="dbs-13.html" data-lesson="1113"><span class="ln">١٣</span><span class="lt"><b>الفهارس</b><small>مستوى ١٣ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="dbs-14.html" data-lesson="1114"><span class="ln">١٤</span><span class="lt"><b>التطبيع</b><small>مستوى ١٤ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="dbs-15.html" data-lesson="1115"><span class="ln">١٥</span><span class="lt"><b>نمذجة متجر</b><small>مستوى ١٥ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="dbs-16.html" data-lesson="1116"><span class="ln">١٦</span><span class="lt"><b>المعاملات</b><small>مستوى ١٦ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="dbs-17.html" data-lesson="1117"><span class="ln">١٧</span><span class="lt"><b>الصلاحيات</b><small>مستوى ١٧ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="dbs-18.html" data-lesson="1118"><span class="ln">١٨</span><span class="lt"><b>RLS</b><small>مستوى ١٨ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="dbs-19.html" data-lesson="1119"><span class="ln">١٩</span><span class="lt"><b>النسخ الاحتياطي</b><small>مستوى ١٩ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="dbs-20.html" data-lesson="1120"><span class="ln">٢٠</span><span class="lt"><b>Views</b><small>مستوى ٢٠ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="dbs-21.html" data-lesson="1121"><span class="ln">٢١</span><span class="lt"><b>الدوال والمشغلات</b><small>مستوى ٢١ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="dbs-22.html" data-lesson="1122"><span class="ln">٢٢</span><span class="lt"><b>الاتصال من Python</b><small>مستوى ٢٢ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="dbs-23.html" data-lesson="1123"><span class="ln">٢٣</span><span class="lt"><b>الاتصال من JavaScript</b><small>مستوى ٢٣ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="dbs-24.html" data-lesson="1124"><span class="ln">٢٤</span><span class="lt"><b>التقسيم</b><small>مستوى ٢٤ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="dbs-25.html" data-lesson="1125"><span class="ln">٢٥</span><span class="lt"><b>أخطاء الأداء</b><small>مستوى ٢٥ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="dbs-26.html" data-lesson="1126"><span class="ln">٢٦</span><span class="lt"><b>الهجرات</b><small>مستوى ٢٦ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="dbs-27.html" data-lesson="1127"><span class="ln">٢٧</span><span class="lt"><b>جودة البيانات</b><small>مستوى ٢٧ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="dbs-28.html" data-lesson="1128"><span class="ln">٢٨</span><span class="lt"><b>مشروع المتجر</b><small>مستوى ٢٨ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="dbs-29.html" data-lesson="1129"><span class="ln">٢٩</span><span class="lt"><b>التقارير</b><small>مستوى ٢٩ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+    <li><a href="dbs-30.html" data-lesson="1130"><span class="ln">٣٠</span><span class="lt"><b>المشروع النهائي</b><small>مستوى ٣٠ · قواعد البيانات</small></span><span class="lgo">ابدأ المستوى</span></a></li>
+  </ul>
+  </div>
+  <aside class="side" id="side">
+    <div class="side-card">
+      <div class="side-head"><b>قواعد البيانات</b><small>٣٠ مستوى · شرح وتطبيق وكويز</small></div>
+      <div class="side-bar"><span id="sideFill"></span></div>
+      <div class="side-count" id="sideCount">المستوى ١ من ٣٠</div>
+      <nav class="side-list">
+        <a href="dbs-01.html" data-lesson="1101"><span class="sn">١</span><span class="st">يعني إيه قاعدة بيانات</span></a>
+        <a href="dbs-02.html" data-lesson="1102"><span class="sn">٢</span><span class="st">تجهيز قاعدة</span></a>
+        <a href="dbs-03.html" data-lesson="1103"><span class="sn">٣</span><span class="st">الجداول والأنواع</span></a>
+        <a href="dbs-04.html" data-lesson="1104"><span class="sn">٤</span><span class="st">المفاتيح والقيود</span></a>
+        <a href="dbs-05.html" data-lesson="1105"><span class="sn">٥</span><span class="st">الإدخال والتعديل</span></a>
+        <a href="dbs-06.html" data-lesson="1106"><span class="sn">٦</span><span class="st">SELECT والفلترة</span></a>
+        <a href="dbs-07.html" data-lesson="1107"><span class="sn">٧</span><span class="st">الترتيب والتجميع</span></a>
+        <a href="dbs-08.html" data-lesson="1108"><span class="sn">٨</span><span class="st">العلاقات</span></a>
+        <a href="dbs-09.html" data-lesson="1109"><span class="sn">٩</span><span class="st">JOIN</span></a>
+        <a href="dbs-10.html" data-lesson="1110"><span class="sn">١٠</span><span class="st">التجميع المتقدم</span></a>
+        <a href="dbs-11.html" data-lesson="1111"><span class="sn">١١</span><span class="st">CTE وSubqueries</span></a>
+        <a href="dbs-12.html" data-lesson="1112"><span class="sn">١٢</span><span class="st">دوال النوافذ</span></a>
+        <a href="dbs-13.html" data-lesson="1113"><span class="sn">١٣</span><span class="st">الفهارس</span></a>
+        <a href="dbs-14.html" data-lesson="1114"><span class="sn">١٤</span><span class="st">التطبيع</span></a>
+        <a href="dbs-15.html" data-lesson="1115"><span class="sn">١٥</span><span class="st">نمذجة متجر</span></a>
+        <a href="dbs-16.html" data-lesson="1116"><span class="sn">١٦</span><span class="st">المعاملات</span></a>
+        <a href="dbs-17.html" data-lesson="1117"><span class="sn">١٧</span><span class="st">الصلاحيات</span></a>
+        <a href="dbs-18.html" data-lesson="1118"><span class="sn">١٨</span><span class="st">RLS</span></a>
+        <a href="dbs-19.html" data-lesson="1119"><span class="sn">١٩</span><span class="st">النسخ الاحتياطي</span></a>
+        <a href="dbs-20.html" data-lesson="1120"><span class="sn">٢٠</span><span class="st">Views</span></a>
+        <a href="dbs-21.html" data-lesson="1121"><span class="sn">٢١</span><span class="st">الدوال والمشغلات</span></a>
+        <a href="dbs-22.html" data-lesson="1122"><span class="sn">٢٢</span><span class="st">الاتصال من Python</span></a>
+        <a href="dbs-23.html" data-lesson="1123"><span class="sn">٢٣</span><span class="st">الاتصال من JavaScript</span></a>
+        <a href="dbs-24.html" data-lesson="1124"><span class="sn">٢٤</span><span class="st">التقسيم</span></a>
+        <a href="dbs-25.html" data-lesson="1125"><span class="sn">٢٥</span><span class="st">أخطاء الأداء</span></a>
+        <a href="dbs-26.html" data-lesson="1126"><span class="sn">٢٦</span><span class="st">الهجرات</span></a>
+        <a href="dbs-27.html" data-lesson="1127"><span class="sn">٢٧</span><span class="st">جودة البيانات</span></a>
+        <a href="dbs-28.html" data-lesson="1128"><span class="sn">٢٨</span><span class="st">مشروع المتجر</span></a>
+        <a href="dbs-29.html" data-lesson="1129"><span class="sn">٢٩</span><span class="st">التقارير</span></a>
+        <a href="dbs-30.html" data-lesson="1130"><span class="sn">٣٠</span><span class="st">المشروع النهائي</span></a>
+      </nav>
+    </div>
+  </aside>
+  </div>
+</main>
+<script>/* حماية المحتوى: منع النسخ والقص والقائمة اليمين، ما عدا الكود والمحرر */
+(function(){var ok=function(t){return !!(t&&t.closest&&t.closest('pre,code,textarea,.code,.editor,.ht-editor,input,[contenteditable="true"]'));};
+["copy","cut"].forEach(function(ev){document.addEventListener(ev,function(e){if(!ok(e.target)){e.preventDefault();}},true);});
+document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventDefault();}},true);})();</script>
+<footer class="sig"><div class="sig-in"><span class="sig-name">OMAR HANI</span><span class="sig-tag">تعلم .. طور نفسك .. حقق أحلامك</span><span class="sig-bars"><i></i><i></i><i></i></span></div><div class="sig-links"><a href="privacy.html">سياسة الخصوصية</a><a href="rights.html">حقوق المحتوى والشروط</a><span class="sig-cr">جميع الحقوق محفوظة — عمر هاني — ٢٠٢٦</span></div></footer>
+</div>
+<nav class="mk-tabs" aria-label="التنقل الرئيسي"><div class="mk-tabs-in">
+<a href="index.html" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 11h2.5v9h5v-6h3v6h5v-9H21z"/></svg><span>الرئيسية</span></a>
+<a href="courses.html" data-tab="courses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 8.5l11 5.5 9-4.5V15h2V8.5zM5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.5z"/></svg><span>الكورسات</span></a>
+<a href="my-courses.html" data-tab="lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm6 4v8l6-4z"/></svg><span>دروسي</span></a>
+<a href="favorites.html" data-tab="favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg><span>المفضلة</span></a>
+<a href="settings.html" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.400 13a7.500 7.500 0 0 0 0-2l2.100-1.600-2-3.500-2.500 1a7.600 7.600 0 0 0-1.700-1L15 3.200h-4l-.4 2.700a7.600 7.600 0 0 0-1.700 1l-2.500-1-2 3.500L6.600 11a7.500 7.500 0 0 0 0 2l-2.100 1.600 2 3.500 2.500-1c.5.400 1.100.7 1.700 1l.4 2.700h4l.4-2.700c.6-.3 1.200-.6 1.700-1l2.500 1 2-3.500zM13 15.500a3.500 3.500 0 1 1 0-7 3.500 3.500 0 0 1 0 7z" transform="translate(-1 0)"/></svg><span>الإعدادات</span></a>
+</div></nav>
+<script src="config.js?v=3"></script>
+<script src="hints.js?v=4"></script>
+<script src="video-gate.js?v=8"></script>
+<script src="auth.js?v=36"></script>
+<script src="checks.js?v=5"></script>
+<script src="app.js?v=11"></script>
+<script src="path.js?v=1"></script>
+<script src="path-ui.js?v=1"></script>
+<script src="shell.js?v=6"></script>
+</body>
+</html>

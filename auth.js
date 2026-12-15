@@ -454,8 +454,8 @@
 
   /* ---------- الاشتراك في الكورسات (مجاني، بضغطة) ---------- */
   var ADMIN_EMAIL = 'omarhani572011@gmail.com';
-  var COURSE_RANGES = { python: [0, 100], data: [101, 200], exp: [201, 300], html: [301, 400], security: [401, 500], art: [501, 600], video: [601, 700], ai: [701, 731], ai: [701, 731], ai: [701, 731], mobile: [801, 831], ai: [701, 731], mobile: [801, 831], cloud: [901, 931], ai: [701, 731], mobile: [801, 831], cloud: [901, 931], games: [1001, 1031]};
-  var COURSE_NAMES = { python: 'بايثون من الصفر', data: 'تحليل البيانات من الصفر', exp: 'بناء الخبرات', html: 'HTML وCSS', security: 'الأمن السيبراني', art: 'الرسم الرقمي', video: 'مونتاج الفيديو', ai: 'الذكاء الاصطناعي', ai: 'الذكاء الاصطناعي', ai: 'الذكاء الاصطناعي', mobile: 'مطور الموبايل', ai: 'الذكاء الاصطناعي', mobile: 'مطور الموبايل', cloud: 'خبير السحابة', ai: 'الذكاء الاصطناعي', mobile: 'مطور الموبايل', cloud: 'خبير السحابة', games: 'مطور الألعاب'};
+  var COURSE_RANGES = { python: [0, 100], data: [101, 200], exp: [201, 300], html: [301, 400], security: [401, 500], art: [501, 600], video: [601, 700], ai: [701, 731], ai: [701, 731], ai: [701, 731], mobile: [801, 831], ai: [701, 731], mobile: [801, 831], cloud: [901, 931], ai: [701, 731], mobile: [801, 831], cloud: [901, 931], games: [1001, 1031], ai: [701, 731], mobile: [801, 831], cloud: [901, 931], games: [1001, 1031], db: [1101, 1131]};
+  var COURSE_NAMES = { python: 'بايثون من الصفر', data: 'تحليل البيانات من الصفر', exp: 'بناء الخبرات', html: 'HTML وCSS', security: 'الأمن السيبراني', art: 'الرسم الرقمي', video: 'مونتاج الفيديو', ai: 'الذكاء الاصطناعي', ai: 'الذكاء الاصطناعي', ai: 'الذكاء الاصطناعي', mobile: 'مطور الموبايل', ai: 'الذكاء الاصطناعي', mobile: 'مطور الموبايل', cloud: 'خبير السحابة', ai: 'الذكاء الاصطناعي', mobile: 'مطور الموبايل', cloud: 'خبير السحابة', games: 'مطور الألعاب', ai: 'الذكاء الاصطناعي', mobile: 'مطور الموبايل', cloud: 'خبير السحابة', games: 'مطور الألعاب', db: 'قواعد البيانات'};
   function courseStart(c) { var r = COURSE_RANGES[c]; return r ? r[0] + 1 : 1; }
   function loadEnrollments() {
     return rest('bm_enrollments?select=course').then(function (rows) {
