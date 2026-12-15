@@ -198,7 +198,7 @@
       var st = document.createElement('style');
       st.textContent =
         '#bmSplash{position:fixed;inset:0;z-index:9997;pointer-events:none;display:flex;flex-direction:column;' +
-        'align-items:center;justify-content:center;gap:6px;background:var(--bg,#0b1220);color:inherit;' +
+        'align-items:center;justify-content:center;gap:6px;background:#f7f0e2;color:#3B2E1E;' +
         'font-family:inherit;transition:transform .62s cubic-bezier(.22,.8,.25,1),opacity .62s ease}' +
         '#bmSplash small{font-size:.85rem;opacity:.6}' +
         '#bmSplash b{font-size:1.5rem;font-weight:800;letter-spacing:.2px}' +
