@@ -94,7 +94,7 @@
       out.push('<p class="q-t" dir="ltr" style="text-align:left">' + esc(it.q) + '</p>');
       out.push('<div class="q-opts ex-opts">');
       it.opts.forEach(function (o, oi) {
-        out.push('<label dir="ltr" style="text-align:left"><input type="radio" name="ex' + qi + '" value="' + oi + '" data-q="' + qi + '"><span class="opt-b">' + letters[oi] + '</span><span class="opt-t">' + esc(o.text) + '</span></label>');
+        out.push('<label dir="ltr" style="flex-direction:row;text-align:left;direction:ltr"><input type="radio" name="ex' + qi + '" value="' + oi + '" data-q="' + qi + '"><span class="opt-b">' + letters[oi] + '</span><span class="opt-t" style="text-align:left">' + esc(o.text) + '</span></label>');
       });
       out.push('</div>');
       out.push('<p class="q-why" dir="ltr" style="text-align:left" hidden></p>');
