@@ -175,7 +175,7 @@
       /* ٣) شبكة الشارات — على صفحة الملف الشخصي بس (ثقل كبير على الموبايل) */
       if ((pageName === 'profile.html' || pageName === '') && !document.querySelector('script[src^="badges.js"]')) {
         var s = document.createElement('script');
-        s.src = 'badges.js?v=5';
+        s.src = 'badges.js?v=6';
         document.head.appendChild(s);
       }
     } catch (e) {}
