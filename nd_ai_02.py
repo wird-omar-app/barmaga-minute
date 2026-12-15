@@ -1,0 +1,212 @@
+# -*- coding: utf-8 -*-
+"""الذكاء الاصطناعي — المستويات ٧٠٦ إلى ٧١٠."""
+
+from newdata import L, S, Q
+
+AI = [
+    L(706, 'توليد الصور', 'توليد الصور: مبادئ وأدوات مجانية',
+      'Image generation: principles and free tools',
+      'البرومبت في الصور مش وصف للحاجة، هو كاميرا. انت بتقول الكادر والضوء والزاوية، مش بتقول «صورة حلوة».',
+      'An image prompt is not a description, it is a camera: you set the frame, the light and the angle.',
+      [S('الصورة بتتوصف بالكاميرا', 'Describe it like a camera',
+         ['أي برومبت صورة ناجح فيه: الموضوع (مين أو إيه)، المكان، الضوء، الزاوية، والأسلوب (تصوير فوتوغرافي؟ رسم؟ 3D؟). '
+          'مثال: «صورة فوتوغرافية لمكتب مبرمج ليلًا، إضاءة من الشاشة، زاوية من فوق، عمق ميدان ضيق».'],
+         ['A working image prompt has: subject, setting, light, angle, and style (photo, drawing, 3D). '
+          'Example: "a photo of a programmer desk at night, screen light, top-down angle, shallow depth of field".']),
+       S('الأدوات المجانية', 'The free tools',
+         ['Bing Image Creator بيستخدم DALL·E بعدد كريديت يومي مجاني، وGoogle ImageFX من labs.google بيدي جلسات مجانية، '
+          'وStable Diffusion على Hugging Face Spaces مجاني بس بيستنى في الطابور.'],
+         ['Bing Image Creator runs DALL·E on a free daily credit, Google ImageFX in labs.google gives free sessions, '
+          'and Stable Diffusion on Hugging Face Spaces is free but queues.'],
+         ['Bing Image Creator — كريديت يومي مجاني', 'Google ImageFX — من labs.google',
+          'Hugging Face Spaces — Stable Diffusion مجاني', 'Krita — تعديل الصورة بعد التوليد'],
+         ['Bing Image Creator — free daily credits', 'Google ImageFX — from labs.google',
+          'Hugging Face Spaces — free Stable Diffusion', 'Krita — edit the result afterwards']),
+       S('الحدود والحقوق', 'Limits and rights',
+         ['التوليد بيكسر الأيدي والكتابة الصغيرة. وأي صورة فيها شعار شركة أو وش شخص مشهور مش هتستخدمها تجاريًا. '
+          'لو الصورة لمشروع حقيقي، عدّلها في Krita أو Photoshop وتأكد من حقوق الأداة اللي استخدمتها.'],
+         ['Generation breaks hands and small text. And any image with a company logo or a famous face is not for commercial use. '
+          'For real work, fix it in Krita or Photoshop and check the tool\'s licence.'])],
+      ['افتح Bing Image Creator واعمل حساب.', 'اكتب برومبت فيه الموضوع والضوء والزاوية والأسلوب.',
+       'ولّد ٤ نسخ وقارن.', 'غيّر حاجة واحدة بس (الضوء) وشوف الفرق.',
+       'حمّل أحسن نسخة وعدّلها في Krita لو فيها عيب.'],
+      ['Open Bing Image Creator and sign in.', 'Write a prompt with subject, light, angle and style.',
+       'Generate four versions and compare.', 'Change one thing only (the light) and see the difference.',
+       'Download the best one and fix it in Krita if something is broken.'],
+      'أطول برومبت مش أحسن برومبت. خمس كلمات محددة (ليل، ضوء شاشة، من فوق، عدسة ٥٠، واقعي) أقوى من فقرة كاملة كلام عام.',
+      'A longer prompt is not better. Five specific words (night, screen light, top-down, 50mm, photoreal) beat a paragraph of vague praise.',
+      'Bing Image Creator · Google ImageFX · Krita',
+      'ولّد صورة واحدة ببرومبت من ٥ عناصر (موضوع، مكان، ضوء، زاوية، أسلوب)، وغيّر الضوء لوحده في نسخة تانية، واحفظ النسختين.',
+      'Generate one image with a five-part prompt (subject, setting, light, angle, style), then change only the light in a second version and keep both.',
+      [Q('إيه أهم عنصر غالبًا بيتنسى في برومبت الصورة؟',
+         ['الأسلوب والضوء', 'اسم الأداة', 'اللغة'], 0,
+         'الضوء والأسلوب هما اللي بيحوّلوا الوصف لصورة.'),
+       Q('أداة مجانية لتوليد صور؟',
+         ['Bing Image Creator', 'Excel', 'Notepad'], 0,
+         'Bing Image Creator بيستخدم DALL·E بكريديت مجاني يومي.'),
+       Q('صورة فيها شعار شركة — تعمل إيه؟',
+         ['تستخدمها تجاريًا', 'مش للاستخدام التجاري وتتعدل أو تتغيّر', 'تنشرها زي ما هي'], 1,
+         'الشعارات والوجوه المشهورة مش للاستخدام التجاري.')]),
+
+    L(707, 'صوت ونص', 'صوت ونص: تفريغ التسجيلات وتحويل الكلام لكتابة',
+      'Audio and text: transcribing recordings',
+      'التفريغ اليدوي لساعة تسجيل بياخد ٣ ساعات. Whisper بيعملها في دقايق، بس لازم تعرف إمتى تثق فيه.',
+      'Manual transcription of one hour takes three. Whisper does it in minutes, if you know when to trust it.',
+      [S('Whisper للتفريغ', 'Whisper for transcription',
+         ['Whisper موديل مفتوح من OpenAI بيشتغل محليًا أو على Colab. على Colab: ثبّت الحزمة، ارفع الملف الصوتي، واختار حجم الموديل. '
+          'الموديل الصغير سريع والكبير أدق في اللهجة المصرية.'],
+         ['Whisper is an open model from OpenAI that runs locally or on Colab. On Colab: install the package, upload the audio, pick a model size. '
+          'The small model is fast; the large one is more accurate on Egyptian dialect.']),
+       S('بعد التفريغ', 'After transcription',
+         ['التفريغ بيطلع من غير علامات ترقيم ومن غير أسماء. عدّله بنفسك: سمّي المتكلمين، ضيف الفواصل، وشيل الكلام المتكرر. '
+          'بعد كده استخدم ChatGPT لتلخيصه، بس النص المتفَرّغ هو المصدر مش التلخيص.'],
+         ['Output has no punctuation and no speaker names. Fix it yourself: label speakers, add punctuation, drop repeats. '
+          'Then use ChatGPT to summarise, but the transcript stays the source.']),
+       S('الكلام لكتابة', 'Speech to text while you write',
+         ['Google Docs فيه Voice Typing (Ctrl+Shift+S) بيدعم العربية، وده أسرع طريقة تكتب بيها مسودة طويلة. '
+          'لازم تنطق علامات الترقيم: «نقطة»، «فاصلة»، «سطر جديد».'],
+         ['Google Docs has Voice Typing (Ctrl+Shift+S) with Arabic support, the fastest way to draft something long. '
+          'You must say punctuation out loud: "period", "comma", "new line".'])],
+      ['سجّل دقيقة من صوتك على الموبايل.', 'ارفع الملف على Google Colab وثبّت whisper.',
+       'فرّغ الملف واختار حجم الموديل.', 'عدّل النص: ترقيم وأسماء.', 'لخّص النص في ٣ نقاط في ChatGPT.'],
+      ['Record one minute of your voice on your phone.', 'Upload the file to Google Colab and install whisper.',
+       'Transcribe it with a chosen model size.', 'Fix punctuation and speaker names.', 'Summarise it into three points in ChatGPT.'],
+      'التفريغ بيغلط في الأسماء والأرقام والكلمات الإنجليزية. أي رقم في التفريغ لازم تسمعه بنفسك قبل ما تستخدمه.',
+      'Transcripts get names, numbers and English words wrong. Verify every number in the transcript with your own ears.',
+      'Whisper · Google Colab · Google Docs',
+      'فرّغ تسجيل دقيقة على Colab بـWhisper، وصحّح النص بنفسك، واكتب ملخص ٣ نقاط. سجّل الوقت اللي خدته التفريغ اليدوي مقارنة بالتفريغ الآلي.',
+      'Transcribe a one-minute recording with Whisper on Colab, correct the text yourself, and write a three-point summary. Note the time difference versus typing it by hand.',
+      [Q('Whisper بيعمل إيه؟',
+         ['يولّد صور', 'يحوّل الكلام المكتوب في الصوت لنص', 'يترجم النصوص'], 1,
+         'Whisper موديل تفريغ صوتي.'),
+       Q('أدق حاجة في التفريغ لازم تراجعها إيه؟',
+         ['الأسماء والأرقام', 'عدد السطور', 'اسم الملف'], 0,
+         'الأسماء والأرقام هي اللي بتتغلط فيها أكتر.'),
+       Q('Voice Typing في Google Docs بيتفعّل بأي اختصار؟',
+         ['Ctrl+Shift+S', 'Ctrl+P', 'Alt+F4'], 0,
+         'Ctrl+Shift+S بيفتح الكتابة بالصوت.')]),
+
+    L(708, 'فيديو بالـAI', 'فيديو بالذكاء الاصطناعي: الأدوات وحدودها',
+      'AI video: what works and what does not',
+      'توليد الفيديو لسه مش بديل للتصوير. هو بيوفر لقطات قصيرة ومشاهد خيالية، ومش بيعمل شخص بيتكلم بشكل مقنع لسه.',
+      'AI video is not a replacement for shooting. It gives you short shots and impossible scenes, not a convincing talking person.',
+      [S('الأدوات', 'The tools',
+         ['Google Flow (في Google Labs) بيدي لقطات ٥-٨ ثواني بجودة عالية، CapCut فيه أدوات ذكاء اصطناعي للقص وإزالة الخلفية وتوليد ترجمة، '
+          'وRunway/Pika فيهم كريديت مجاني محدود.'],
+         ['Google Flow (in Google Labs) gives five-to-eight second shots at good quality, CapCut has AI tools for cutting, background removal and subtitles, '
+          'and Runway/Pika have limited free credits.'],
+         ['Google Flow — لقطات قصيرة', 'CapCut — قص وترجمة تلقائية',
+          'Runway — كريديت محدود', 'Kling — لقطات سينمائية'],
+         ['Google Flow — short shots', 'CapCut — cutting and auto subtitles',
+          'Runway — limited credits', 'Kling — cinematic shots']),
+       S('الاستخدام العملي', 'Practical use',
+         ['أحسن استخدام للفيديو المولّد: لقطة تأسيسية، مشهد خيالي مش متصوّر، أو B-roll لمشروع. '
+          'لو الفيديو فيه شرح، صوّره بنفسك — الصوت والصورة الحقيقيين أوضح وأصدق.'],
+         ['The best use of generated video: an establishing shot, a scene you cannot film, or B-roll. '
+          'If the video teaches something, film yourself; real face and voice are clearer and more trustworthy.']),
+       S('الحدود', 'The limits',
+         ['اللقطات قصيرة جدًا، والاتساق بين اللقطات ضعيف (نفس الشخص بيطلع بشكل مختلف). الكتابة على الشاشة بتطلع مشفّرة. '
+          'أي فيديو فيه وش حقيقي أو علامة تجارية مش هينشر.'],
+         ['Clips are very short and consistency between shots is weak (the same person changes face). On-screen text comes out garbled. '
+          'Any clip with a real face or a brand is not for publishing.'])],
+      ['افتح Google Flow أو CapCut واعمل حساب.', 'ولّد لقطة ٥ ثواني ببرومبت فيه المكان والضوء والحركة.',
+       'نزّلها وحطها في CapCut.', 'ضيف عليها تعليق صوتي من صوتك.', 'صدّر الفيديو ١٠ ثواني.'],
+      ['Open Google Flow or CapCut and sign in.', 'Generate a five-second shot with setting, light and motion in the prompt.',
+       'Download it and bring it into CapCut.', 'Add your own voice-over.', 'Export a ten-second video.'],
+      'الفيديو المولّد مش هيعمل شغل التسويق لوحده. لقطة حلوة من غير فكرة واضحة مش فيديو.',
+      'Generated video does not market anything by itself. A pretty shot with no idea is not a video.',
+      'Google Flow · CapCut · Runway',
+      'ولّد لقطة واحدة ٥ ثواني، ضيفها في CapCut مع تعليق صوتي من صوتك، وصدّر فيديو ١٠ ثواني.',
+      'Generate one five-second shot, put it in CapCut with your own voice-over, and export a ten-second video.',
+      [Q('الفيديو المولّد أحسن استخدام ليه؟',
+         ['شرح طويل', 'لقطة تأسيسية أو B-roll', 'مقابلة مع شخص حقيقي'], 1,
+         'اللقطات القصيرة هي اللي بتنجح فيها الأدوات دي.'),
+       Q('ليه الاتساق مشكلة؟',
+         ['نفس الشخص بيتغيّر شكله بين اللقطات', 'الملفات كبيرة', 'الألوان باهتة'], 0,
+         'اللقطات بتتولد كل واحدة لوحدها، فالشكل بيتغيّر.'),
+       Q('فيديو فيه وش حقيقي — تعمل إيه؟',
+         ['تنشره', 'متنشرهوش', 'تحط فلتر'], 1,
+         'الوجوه الحقيقية مش للنشر من توليد آلي.')]),
+
+    L(709, 'أول كود', 'أول كود: Python على Colab',
+      'First code: Python on Colab',
+      'هتكتب أول ١٠ سطور بايثون في المتصفح من غير ما تنزّل أي برنامج. Colab بيشغّل الكود على سيرفر جوجل ببلاش.',
+      'You will write your first ten lines of Python in the browser without installing anything. Colab runs the code on a free Google server.',
+      [S('Colab إيه بالظبط', 'What Colab is',
+         ['Colab صفحة فيها خلايا كود. تكتب في الخلية وتضغط Shift+Enter فيشتغل الكود ويطلع النتيجة تحت. '
+          'كل خلية ليها ذاكرة مشتركة مع اللي بعدها، زي ملف واحد.'],
+         ['Colab is a page of code cells. Type in a cell, press Shift+Enter, and output appears below. '
+          'Cells share one memory, like one file.']),
+       S('أساسيات بايثون في ١٠ سطور', 'Python basics in ten lines',
+         ['هتحتاج أربع حاجات بس في البداية: متغير (=)، نص بين علامات تنصيص، قائمة بين أقواس مربعة، ودالة print. '
+          'والمتغير في بايثون مش محتاج تعريف نوع.'],
+         ['You need four things to start: a variable (=), a string in quotes, a list in square brackets, and print. '
+          'Python does not need a type declaration.']),
+       S('قراءة الأخطاء', 'Reading errors',
+         ['لما الكود يفشل، Colab بيطبع آخر سطر فيه اسم الخطأ. أشهر خطأين: SyntaxError (نسيت قوس أو نقطتين)، '
+          'وNameError (استخدمت اسم مش معرّف). اقرأ آخر سطر الأول، هو اللي بيقول المشكلة.'],
+         ['When code fails, Colab prints an error with the name on the last line. The two most common: SyntaxError (a missing bracket or colon) '
+          'and NameError (an undefined name). Read the last line first.'])],
+      ['افتح colab.research.google.com واعمل Notebook جديد.', 'اكتب print("أهلاً") وشغّله.',
+       'اعمل متغير name = "عمر" واطبعه.', 'اعمل قائمة فيها ٣ عناصر واطبع طولها بـlen.',
+       'اعمد على خطأ: شيل قوس وشوف رسالة الخطأ.'],
+      ['Open colab.research.google.com and create a new notebook.', 'Type print("hello") and run it.',
+       'Create a variable and print it.', 'Create a list of three items and print len of it.',
+       'Break it on purpose: delete a bracket and read the error message.'],
+      'الخطأ مش فشل، هو رسالة. آخر سطر في رسالة الخطأ هو اللي بيقولك المشكلة فين، وأول سطر بيقولك السطر.',
+      'An error is a message, not a failure. The last line names the problem, the first line names the place.',
+      'Google Colab · Python',
+      'اعمل Notebook على Colab فيه ١٠ سطور: متغيرات، نص، قائمة، print، وحساب بسيط. وشغّله كله من غير أخطاء.',
+      'Create a Colab notebook with ten lines: variables, a string, a list, print, and one calculation. Run it all without errors.',
+      [Q('Colab بيشتغل فين؟',
+         ['على جهازك بعد تنزيل', 'على سيرفر جوجل من المتصفح', 'على الموبايل بس'], 1,
+         'Colab بيشتغل على سيرفر جوجل من المتصفح.'),
+       Q('تشغيل الخلية بأي اختصار؟',
+         ['Shift+Enter', 'Ctrl+S', 'F5'], 0,
+         'Shift+Enter بيشغّل الخلية ويطلع النتيجة تحتها.'),
+       Q('NameError معناها إيه؟',
+         ['اسم مش معرّف', 'قوس ناقص', 'النت مش شغال'], 0,
+         'NameError = استخدمت اسم مش موجود في الذاكرة.')]),
+
+    L(710, 'أول API', 'أول API: تتكلم مع موديل من كودك',
+      'Your first API call',
+      'الـAPI هي إنك تكلّم الموديل من كود بدل الشات. ده اللي بيخليك تبني تطبيق، مش بس تسأل سؤال.',
+      'An API lets your code talk to the model instead of the chat box. That is what turns a question into an app.',
+      [S('المفتاح والموديل', 'Key and model',
+         ['من aistudio.google.com/apikey بتاخد API key مجاني. الكود بيبعت طلب فيه المفتاح والنص، وبيرجع JSON فيه الإجابة. '
+          'المفتاح ده زي كلمة السر: ميتكتبش في كود على GitHub أبدًا.'],
+         ['Get a free API key at aistudio.google.com/apikey. Your code sends a request with the key and the text, and gets JSON back. '
+          'The key is a password: never commit it to GitHub.']),
+       S('أول طلب بـPython', 'A first request in Python',
+         ['المكتبة السهلة هي google-generativeai. بتعرّف الموديل بالمفتاح، وبتبعت prompt، وبترجع نص. '
+          'بعد أول طلب ناجح، جرّب تغيّر الموديل أو تضبط درجة الحرارة (temperature) وتشوف الفرق.'],
+         ['The easy library is google-generativeai. Configure the model with your key, send a prompt, read text back. '
+          'After the first success, try another model or change temperature and compare.'],
+         ['pip install google-generativeai', 'genai.configure(api_key=...)', 'model.generate_content("...")'],
+         ['pip install google-generativeai', 'genai.configure(api_key=...)', 'model.generate_content("...")']),
+       S('الأمان', 'Safety',
+         ['خزّن المفتاح في Colab Secrets (علامة المفتاح في الشمال) واستدعيه بـuserdata.get. لو المفتاح اتنشر، اعمله revoke من نفس الصفحة. '
+          'ولما تشارك Notebook، شيل الخلية اللي فيها المفتاح.'],
+         ['Store the key in Colab Secrets (key icon on the left) and read it with userdata.get. If it leaks, revoke it on the same page. '
+          'When you share a notebook, remove the cell that holds the key.'])],
+      ['خد API key من Google AI Studio.', 'ضيفه في Colab Secrets باسم GOOGLE_API_KEY.',
+       'ثبّت google-generativeai واستدعيه بـuserdata.get.', 'ابعت أول prompt من الكود واطبع الرد.',
+       'جرّب temperature = 0.2 و 0.9 وقارن.'],
+      ['Get an API key from Google AI Studio.', 'Add it to Colab Secrets as GOOGLE_API_KEY.',
+       'Install google-generativeai and read the key with userdata.get.', 'Send your first prompt from code and print the reply.',
+       'Try temperature 0.2 and 0.9 and compare.'],
+      'أي مفتاح بتحطه في الكود مباشرة بيتسرّب. Secrets في Colab أو متغيرات بيئة، وبس.',
+      'Any key hard-coded in a notebook leaks. Secrets in Colab or environment variables, nothing else.',
+      'Google AI Studio API · Google Colab · google-generativeai',
+      'ابعت طلب واحد من Colab لموديل Gemini بمفتاح مخزّن في Secrets، واطبع الرد، وجرّب temperature مختلف مرتين.',
+      'Send one request from Colab to a Gemini model with the key in Secrets, print the reply, and try two different temperatures.',
+      [Q('الـAPI key بيتخزن فين؟',
+         ['في الكود على GitHub', 'في Secrets أو متغيرات بيئة', 'في الشات'], 1,
+         'المفاتيح في Secrets، مش في الكود.'),
+       Q('الـAPI بيفرق عن الشات في إيه؟',
+         ['بيخليك تستخدمه من كود وتعمل تطبيق', 'أرخص بس', 'أسرع بس'], 0,
+         'الـAPI بيدخل الموديل جوه برنامجك.'),
+       Q('temperature عالية بتعمل إيه؟',
+         ['إجابات أكتر تنويعًا وأقل ثباتًا', 'إجابات أطول', 'إجابات أرخص'], 0,
+         'الحرارة العالية بتزود التنويع وتقلل الثبات.')]),
+]

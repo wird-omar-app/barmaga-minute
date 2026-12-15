@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-bm="2026-12-09q">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://accounts.google.com/gsi/client; connect-src 'self' https://qvsyozhqpjgipdcqisux.supabase.co wss://qvsyozhqpjgipdcqisux.supabase.co https://accounts.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://accounts.google.com https://qvsyozhqpjgipdcqisux.supabase.co; base-uri 'self'; form-action 'self' https://accounts.google.com; object-src 'none'">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الذكاء الاصطناعي — المستوى ١٢: الموديلات المفتوحة على Hugging Face</title>
+<meta name="description" content="مستوى ١٢ في الذكاء الاصطناعي: الموديلات المفتوحة على Hugging Face — شرح مكتوب بالعربي والإنجليزي، أدوات مسمّاة، تمرين عملي، وكويز.">
+<meta name="theme-color" content="#070b1f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="الذكاء الاصطناعي — المستوى ١٢: الموديلات المفتوحة على Hugging Face">
+<meta property="og:description" content="مستوى ١٢ في الذكاء الاصطناعي: الموديلات المفتوحة على Hugging Face — شرح مكتوب بالعربي والإنجليزي، أدوات مسمّاة، تمرين عملي، وكويز.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<meta name="author" content="OMAR HANI">
+<meta name="copyright" content="جميع الحقوق محفوظة — عمر هاني — ٢٠٢٦">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=54">
+<link rel="stylesheet" href="mock.css?v=20">
+<link rel="stylesheet" href="theme.css?v=4">
+</head>
+<body data-course="ai" data-lesson="712" data-total="30">
+<script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="mk-top">
+  <div class="mk-in">
+    <a class="back" href="ai.html" aria-label="كل المستويات">&#8592;</a>
+    <details class="drawer mk-menu"><summary class="burger" aria-label="القائمة">☰</summary><nav class="drawer-panel">        <a href="index.html"><span class="n">🏠</span><span>الرئيسية</span></a>
+        <a href="courses.html"><span class="n">🎓</span><span>الكورسات</span></a>
+        <a href="my-courses.html"><span class="n">📚</span><span>دروسي</span></a>
+        <a href="favorites.html"><span class="n">★</span><span>المفضلة</span></a>
+        <a href="tools.html"><span class="n">⌘</span><span>أدوات المبرمج</span></a>
+        <a href="settings.html"><span class="n">⚙️</span><span>الإعدادات</span></a></nav></details>
+    <div class="mk-logo"><a href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى"><img src="assets/mock/logo.webp" alt="برمجة في دقيقة by Omar Hani" width="190" height="52"></a><span class="mk-coach"><i>المدرب</i><b>عمر هاني</b></span></div>
+    <button class="mk-user user-chip" id="authBtn" type="button"><span class="mk-av"><img src="assets/mock/avatar.png" alt="" width="44" height="44" id="mkAv"></span><span class="mk-ut"><small id="mkHi">أهلاً بك</small><b id="authName">دخول بجوجل</b><em id="mkLevel" hidden></em></span></button>
+    <a class="mk-app" href="https://wird-omar-app.github.io/tareeqak/barmaga.apk" download aria-label="حمّل برنامج برمجة في دقيقة على الموبايل" title="حمّل البرنامج على الموبايل"><span class="mk-app-ic" aria-hidden="true">⬇</span><span class="mk-app-tx">حمّل البرنامج</span></a>
+    <a class="mk-pts" href="profile.html" aria-label="النقاط الحالية"><img src="assets/mock/trophy.webp" alt="" width="30" height="32"><span><small>النقاط الحالية</small><b id="mkPts">—</b></span></a>
+  </div>
+</header>
+<main>
+<style>
+.nw-lang{display:flex;gap:6px;margin:0 0 14px}
+.nw-lang button{border:1.5px solid var(--line-2);background:var(--card);color:var(--t-mid);
+  font:inherit;font-size:13px;padding:6px 14px;cursor:pointer}
+.nw-lang button.on{background:var(--mk-cy);border-color:var(--mk-cy);color:#FFF9EA;font-weight:700}
+.nw-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.nw-tools b{font-size:13px;color:var(--t-low);align-self:center}
+.nw-tools span{border:1px dashed var(--line-3);color:var(--mk-cy);border-radius:2px;
+  padding:3px 10px;font-size:13px;direction:ltr}
+.nw-ex{border-right:4px solid var(--mk-cy);background:rgba(190,85,39,.06);padding:12px 14px;margin:14px 0}
+.nw-ex b{color:var(--mk-cy)}
+ol.steps{list-style-type:arabic-indic}
+ol.steps li::marker{color:var(--mk-cy);font-weight:700}
+[data-l]{display:block}
+[data-l="en"]{direction:ltr;text-align:left}
+[data-l="en"] .lcard-head,[data-l="en"] .lcard-head b{text-align:left}
+[data-l="en"] .panel-head{justify-content:flex-start}
+[data-l][hidden]{display:none!important}
+</style>  <div class="course-card"><span class="cc-logo">🤖</span><div class="cc-body"><b>الذكاء الاصطناعي</b><span class="cc-badge">متاح الآن ✓</span><div class="cc-prog"><span id="ccFill"></span></div><div class="cc-meta"><span id="ccCount">المستوى ١٢ من ٣٠</span><span class="cc-chart">▮▮▮</span></div></div></div>
+  <div class="crumb"><a class="bc" href="courses.html"><span class="bc-home">🏠</span><span>الكورسات</span><span class="bc-sep">‹</span><span>الذكاء الاصطناعي</span><span class="bc-sep">‹</span><span class="bc-cur">المستوى ١٢</span></a><span class="pill done" id="donePill" hidden></span></div>
+  <div class="lesson-wrap">
+  <div class="lesson-main">
+  <div id="gate" class="gate" hidden><p>المستوى ده محتاج تسجيل دخول بجوجل واشتراك في الكورس، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، والاشتراك مجاني.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
+  <div class="m-note">فيديو المستوى ده لسه بيتسجّل. الشرح المكتوب بالعربي والإنجليزي والتمرين والكويز شغالين دلوقتي.</div>
+  <div class="tabs" id="lessonTabs" hidden><button class="tab is-active" type="button" data-tab="sharh"><span class="ti">📖</span>شرح المستوى</button><button class="tab" type="button" data-tab="code"><span class="ti">🎯</span>التمرين</button><button class="tab" type="button" data-tab="quiz"><span class="ti">?</span>اختبر فهمك</button></div>
+  <div id="lesson-body">
+  <div class="tabpanel is-active" data-tab="sharh">
+<div class="nw-lang" id="nwLang"><button type="button" data-lang="ar" class="on">العربية</button><button type="button" data-lang="en">English</button></div>  <div data-l="ar">
+    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">الموديلات المفتوحة على Hugging Face</h1></div><p class="panel-body">Hugging Face زي جيت هاب للموديلات: كل موديل ليه صفحة، كارت بيقول هو بيعمل إيه، وزر «جرّبه» بيشغّله في المتصفح.</p><div class="nw-tools"><b>الأدوات / Tools:</b><span>Hugging Face </span><span> transformers </span><span> Google Colab</span></div></div>
+  <section class="read">
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>إزاي تدوّر</b></div><div class="lcard-body">    <p>من models اختار الفلتر: المهمة (text-generation، image-classification، speech-to-text)، اللغة (ar)، والحجم. الموديل الصغير بيشتغل على جهاز عادي، والكبير محتاج GPU.</p>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>تجربة من غير تنزيل</b></div><div class="lcard-body">    <p>صفحة الموديل فيها Inference widget بتكتب فيه نص وتشوف النتيجة. ده أسرع طريقة تقارن موديلين قبل ما تكتب سطر كود.</p>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>الاستخدام من بايثون</b></div><div class="lcard-body">    <p>مكتبة transformers بتعمل pipeline بثلاث سطور: مهمة، موديل، نص. على Colab بيشتغل مجاني بحدود. لو الموديل كبير، اختار نسخة مصغّرة (distilled) بنفس المهمة.</p>
+    <ul class="body-list">
+      <li>pip install transformers</li>
+      <li>pipeline("sentiment-analysis")</li>
+      <li>pipeline("automatic-speech-recognition")</li>
+    </ul>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>الخطوات</b></div><div class="lcard-body"><ol class="steps">
+    <li>افتح huggingface.co واعمل حساب مجاني.</li>
+    <li>افلتر على اللغة ar ومهمة تصنيف النصوص.</li>
+    <li>جرّب موديل من الـwidget من غير كود.</li>
+    <li>على Colab شغّل pipeline بسيط على ٣ جمل.</li>
+    <li>قارن نتيجة الموديلين واكتب مين أدق في العربي.</li>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>تذكر دائمًا</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">أشهر غلطة إنك تنزّل موديل ٧ جيجا على لابتوب. شوف الحجم الأول، وجرّب النسخة الصغيرة قبل الكبيرة.</p></div></div></section>
+  </section>
+  </div>
+  <div data-l="en" hidden>
+    <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1" dir="ltr">Open models on Hugging Face</h1></div><p class="panel-body" dir="ltr">Hugging Face is GitHub for models: each model has a page, a card saying what it does, and a "try it" widget that runs it in the browser.</p><div class="nw-tools"><b>الأدوات / Tools:</b><span>Hugging Face </span><span> transformers </span><span> Google Colab</span></div></div>
+  <section class="read">
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>How to search</b></div><div class="lcard-body">    <p>In models, filter by task (text-generation, image-classification, speech-to-text), language (ar) and size. Small models run on a normal machine; large ones need a GPU.</p>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>Try without downloading</b></div><div class="lcard-body">    <p>A model page has an inference widget: type text, see output. That is the fastest way to compare two models before writing code.</p>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>Using it from Python</b></div><div class="lcard-body">    <p>The transformers library gives you a pipeline in three lines: task, model, text. On Colab it runs free within limits. For big models, pick a distilled version of the same task.</p>
+    <ul class="body-list">
+      <li>pip install transformers</li>
+      <li>pipeline("sentiment-analysis")</li>
+      <li>pipeline("automatic-speech-recognition")</li>
+    </ul>
+</div></section>
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>Steps</b></div><div class="lcard-body"><ol class="steps">
+    <li>Open huggingface.co and create a free account.</li>
+    <li>Filter by language ar and text classification.</li>
+    <li>Try a model in the widget with no code.</li>
+    <li>On Colab run a simple pipeline on three sentences.</li>
+    <li>Compare both models and note which is better in Arabic.</li>
+</ol>
+</div></section>
+  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">🤖</span><b>Remember</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/art/robot.svg" alt="" width="34" height="37"><p class="tip-t">The common mistake is downloading a 7 GB model to a laptop. Check size first, try the small version before the large one.</p></div></div></section>
+  </section>
+  </div>
+  </div>
+  <div class="tabpanel" data-tab="code">
+  <section class="read">
+  <section class="lcard "><div class="lcard-head"><span class="lc-ic">🎯</span><b>التمرين العملي</b></div><div class="lcard-body"><div class="nw-ex"><b>اعمل ده بنفسك:</b><br>قارن موديلين عربيين لمهمة واحدة (تصنيف مشاعر مثلًا) على ٥ جمل، واكتب مين أدق ولماذا.</div><div class="nw-ex" dir="ltr"><b>Do it yourself:</b><br>Compare two Arabic models on the same task (sentiment, for example) across five sentences and write which is more accurate and why.</div></div></section>
+  </section>
+  </div>
+  <div class="tabpanel" data-tab="quiz">
+    <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>
+  <section class="quiz" data-lesson="712">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+    <ol class="q-list">
+      <li class="q" data-a="0">
+        <p class="q-t">Inference widget بيفيد في إيه؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q712-0" value="0"><span>تجربة الموديل قبل ما تكتب كود</span></label>
+          <label><input type="radio" name="q712-0" value="1"><span>تنزيل الموديل</span></label>
+          <label><input type="radio" name="q712-0" value="2"><span>تدريب موديل</span></label>
+        </div>
+        <p class="q-why" hidden>الودجت بيشغّل الموديل في المتصفح على طول.</p>
+      </li>
+      <li class="q" data-a="0">
+        <p class="q-t">الموديل الكبير محتاج إيه؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q712-1" value="0"><span>GPU أو ذاكرة كبيرة</span></label>
+          <label><input type="radio" name="q712-1" value="1"><span>نت أسرع بس</span></label>
+          <label><input type="radio" name="q712-1" value="2"><span>متصفح جديد</span></label>
+        </div>
+        <p class="q-why" hidden>الحجم الكبير محتاج عتاد أقوى.</p>
+      </li>
+      <li class="q" data-a="0">
+        <p class="q-t">مكتبة transformers بتشتغل بأي شكل؟</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q712-2" value="0"><span>pipeline بمهمة وموديل ونص</span></label>
+          <label><input type="radio" name="q712-2" value="1"><span>لازم تكتب شبكة عصبية من الصفر</span></label>
+          <label><input type="radio" name="q712-2" value="2"><span>بس من الموبايل</span></label>
+        </div>
+        <p class="q-why" hidden>الـpipeline بتختصر الخطوات في سطرين.</p>
+      </li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
+  </div>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="ai-11.html"><small>المستوى اللي فات</small>رسائل النظام</a>
+    <a class="next" href="ai-13.html"><small>المستوى الجاي</small>تجهيز البيانات</a>
+  </nav>
+  </div>
+  <aside class="side" id="side">
+    <div class="side-card">
+      <div class="side-head"><b>الذكاء الاصطناعي</b><small>٣٠ مستوى · شرح وتطبيق وكويز</small></div>
+      <div class="side-bar"><span id="sideFill"></span></div>
+      <div class="side-count" id="sideCount">المستوى ١٢ من ٣٠</div>
+      <nav class="side-list">
+        <a href="ai-01.html" data-lesson="701"><span class="sn">١</span><span class="st">یعنی إیه ذكاء اصطناعي</span></a>
+        <a href="ai-02.html" data-lesson="702"><span class="sn">٢</span><span class="st">تشريح البرومبت</span></a>
+        <a href="ai-03.html" data-lesson="703"><span class="sn">٣</span><span class="st">البرومبت المتقدم</span></a>
+        <a href="ai-04.html" data-lesson="704"><span class="sn">٤</span><span class="st">AI في الشغل اليومي</span></a>
+        <a href="ai-05.html" data-lesson="705"><span class="sn">٥</span><span class="st">تحليل ملفات طويلة</span></a>
+        <a href="ai-06.html" data-lesson="706"><span class="sn">٦</span><span class="st">توليد الصور</span></a>
+        <a href="ai-07.html" data-lesson="707"><span class="sn">٧</span><span class="st">صوت ونص</span></a>
+        <a href="ai-08.html" data-lesson="708"><span class="sn">٨</span><span class="st">فيديو بالـAI</span></a>
+        <a href="ai-09.html" data-lesson="709"><span class="sn">٩</span><span class="st">أول كود</span></a>
+        <a href="ai-10.html" data-lesson="710"><span class="sn">١٠</span><span class="st">أول API</span></a>
+        <a href="ai-11.html" data-lesson="711"><span class="sn">١١</span><span class="st">رسائل النظام</span></a>
+        <a href="ai-12.html" class="on" data-lesson="712"><span class="sn">١٢</span><span class="st">موديلات Hugging Face</span></a>
+        <a href="ai-13.html" data-lesson="713"><span class="sn">١٣</span><span class="st">تجهيز البيانات</span></a>
+        <a href="ai-14.html" data-lesson="714"><span class="sn">١٤</span><span class="st">أول موديل</span></a>
+        <a href="ai-15.html" data-lesson="715"><span class="sn">١٥</span><span class="st">التقييم</span></a>
+        <a href="ai-16.html" data-lesson="716"><span class="sn">١٦</span><span class="st">الانحدار الخطي</span></a>
+        <a href="ai-17.html" data-lesson="717"><span class="sn">١٧</span><span class="st">الشجرة والغابة</span></a>
+        <a href="ai-18.html" data-lesson="718"><span class="sn">١٨</span><span class="st">TF-IDF</span></a>
+        <a href="ai-19.html" data-lesson="719"><span class="sn">١٩</span><span class="st">تصنيف التقييمات</span></a>
+        <a href="ai-20.html" data-lesson="720"><span class="sn">٢٠</span><span class="st">التضمين</span></a>
+        <a href="ai-21.html" data-lesson="721"><span class="sn">٢١</span><span class="st">RAG</span></a>
+        <a href="ai-22.html" data-lesson="722"><span class="sn">٢٢</span><span class="st">شات بوت</span></a>
+        <a href="ai-23.html" data-lesson="723"><span class="sn">٢٣</span><span class="st">الوكلاء</span></a>
+        <a href="ai-24.html" data-lesson="724"><span class="sn">٢٤</span><span class="st">الأتمتة</span></a>
+        <a href="ai-25.html" data-lesson="725"><span class="sn">٢٥</span><span class="st">أمان التطبيقات</span></a>
+        <a href="ai-26.html" data-lesson="726"><span class="sn">٢٦</span><span class="st">التكلفة والسرعة</span></a>
+        <a href="ai-27.html" data-lesson="727"><span class="sn">٢٧</span><span class="st">تقييم المخرجات</span></a>
+        <a href="ai-28.html" data-lesson="728"><span class="sn">٢٨</span><span class="st">الخصوصية</span></a>
+        <a href="ai-29.html" data-lesson="729"><span class="sn">٢٩</span><span class="st">النشر</span></a>
+        <a href="ai-30.html" data-lesson="730"><span class="sn">٣٠</span><span class="st">المشروع النهائي</span></a>
+      </nav>
+    </div>
+  </aside>
+  </div>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في مستوى؟ ابعت إيميل، وهنرد عليك.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+    </div>
+  </section>
+<script>/* تبديل لغة نص الدرس: عربي / English */
+(function(){var K='bm_lang';
+function set(l){var ar=document.querySelectorAll('[data-l="ar"]'),en=document.querySelectorAll('[data-l="en"]');
+for(var i=0;i<ar.length;i++)ar[i].hidden=(l==='en');
+for(var j=0;j<en.length;j++)en[j].hidden=(l!=='en');
+var bs=document.querySelectorAll('#nwLang button');
+for(var k=0;k<bs.length;k++)bs[k].classList.toggle('on',bs[k].getAttribute('data-lang')===l);
+try{localStorage.setItem(K,l);}catch(e){}}
+var saved='ar';try{saved=localStorage.getItem(K)||'ar';}catch(e){}
+var bar=document.getElementById('nwLang');
+if(bar)bar.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.getAttribute('data-lang'));});
+set(saved);})();
+</script></main>
+<script>/* حماية المحتوى: منع النسخ والقص والقائمة اليمين، ما عدا الكود والمحرر */
+(function(){var ok=function(t){return !!(t&&t.closest&&t.closest('pre,code,textarea,.code,.editor,.ht-editor,input,[contenteditable="true"]'));};
+["copy","cut"].forEach(function(ev){document.addEventListener(ev,function(e){if(!ok(e.target)){e.preventDefault();}},true);});
+document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventDefault();}},true);})();</script>
+<footer class="sig"><div class="sig-in"><span class="sig-name">OMAR HANI</span><span class="sig-tag">تعلم .. طور نفسك .. حقق أحلامك</span><span class="sig-bars"><i></i><i></i><i></i></span></div><div class="sig-links"><a href="privacy.html">سياسة الخصوصية</a><a href="rights.html">حقوق المحتوى والشروط</a><span class="sig-cr">جميع الحقوق محفوظة — عمر هاني — ٢٠٢٦</span></div></footer>
+</div>
+<nav class="mk-tabs" aria-label="التنقل الرئيسي"><div class="mk-tabs-in">
+<a href="index.html" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 11h2.5v9h5v-6h3v6h5v-9H21z"/></svg><span>الرئيسية</span></a>
+<a href="courses.html" data-tab="courses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 8.5l11 5.5 9-4.5V15h2V8.5zM5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.5z"/></svg><span>الكورسات</span></a>
+<a href="my-courses.html" data-tab="lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm6 4v8l6-4z"/></svg><span>دروسي</span></a>
+<a href="favorites.html" data-tab="favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg><span>المفضلة</span></a>
+<a href="settings.html" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.400 13a7.500 7.500 0 0 0 0-2l2.100-1.600-2-3.500-2.500 1a7.600 7.600 0 0 0-1.700-1L15 3.200h-4l-.4 2.700a7.600 7.600 0 0 0-1.700 1l-2.500-1-2 3.500L6.600 11a7.500 7.500 0 0 0 0 2l-2.100 1.600 2 3.500 2.500-1c.5.400 1.100.7 1.700 1l.4 2.700h4l.4-2.700c.6-.3 1.200-.6 1.700-1l2.500 1 2-3.500zM13 15.500a3.500 3.500 0 1 1 0-7 3.500 3.500 0 0 1 0 7z" transform="translate(-1 0)"/></svg><span>الإعدادات</span></a>
+</div></nav>
+<script src="config.js?v=3"></script>
+<script src="hints.js?v=4"></script>
+<script src="video-gate.js?v=8"></script>
+<script src="auth.js?v=36"></script>
+<script src="checks.js?v=5"></script>
+<script src="app.js?v=11"></script>
+<script src="path.js?v=1"></script>
+<script src="path-ui.js?v=1"></script>
+<script src="shell.js?v=6"></script>
+</body>
+</html>

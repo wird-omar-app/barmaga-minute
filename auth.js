@@ -454,9 +454,9 @@
 
   /* ---------- الاشتراك في الكورسات (مجاني، بضغطة) ---------- */
   var ADMIN_EMAIL = 'omarhani572011@gmail.com';
-  var COURSE_RANGES = { python: [0, 100], data: [101, 200], exp: [201, 300], html: [301, 400], security: [401, 500], art: [501, 600], video: [601, 700] };
-  var COURSE_NAMES = { python: 'بايثون من الصفر', data: 'تحليل البيانات من الصفر', exp: 'بناء الخبرات', html: 'HTML وCSS', security: 'الأمن السيبراني', art: 'الرسم الرقمي', video: 'مونتاج الفيديو' };
-  function courseStart(c) { return c === 'data' ? 101 : (c === 'exp' ? 201 : (c === 'html' ? 301 : (c === 'security' ? 401 : (c === 'art' ? 501 : (c === 'video' ? 601 : 1))))); }
+  var COURSE_RANGES = { python: [0, 100], data: [101, 200], exp: [201, 300], html: [301, 400], security: [401, 500], art: [501, 600], video: [601, 700], ai: [701, 731], ai: [701, 731]};
+  var COURSE_NAMES = { python: 'بايثون من الصفر', data: 'تحليل البيانات من الصفر', exp: 'بناء الخبرات', html: 'HTML وCSS', security: 'الأمن السيبراني', art: 'الرسم الرقمي', video: 'مونتاج الفيديو', ai: 'الذكاء الاصطناعي', ai: 'الذكاء الاصطناعي'};
+  function courseStart(c) { var r = COURSE_RANGES[c]; return r ? r[0] + 1 : 1; }
   function loadEnrollments() {
     return rest('bm_enrollments?select=course').then(function (rows) {
       return (rows || []).map(function (r) { return r.course; });

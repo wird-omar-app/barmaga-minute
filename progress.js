@@ -41,7 +41,8 @@
     { id: 'html',     name: 'HTML وCSS',              from: 301, to: 330, href: 'ht-01.html' },
     { id: 'security', name: 'الأمن السيبراني',         from: 401, to: 430, href: 'sec-01.html' },
     { id: 'art',      name: 'الرسم الرقمي',           from: 501, to: 530, href: 'art-01.html' },
-    { id: 'video',    name: 'مونتاج الفيديو',          from: 601, to: 630, href: 'vid-01.html' }
+    { id: 'video',    name: 'مونتاج الفيديو',          from: 601, to: 630, href: 'vid-01.html' },
+    { id: 'ai', name: 'الذكاء الاصطناعي', from: 701, to: 730, href: 'ai-01.html' },
   ];
 
   var BADGES = [
