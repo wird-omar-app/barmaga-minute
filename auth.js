@@ -89,9 +89,27 @@
         .catch(function () { return null; });
     });
   }
-  function displayName(u) {
+  var NAME_KEY = 'bm_name_v1';
+  function cachedName() { try { return localStorage.getItem(NAME_KEY) || ''; } catch (e) { return ''; } }
+  function setCachedName(n) {
+    n = String(n || '').trim().slice(0, 40);
+    if (!n) return;
+    try { localStorage.setItem(NAME_KEY, n); } catch (e) {}
+    var nm = document.getElementById('authName');
+    if (nm) nm.textContent = n;
+  }
+  function metaName(u) {
     var m = (u && u.user_metadata) || {};
-    return (m.full_name || m.name || (u && u.email ? u.email.split('@')[0] : '') || 'متعلم').slice(0, 40);
+    var full = (m.full_name || m.name || '').trim();
+    var two = ((m.given_name || '') + ' ' + (m.family_name || '')).trim();
+    return full || two;
+  }
+  function displayName(u) {
+    var c = cachedName();
+    if (c) return c;
+    var n = metaName(u);
+    if (n) return n.slice(0, 40);
+    return ((u && u.email ? u.email.split('@')[0] : '') || 'متعلم').slice(0, 40);
   }
   var gsiLoading = null;
   function loadGsi() {
@@ -561,10 +579,14 @@
           toast('تم تسجيل الدخول ✓ أهلاً ' + displayName(u));
         }
       } catch (e) {}
-      if (u) loadProfile().then(function (p) {
-        paintGreet(p, u);
-        if (!p || !p.first_name) maybeProfileModal(u, p);
-      });
+      if (u) {
+        var mn = metaName(u);
+        if (!cachedName() && mn) setCachedName(mn);
+        loadProfile().then(function (p) {
+          paintGreet(p, u);
+          if (!p || !p.first_name) maybeProfileModal(u, p);
+        });
+      }
       var lesson = parseInt(document.body.getAttribute('data-lesson') || '0', 10);
       var course = document.body.getAttribute('data-course') || 'python';
       var range = courseRange(course);
@@ -670,10 +692,18 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  var profilePromise = null;
   function loadProfile() {
-    return rest('bm_profiles?select=id,display_name,first_name,last_name,phone,role,award_sealed&limit=1').then(function (rows) {
-      return (rows && rows[0]) || null;
-    }).catch(function () { return null; });
+    if (profilePromise) return profilePromise;
+    profilePromise = rest('bm_profiles?select=id,display_name,first_name,last_name,phone,role,award_sealed&limit=1').then(function (rows) {
+      var p = (rows && rows[0]) || null;
+      if (p) {
+        var nm = ((p.first_name || '') + ' ' + (p.last_name || '')).trim() || p.display_name || '';
+        if (nm) setCachedName(nm);
+      }
+      return p;
+    }).catch(function () { profilePromise = null; return null; });
+    return profilePromise;
   }
   function firstNameOf(p, u) {
     if (p && p.first_name) return String(p.first_name).slice(0, 30);
@@ -739,6 +769,7 @@
       }).then(function () {
         try { localStorage.removeItem(PROFILE_LATER); } catch (e) {}
         closeProfile();
+        setCachedName((fn + ' ' + ln).trim());
         paintGreet({ first_name: fn }, u);
         toast('\u062a\u0645\u0627\u0645 \u064a\u0627 ' + fn + '\u060c \u0627\u062a\u0633\u062c\u0644\u062a.');
       }).catch(function () {
@@ -748,5 +779,5 @@
       });
     };
   }
-  window.BM_auth = { leaderboard: leaderboard, awards: awards, getSession: getSession, signIn: signIn, signOut: signOut, authUser: authUser, loadProgress: loadProgress, profile: loadProfile, save: saveProgress, toast: toast, rpc: rest };
+  window.BM_auth = { leaderboard: leaderboard, awards: awards, getSession: getSession, signIn: signIn, signOut: signOut, authUser: authUser, loadProgress: loadProgress, profile: loadProfile, save: saveProgress, toast: toast, rpc: rest, displayName: displayName, setCachedName: setCachedName, cachedName: cachedName };
 })();

@@ -178,41 +178,13 @@
     var signed = false;
     try { signed = !!A.getSession(); } catch (e) {}
     if (!signed) return;
-    var claimed = false;
-    try { claimed = sessionStorage.getItem('bm_badge_claim') === '1'; } catch (e) {}
 
-    /* لقطة ترتيب يومية (مرة كل يوم) — منها بتتحسب شارات القمة */
-    var snapP = Promise.resolve(null);
-    try {
-      var today = new Date().toISOString().slice(0, 10);
-      if (sessionStorage.getItem('bm_rank_snap') !== today) {
-        snapP = A.rpc('rpc/bm_rank_snapshot', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}'
-        }).then(function (r) {
-          try { sessionStorage.setItem('bm_rank_snap', today); } catch (e) {}
-          return r;
-        }).catch(function () { return null; });
-      }
-    } catch (e) {}
-
-    var step = claimed ? Promise.resolve(null) : A.rpc('rpc/bm_badge_claim_all', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}'
-    }).catch(function () { return null; });
-
-    snapP.then(function () { return step; }).then(function (res) {
-      try { sessionStorage.setItem('bm_badge_claim', '1'); } catch (e) {}
-      if (res && res.claimed > 0) {
-        try { A.toast('+' + res.points + ' نقطة — ' + res.claimed + ' شارة جديدة'); } catch (e) {}
-      }
-      return Promise.all([
-        A.rpc('bm_badges?select=code,name,hint,img,soon,grp,ord&active=eq.true&order=ord'),
-        A.rpc('bm_badge_awards?select=code,rank,points'),
-        A.rpc('rpc/bm_badge_progress', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}'
-        }).catch(function () { return []; })
-      ]);
-    }).then(function (r) {
-      if (!r) return;
+    /* ١) اعرض الشارات على طول من البيانات المحفوظة */
+    Promise.all([
+      A.rpc('bm_badges?select=code,name,hint,img,soon,grp,ord&active=eq.true&order=ord'),
+      A.rpc('bm_badge_awards?select=code,rank,points'),
+      A.rpc('rpc/bm_badge_progress', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }).catch(function () { return []; })
+    ]).then(function (r) {
       STATE.badges = r[0] || [];
       STATE.got = {};
       (r[1] || []).forEach(function (a) { STATE.got[a.code] = a; });
@@ -221,7 +193,39 @@
       STATE.byCode = {};
       STATE.badges.forEach(function (b) { STATE.byCode[b.code] = b; });
       paint();
+      background();
     }).catch(function () {});
+  }
+
+  /* ٢) في الخلفية: لقطة الترتيب اليومية + استلام الشارات الجديدة (مش بتأخر الرسم) */
+  function background() {
+    var today = new Date().toISOString().slice(0, 10);
+    try {
+      if (sessionStorage.getItem('bm_rank_snap') !== today) {
+        A.rpc('rpc/bm_rank_snapshot', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+          .then(function () { try { sessionStorage.setItem('bm_rank_snap', today); } catch (e) {} })
+          .catch(function () {});
+      }
+    } catch (e) {}
+    var claimed = false;
+    try { claimed = sessionStorage.getItem('bm_badge_claim') === '1'; } catch (e) {}
+    if (claimed) return;
+    A.rpc('rpc/bm_badge_claim_all', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+      .then(function (res) {
+        try { sessionStorage.setItem('bm_badge_claim', '1'); } catch (e) {}
+        if (!res || !res.claimed) return;
+        try { A.toast('+' + res.points + ' نقطة — ' + res.claimed + ' شارة جديدة'); } catch (e) {}
+        return Promise.all([
+          A.rpc('bm_badge_awards?select=code,rank,points'),
+          A.rpc('rpc/bm_badge_progress', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }).catch(function () { return []; })
+        ]).then(function (r) {
+          STATE.got = {};
+          (r[0] || []).forEach(function (a) { STATE.got[a.code] = a; });
+          STATE.prog = {};
+          (r[1] || []).forEach(function (p) { STATE.prog[p.code] = p; });
+          paint();
+        });
+      }).catch(function () {});
   }
 
   function boot() {

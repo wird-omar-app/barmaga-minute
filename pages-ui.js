@@ -115,7 +115,7 @@
         var nm = p && p.first_name ? (p.first_name + ' ' + (p.last_name || '')).trim() : (p && p.display_name) || m.full_name || 'متعلم برمجة في دقيقة';
         $('pfName').textContent = nm;
         $('pfAcctB').innerHTML = '<dl class="mk-dl"><dt>الاسم</dt><dd>' + esc(nm) + '</dd><dt>الإيميل</dt><dd>' + esc(u.email || '—') + '</dd><dt>الموبايل</dt><dd>' + esc((p && p.phone) || '—') + '</dd></dl>';
-        if (A.leaderboard) A.leaderboard().then(function (rows) {
+        if (A.leaderboard && st.points > 0) A.leaderboard().then(function (rows) {
           var top = rows && rows[0];
           var dn = p && p.display_name;
           var king = top && st.points > 0 && top.points === st.points && (!dn || top.display_name === dn);

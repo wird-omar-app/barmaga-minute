@@ -183,3 +183,36 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
+/* ---------- شاشة الافتتاح: «أهلاً + الاسم» في النص، وبعدها يطلع لفوق ويستقر في الهيدر ---------- */
+(function () {
+  'use strict';
+  function boot() {
+    try {
+      if (!localStorage.getItem('bm_session_qvsyozh')) return;
+      if (sessionStorage.getItem('bm_splash') === '1') return;
+      var nm = localStorage.getItem('bm_name_v1') || '';
+      if (!nm) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      sessionStorage.setItem('bm_splash', '1');
+      var st = document.createElement('style');
+      st.textContent =
+        '#bmSplash{position:fixed;inset:0;z-index:9997;pointer-events:none;display:flex;flex-direction:column;' +
+        'align-items:center;justify-content:center;gap:6px;background:var(--bg,#0b1220);color:inherit;' +
+        'font-family:inherit;transition:transform .62s cubic-bezier(.22,.8,.25,1),opacity .62s ease}' +
+        '#bmSplash small{font-size:.85rem;opacity:.6}' +
+        '#bmSplash b{font-size:1.5rem;font-weight:800;letter-spacing:.2px}' +
+        '@media(max-width:430px){#bmSplash b{font-size:1.3rem}}';
+      document.head.appendChild(st);
+      var o = document.createElement('div');
+      o.id = 'bmSplash';
+      o.innerHTML = '<small>أهلاً</small><b></b>';
+      o.querySelector('b').textContent = nm;
+      document.body.appendChild(o);
+      setTimeout(function () { o.style.transform = 'translateY(-40vh)'; o.style.opacity = '0'; }, 850);
+      setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 1650);
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
