@@ -90,7 +90,7 @@
     var letters = ['A', 'B', 'C', 'D', 'E', 'F'];
     state.items.forEach(function (it, qi) {
       out.push('<li class="q ex-q" data-i="' + qi + '">');
-      out.push('<div class="ex-qhead"><span>Question ' + (qi + 1) + ' / ' + N + '</span></div>');
+      out.push('<div class="ex-qhead"><span dir="ltr" style="display:inline-block;text-align:left;color:#4a3b28;opacity:.85;font-weight:700">Question ' + (qi + 1) + ' / ' + N + '</span></div>');
       out.push('<p class="q-t" dir="ltr" style="text-align:left">' + esc(it.q) + '</p>');
       out.push('<div class="q-opts ex-opts">');
       it.opts.forEach(function (o, oi) {
