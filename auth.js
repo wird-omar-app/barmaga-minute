@@ -474,10 +474,16 @@
   var ADMIN_EMAIL = 'omarhani572011@gmail.com';
   var COURSE_RANGES = {python: [0, 100], data: [101, 200], exp: [201, 300], html: [301, 400], security: [401, 500], art: [501, 600], video: [601, 700], ai: [701, 731], mobile: [801, 831], cloud: [901, 931], games: [1001, 1031], db: [1101, 1131], secadv: [1201, 1231]};
   var COURSE_NAMES = {python: 'بايثون من الصفر', data: 'تحليل البيانات من الصفر', exp: 'بناء الخبرات', html: 'HTML وCSS', security: 'الأمن السيبراني', art: 'الرسم الرقمي', video: 'مونتاج الفيديو', ai: 'الذكاء الاصطناعي', mobile: 'مطور الموبايل', cloud: 'خبير السحابة', games: 'مطور الألعاب', db: 'قواعد البيانات', secadv: 'الأمن المتقدم'};
+  /* أسماء الكورسات في الصفحات مختلفة عن أكوادها في الداتابيز (mob/cld/gam/dbs/adv).
+     من غير الخريطة دي الطالب مش يقدر يسجّل في الكورسات الستة الجديدة. */
+  var COURSE_ALIAS = { mobile: 'mob', cloud: 'cld', games: 'gam', db: 'dbs', secadv: 'adv' };
+  var COURSE_ALIAS_REV = {};
+  (function () { for (var k in COURSE_ALIAS) COURSE_ALIAS_REV[COURSE_ALIAS[k]] = k; })();
+  function dbCourse(c) { return COURSE_ALIAS[c] || c; }
   function courseStart(c) { var r = COURSE_RANGES[c]; if (!r) return 1; return c === 'python' ? r[0] + 1 : r[0]; }
   function loadEnrollments() {
     return rest('bm_enrollments?select=course').then(function (rows) {
-      return (rows || []).map(function (r) { return r.course; });
+      return (rows || []).map(function (r) { return COURSE_ALIAS_REV[r.course] || r.course; });
     }).catch(function () { return null; });
   }
   function enrollIn(course) {
@@ -486,7 +492,7 @@
       return rest('bm_enrollments?on_conflict=user_id,course', {
         method: 'POST',
         headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
-        body: JSON.stringify([{ user_id: u.id, course: course }])
+        body: JSON.stringify([{ user_id: u.id, course: dbCourse(course) }])
       }).then(function () { return { ok: true }; }, function (e) {
         return { ok: false, error: String((e && e.message) || e) };
       });
