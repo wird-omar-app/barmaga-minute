@@ -45,6 +45,7 @@
     { id: 'ai', name: 'الذكاء الاصطناعي', from: 701, to: 730, href: 'ai-01.html' },
     { id: 'mobile', name: 'مطور الموبايل', from: 801, to: 830, href: 'mob-01.html' },
     { id: 'cloud', name: 'خبير السحابة', from: 901, to: 930, href: 'cld-01.html' },
+    { id: 'games', name: 'مطور الألعاب', from: 1001, to: 1030, href: 'gam-01.html' },
   ];
 
   var BADGES = [
