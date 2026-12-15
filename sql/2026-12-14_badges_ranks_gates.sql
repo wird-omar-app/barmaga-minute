@@ -244,8 +244,13 @@ begin
     where l.course <> 'exp'
       and not exists (select 1 from public.bm_progress g where g.user_id = p_uid and g.lesson = l.lesson)
   ) then return false; end if;
+  /* شارات المسار نفسه (٢٠١-٢١٦) وشارة الدروس اللي مستحيلة بره المسار مش شروط،
+     وإلا البوابة تبقى دائرية: لازم تخلّص المسار عشان تفتح المسار */
   if exists (
-    select 1 from public.bm_badges b where not public.bm_badge_achieved(b.code, p_uid)
+    select 1 from public.bm_badges b
+    where coalesce(b.course, '') <> 'exp'
+      and not (b.kind = 'lessons' and b.threshold > (select count(*) from public.bm_lessons where course <> 'exp'))
+      and not public.bm_badge_achieved(b.code, p_uid)
   ) then return false; end if;
   return true;
 end $$;
