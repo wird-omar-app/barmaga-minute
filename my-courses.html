@@ -54,9 +54,12 @@ function apply(){
   Array.prototype.forEach.call(document.querySelectorAll(".mk-c"), function(c){
     var id = c.getAttribute("data-course");
     var show = !!(en && id && en[id]);
-    /* .mk-c عليها display:flex في الـCSS، فالـhidden لوحده مش بيخفي الكارت.
-       بنخفي بالـinline style كمان عشان الفلترة تشتغل فعلاً. */
-    c.hidden = !show; c.style.display = show ? '' : 'none'; if (show) any = true;
+    /* .mk-c عليها display:flex !important في الـCSS، فالـhidden والـinline
+       العادي مش بيخفوا الكارت. بنخفي بـ!important عشان الفلترة تشتغل فعلاً. */
+    c.hidden = !show;
+    if (show) c.style.removeProperty('display');
+    else c.style.setProperty('display', 'none', 'important');
+    if (show) any = true;
   });
   var e = document.getElementById("mkEmpty"); if (e) e.hidden = any;
 }
