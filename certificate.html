@@ -75,6 +75,9 @@
   };
   var BM_SLUG = (new URLSearchParams(location.search).get('course') || 'python').toLowerCase();
   var BM_META = BM_COURSES[BM_SLUG] || BM_COURSES.python;
+  (function () {
+    try { document.title = 'شهادة إتمام ' + BM_META.name + ' — برمجة في دقيقة'; } catch (e) {}
+  })();
   var COURSE = { id: BM_META.code, slug: BM_SLUG, name: BM_META.name, levels: BM_META.levels, examLesson: BM_META.examLesson, first: BM_META.first };
   var NAMES = { python: 'بايثون', data: 'تحليل البيانات', html: 'HTML', css: 'CSS',
                 video: 'المونتاج', art: 'الرسم الرقمي', security: 'الأمن السيبراني' };

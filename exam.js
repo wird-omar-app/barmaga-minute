@@ -21,6 +21,15 @@
   };
   var BM_SLUG = (new URLSearchParams(location.search).get('course') || 'python').toLowerCase();
   var BM_META = BM_COURSES[BM_SLUG] || BM_COURSES.python;
+  /* العنوان والكورس في الصفحة يتبعوا ?course= */
+  (function () {
+    try {
+      var t = 'الامتحان النهائي — ' + BM_META.name;
+      document.title = t;
+      var og = document.querySelector('meta[property="og:title"]'); if (og) og.setAttribute('content', t);
+      var pill = document.querySelector('.crumb .pill'); if (pill) pill.textContent = BM_META.name;
+    } catch (e) {}
+  })();
   var COURSE_ID = BM_META.code;
   var EXAM_LESSON = BM_META.examLesson;
   var LEVELS = BM_META.levels;
