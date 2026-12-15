@@ -128,7 +128,7 @@
         var st = document.createElement('style');
         st.id = 'bmSigCss';
         st.textContent =
-          '.bm-sig-top{text-align:center;padding:7px 0 1px;font-family:"Great Vibes",cursive;font-size:13.5px;letter-spacing:.3px;opacity:.62;color:#e7ecf5}' +
+          '.bm-sig-top{text-align:center;padding:7px 0 1px;font-family:"Great Vibes",cursive;font-size:13.5px;letter-spacing:.3px;opacity:.55;color:inherit}' +
           '.bm-wisdom{text-align:center;padding:0 12px 14px}' +
           '.bm-wisdom p{margin:0 0 6px;font-size:.82rem;opacity:.72}' +
           '.bm-wisdom .bm-wisdom-sig{font-size:.82rem;opacity:.8}' +
