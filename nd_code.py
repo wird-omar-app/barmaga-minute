@@ -189,9 +189,9 @@ CODE = {
         'print("project live")',
     ],
     801: [
-        'tools = [\'Flutter\', \'Dart\', \'Firebase\']',
+        'tools = [\"Flutter\", \"Dart\", \"Firebase\"]',
         'for t in tools:',
-        '    print(t, \'-> one app, two stores\')',
+        '    print(t, \"-> one app, two stores\")',
     ],
     802: [
         'flutter --version',
@@ -205,14 +205,14 @@ CODE = {
     ],
     804: [
         'void main() {',
-        '  var name = \'Omar\';',
-        '  print(\'hello $name\');',
+        '  var name = \"Omar\";',
+        '  print(\"hello $name\");',
         '}',
     ],
     805: [
         'Widget build(BuildContext c) {',
         '  return Scaffold(',
-        '    body: Text(\'hello\'),',
+        '    body: Text(\"hello\"),',
         '  );',
         '}',
     ],
@@ -225,8 +225,8 @@ CODE = {
     ],
     807: [
         'Column(children: [',
-        '  Row(children: [Icon(Icons.star), Text(\'5\')]),',
-        '  Stack(children: [Text(\'a\'), Text(\'b\')]),',
+        '  Row(children: [Icon(Icons.star), Text(\"5\")]),',
+        '  Stack(children: [Text(\"a\"), Text(\"b\")]),',
         '])',
     ],
     808: [
@@ -243,7 +243,7 @@ CODE = {
     810: [
         'final form = GlobalKey<FormState>();',
         'TextFormField(validator: (v) =>',
-        '  v!.isEmpty ? \'required\' : null)',
+        '  v!.isEmpty ? \"required\" : null)',
         'form.currentState!.validate();',
     ],
     811: [
@@ -251,7 +251,7 @@ CODE = {
         'flutter:',
         '  assets:',
         '    - assets/logo.png',
-        'Image.asset(\'assets/logo.png\')',
+        'Image.asset(\"assets/logo.png\")',
     ],
     812: [
         '# pubspec.yaml',
@@ -261,13 +261,13 @@ CODE = {
     ],
     813: [
         'final p = await SharedPreferences.getInstance();',
-        'await p.setString(\'token\', \'abc\');',
-        'print(p.getString(\'token\'));',
+        'await p.setString(\"token\", \"abc\");',
+        'print(p.getString(\"token\"));',
     ],
     814: [
         'final r = await http.get(Uri.parse(url));',
         'final data = jsonDecode(r.body);',
-        'print(data[\'title\']);',
+        'print(data[\"title\"]);',
     ],
     815: [
         'ChangeNotifierProvider(',
@@ -294,8 +294,8 @@ CODE = {
     ],
     819: [
         'await FirebaseFirestore.instance',
-        '    .collection(\'orders\')',
-        '    .add({\'item\': \'book\', \'qty\': 2});',
+        '    .collection(\"orders\")',
+        '    .add({\"item\": \"book\", \"qty\": 2});',
     ],
     820: [
         'final f = await ImagePicker()',
@@ -322,15 +322,15 @@ CODE = {
         '// then open Flutter DevTools',
     ],
     825: [
-        'testWidgets(\'shows title\', (t) async {',
+        'testWidgets(\"shows title\", (t) async {',
         '  await t.pumpWidget(MyApp());',
-        '  expect(find.text(\'hello\'), findsOneWidget);',
+        '  expect(find.text(\"hello\"), findsOneWidget);',
         '});',
     ],
     826: [
         'MaterialApp(',
-        '  locale: Locale(\'ar\'),',
-        '  supportedLocales: [Locale(\'ar\'), Locale(\'en\')],',
+        '  locale: Locale(\"ar\"),',
+        '  supportedLocales: [Locale(\"ar\"), Locale(\"en\")],',
         ')',
     ],
     827: [
@@ -349,14 +349,14 @@ CODE = {
     ],
     830: [
         'flutter build appbundle',
-        'git add . && git commit -m \'v1\'',
+        'git add . && git commit -m \"v1\"',
         '# Play Console -> internal test',
     ],
     901: [
-        'aws = \'EC2, S3, RDS\'',
-        'gcp = \'Cloud Run, Cloud SQL\'',
-        'print(aws, \'|\', gcp)',
-        'print(\'front: Supabase + Cloud Run\')',
+        'aws = \"EC2, S3, RDS\"',
+        'gcp = \"Cloud Run, Cloud SQL\"',
+        'print(aws, \"|\", gcp)',
+        'print(\"front: Supabase + Cloud Run\")',
     ],
     902: [
         'gcloud auth login',
@@ -374,7 +374,7 @@ CODE = {
         'sudo ufw allow 22 && sudo ufw enable',
     ],
     905: [
-        'ssh-keygen -t ed25519 -C \'omar\'',
+        'ssh-keygen -t ed25519 -C \"omar\"',
         'ssh-copy-id ubuntu@1.2.3.4',
         'ssh -i ~/.ssh/id_ed25519 ubuntu@1.2.3.4',
     ],
@@ -400,7 +400,7 @@ CODE = {
         'WORKDIR /app',
         'COPY . .',
         'RUN pip install -r requirements.txt',
-        'CMD [\'python\', \'app.py\']',
+        'CMD [\"python\", \"app.py\"]',
     ],
     910: [
         'services:',
@@ -410,20 +410,20 @@ CODE = {
         '      POSTGRES_PASSWORD: secret',
     ],
     911: [
-        'psql \'$DATABASE_URL\' -c \'select version();\'',
-        'psql \'$DATABASE_URL\' -c \'\\dt\'',
+        'psql \"$DATABASE_URL\" -c \"select version();\"',
+        'psql \"$DATABASE_URL\" -c \"\\dt\"',
     ],
     912: [
         'import boto3',
-        's3 = boto3.client(\'s3\')',
-        's3.upload_file(\'a.txt\', \'my-bucket\', \'a.txt\')',
-        'print(s3.list_objects_v2(Bucket=\'my-bucket\')[\'KeyCount\'])',
+        's3 = boto3.client(\"s3\")',
+        's3.upload_file(\"a.txt\", \"my-bucket\", \"a.txt\")',
+        'print(s3.list_objects_v2(Bucket=\"my-bucket\")[\"KeyCount\"])',
     ],
     913: [
         '{',
-        '  \'Effect\': \'Allow\',',
-        '  \'Action\': [\'s3:GetObject\'],',
-        '  \'Resource\': \'arn:aws:s3:::my-bucket/*\'',
+        '  \"Effect\": \"Allow\",',
+        '  \"Action\": [\"s3:GetObject\"],',
+        '  \"Resource\": \"arn:aws:s3:::my-bucket/*\"',
         '}',
     ],
     914: [
@@ -432,11 +432,11 @@ CODE = {
         '  --cidr 0.0.0.0/0',
     ],
     915: [
-        'curl -s -o /dev/null -w \'%{http_code}\' https://app.example.com',
-        'journalctl -u myapp --since \'1 hour ago\'',
+        'curl -s -o /dev/null -w \"%{http_code}\" https://app.example.com',
+        'journalctl -u myapp --since \"1 hour ago\"',
     ],
     916: [
-        'pg_dump \'$DATABASE_URL\' -Fc -f db.dump',
+        'pg_dump \"$DATABASE_URL\" -Fc -f db.dump',
         'aws s3 cp db.dump s3://my-bucket/backups/',
         '# cron: 0 3 * * * /home/ubuntu/backup.sh',
     ],
@@ -457,7 +457,7 @@ CODE = {
     919: [
         'export default {',
         '  async fetch(req) {',
-        '    return new Response(\'hi\');',
+        '    return new Response(\"hi\");',
         '  }',
         '}',
     ],
@@ -471,7 +471,7 @@ CODE = {
     ],
     922: [
         'Cache-Control: public, max-age=3600',
-        'redis-cli set user:1 \'omar\' EX 60',
+        'redis-cli set user:1 \"omar\" EX 60',
         'redis-cli get user:1',
     ],
     923: [
@@ -511,9 +511,9 @@ CODE = {
         'terraform apply tf.plan',
     ],
     1001: [
-        'engines = [\'Godot\', \'GDScript\']',
-        'art = \'Krita\'',
-        'print(engines, art, \'-> itch.io\')',
+        'engines = [\"Godot\", \"GDScript\"]',
+        'art = \"Krita\"',
+        'print(engines, art, \"-> itch.io\")',
     ],
     1002: [
         '# download Godot 4, no install',
@@ -530,32 +530,32 @@ CODE = {
         'extends CharacterBody2D',
         'var speed = 200.0',
         'func _ready():',
-        '    print(\'start\')',
+        '    print(\"start\")',
     ],
     1005: [
         'func _physics_process(d):',
-        '    var v = Input.get_vector(\'l\',\'r\',\'u\',\'d\')',
+        '    var v = Input.get_vector(\"l\",\"r\",\"u\",\"d\")',
         '    velocity = v * speed',
         '    move_and_slide()',
     ],
     1006: [
         '# CollisionShape2D on player + walls',
         '# Area2D body_entered -> coin',
-        'print(\'hit\')',
+        'print(\"hit\")',
     ],
     1007: [
         'var layer = TileMapLayer.new()',
-        'layer.tile_set = load(\'res://tiles.tres\')',
+        'layer.tile_set = load(\"res://tiles.tres\")',
         'add_child(layer)',
     ],
     1008: [
         'var spr = AnimatedSprite2D.new()',
-        'spr.play(\'run\')',
+        'spr.play(\"run\")',
         'spr.speed_scale = 1.2',
     ],
     1009: [
         'var s = AudioStreamPlayer.new()',
-        's.stream = load(\'res://jump.wav\')',
+        's.stream = load(\"res://jump.wav\")',
         's.play()',
     ],
     1010: [
@@ -582,8 +582,8 @@ CODE = {
     ],
     1014: [
         'var cfg = ConfigFile.new()',
-        'cfg.set_value(\'save\', \'level\', 3)',
-        'cfg.save(\'user://save.cfg\')',
+        'cfg.set_value(\"save\", \"level\", 3)',
+        'cfg.save(\"user://save.cfg\")',
     ],
     1015: [
         'var menu = Control.new()',
@@ -592,12 +592,12 @@ CODE = {
     ],
     1016: [
         '# Piskel: 32x32 sprite, export PNG',
-        'var tex = load(\'res://hero.png\')',
+        'var tex = load(\"res://hero.png\")',
         'print(tex.get_size())',
     ],
     1017: [
         'var ap = AnimationPlayer.new()',
-        'ap.play(\'attack\')',
+        'ap.play(\"attack\")',
         'print(ap.current_animation)',
     ],
     1018: [
@@ -608,11 +608,11 @@ CODE = {
     1019: [
         'var env = WorldEnvironment.new()',
         'env.environment.background_mode = 1',
-        'print(\'sky on\')',
+        'print(\"sky on\")',
     ],
     1020: [
         '# Blender: rig + animate, export glTF',
-        'var scene = load(\'res://hero.glb\')',
+        'var scene = load(\"res://hero.glb\")',
         'print(scene)',
     ],
     1021: [
@@ -627,16 +627,16 @@ CODE = {
     ],
     1023: [
         '# record 60s of play, watch for bugs',
-        'print(\'bugs:\', 0)',
+        'print(\"bugs:\", 0)',
     ],
     1024: [
         '# Project -> Export -> Web (HTML5)',
-        'godot --export-release \'Web\' build/index.html',
+        'godot --export-release \"Web\" build/index.html',
     ],
     1025: [
         '# itch.io -> New project -> Upload',
         '# kind: HTML, embed in page',
-        'print(\'uploaded\')',
+        'print(\"uploaded\")',
     ],
     1026: [
         '# 3 screenshots + 1 gif',
@@ -648,16 +648,174 @@ CODE = {
     ],
     1028: [
         '# post: gif + one line + link',
-        'print(\'post on r/godot and itch devlog\')',
+        'print(\"post on r/godot and itch devlog\")',
     ],
     1029: [
         'days = 7',
         'for d in range(days):',
-        '    print(\'day\', d + 1, \'build\')',
+        '    print(\"day\", d + 1, \"build\")',
     ],
     1030: [
         '# final: build, export, publish',
-        'git add . && git commit -m \'v1\'',
-        'print(\'itch page live\')',
+        'git add . && git commit -m \"v1\"',
+        'print(\"itch page live\")',
+    ],
+    1101: [
+        '-- database = tables + rows + rules',
+        'select current_database();',
+        'select version();',
+    ],
+    1102: [
+        'psql \"$DATABASE_URL\"',
+        '\\l   -- list databases',
+        '\\dt  -- list tables',
+    ],
+    1103: [
+        'create table users (',
+        '  id bigint primary key,',
+        '  name text not null,',
+        '  age int check (age > 0)',
+        ');',
+    ],
+    1104: [
+        'alter table orders',
+        '  add constraint fk_user',
+        '  foreign key (user_id) references users(id);',
+    ],
+    1105: [
+        'begin;',
+        'insert into users (name) values ("Omar");',
+        'update users set age = 39 where id = 1;',
+        'commit;',
+    ],
+    1106: [
+        'select id, name from users',
+        'where age >= 18 and name like "O%"',
+        'order by id desc',
+        'limit 10;',
+    ],
+    1107: [
+        'select city, count(*) as n',
+        'from users',
+        'group by city',
+        'having count(*) > 5',
+        'order by n desc;',
+    ],
+    1108: [
+        '-- one to many: users 1 -> N orders',
+        'select u.name, o.total',
+        'from users u join orders o on o.user_id = u.id;',
+    ],
+    1109: [
+        'select u.name, count(o.id) as orders',
+        'from users u',
+        'left join orders o on o.user_id = u.id',
+        'group by u.name;',
+    ],
+    1110: [
+        'select date_trunc("month", created_at) as m,',
+        '       sum(total) as revenue',
+        'from orders',
+        'group by 1 order by 1;',
+    ],
+    1111: [
+        'with big as (',
+        '  select * from orders where total > 1000',
+        ')',
+        'select count(*) from big;',
+    ],
+    1112: [
+        'select name, total,',
+        '  rank() over (order by total desc) as r',
+        'from orders;',
+    ],
+    1113: [
+        'create index idx_orders_user on orders(user_id);',
+        'explain analyze select * from orders where user_id = 7;',
+    ],
+    1114: [
+        '-- normalize: no repeated city names',
+        'create table cities (id int primary key, name text);',
+        'alter table users add column city_id int;',
+    ],
+    1115: [
+        '-- shop model: users, products, orders, items',
+        'create table order_items (',
+        '  order_id bigint, product_id bigint, qty int',
+        ');',
+    ],
+    1116: [
+        'begin;',
+        'update accounts set bal = bal - 100 where id = 1;',
+        'update accounts set bal = bal + 100 where id = 2;',
+        'commit;',
+    ],
+    1117: [
+        'create role app_user login password "x";',
+        'grant select, insert on orders to app_user;',
+    ],
+    1118: [
+        'alter table orders enable row level security;',
+        'create policy own_rows on orders',
+        '  using (auth.uid() = user_id);',
+    ],
+    1119: [
+        'pg_dump \"$DATABASE_URL\" -Fc -f db.dump',
+        'pg_restore -d \"$URL\" db.dump',
+    ],
+    1120: [
+        'create view v_sales as',
+        'select user_id, sum(total) as total',
+        'from orders group by user_id;',
+    ],
+    1121: [
+        'create function touch() returns trigger as $$',
+        'begin new.updated_at = now(); return new; end',
+        '$$ language plpgsql;',
+    ],
+    1122: [
+        'import psycopg',
+        'with psycopg.connect(URL) as c:',
+        '    print(c.execute(\"select 1\").fetchone())',
+    ],
+    1123: [
+        'const { data } = await supabase',
+        '  .from(\"orders\").select(\"id,total\")',
+        '  .limit(5);',
+    ],
+    1124: [
+        'create table logs (id bigint, ts date)',
+        'partition by range (ts);',
+        'create table logs_2026 partition of logs',
+        '  for values from (2026-01-01) to (2027-01-01);',
+    ],
+    1125: [
+        'select query, mean_exec_time',
+        'from pg_stat_statements',
+        'order by mean_exec_time desc limit 5;',
+    ],
+    1126: [
+        'supabase db diff -f add_orders',
+        'supabase db push',
+    ],
+    1127: [
+        'select count(*) filter (where email is null) as bad',
+        'from users;',
+    ],
+    1128: [
+        '-- shop project: products + orders + items',
+        'select p.name, sum(i.qty) as sold',
+        'from products p join order_items i on i.product_id = p.id',
+        'group by p.name order by sold desc;',
+    ],
+    1129: [
+        '-- Metabase: connect Postgres, build a question',
+        'select date_trunc("week", created_at) w, count(*)',
+        'from orders group by 1;',
+    ],
+    1130: [
+        '-- final: schema + RLS + views + backup',
+        'select count(*) from orders;',
+        'pg_dump \"$DATABASE_URL\" -Fc -f final.dump',
     ],
 }
