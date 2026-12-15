@@ -57,7 +57,25 @@
 <script>
 (function () {
   'use strict';
-  var COURSE = { id: 'python', name: 'بايثون', levels: 35, examLesson: 99 };
+  /* جدول الكورسات: الامتحان بياخد الكورس من ?course= في الرابط، ولو مفيش يرجع لبايثون */
+  var BM_COURSES = {
+    python:   { code: 'python',   examLesson: 99,   levels: 35, first: 1,    name: 'بايثون من الصفر' },
+    data:     { code: 'data',     examLesson: 199,  levels: 30, first: 101,  name: 'تحليل البيانات من الصفر' },
+    exp:      { code: 'exp',      examLesson: 299,  levels: 16, first: 201,  name: 'بناء الخبرات' },
+    html:     { code: 'html',     examLesson: 399,  levels: 30, first: 301,  name: 'HTML وCSS' },
+    security: { code: 'security', examLesson: 499,  levels: 30, first: 401,  name: 'الأمن السيبراني' },
+    art:      { code: 'art',      examLesson: 599,  levels: 30, first: 501,  name: 'الرسم الرقمي' },
+    video:    { code: 'video',    examLesson: 699,  levels: 30, first: 601,  name: 'مونتاج الفيديو' },
+    ai:       { code: 'ai',       examLesson: 799,  levels: 30, first: 701,  name: 'الذكاء الاصطناعي' },
+    mobile:   { code: 'mob',      examLesson: 899,  levels: 30, first: 801,  name: 'مطور الموبايل' },
+    cloud:    { code: 'cld',      examLesson: 999,  levels: 30, first: 901,  name: 'خبير السحابة' },
+    games:    { code: 'gam',      examLesson: 1099, levels: 30, first: 1001, name: 'مطور الألعاب' },
+    db:       { code: 'dbs',      examLesson: 1199, levels: 30, first: 1101, name: 'قواعد البيانات' },
+    secadv:   { code: 'adv',      examLesson: 1299, levels: 30, first: 1201, name: 'الأمن المتقدم' }
+  };
+  var BM_SLUG = (new URLSearchParams(location.search).get('course') || 'python').toLowerCase();
+  var BM_META = BM_COURSES[BM_SLUG] || BM_COURSES.python;
+  var COURSE = { id: BM_META.code, slug: BM_SLUG, name: BM_META.name, levels: BM_META.levels, examLesson: BM_META.examLesson, first: BM_META.first };
   var NAMES = { python: 'بايثون', data: 'تحليل البيانات', html: 'HTML', css: 'CSS',
                 video: 'المونتاج', art: 'الرسم الرقمي', security: 'الأمن السيبراني' };
   var msg = document.getElementById('certMsg');
@@ -166,7 +184,7 @@
       var done = {};
       rows.forEach(function (r) { done[r.lesson] = true; });
       var missing = [];
-      for (var i = 1; i <= COURSE.levels; i++) if (!done[i]) missing.push(i);
+      for (var i = COURSE.first; i < COURSE.first + COURSE.levels; i++) if (!done[i]) missing.push(i);
       if (missing.length) {
         say('لسه فاضل ' + ar(missing.length) + ' مستويات قبل الشهادة. خلّصهم بالترتيب الأول، وبعدين الكويز بتاع كل واحد.<br><a class="btn primary" href="index.html#track" style="margin-top:10px">كمّل المستويات</a>');
         return;

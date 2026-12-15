@@ -3,9 +3,28 @@
   'use strict';
   var N = 20;          /* عدد الأسئلة في المحاولة */
   var PASS = 15;       /* النجاح من ٢٠ */
-  var EXAM_LESSON = 99;
-  var COURSE_ID = 'python';
-  var LEVELS = 35;
+  /* جدول الكورسات: الامتحان بياخد الكورس من ?course= في الرابط، ولو مفيش يرجع لبايثون */
+  var BM_COURSES = {
+    python:   { code: 'python',   examLesson: 99,   levels: 35, first: 1,    name: 'بايثون من الصفر' },
+    data:     { code: 'data',     examLesson: 199,  levels: 30, first: 101,  name: 'تحليل البيانات من الصفر' },
+    exp:      { code: 'exp',      examLesson: 299,  levels: 16, first: 201,  name: 'بناء الخبرات' },
+    html:     { code: 'html',     examLesson: 399,  levels: 30, first: 301,  name: 'HTML وCSS' },
+    security: { code: 'security', examLesson: 499,  levels: 30, first: 401,  name: 'الأمن السيبراني' },
+    art:      { code: 'art',      examLesson: 599,  levels: 30, first: 501,  name: 'الرسم الرقمي' },
+    video:    { code: 'video',    examLesson: 699,  levels: 30, first: 601,  name: 'مونتاج الفيديو' },
+    ai:       { code: 'ai',       examLesson: 799,  levels: 30, first: 701,  name: 'الذكاء الاصطناعي' },
+    mobile:   { code: 'mob',      examLesson: 899,  levels: 30, first: 801,  name: 'مطور الموبايل' },
+    cloud:    { code: 'cld',      examLesson: 999,  levels: 30, first: 901,  name: 'خبير السحابة' },
+    games:    { code: 'gam',      examLesson: 1099, levels: 30, first: 1001, name: 'مطور الألعاب' },
+    db:       { code: 'dbs',      examLesson: 1199, levels: 30, first: 1101, name: 'قواعد البيانات' },
+    secadv:   { code: 'adv',      examLesson: 1299, levels: 30, first: 1201, name: 'الأمن المتقدم' }
+  };
+  var BM_SLUG = (new URLSearchParams(location.search).get('course') || 'python').toLowerCase();
+  var BM_META = BM_COURSES[BM_SLUG] || BM_COURSES.python;
+  var COURSE_ID = BM_META.code;
+  var EXAM_LESSON = BM_META.examLesson;
+  var LEVELS = BM_META.levels;
+  var FIRST = BM_META.first;
 
   /* bank moved to DB - grading on server */
 
@@ -187,11 +206,15 @@
       window.BM_auth.loadProgress().then(function (rows) {
         var done = (rows || []).map(function (r) { return r.lesson; });
         var missing = [];
-        for (var i = 1; i <= LEVELS; i++) if (done.indexOf(i) === -1) missing.push(i);
+        for (var i = FIRST; i < FIRST + LEVELS; i++) if (done.indexOf(i) === -1) missing.push(i);
         state.done = done;
         if (missing.length) {
           var first = missing[0];
-          var link = first === 1 ? 'index.html' : 'lesson-' + (first < 10 ? '0' + first : first) + '.html';
+          var idx = first - FIRST + 1;
+          var pad = idx < 10 ? '0' + idx : String(idx);
+          var link = BM_SLUG === 'python'
+            ? (first === 1 ? 'index.html' : 'lesson-' + (first < 10 ? '0' + first : first) + '.html')
+            : BM_SLUG + '-' + pad + '.html';
           gate('<p>الامتحان بيفتح بعد ما تخلّص الـ' + arNum(LEVELS) + ' مستوى كلهم. باقي عندك ' + arNum(missing.length) +
                ' مستوى، وأول واحد ناقص هو الدرس ' + arNum(first) + '.</p><a class="btn g" href="' + link + '">روح للدرس ' + arNum(first) + '</a>');
           return;
