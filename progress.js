@@ -47,6 +47,7 @@
     { id: 'cloud', name: 'خبير السحابة', from: 901, to: 930, href: 'cld-01.html' },
     { id: 'games', name: 'مطور الألعاب', from: 1001, to: 1030, href: 'gam-01.html' },
     { id: 'db', name: 'قواعد البيانات', from: 1101, to: 1130, href: 'dbs-01.html' },
+    { id: 'secadv', name: 'الأمن المتقدم', from: 1201, to: 1230, href: 'adv-01.html' },
   ];
 
   var BADGES = [
