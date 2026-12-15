@@ -39,6 +39,9 @@
       '.bm-bd-total{display:flex;align-items:center;gap:10px;font-size:.82rem;opacity:.85}',
       '.bm-bd-bar{width:150px;height:9px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}',
       '.bm-bd-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2fd18b,#7bd6ff)}',
+      '.bm-bd-leg{display:flex;flex-wrap:wrap;gap:8px 12px;margin:0 0 14px;font-size:.66rem;opacity:.85}',
+      '.bm-bd-leg span{display:inline-flex;align-items:center;gap:5px}',
+      '.bm-bd-leg i{width:9px;height:9px;border-radius:3px;display:inline-block}',
       '.bm-sec{margin:0 0 18px;border-radius:16px;padding:12px 12px 14px;background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.07)}',
       '.bm-sec-h{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:.92rem;font-weight:700}',
       '.bm-sec-h .dot{width:10px;height:10px;border-radius:99px;display:inline-block}',
@@ -124,7 +127,10 @@
     var html = '<div class="bm-bd-head"><h3>الشارات</h3>' +
       '<div class="bm-bd-total"><span>' + ar(gotN) + ' من ' + ar(meas.length) + ' شارة</span>' +
       '<span class="bm-bd-bar"><i style="width:' + pctAll + '%"></i></span>' +
-      '<span>' + ar(pctAll) + '٪</span></div></div>';
+      '<span>' + ar(pctAll) + '٪</span></div></div>' +
+      '<div class="bm-bd-leg">' + GROUPS.map(function (g) {
+        return '<span><i style="background:' + g.color + '"></i>' + esc(g.name) + '</span>';
+      }).join('') + '</div>';
     GROUPS.forEach(function (g) {
       var items = STATE.badges.filter(function (b) { return b.grp === g.n; });
       if (!items.length) return;
