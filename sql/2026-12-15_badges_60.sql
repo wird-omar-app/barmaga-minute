@@ -33,6 +33,37 @@ create policy bm_counters_own on public.bm_counters for select to authenticated 
 revoke all on public.bm_counters from anon, authenticated;
 grant select on public.bm_counters to authenticated;
 
+-- 1ب) لقطات الترتيب اليومي (للشارات النادرة اللي بتقيس أيام متصلة في القمة)
+create table if not exists public.bm_rank_days (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  day     date not null,
+  rank    integer not null,
+  primary key (user_id, day)
+);
+alter table public.bm_rank_days enable row level security;
+drop policy if exists bm_rank_days_own on public.bm_rank_days;
+create policy bm_rank_days_own on public.bm_rank_days for select to authenticated using (user_id = auth.uid());
+revoke all on public.bm_rank_days from anon, authenticated;
+grant select on public.bm_rank_days to authenticated;
+
+create or replace function public.bm_rank_snapshot()
+returns jsonb language plpgsql security definer set search_path to 'public','pg_temp' as $$
+declare v_today date := (now() at time zone 'Africa/Cairo')::date; v_n int := 0;
+begin
+  with pts as (
+    select p.id,
+           (coalesce((select sum(g.points) from public.bm_progress g where g.user_id = p.id), 0)
+            + coalesce((select sum(a.points) from public.bm_awards a where a.user_id = p.id), 0))::int as pts
+    from public.bm_profiles p
+    where p.show_in_leaderboard is true and p.nickname is not null and coalesce(p.role,'student') <> 'trainer'
+  ), ranked as (select id, (rank() over (order by pts desc, id))::int as rnk from pts)
+  insert into public.bm_rank_days(user_id, day, rank)
+  select id, v_today, rnk from ranked
+  on conflict (user_id, day) do update set rank = excluded.rank;
+  get diagnostics v_n = row_count;
+  return jsonb_build_object('ok', true, 'day', v_today, 'rows', v_n);
+end $$;
+
 -- 2) الدوال اللي بتزوّد العدادات (المفتاح من قايمة مسموحة، والقيمة محدودة)
 create or replace function public.bm_counter_add(p_key text, p_n integer default 1)
 returns jsonb language plpgsql security definer set search_path to 'public','pg_temp' as $$
@@ -84,7 +115,7 @@ declare
   v_q int := 0; v_qd int := 0; v_day int := 0; v_week int := 0; v_active int := 0;
   v_signup int := 0; v_projects int := 0; v_level int := 1; v_ctr jsonb := '{}'::jsonb;
   v_signup_day int := 0; v_e80 int := 0; v_e90 int := 0; v_rank int := null;
-  v_retake int := 0; v_cweek int := 0; v_ctotal int := 0;
+  v_retake int := 0; v_cweek int := 0; v_ctotal int := 0; v_rs1 int := 0; v_rs10 int := 0;
 begin
   if p_uid is null then return '{}'::jsonb; end if;
   select count(*)::int into v_lessons from public.bm_progress where user_id = p_uid;
@@ -93,7 +124,7 @@ begin
     union all select points from public.bm_awards where user_id = p_uid) t;
   select count(distinct public.bm_course_of(lesson))::int into v_courses
     from public.bm_progress where user_id = p_uid and public.bm_course_of(lesson) is not null;
-  with d as (select distinct (completed_at at time zone 'Africa/Cairo')::date day from public.bm_progress where user_id = p_uid),
+  with d as (select distinct (completed_at at time zone 'Africa/Cairo')::date as day from public.bm_progress where user_id = p_uid),
        s as (select day, day - (row_number() over (order by day))::int grp from d),
        last as (select grp, max(day) lastday from s group by grp order by max(day) desc limit 1)
   select coalesce((select case when l.lastday >= current_date - 1 then (select count(*)::int from s where s.grp = l.grp) else 0 end from last l),0) into v_streak;
@@ -105,12 +136,12 @@ begin
   select coalesce(sum(total),0)::int into v_q from public.bm_exam_attempts where user_id = p_uid;
   select coalesce(sum(total),0)::int into v_qd from public.bm_exam_attempts where user_id = p_uid and course = 'data';
   select coalesce(max(n),0)::int into v_day from (
-    select (completed_at at time zone 'Africa/Cairo')::date day, count(*) n
+    select (completed_at at time zone 'Africa/Cairo')::date as day, count(*) n
     from public.bm_progress where user_id = p_uid group by 1) x;
   select coalesce(max(c),0)::int into v_week from (
-    select (select count(*) from (select distinct (completed_at at time zone 'Africa/Cairo')::date day from public.bm_progress where user_id = p_uid) d2
+    select (select count(*) from (select distinct (completed_at at time zone 'Africa/Cairo')::date as day from public.bm_progress where user_id = p_uid) d2
             where d2.day between d.day and d.day + 6) c
-    from (select distinct (completed_at at time zone 'Africa/Cairo')::date day from public.bm_progress where user_id = p_uid) d) y;
+    from (select distinct (completed_at at time zone 'Africa/Cairo')::date as day from public.bm_progress where user_id = p_uid) d) y;
   select count(distinct (completed_at at time zone 'Africa/Cairo')::date)::int into v_active
     from public.bm_progress where user_id = p_uid;
   select coalesce(current_date - (created_at at time zone 'Africa/Cairo')::date, 0)::int into v_signup
@@ -147,6 +178,15 @@ begin
     where a.user_id = p_uid and a.passed is true
       and exists (select 1 from public.bm_exam_attempts f
                   where f.user_id = p_uid and f.course = a.course and f.passed is false and f.started_at < a.started_at);
+  /* أيام متصلة في القمة (من لقطات الترتيب) */
+  with d as (select day from public.bm_rank_days where user_id = p_uid and rank <= 1),
+       s2 as (select day, day - (row_number() over (order by day))::int grp from d),
+       l2 as (select grp, max(day) lastday from s2 group by grp order by max(day) desc limit 1)
+  select coalesce((select case when x.lastday >= current_date - 1 then (select count(*)::int from s2 where s2.grp = x.grp) else 0 end from l2 x),0) into v_rs1;
+  with d as (select day from public.bm_rank_days where user_id = p_uid and rank <= 10),
+       s2 as (select day, day - (row_number() over (order by day))::int grp from d),
+       l2 as (select grp, max(day) lastday from s2 group by grp order by max(day) desc limit 1)
+  select coalesce((select case when x.lastday >= current_date - 1 then (select count(*)::int from s2 where s2.grp = x.grp) else 0 end from l2 x),0) into v_rs10;
   /* كورسين مكتملين في أسبوع واحد */
   select count(*)::int into v_ctotal from public.bm_courses;
   with done as (
@@ -165,7 +205,8 @@ begin
     'active_days', v_active, 'signup_days', coalesce(v_signup,0), 'projects', v_projects,
     'level', v_level, 'counters', coalesce(v_ctr, '{}'::jsonb),
     'lesson_signup_day', v_signup_day, 'exams80', v_e80, 'exams90', v_e90,
-    'rank', v_rank, 'retake_passed', v_retake, 'courses_week', v_cweek, 'courses_total', v_ctotal);
+    'rank', v_rank, 'retake_passed', v_retake, 'courses_week', v_cweek, 'courses_total', v_ctotal,
+    'rank_streak_1', v_rs1, 'rank_streak_10', v_rs10);
 end $$;
 
 -- 4) تقدم شارة واحدة: cur / target / ok
@@ -202,6 +243,15 @@ begin
   elsif k = 'exams90' then v_cur := (st->>'exams90')::int;
   elsif k = 'retake_passed' then v_cur := (st->>'retake_passed')::int;
   elsif k = 'courses_week' then v_cur := (st->>'courses_week')::int;
+  elsif k = 'rank_streak' then
+    v_tgt := greatest(1, coalesce((r->>'n')::int, 1));
+    v_cur := case when coalesce((r->>'max')::int,10) <= 1 then (st->>'rank_streak_1')::int
+                  else (st->>'rank_streak_10')::int end;
+    return jsonb_build_object('cur', v_cur, 'target', v_tgt, 'ok', v_cur >= v_tgt);
+  elsif k = 'all_courses_cert' then
+    v_cur := (st->>'courses')::int; v_tgt := greatest(1, coalesce((st->>'courses_total')::int, 7));
+    return jsonb_build_object('cur', v_cur, 'target', v_tgt,
+      'ok', v_tgt > 0 and v_cur >= v_tgt and coalesce((st->>'certs')::int,0) >= 1);
   elsif k = 'all_courses' then
     v_cur := (st->>'courses')::int; v_tgt := greatest(1, coalesce((st->>'courses_total')::int, 7));
     return jsonb_build_object('cur', v_cur, 'target', v_tgt, 'ok', v_tgt > 0 and v_cur >= v_tgt);
@@ -380,22 +430,22 @@ insert into public.bm_badges (code, name, hint, glyph, kind, course, threshold, 
  ('b42','مفكر تقني','٩٠٪ أو أكتر في ٣ امتحانات','','exam',null,3,42,'assets/badges-60/b42.png','{"k":"exams90","n":3}',false,true,7),
  ('b43','حماية متقدمة','قريبًا (الأمن المتقدم)','','soon',null,0,43,'assets/badges-60/b43.png','{"k":"soon"}',true,true,8),
  ('b44','أمين المعلومات','تخلص كورس الأمن وتسلّم مشروعه','','course','security',100,44,'assets/badges-60/b44.png','{"k":"course_project","course":"security"}',false,true,8),
- ('b45','نجمة المنصة','١٠٠٠ نقطة','','points',null,1000,45,'assets/badges-60/b45.png','{"k":"points","n":1000}',false,true,8),
+ ('b45','نجمة المنصة','أول ١٠ في ترتيب المنصة ٣٠ يوم متصل','','exam',null,30,45,'assets/badges-60/b45.png','{"k":"rank_streak","max":10,"n":30}',false,true,8),
  ('b46','مطور سريع','تخلص ٣ دروس في يوم واحد','','lessons',null,3,46,'assets/badges-60/b46.png','{"k":"lessons_day","n":3}',false,true,8),
  ('b47','محترف السرعة','تخلص كورس في ٣ أيام','','course',null,3,47,'assets/badges-60/b47.png','{"k":"course_any_days","n":3}',false,true,8),
  ('b48','قمة التحدي','تخلص كورس بناء الخبرات','','course','exp',100,48,'assets/badges-60/b48.png','{"k":"course_done","course":"exp"}',false,true,8),
  ('b49','مبتكر الأفكار','تخلص كورسين في أسبوع واحد','','exam',null,2,49,'assets/badges-60/b49.png','{"k":"courses_week","n":2}',false,true,9),
  ('b50','خبير التواصل','١٠ دروس في أسبوع واحد','','exam',null,10,50,'assets/badges-60/b50.png','{"k":"lessons_week","n":10}',false,true,9),
  ('b51','مؤثر إيجابي','٥ كورسات مكتملة','','courses',null,5,51,'assets/badges-60/b51.png','{"k":"courses","n":5}',false,true,9),
- ('b52','قائد المجتمع','تكون في أول ١٠ في ترتيب المنصة','','exam',null,10,52,'assets/badges-60/b52.png','{"k":"rank_max","n":10}',false,true,9),
+ ('b52','قائد المجتمع','أول ١٠ في ترتيب المنصة ٧ أيام متصلة','','exam',null,7,52,'assets/badges-60/b52.png','{"k":"rank_streak","max":10,"n":7}',false,true,9),
  ('b53','صديق المنصة','٩٠ يوم من تسجيلك','','exam',null,90,53,'assets/badges-60/b53.png','{"k":"signup_days","n":90}',false,true,9),
  ('b54','مستوى متقدم','توصل المستوى ١٠','','level',null,10,54,'assets/badges-60/b54.png','{"k":"level","n":10}',false,true,9),
  ('b55','الماسة البرمجية','٥٠٠٠ نقطة','','points',null,5000,55,'assets/badges-60/b55.png','{"k":"points","n":5000}',false,true,10),
- ('b56','أسطورة البرمجة','تخلص الـ٧ كورسات كلها','','courses',null,7,56,'assets/badges-60/b56.png','{"k":"all_courses","n":7}',false,true,10),
+ ('b56','أسطورة البرمجة','تخلص الـ٧ كورسات وتاخد شهادة','','courses',null,7,56,'assets/badges-60/b56.png','{"k":"all_courses_cert","n":7}',false,true,10),
  ('b57','متعلم مدى الحياة','٣٦٥ يوم نشاط','','lessons',null,365,57,'assets/badges-60/b57.png','{"k":"active_days","n":365}',false,true,10),
- ('b58','ملك التحديات','تكون الأول في ترتيب المنصة','','exam',null,1,58,'assets/badges-60/b58.png','{"k":"rank_eq","n":1}',false,true,10),
+ ('b58','ملك التحديات','الأول في ترتيب المنصة ٧ أيام متصلة','','exam',null,7,58,'assets/badges-60/b58.png','{"k":"rank_streak","max":1,"n":7}',false,true,10),
  ('b59','حارس المعرفة','تجاوب ١٠٠٠ سؤال','','exam',null,1000,59,'assets/badges-60/b59.png','{"k":"questions","n":1000}',false,true,10),
- ('b60','بطل المنصة','تاخد الـ٥٤ الباقيين','','exam',null,54,60,'assets/badges-60/b60.png','{"k":"all_others"}',false,true,10)
+ ('b60','بطل المنصة','الأول في ترتيب المنصة ٣٠ يوم متصل','','exam',null,30,60,'assets/badges-60/b60.png','{"k":"rank_streak","max":1,"n":30}',false,true,10)
 on conflict (code) do update set
   name = excluded.name, hint = excluded.hint, glyph = excluded.glyph, kind = excluded.kind,
   course = excluded.course, threshold = excluded.threshold, ord = excluded.ord, img = excluded.img,
@@ -410,9 +460,11 @@ revoke all on function public.bm_badge_calc(text, uuid) from public, anon;
 revoke all on function public.bm_counter_add(text, integer) from public, anon;
 revoke all on function public.bm_counter_max(text, integer) from public, anon;
 revoke all on function public.bm_badge_progress() from public, anon;
+revoke all on function public.bm_rank_snapshot() from public, anon;
 grant execute on function public.bm_counter_add(text, integer) to authenticated;
 grant execute on function public.bm_counter_max(text, integer) to authenticated;
 grant execute on function public.bm_badge_progress() to authenticated;
+grant execute on function public.bm_rank_snapshot() to authenticated;
 grant execute on function public.bm_stats2(uuid) to authenticated;
 grant execute on function public.bm_badge_calc(text, uuid) to authenticated;
 
