@@ -534,15 +534,14 @@
         var list = res[0] || [];
         var rows = res[1] || [];
         var admin = !!u && (u.email || '').toLowerCase() === ADMIN_EMAIL;
-        window.BM_ENROLLED = {
-          python: admin || (!!u && (list.indexOf('python') !== -1 || doneIn(rows, 'python') > 0)),
-          data: admin || (!!u && (list.indexOf('data') !== -1 || doneIn(rows, 'data') > 0)),
-          exp: admin || (!!u && (list.indexOf('exp') !== -1 || doneIn(rows, 'exp') > 0)),
-          html: admin || (!!u && (list.indexOf('html') !== -1 || doneIn(rows, 'html') > 0)),
-          security: admin || (!!u && (list.indexOf('security') !== -1 || doneIn(rows, 'security') > 0)),
-          art: admin || (!!u && (list.indexOf('art') !== -1 || doneIn(rows, 'art') > 0)),
-          video: admin || (!!u && (list.indexOf('video') !== -1 || doneIn(rows, 'video') > 0))
-        };
+        /* كل الكورسات، مش السبعة القديمة بس: الكورسات الجديدة كانت بتظهر
+           «اشترك في الكورس» لصاحبها حتى وهو مشترك، ومكانتش بتظهر في «دروسي». */
+        var EN = {};
+        Object.keys(COURSE_RANGES).forEach(function (c) {
+          EN[c] = admin || (!!u && (list.indexOf(c) !== -1 || doneIn(rows, c) > 0));
+        });
+        EN.htmlcss = EN.html; /* كارت HTML في الصفحات اسمه htmlcss */
+        window.BM_ENROLLED = EN;
         try { document.dispatchEvent(new CustomEvent('bm:enroll', { detail: window.BM_ENROLLED })); } catch (e) {}
         if (hasCards) Array.prototype.forEach.call(cards, function (card) {
           var c = card.getAttribute('data-course');
@@ -557,8 +556,12 @@
           var a = ev.target && ev.target.closest ? ev.target.closest('a[data-lesson]') : null;
           if (!a) return;
           var n = parseInt(a.getAttribute('data-lesson'), 10) || 0;
-          var c = n >= 601 ? 'video' : (n >= 501 ? 'art' : (n >= 401 ? 'security' : (n >= 301 ? 'html' : (n >= 201 ? 'exp' : (n >= 101 ? 'data' : 'python')))));
-          if (n !== courseStart(c)) return;
+          var c = null;
+          Object.keys(COURSE_RANGES).forEach(function (k) {
+            var rr = COURSE_RANGES[k];
+            if (n >= rr[0] && n <= rr[1]) c = k;
+          });
+          if (!c || n !== courseStart(c)) return;
           if (admin || list.indexOf(c) !== -1 || doneIn(rows, c) > 0) return;
           ev.preventDefault();
           enrollIn(c).then(function (r) { if (r && r.ok) location.href = a.getAttribute('href'); });
