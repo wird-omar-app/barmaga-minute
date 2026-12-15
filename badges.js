@@ -12,7 +12,7 @@
 
   var AR = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
-  function imgv(u){ return u ? (u + (u.indexOf('?') < 0 ? '?v=2' : '&v=2')) : ''; }
+  function imgv(u){ return u ? (u + (u.indexOf('?') < 0 ? '?v=3' : '&v=2')) : ''; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
   /* أقسام الشارات: نفس ترتيب ورقته، ٦ في كل قسم */
