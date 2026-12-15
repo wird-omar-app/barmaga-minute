@@ -699,7 +699,7 @@
       var p = (rows && rows[0]) || null;
       if (p) {
         var nm = ((p.first_name || '') + ' ' + (p.last_name || '')).trim() || p.display_name || '';
-        if (nm) setCachedName(nm);
+        if (nm) { setCachedName(nm); if (window.BM_splashTry) window.BM_splashTry(nm); }
       }
       return p;
     }).catch(function () { profilePromise = null; return null; });

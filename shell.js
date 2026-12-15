@@ -184,24 +184,33 @@
   else boot();
 })();
 
-/* ---------- شاشة الافتتاح: «أهلاً + الاسم» في النص، وبعدها يطلع لفوق ويستقر في الهيدر ---------- */
+/* ---------- شاشة الافتتاح: «أهلاً + الاسم» في النص، وبعدها تطلع لفوق وتستقر في الهيدر ---------- */
 (function () {
   'use strict';
-  function boot() {
+  var KEY = 'bm_splash';
+  /* نفس تحقق الاسم: مش فاضي، مش إيميل، مش يوزرنيم */
+  function goodName(v) {
+    var t = String(v || '').replace(/\s+/g, ' ').trim();
+    if (t.length < 2) return '';
+    if (t.indexOf('@') !== -1) return '';
+    if (!/[\u0600-\u06FFA-Za-z]/.test(t)) return '';
+    if (/^[A-Za-z0-9._-]+$/.test(t) && /[0-9._-]/.test(t)) return '';
+    return t;
+  }
+  function show(name) {
     try {
-      if (!localStorage.getItem('bm_session_qvsyozh')) return;
-      if (sessionStorage.getItem('bm_splash') === '1') return;
-      var nm = localStorage.getItem('bm_name_v1') || '';
-      if (!nm) return;
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      sessionStorage.setItem('bm_splash', '1');
+      if (sessionStorage.getItem(KEY) === '1') return '';
+      var nm = goodName(name || localStorage.getItem('bm_name_v1') || '');
+      if (!nm) return '';
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return '';
+      sessionStorage.setItem(KEY, '1');
       var st = document.createElement('style');
       st.textContent =
         '#bmSplash{position:fixed;inset:0;z-index:9997;pointer-events:none;display:flex;flex-direction:column;' +
         'align-items:center;justify-content:center;gap:6px;background:#f7f0e2;color:#3B2E1E;' +
-        'font-family:inherit;transition:transform .62s cubic-bezier(.22,.8,.25,1),opacity .62s ease}' +
+        'font-family:inherit;transition:transform .66s cubic-bezier(.22,.8,.25,1),opacity .66s ease}' +
         '#bmSplash small{font-size:.85rem;opacity:.6}' +
-        '#bmSplash b{font-size:1.5rem;font-weight:800;letter-spacing:.2px}' +
+        '#bmSplash b{font-size:1.5rem;font-weight:800;letter-spacing:.2px;will-change:transform}' +
         '@media(max-width:430px){#bmSplash b{font-size:1.3rem}}';
       document.head.appendChild(st);
       var o = document.createElement('div');
@@ -209,10 +218,29 @@
       o.innerHTML = '<small>أهلاً</small><b></b>';
       o.querySelector('b').textContent = nm;
       document.body.appendChild(o);
-      setTimeout(function () { o.style.transform = 'translateY(-40vh)'; o.style.opacity = '0'; }, 850);
-      setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 1650);
-    } catch (e) {}
+      /* بعد وقفة قصيرة: تطلع لفوق وتستقر على اسم المستخدم في الهيدر */
+      setTimeout(function () {
+        var chip = document.getElementById('authBtn') || document.querySelector('.mk-user');
+        var el = o.querySelector('b');
+        if (chip && el && chip.getBoundingClientRect && el.getBoundingClientRect) {
+          var r = chip.getBoundingClientRect();
+          var e = el.getBoundingClientRect();
+          var dx = (r.left + r.width / 2) - (e.left + e.width / 2);
+          var dy = (r.top + r.height / 2) - (e.top + e.height / 2);
+          o.style.transform = 'translate(' + Math.round(dx) + 'px,' + Math.round(dy) + 'px)';
+          el.style.transform = 'scale(.34)';
+          el.style.transformOrigin = 'center';
+        } else {
+          o.style.transform = 'translateY(-40vh)';
+        }
+        o.style.opacity = '0';
+      }, 900);
+      setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 1750);
+      return nm;
+    } catch (e) { return ''; }
   }
+  window.BM_splashTry = show;
+  function boot() { show(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
