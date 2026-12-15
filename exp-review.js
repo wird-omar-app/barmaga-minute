@@ -37,7 +37,7 @@
     var el = document.createElement('article');
     el.className = 'pj-item';
     el.style.cssText = 'border:1.5px solid #e8dcc4;border-radius:12px;padding:14px 16px;margin:12px 0;background:#FFFDF7';
-    var state = row.verdict === 'passed' ? 'مقبول ✓'
+    var state = row.verdict === 'passed' ? ('مقبول ✓' + (row.score != null ? ' — ' + ar(row.score) + '/١٠٠' : ''))
               : row.verdict === 'sent_back' ? 'رجع للطالب'
               : 'مستني المراجعة';
     el.innerHTML =
@@ -48,7 +48,8 @@
       (row.note ? '<div style="margin-top:8px;line-height:1.9;white-space:pre-wrap">' + esc(row.note) + '</div>' : '') +
       (row.feedback ? '<div style="margin-top:8px;opacity:.85">تعليقك السابق: ' + esc(row.feedback) + '</div>' : '') +
       (row.verdict === 'passed' ? '' :
-        '<div style="margin-top:12px"><textarea class="rv-note" dir="rtl" rows="3" placeholder="لو هترجّعه: اكتب الناقص بالظبط (إلزامي). ولو بتقبل، ممكن تكتب ملاحظة." style="width:100%;padding:10px 12px;border:1.5px solid #d9cbb2;border-radius:10px;font:inherit;line-height:1.8"></textarea>' +
+        '<div style="margin-top:12px"><input class="rv-score" type="number" min="0" max="100" inputmode="numeric" placeholder="درجة المشروع من ١٠٠ (القبول محتاج ٧٥ على الأقل)" style="width:100%;max-width:340px;padding:10px 12px;border:1.5px solid #d9cbb2;border-radius:10px;font:inherit;margin-bottom:8px">' +
+        '<textarea class="rv-note" dir="rtl" rows="3" placeholder="لو هترجّعه: اكتب الناقص بالظبط (إلزامي). ولو بتقبل، ممكن تكتب ملاحظة." style="width:100%;padding:10px 12px;border:1.5px solid #d9cbb2;border-radius:10px;font:inherit;line-height:1.8"></textarea>' +
         '<div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">' +
         '<button class="rv-pass" type="button" style="background:#2f8f63;color:#fff;border:0;border-radius:10px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer">قبول</button>' +
         '<button class="rv-back" type="button" style="background:#BE5527;color:#fff;border:0;border-radius:10px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer">رجّع بتعليق</button>' +
@@ -57,13 +58,19 @@
       var box = el.querySelector('.rv-msg');
       function review(verdict) {
         var note = (el.querySelector('.rv-note').value || '').trim();
+        var raw = (el.querySelector('.rv-score').value || '').trim();
+        var score = raw === '' ? null : parseInt(raw, 10);
         if (verdict === 'sent_back' && !note) { box.textContent = 'الرجوع لازم يكون بتعليق مكتوب.'; return; }
+        if (verdict === 'passed' && (score === null || isNaN(score) || score < 75 || score > 100)) {
+          box.textContent = 'القبول محتاج درجة من ٧٥ لـ١٠٠. أقل من ٧٥ يبقى «رجّع بتعليق».';
+          return;
+        }
         el.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
         api('/rest/v1/rpc/bm_project_review', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ p_id: row.id, p_verdict: verdict, p_note: note || null })
+          body: JSON.stringify({ p_id: row.id, p_verdict: verdict, p_note: note || null, p_score: verdict === 'passed' ? score : null })
         }).then(function (r) {
-          if (r && r.ok) { box.textContent = verdict === 'passed' ? 'اتقبل ✓' : 'رجع للطالب ✓'; setTimeout(load, 700); }
+          if (r && r.ok) { box.textContent = verdict === 'passed' ? ('اتقبل ✓ — درجة ' + ar(score) + '/١٠٠') : 'رجع للطالب ✓'; setTimeout(load, 700); }
           else box.textContent = 'مش حصل: ' + ((r && r.error) || 'خطأ');
         }).catch(function (e) {
           var b = String((e && e.body) || '');
@@ -81,7 +88,7 @@
     var box = $('#reviewList');
     if (!box) return;
     if (!tok()) { box.innerHTML = '<p class="dl-note">سجّل دخولك بحساب المدرب.</p>'; return; }
-    api('/rest/v1/bm_submissions?course=eq.exp&select=id,user_id,created_at,note,link,recording_url,verdict,status,feedback,attempt&order=created_at.desc&limit=100')
+    api('/rest/v1/bm_submissions?course=eq.exp&select=id,user_id,created_at,note,link,recording_url,verdict,status,feedback,attempt,score&order=created_at.desc&limit=100')
       .then(function (rows) {
         box.innerHTML = '';
         if (!rows || !rows.length) { box.innerHTML = '<p class="dl-note">مفيش تسليمات لسه.</p>'; return; }

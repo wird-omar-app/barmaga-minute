@@ -42,10 +42,15 @@
 <main>
   <div class="crumb"><span class="pill">بناء الخبرات</span><span>التقييم النهائي</span><a class="pill to-side" href="#side">كل المستويات</a></div>
   <h1>التقييم النهائي</h1>
-  <p class="lede">مفيش امتحان أسئلة في الكورس ده. التقييم بيتم على المشروع اللي سلّمته: ملف البايثون وملفات CSV اللي اشتغلت عليها، وبيتصحح ويرجع لك على نفس الصفحة.</p>
-  <p class="lede">الأوزان: الكود ٥٠٪ — جودة البيانات ٣٠٪ — النتيجة والتوصية ٢٠٪.</p>
-  <p><a class="btn primary" href="exp-submit.html">افتح صفحة التسليم</a></p>
-  <p class="dl-note">لو سلّمت قبل كده، تسليماتك ودرجاتها ظاهرة في صفحة التسليم تحت.</p>
+  <p class="lede">الكورس ده بيتقفل بحاجتين: <b>المشروع</b> اللي بتسلّمه ويراجعه المدرب، و<b>امتحان إنجليزي</b> ٢٠ سؤال. المشروع ٨٠٪ من الدرجة، والامتحان ٢٠٪. النجاح محتاج الجزئين: قبول المشروع بدرجة ٧٥ على الأقل، ونجاح في الامتحان (١٥ من ٢٠).</p>
+  <p class="lede">الامتحان إنجليزي بالكامل: الأسئلة والاختيارات والتفسير. درجته محفوظة في حسابك لو المشروع رجع لك، ومش محتاج تعيده. الشهادة بتطلع لما الجزئين يخلصوا، وبتطبع الدرجة النهائية: ٠٫٨ × درجة المشروع + ٠٫٢ × نسبة الامتحان.</p>
+  <p class="dl-note">إزاي بيتحسب المشروع (إرشاد للمدرب، والدرجة النهائية رقم واحد من ١٠٠): الكود ٥٠٪ — جودة البيانات ٣٠٪ — النتيجة والتوصية ٢٠٪.</p>
+  <p><a class="btn primary" href="project.html">صفحة المشروع والتسليم</a></p>
+  <div id="gradePanel" class="dl-note" hidden></div>
+  <div id="gate" class="gate" hidden></div>
+  <p class="dl-note" id="examNote" hidden></p>
+  <div id="exam-body"><p class="dl-note">بيحمّل الامتحان…</p></div>
+  <p class="dl-note" id="examCert" hidden></p>
 </main>
 <script>/* حماية المحتوى: منع النسخ والقص والقائمة اليمين، ما عدا الكود والمحرر */
 (function(){var ok=function(t){return !!(t&&t.closest&&t.closest('pre,code,textarea,.code,.editor,.ht-editor,input,[contenteditable="true"]'));};
@@ -69,5 +74,6 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="path.js?v=1"></script>
 <script src="path-ui.js?v=1"></script>
 <script src="shell.js?v=8"></script>
+<script src="exp-exam.js?v=1"></script>
 </body>
 </html>

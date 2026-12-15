@@ -58,7 +58,7 @@
     if (!box) return;
     if (!rows || !rows.length) { box.innerHTML = '<p class="pj-dim">لسه مفيش تسليم من حسابك.</p>'; return; }
     box.innerHTML = rows.map(function (r) {
-      var st = r.verdict === 'passed' ? 'تم القبول ✓'
+      var st = r.verdict === 'passed' ? ('تم القبول ✓' + (r.score != null ? ' — ' + ar(r.score) + '/١٠٠' : ''))
              : r.verdict === 'sent_back' ? 'رجع لك'
              : 'مستلم، مستني المراجعة';
       return '<div class="pj-item"><b>محاولة ' + ar(r.attempt) + ' — ' + st + '</b>' +
@@ -95,10 +95,27 @@
           '<a href="verify.html?number=' + encodeURIComponent(num) + '">اتأكد منها</a>';
       }).catch(function (e) {
         var out = $('pjCertOut');
-        if (out) out.textContent = 'مش قادرين نطلع الشهادة دلوقتي، جرّب تاني.';
+        var bd = String((e && e.body) || '');
+        if (out) out.textContent = bd.indexOf('PROJECT_REQUIRED') > -1 ? 'الشهادة محتاجة قبول المشروع الأول.'
+          : bd.indexOf('EXAM_REQUIRED') > -1 ? 'الشهادة محتاجة نجاح الامتحان الإنجليزي الأول.' : 'مش قادرين نطلع الشهادة دلوقتي، جرّب تاني.';
         b.disabled = false;
       });
     });
+  }
+
+  function showGrade() {
+    api('/rest/v1/rpc/bm_exp_grade', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+      .then(function (g) {
+        var box = $('pjGrade');
+        if (!box || !g || g.ok === false) return;
+        box.innerHTML = 'المشروع: ' + (g.project_score != null ? ar(g.project_score) + '/١٠٠' : '—') +
+          ' · الامتحان: ' + (g.exam_percent != null ? ar(Math.round(g.exam_percent)) + '٪' : 'لسه') +
+          (g.grade != null ? ' · الدرجة النهائية: <b>' + ar(g.grade) + '/١٠٠</b>' : '');
+        if (g.passed) {
+          box.innerHTML += '<div style="margin-top:8px"><b>الكورس خلص ✓</b></div>' + certButton();
+          wireCert();
+        }
+      }).catch(function () { });
   }
 
   function state(rows) {
@@ -107,8 +124,11 @@
     if (!last) { showForm(true, 0); return; }
     if (last.verdict === 'passed') {
       showForm(false);
-      msg('ok', '<b>تم القبول ✓</b><br>شارة امتحان بناء الخبرات اتفتحت، وشهادتك جاهزة.' + certButton());
-      wireCert();
+      msg('ok', '<b>تم القبول ✓</b>' + (last.score != null ? ' درجة مشروعك ' + ar(last.score) + ' من ١٠٠.' : '') +
+        '<br>فاضل الامتحان الإنجليزي (٢٠٪ من الدرجة). الشهادة بتطلع لما تنجح فيه، والدرجة النهائية = ٠٫٨ × المشروع + ٠٫٢ × الامتحان.' +
+        '<div class="pj-row"><a class="pj-btn" href="exp-exam.html">روح للامتحان</a></div>' +
+        '<div id="pjGrade" class="pj-dim"></div>');
+      showGrade();
       return;
     }
     if (last.verdict === 'sent_back') {
@@ -139,7 +159,7 @@
             '<a href="courses.html">روح للكورسات</a>');
           return;
         }
-        return api('/rest/v1/bm_submissions?course=eq.exp&select=id,created_at,note,link,recording_url,verdict,status,feedback,attempt&order=created_at.desc')
+        return api('/rest/v1/bm_submissions?course=eq.exp&select=id,created_at,note,link,recording_url,verdict,status,feedback,attempt,score&order=created_at.desc')
           .then(function (rows) { renderList(rows); state(rows); });
       })
       .catch(function () { showForm(true, 0); });
