@@ -202,7 +202,9 @@
       var z = function (n) { return (n < 10 ? '0' : '') + n; };
       var dateStr = d.getFullYear() + '/' + z(d.getMonth() + 1) + '/' + z(d.getDate());
       issueNumber(name).then(function (num) {
-        show(name, NAMES[COURSE.id] || COURSE.name, dateStr, num || certNo(u.id));
+        /* مفيش رقم من السيرفر = الشهادة ما اتصدرتش، فمينفعش نعرض رقم مزيف */
+        if (!num) { say('الشهادة ما اتصدرتش دلوقتي. اتأكد إنك نجحت في امتحان الكورس، وحدّث الصفحة.'); return; }
+        show(name, NAMES[COURSE.id] || COURSE.name, dateStr, num);
       });
     });
   });
