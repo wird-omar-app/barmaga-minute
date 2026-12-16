@@ -241,11 +241,26 @@ def build(course, n, outroot):
     else:
         pngs = shoot(page(htmls), outdir, len(slides))
     mp3s = [os.path.join(outdir, 's%02d.mp3' % i) for i in range(len(slides))]
-    tts_many([s['nar'] for s in slides], mp3s)
+    vdir = os.environ.get('BM_VOICE', '')
+    if vdir:
+        # صوت معتمد خارجي: <BM_VOICE>/<lesson>/sNN.wav لكل شريحة — ممنوع الرجوع لـedge-tts
+        slug = C['file'](n).replace('.html', '')   # مثال: ai-01
+        for i in range(len(slides)):
+            w = None
+            for folder in (slug, '%s-%d' % (course, n)):
+                cand = os.path.join(vdir, folder, 's%02d.wav' % i)
+                if os.path.exists(cand) and os.path.getsize(cand) > 1000:
+                    w = cand
+                    break
+            if not w:
+                raise RuntimeError('صوت ناقص: %s شريحة %d' % (slug, i))
+            mp3s[i] = w
+    else:
+        tts_many([s['nar'] for s in slides], mp3s)
     jobs = []
     for i, s in enumerate(slides):
         mp3 = mp3s[i]
-        d = max(dur(mp3) + 0.3, 2.2)
+        d = max(dur(mp3) + 0.3, 1.0)
         seg = os.path.join(outdir, 's%02d.mp4' % i)
         if (os.path.exists(seg) and os.path.getsize(seg) > 20000
                 and os.path.getmtime(seg) >= os.path.getmtime(pngs[i])
@@ -263,13 +278,13 @@ def build(course, n, outroot):
                             os.path.join(fdir, 'f%04d.png'), '-i', mp3, '-t', '%.2f' % d,
                             '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23',
                             '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', '-ar', '44100',
-                            '-ac', '2', '-shortest', seg], check=True)
+                            '-ac', '2', '-af', 'apad', seg], check=True)
         else:
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-i', png, '-i', mp3,
                             '-t', '%.2f' % d, '-r', '25', '-c:v', 'libx264', '-preset', 'ultrafast',
                             '-tune', 'stillimage', '-crf', '24', '-pix_fmt', 'yuv420p',
                             '-c:a', 'aac', '-b:a', '96k',
-                            '-ar', '44100', '-ac', '2', '-shortest', seg], check=True)
+                            '-ar', '44100', '-ac', '2', '-af', 'apad', seg], check=True)
         return seg
 
     with ThreadPoolExecutor(max_workers=2) as ex:
