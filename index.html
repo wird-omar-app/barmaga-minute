@@ -61,8 +61,8 @@
     <div class="hh-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
   </section>
   <section class="hh-stats">
-    <div><img src="assets/art/data-chart.svg" alt="" width="26" height="26"><b>٧</b><small>كورس متاح</small></div>
-    <div><img src="assets/python-logo.svg" alt="" width="26" height="26"><b>٢٠١</b><small>درس ومستوى</small></div>
+    <div><img src="assets/art/data-chart.svg" alt="" width="26" height="26"><b id="statCourses">١٣</b><small>كورس متاح</small></div>
+    <div><img src="assets/python-logo.svg" alt="" width="26" height="26"><b id="statLessons">٣٨١</b><small>درس ومستوى</small></div>
     <div><img src="assets/art/trophy.svg" alt="" width="26" height="26"><b>٦</b><small>شهادة</small></div>
   </section>
   <p class="greet" id="greet" hidden></p>
@@ -166,5 +166,28 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="path.js?v=1"></script>
 <script src="path-ui.js?v=1"></script>
 <script src="shell.js?v=15"></script>
+<script>
+/* أرقام الصفحة الرئيسية بتتحسب من بيانات الكورسات نفسها (progress.js)،
+   مش أرقام ثابتة في الـHTML. الرقم المكتوب في الصفحة احتياطي لو الجافاسكريبت وقف. */
+(function () {
+  var AR = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  var tries = 0;
+  function fill() {
+    var C = window.BM_COURSES;
+    if (!C || !C.length) { if (++tries < 40) setTimeout(fill, 150); return; }
+    var courses = 0, lessons = 0;
+    C.forEach(function (c) {
+      var n = (parseInt(c.to, 10) - parseInt(c.from, 10)) + 1;
+      if (n > 0) { courses++; lessons += n; }
+    });
+    var a = document.getElementById('statCourses');
+    var b = document.getElementById('statLessons');
+    if (a) a.textContent = ar(courses);
+    if (b) b.textContent = ar(lessons);
+  }
+  fill();
+})();
+</script>
 </body>
 </html>

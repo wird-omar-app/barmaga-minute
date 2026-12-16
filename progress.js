@@ -49,6 +49,8 @@
     { id: 'db', name: 'قواعد البيانات', from: 1101, to: 1130, href: 'dbs-01.html' },
     { id: 'secadv', name: 'الأمن المتقدم', from: 1201, to: 1230, href: 'adv-01.html' },
   ];
+  /* الأرقام في الصفحة الرئيسية بتتحسب من القايمة دي، مش رقم ثابت */
+  window.BM_COURSES = COURSES;
 
   var BADGES = [
     { id: 'first', g: '\u0661',   name: 'أول خطوة',   hint: 'خلّصت أول درس',        test: function (s) { return s.lessons >= 1; } },

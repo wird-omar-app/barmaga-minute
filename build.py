@@ -318,6 +318,63 @@ def track_html():
             % (L['file'], L['n'], num(L['n']), esc(L['short'])))
     return '\n'.join(rows)
 
+
+# عدد الكورسات وصفحات الدروس الحقيقية على الموقع (بيتحسب من الملفات نفسها)
+COURSE_PAGES = (
+    ('python',   r'lesson-(\d+)\.html$'),
+    ('data',     r'da-(\d+)\.html$'),
+    ('exp',      r'exp-(\d+)\.html$'),
+    ('html',     r'ht-(\d+)\.html$'),
+    ('security', r'sec-(\d+)\.html$'),
+    ('art',      r'art-(\d+)\.html$'),
+    ('video',    r'vid-(\d+)\.html$'),
+    ('ai',       r'ai-(\d+)\.html$'),
+    ('mobile',   r'mob-(\d+)\.html$'),
+    ('cloud',    r'cld-(\d+)\.html$'),
+    ('games',    r'gam-(\d+)\.html$'),
+    ('db',       r'dbs-(\d+)\.html$'),
+    ('secadv',   r'adv-(\d+)\.html$'),
+)
+
+
+def page_counts():
+    """(عدد الكورسات اللي ليها صفحات دروس، إجمالي صفحات الدروس) من مجلد الموقع."""
+    files = os.listdir(OUT)
+    courses = lessons = 0
+    for _cid, pat in COURSE_PAGES:
+        rx = re.compile(pat)
+        k = sum(1 for f in files if rx.match(f))
+        if k:
+            courses += 1
+            lessons += k
+    return courses, lessons
+
+
+STATS_FILL_JS = """<script>
+/* أرقام الصفحة الرئيسية بتتحسب من بيانات الكورسات نفسها (progress.js)،
+   مش أرقام ثابتة في الـHTML. الرقم المكتوب في الصفحة احتياطي لو الجافاسكريبت وقف. */
+(function () {
+  var AR = '\\u0660\\u0661\\u0662\\u0663\\u0664\\u0665\\u0666\\u0667\\u0668\\u0669';
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  var tries = 0;
+  function fill() {
+    var C = window.BM_COURSES;
+    if (!C || !C.length) { if (++tries < 40) setTimeout(fill, 150); return; }
+    var courses = 0, lessons = 0;
+    C.forEach(function (c) {
+      var n = (parseInt(c.to, 10) - parseInt(c.from, 10)) + 1;
+      if (n > 0) { courses++; lessons += n; }
+    });
+    var a = document.getElementById('statCourses');
+    var b = document.getElementById('statLessons');
+    if (a) a.textContent = ar(courses);
+    if (b) b.textContent = ar(lessons);
+  }
+  fill();
+})();
+</script>
+"""
+
 COURSES = [
     {'id': 'python', 'title': 'بايثون من الصفر', 'levels': 35,
      'desc': 'من أول print لحد المشاريع. كل درس: فيديو دقيقة، شرح بالمصري، محرّر، تدريبات، وكويز.',
@@ -953,7 +1010,7 @@ def home_page():
         n_da = len(da_data.DA_LESSONS)
     except Exception:
         n_da = 0
-    n_lessons = sum(int(c.get('levels') or 0) for c in COURSES)  # من بيانات الكورسات نفسها
+    n_courses, n_lessons = page_counts()  # من صفحات الدروس الحقيقية، مش من قايمة ثابتة
     n_certs = sum(1 for c in COURSES if c.get('cert'))
     art = 'assets/art/'
     _head = HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/', header=site_header(0), lesson=0, total=len(LESSONS), need=0)
@@ -972,8 +1029,8 @@ def home_page():
   </section>
 ''')
     parts.append('''  <section class="hh-stats">
-    <div><img src="''' + art + '''data-chart.svg" alt="" width="26" height="26"><b>''' + num(len(live)) + '''</b><small>كورس متاح</small></div>
-    <div><img src="assets/python-logo.svg" alt="" width="26" height="26"><b>''' + num(n_lessons) + '''</b><small>درس ومستوى</small></div>
+    <div><img src="''' + art + '''data-chart.svg" alt="" width="26" height="26"><b id="statCourses">''' + num(n_courses) + '''</b><small>كورس متاح</small></div>
+    <div><img src="assets/python-logo.svg" alt="" width="26" height="26"><b id="statLessons">''' + num(n_lessons) + '''</b><small>درس ومستوى</small></div>
     <div><img src="''' + art + '''trophy.svg" alt="" width="26" height="26"><b>''' + num(n_certs) + '''</b><small>شهادة</small></div>
   </section>
 ''')
@@ -1025,6 +1082,7 @@ def home_page():
     <button type="button" data-auth><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0z"/></svg><span>حسابي</span></button>
   </nav>
 ''')
+    parts.append(STATS_FILL_JS)
     parts.append(TAIL())
     return ''.join(parts)
 
