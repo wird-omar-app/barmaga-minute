@@ -370,6 +370,7 @@ STATS_FILL_JS = """<script>
     if (a) a.textContent = ar(courses);
     if (b) b.textContent = ar(lessons);
   }
+  window.BM_fillStats = fill;
   fill();
 })();
 </script>
