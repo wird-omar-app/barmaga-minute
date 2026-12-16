@@ -109,7 +109,7 @@
   css('bits.css?v=1');
   css('progress.css?v=1');
   js('bits.js?v=1');
-  js('progress.js?v=2');
+  js('progress.js?v=3');
 })();
 
 

@@ -337,6 +337,11 @@ COURSE_PAGES = (
 )
 
 
+# الكورسات اللي بتطلع شهادة — مطابق لـ bm_cert_issue في الداتابيز (الـ١٣ كلهم عندهم امتحان نهائي)
+CERT_COURSES = ('python', 'data', 'html', 'security', 'art', 'video', 'exp',
+                'ai', 'mobile', 'cloud', 'games', 'db', 'secadv')
+
+
 def page_counts():
     """(عدد الكورسات اللي ليها صفحات دروس، إجمالي صفحات الدروس) من مجلد الموقع."""
     files = os.listdir(OUT)
@@ -367,8 +372,10 @@ STATS_FILL_JS = """<script>
     });
     var a = document.getElementById('statCourses');
     var b = document.getElementById('statLessons');
+    var d = document.getElementById('statCerts');
     if (a) a.textContent = ar(courses);
     if (b) b.textContent = ar(lessons);
+    if (d) d.textContent = ar(C.filter(function (c) { return c.cert; }).length);
   }
   window.BM_fillStats = fill;
   fill();
@@ -1012,7 +1019,7 @@ def home_page():
     except Exception:
         n_da = 0
     n_courses, n_lessons = page_counts()  # من صفحات الدروس الحقيقية، مش من قايمة ثابتة
-    n_certs = sum(1 for c in COURSES if c.get('cert'))
+    n_certs = len(CERT_COURSES)  # كل الكورسات اللي bm_cert_issue بيقبلها (اتأكدنا من bm_exam_bank)
     art = 'assets/art/'
     _head = HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/', header=site_header(0), lesson=0, total=len(LESSONS), need=0)
     _head = _head.replace('</head>', '<link rel="stylesheet" href="hero-badge.css">\n</head>')
@@ -1032,7 +1039,7 @@ def home_page():
     parts.append('''  <section class="hh-stats">
     <div><img src="''' + art + '''data-chart.svg" alt="" width="26" height="26"><b id="statCourses">''' + num(n_courses) + '''</b><small>كورس متاح</small></div>
     <div><img src="assets/python-logo.svg" alt="" width="26" height="26"><b id="statLessons">''' + num(n_lessons) + '''</b><small>درس ومستوى</small></div>
-    <div><img src="''' + art + '''trophy.svg" alt="" width="26" height="26"><b>''' + num(n_certs) + '''</b><small>شهادة</small></div>
+    <div><img src="''' + art + '''trophy.svg" alt="" width="26" height="26"><b id="statCerts">''' + num(n_certs) + '''</b><small>شهادة</small></div>
   </section>
 ''')
     parts.append('  <p class="greet" id="greet" hidden></p>\n')

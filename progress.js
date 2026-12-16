@@ -35,22 +35,24 @@
   ];
 
   var COURSES = [
-    { id: 'python',   name: 'بايثون من الصفر',        from: 1,   to: 35,  href: 'lesson-01.html' },
-    { id: 'data',     name: 'تحليل البيانات من الصفر', from: 101, to: 130, href: 'da-01.html' },
-    { id: 'exp',      name: 'بناء الخبرات',           from: 201, to: 216, href: 'exp-01.html' },
-    { id: 'html',     name: 'HTML وCSS',              from: 301, to: 330, href: 'ht-01.html' },
-    { id: 'security', name: 'الأمن السيبراني',         from: 401, to: 430, href: 'sec-01.html' },
-    { id: 'art',      name: 'الرسم الرقمي',           from: 501, to: 530, href: 'art-01.html' },
-    { id: 'video',    name: 'مونتاج الفيديو',          from: 601, to: 630, href: 'vid-01.html' },
-    { id: 'ai', name: 'الذكاء الاصطناعي', from: 701, to: 730, href: 'ai-01.html' },
-    { id: 'mobile', name: 'مطور الموبايل', from: 801, to: 830, href: 'mob-01.html' },
-    { id: 'cloud', name: 'خبير السحابة', from: 901, to: 930, href: 'cld-01.html' },
-    { id: 'games', name: 'مطور الألعاب', from: 1001, to: 1030, href: 'gam-01.html' },
-    { id: 'db', name: 'قواعد البيانات', from: 1101, to: 1130, href: 'dbs-01.html' },
-    { id: 'secadv', name: 'الأمن المتقدم', from: 1201, to: 1230, href: 'adv-01.html' },
+    { id: 'python',   name: 'بايثون من الصفر',        from: 1,   to: 35,  href: 'lesson-01.html', cert: 1 },
+    { id: 'data',     name: 'تحليل البيانات من الصفر', from: 101, to: 130, href: 'da-01.html', cert: 1 },
+    { id: 'exp',      name: 'بناء الخبرات',           from: 201, to: 216, href: 'exp-01.html', cert: 1 },
+    { id: 'html',     name: 'HTML وCSS',              from: 301, to: 330, href: 'ht-01.html', cert: 1 },
+    { id: 'security', name: 'الأمن السيبراني',         from: 401, to: 430, href: 'sec-01.html', cert: 1 },
+    { id: 'art',      name: 'الرسم الرقمي',           from: 501, to: 530, href: 'art-01.html', cert: 1 },
+    { id: 'video',    name: 'مونتاج الفيديو',          from: 601, to: 630, href: 'vid-01.html', cert: 1 },
+    { id: 'ai', name: 'الذكاء الاصطناعي', from: 701, to: 730, href: 'ai-01.html', cert: 1 },
+    { id: 'mobile', name: 'مطور الموبايل', from: 801, to: 830, href: 'mob-01.html', cert: 1 },
+    { id: 'cloud', name: 'خبير السحابة', from: 901, to: 930, href: 'cld-01.html', cert: 1 },
+    { id: 'games', name: 'مطور الألعاب', from: 1001, to: 1030, href: 'gam-01.html', cert: 1 },
+    { id: 'db', name: 'قواعد البيانات', from: 1101, to: 1130, href: 'dbs-01.html', cert: 1 },
+    { id: 'secadv', name: 'الأمن المتقدم', from: 1201, to: 1230, href: 'adv-01.html', cert: 1 },
   ];
   /* الأرقام في الصفحة الرئيسية بتتحسب من القايمة دي، مش رقم ثابت */
   window.BM_COURSES = COURSES;
+  /* عدد الكورسات اللي بتطلع شهادة = اللي عليها cert:1 (كل اللي bm_cert_issue بيقبله) */
+  window.BM_CERT_COUNT = COURSES.filter(function (c) { return c.cert; }).length;
 
   var BADGES = [
     { id: 'first', g: '\u0661',   name: 'أول خطوة',   hint: 'خلّصت أول درس',        test: function (s) { return s.lessons >= 1; } },
