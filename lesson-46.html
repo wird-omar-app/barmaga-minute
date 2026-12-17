@@ -121,6 +121,75 @@ print(&quot;تمام&quot;)</code></pre>
       <ul class="body-list"><li>اختبارات بتعتمد على بعض — لازم كل اختبار يشتغل لوحده.</li><li>اختبار بيلمس ملف أو شبكة من غير عزل — بيتفشل على جهاز تاني.</li><li>اختبارات كتير على التوافه ونادرة على الحسابات المهمة.</li><li>الاعتقاد إن الاختبار بيثبت إن الكود صح — هو بيثبت إنه مش غلط في الحالات اللي اختبرتها.</li></ul>
       <h3 class="sub">تمارين المستوى</h3>
       <p>١) اكتب دالة تحسب الخصم واختبرها بثلاث حالات: قيمة عادية، صفر، قيمة أكبر من الحد. ٢) اكتب اختبار لدالة بترفض السحب لو الرصيد مش كفاية. ٣) صلّح بق في دالة قديمة بكتابة اختبار بيفشل الأول.</p>
+      <h3 class="sub">الحالة الحدّية: أهم اختبار</h3>
+      <p>البق بيختبي في الأطراف: صفر، سالب، فاضي، None، أطول نص ممكن. الاختبار العادي بيعدّي، والحدّي هو اللي بيكشف البق.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>def avg(nums):
+    if not nums:
+        return 0
+    return sum(nums) / len(nums)
+
+assert avg([]) == 0
+assert avg([10]) == 10
+assert avg([10, 20]) == 15
+print(&quot;الحدود تمام&quot;)</code></pre>
+  <p class="gz-out" hidden>الحدود تمام</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">اختبار الفشل المتوقع</h3>
+      <p>دالة بترفض قيمة لازم تتأكد إنها بترفض، وإن رسالة الخطأ مفهومة. اختبار الرفض جزء من العقد بين الدالة واللي بيستخدمها.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>def withdraw(balance, amount):
+    if amount &gt; balance:
+        raise ValueError(&quot;الرصيد مش كفاية&quot;)
+    return balance - amount
+
+try:
+    withdraw(10, 50)
+except ValueError as e:
+    print(&quot;اترفض:&quot;, e)</code></pre>
+  <p class="gz-out" hidden>اترفض: الرصيد مش كفاية</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">تشغيل الاختبارات من سطر واحد</h3>
+      <p>لو الملف فيه كلاس TestCase، التشغيل: python -m unittest. النتيجة بتقولك كام اختبار عدّى وكام فشل وفي أي سطر — من غير ما تفتح أي حاجة.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>import unittest
+
+class T(unittest.TestCase):
+    def test_one(self):
+        self.assertTrue(1 + 1 == 2)
+
+print(unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromTestCase(T)).wasSuccessful())</code></pre>
+  <p class="gz-out" hidden>True</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">الاختبار مش بديل عن التجربة الحقيقية</h3>
+      <p>الاختبار بيتأكد إن الدالة بتعمل اللي انت كتبته، مش إن اللي انت كتبته صح. لو الفكرة نفسها غلط، الاختبار هينجح والنتيجة هتبقى غلط. علشان كده بتختبر على بيانات حقيقية من وقت للتاني، مش على أمثلة من دماغك بس.</p>
+      <h3 class="sub">دورة الشغل الصح</h3>
+      <ul class="body-list"><li>اكتب اختبار بيفشل (لأن الكود لسه مش موجود أو فيه بق).</li><li>اكتب أقل كود يخلي الاختبار ينجح.</li><li>حسّن الكود وانت مطمن إن الاختبار بيحميك.</li><li>كرر مع الحالة اللي بعدها.</li></ul>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>def is_even(n):
+    return n % 2 == 0
+
+assert is_even(4)
+assert not is_even(7)
+assert is_even(0)
+assert not is_even(-3)
+print(&quot;كله تمام&quot;)</code></pre>
+  <p class="gz-out" hidden>كله تمام</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">الاختبار على بيانات حقيقية</h3>
+      <p>خد ١٠ صفوف من ملفك الحقيقي، حطهم في الاختبار، واتأكد إن النتيجة اللي انت عارفها بالعين هي اللي الكود بيطلعها. ده بيكشف فروق ماكنة زي الفواصل العشرية والتقريب.</p>
     </section>
   </section>
   </div>

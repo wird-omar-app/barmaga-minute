@@ -160,6 +160,92 @@ print(add.__name__)</code></pre>
       <ul class="body-list"><li>نسيان *args و**kwargs في inner — أي دالة بوسائط هتقع.</li><li>نسيان functools.wraps — الأسماء والتوثيق بيضيعوا.</li><li>ديكوريتور بيعدّل سلوك الدالة بدل ما يضيف حاجة حوالينها.</li><li>ديكوريتورات متراكبة كتير — ترتيبها بيلخبط؛ خليها واحدة أو اتنين.</li></ul>
       <h3 class="sub">تمارين المستوى</h3>
       <p>١) اعمل ديكوريتور بيطبع اسم الدالة قبل تنفيذها. ٢) اعمل ديكوريتور بيحاول تاني ٣ مرات لو الدالة رمت خطأ. ٣) اعمل ديكوريتور بيوقف التنفيذ لو المستخدم مش مسجّل دخول (يرفع خطأ برسالة).</p>
+      <h3 class="sub">ديكوريتور بإعداد: طبقة زيادة</h3>
+      <p>لو الديكوريتور محتاج باراميتر (مثلاً عدد المحاولات)، محتاج طبقة تالتة: دالة بترجع ديكوريتور. الشكل: def deco(opt): def wrap(fn): def inner(...): ... — التلاتة ضروريين.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>def repeat(times):
+    def deco(fn):
+        def inner(*a, **k):
+            return [fn(*a, **k) for _ in range(times)]
+        return inner
+    return deco
+
+@repeat(3)
+def ping():
+    return &quot;pong&quot;
+
+print(ping())</code></pre>
+  <p class="gz-out" hidden>[&#x27;pong&#x27;, &#x27;pong&#x27;, &#x27;pong&#x27;]</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">ديكوريتور للتسجيل: سجل كل نداء</h3>
+      <p>من أشهر الاستخدامات في الشغل: تسجيل كل نداء لدوال معينة، عشان تعرف إيه اللي اتنفّذ وامتى. مفيد جدًا في تصحيح الأخطاء اللي بتحصل عند المستخدمين بس.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>calls = []
+
+def track(fn):
+    def inner(*a, **k):
+        calls.append(fn.__name__)
+        return fn(*a, **k)
+    return inner
+
+@track
+def a(): return 1
+@track
+def b(): return 2
+
+a(); b(); a()
+print(calls)</code></pre>
+  <p class="gz-out" hidden>[&#x27;a&#x27;, &#x27;b&#x27;, &#x27;a&#x27;]</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">إزاي تختبر ديكوريتور</h3>
+      <p>الديكوريتور بيلف دالة، فاختباره مش زي أي دالة: لازم تتأكد إن الدالة الأصلية اتنفّذت، وإن النتيجة رجعت زي ما هي، وإن الإضافة حصلت. لو اختبرت النتيجة النهائية بس، ممكن ديكوريتور بياكل الأخطاء يعدّي الاختبار وهو بيخفي مشاكل حقيقية.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>def twice(fn):
+    def inner(*a, **k):
+        return fn(*a, **k) * 2
+    return inner
+
+@twice
+def five():
+    return 5
+
+assert five() == 10
+print(&quot;الديكوريتور شغال&quot;)</code></pre>
+  <p class="gz-out" hidden>الديكوريتور شغال</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">الديكوريتور مش سحر: ترتيب التنفيذ</h3>
+      <p>لما تحط ديكوريتور فوق دالة، بايثون بتنفّذ الديكوريتور وقت تعريف الدالة، مرة واحدة، وبتحط الناتج في اسم الدالة. علشان كده أي كود جوه الديكوريتور نفسه بيتنفّذ مرة واحدة بس — اللي بيتنفّذ كل نداء هو الـinner.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>def noisy(fn):
+    print(&quot;اتلفّت:&quot;, fn.__name__)
+    def inner(*a, **k):
+        return fn(*a, **k)
+    return inner
+
+@noisy
+def hi():
+    return &quot;أهلاً&quot;
+
+print(hi())
+print(hi())</code></pre>
+  <p class="gz-out" hidden>اتلفّت: hi
+أهلاً
+أهلاً</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">إمتى تتجنب الديكوريتور</h3>
+      <p>لو الإضافة محتاجة تفاصيل كتير عن الدالة (اسم، وسائط، نوع النتيجة)، أو بتغيّر شكل الرد (بترجع قاموس بدل رقم)، ساعتها الديكوريتور بيبقى خدعة: اللي بيقرا الكود مش هيشوف التغيير. في الحالة دي اكتب دالة عادية وسمّيها بوضوح.</p>
     </section>
   </section>
   </div>

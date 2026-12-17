@@ -140,6 +140,30 @@ print(&quot;خلص&quot;)</code></pre>
       <ul class="body-list"><li>نسيان commit — البيانات مش محفوظة.</li><li>بناء SQL بالنص بدل الوسائط — ثغرة حقن SQL.</li><li>UPDATE أو DELETE من غير WHERE — كل الصفوف بتتأثر.</li><li>فتح اتصال جديد لكل عملية — افتح واحد واستخدمه.</li><li>نسيان إغلاق الاتصال — استخدم with أو con.close().</li></ul>
       <h3 class="sub">تمارين المستوى</h3>
       <p>١) اعمل جدول مصاريف (البند، المبلغ، التاريخ) وأضف ٣ صفوف. ٢) اطبع مجموع المصاريف لكل بند. ٣) احذف المصاريف اللي أقل من ١٠ جنيه، وتأكد إن العدد قل.</p>
+      <h3 class="sub">الفرق بين الجداول والملفات</h3>
+      <p>في الملف بتقرا كل حاجة وتفلتر في بايثون. في قاعدة البيانات بتسأل والفلترة بتحصل جوه. لما البيانات تكبر، الفرق بيبقى ثواني مقابل دقايق.</p>
+      <h3 class="sub">العلاقات: أول خطوة</h3>
+      <p>مشروع حقيقي غالبًا محتاج جدولين على الأقل، بينهم مفتاح. مثلاً expenses وcategories، وكل مصروف فيه category_id. ده اللي بيمنع تكرار اسم التصنيف في كل صف، وبيخلي تعديله في مكان واحد.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>cur.execute(&quot;CREATE TABLE IF NOT EXISTS categories (id INTEGER PRIMARY KEY, name TEXT)&quot;)
+cur.execute(&quot;INSERT INTO categories (name) VALUES (?)&quot;, (&quot;مواصلات&quot;,))
+cur.execute(&quot;SELECT c.name, COUNT(*) FROM expenses e JOIN categories c ON c.id = e.cat_id GROUP BY c.name&quot;)
+print(&quot;السؤال جاهز&quot;)</code></pre>
+  <p class="gz-out" hidden>السؤال جاهز</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">فهرس: أسرع تحسين ممكن</h3>
+      <p>لو بتسأل كتير على عمود معين، اعمل عليه فهرس: <code dir="ltr">CREATE INDEX idx_day ON expenses(day)</code>. الفهرسة بتسرّع القراءة، وبتبطّأ الكتابة شوية. اعملها على الأعمدة اللي بتفلتر بيها فعلًا، مش على كل حاجة.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>cur.execute(&quot;CREATE INDEX IF NOT EXISTS idx_exp_day ON expenses(day)&quot;)
+print(&quot;فهرس تمام&quot;)</code></pre>
+  <p class="gz-out" hidden>فهرس تمام</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
     </section>
   </section>
   </div>

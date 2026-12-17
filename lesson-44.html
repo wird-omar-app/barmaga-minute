@@ -155,6 +155,35 @@ print(pick({&quot;a&quot;: {}}, &quot;a.c&quot;, 0))</code></pre>
       <ul class="body-list"><li>نسيان تحويل الرد من JSON لقاموس.</li><li>افتراض إن كل الردود ناجحة.</li><li>خلط load مع loads.</li><li>قراءة مفاتيح بعمق من غير فحص — KeyError أو TypeError.</li></ul>
       <h3 class="sub">تمارين المستوى</h3>
       <p>١) اقرا ملف JSON فيه قائمة كتب واطبع أطول كتاب. ٢) اكتب دالة بتجيب قيمة من قاموس متداخل بمسار نصي زي a.b.c بقيمة افتراضية. ٣) خد نص مش JSON وارجع رسالة واضحة بدل ما البرنامج يقع.</p>
+      <h3 class="sub">الرموز والحالة: أهم تفصيل في الـAPI</h3>
+      <p>الرد بييجي بحالة (status): 200 تمام، 400 طلب غلط، 401 مش مسجل، 403 ممنوع، 404 مش موجود، 500 مشكلة عند السيرفر. الرسالة النصية ممكن تكون مش مفهومة، لكن الحالة بتقولك بسرعة مين المشكلة: انت ولا السيرفر.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>def explain(code):
+    m = {200: &quot;تمام&quot;, 400: &quot;الطلب غلط&quot;, 401: &quot;محتاج تسجيل دخول&quot;, 403: &quot;ممنوع&quot;, 404: &quot;مش موجود&quot;, 500: &quot;مشكلة عند السيرفر&quot;}
+    return m.get(code, &quot;حالة غير معروفة&quot;)
+
+print(explain(401))
+print(explain(503))</code></pre>
+  <p class="gz-out" hidden>محتاج تسجيل دخول
+حالة غير معروفة</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">البيانات المتداخلة: اطبع المفاتيح الأول</h3>
+      <p>أول ما يوصلك رد جديد، اطبع مفاتيحه. التخمين بيكسر الكود بعدين. وبعد ما تعرف الشكل، اكتب دالة صغيرة تستخرج اللي محتاجه بقيم افتراضية.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>resp = {&quot;data&quot;: {&quot;items&quot;: [{&quot;id&quot;: 1, &quot;price&quot;: 30}, {&quot;id&quot;: 2, &quot;price&quot;: 45}]}}
+print(list(resp.keys()))
+print([i[&quot;price&quot;] for i in resp[&quot;data&quot;][&quot;items&quot;]])</code></pre>
+  <p class="gz-out" hidden>[&#x27;data&#x27;]
+[30, 45]</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">التعامل مع الفشل بذكاء</h3>
+      <p>في التطبيق الحقيقي: لو الاتصال قطع، اعرض رسالة وزر «جرّب تاني». لو الرد مش JSON، سجّل الرد نفسه عشان تعرف السبب. لو السيرفر بيرجع 500، متعيدش المحاولة ١٠ مرات — هتزود الحمل.</p>
     </section>
   </section>
   </div>

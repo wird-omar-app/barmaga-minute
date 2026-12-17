@@ -140,6 +140,38 @@ for n in [&quot;01012345678&quot;, &quot;01112345678&quot;, &quot;0991234567&quo
       <ul class="body-list"><li>نسيان ^ و$ في التحقق — بتقبل نص فيه الزيادة.</li><li>استخدام .* جوه النمط فيبقى بيلتقط كل حاجة.</li><li>الاعتماد على regex في تحليل HTML — استخدم محلل جاهز.</li><li>نمط طويل من غير تعليق — بعد شهر مش هتفهمه؛ قسّمه أو علّق.</li></ul>
       <h3 class="sub">تمارين المستوى</h3>
       <p>١) استخرج كل الأرقام اللي شكلها سعر من نص (رقم متبوع بكلمة جنيه). ٢) تحقق من إيميل بشكل معقول. ٣) استبدل كل مسافة زيادة بمسافة واحدة في نص طويل.</p>
+      <h3 class="sub">الفرق بين match وsearch وfullmatch</h3>
+      <p>دي أكتر حاجة بتلخبط الناس: match بتطابق من أول النص بس، search بتدوّر في أي مكان، fullmatch لازم النص كله يطابق. لو بتحقق من إدخال مستخدم، استخدم fullmatch أو ^...$ — مش match لوحدها.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>import re
+
+text = &quot;abc123&quot;
+print(bool(re.match(r&quot;\d+&quot;, text)))
+print(bool(re.search(r&quot;\d+&quot;, text)))
+print(bool(re.fullmatch(r&quot;[a-z]+\d+&quot;, text)))</code></pre>
+  <p class="gz-out" hidden>False
+True
+True</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">النمط الطمّاع والكسول</h3>
+      <p><code dir="ltr">.*</code> بيلتقط أطول تطابق ممكن، و<code dir="ltr">.*?</code> بيلتقط أقصر تطابق. الفرق بيبان في النصوص اللي فيها أكتر من علامة: الطمّاع هياخد من أول علامة لآخرها، والكسول هيقف عند أول واحدة.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>import re
+
+text = &quot;&lt;b&gt;واحد&lt;/b&gt; و&lt;b&gt;اتنين&lt;/b&gt;&quot;
+print(re.findall(r&quot;&lt;b&gt;.*&lt;/b&gt;&quot;, text))
+print(re.findall(r&quot;&lt;b&gt;.*?&lt;/b&gt;&quot;, text))</code></pre>
+  <p class="gz-out" hidden>[&#x27;&lt;b&gt;واحد&lt;/b&gt; و&lt;b&gt;اتنين&lt;/b&gt;&#x27;]
+[&#x27;&lt;b&gt;واحد&lt;/b&gt;&#x27;, &#x27;&lt;b&gt;اتنين&lt;/b&gt;&#x27;]</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">نصيحة أخيرة</h3>
+      <p>regex أداة قوية ومكلفة في القراءة. لو النمط بقى سطر طويل، قسّمه لأسطر بـ<code dir="ltr">re.VERBOSE</code> أو اكتب دالة عادية. الكود اللي حد تاني يقدر يقراه أهم من الكود القصير.</p>
     </section>
   </section>
   </div>

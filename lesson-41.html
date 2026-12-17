@@ -150,6 +150,91 @@ Savings True</p>
       <ul class="body-list"><li>نسيان super().__init__ — الخصائص الأساسية بتفضل ناقصة.</li><li>وراثة عميقة ٤ مستويات — بتصعّب التتبع؛ خليها ٢ أو ٣ بالكتير.</li><li>إعادة تعريف ميثود بالكامل ونسيان سلوك الأب اللي محتاجه.</li><li>استخدام الوراثة بدل التركيب.</li></ul>
       <h3 class="sub">تمارين المستوى</h3>
       <p>١) اعمل <code dir="ltr">Shape</code> فيه <code dir="ltr">area()</code>، وورّث منه <code dir="ltr">Rect</code> و<code dir="ltr">Circle</code>. ٢) اعمل <code dir="ltr">Employee</code> وورّث منه <code dir="ltr">Manager</code> بزيادة مكافأة، مع super. ٣) اعمل كلاس <code dir="ltr">PremiumAccount</code> بيرفض السحب لو الرصيد هيقل عن ١٠٠، مستخدم super.</p>
+      <h3 class="sub">حالة عملية: تعدد الأشكال من غير كلمة صعبة</h3>
+      <p>لو عندك قايمة فيها Rect وCircle، وكل واحد عنده area()، تقدر تلف عليهم وتنادي area() من غير ما تسأل نوع كل واحد. ده اللي اسمه تعدد أشكال، وهو أهم فايدة عملية للوراثة.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>class Shape:
+    def area(self):
+        return 0
+
+class Rect(Shape):
+    def __init__(self, w, h):
+        self.w, self.h = w, h
+    def area(self):
+        return self.w * self.h
+
+class Circle(Shape):
+    def __init__(self, r):
+        self.r = r
+    def area(self):
+        return round(3.14 * self.r ** 2, 2)
+
+for s in [Rect(2, 3), Circle(1)]:
+    print(s.area())</code></pre>
+  <p class="gz-out" hidden>6
+3.14</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">إمتى ترفض الوراثة</h3>
+      <p>لو لقيت نفسك بتورث وتكتب ميثود فاضية أو ترمي NotImplementedError في كل حاجة، العلاقة مش وراثة. ساعتها استخدم التركيب: الكلاس بيشيل كائن من نوع تاني جواه.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>class Engine:
+    def start(self):
+        return &quot;زززز&quot;
+
+class Car:
+    def __init__(self):
+        self.engine = Engine()
+
+print(Car().engine.start())</code></pre>
+  <p class="gz-out" hidden>زززز</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">الوراثة المتعددة: استخدمها بحساب</h3>
+      <p>بايثون بتسمح بالوراثة من أكتر من كلاس. مفيدة في mixins صغيرة، وخطيرة لو استخدمتها في هيكل كبير لأن ترتيب البحث عن الميثود (MRO) بيبقى مش واضح. لو محتاجها فعلًا، اكتب التعليق قبل الكود.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>class A:
+    def who(self):
+        return &quot;A&quot;
+
+class B(A):
+    pass
+
+print(B().who(), [c.__name__ for c in B.__mro__])</code></pre>
+  <p class="gz-out" hidden>A [&#x27;B&#x27;, &#x27;A&#x27;, &#x27;object&#x27;]</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">الوراثة في الشغل الحقيقي</h3>
+      <p>أشهر استخدام عملي: عندك أنواع رسائل (إيميل، SMS، إشعار) وكلهم بيمشوا في نفس المسار: تجهيز، إرسال، تسجيل. الكلاس الأب فيه المسار، وكل نوع بيكتب تفاصيله بس. لو المسار اتغير، بيتغير في مكان واحد.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>class Message:
+    def send(self, to):
+        text = self.format(to)
+        return &quot;بعته لـ &quot; + to + &quot;: &quot; + text
+
+    def format(self, to):
+        raise NotImplementedError
+
+class Email(Message):
+    def format(self, to):
+        return &quot;ايميل لـ &quot; + to
+
+print(Email().send(&quot;omar&quot;))</code></pre>
+  <p class="gz-out" hidden>بعته لـ omar: ايميل لـ omar</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">الكلاس الأب المجرد</h3>
+      <p><code dir="ltr">NotImplementedError</code> في الأب معناها: النوع ده لازم يحدد الشكل بنفسه. لو حد استخدم الأب على طول، بيرفع خطأ واضح بدل سلوك غلط صامت.</p>
+      <h3 class="sub">اختبر الابن مش الأب بس</h3>
+      <p>لو اختبرت الأب ونجح، ده مش معناه إن الأبناء شغالين. اكتب اختبار لكل نوع، ولو النوع الجديد مش بيعمل اللي متوقع، الاختبار هو اللي هيمسكه.</p>
     </section>
   </section>
   </div>

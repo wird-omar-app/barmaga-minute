@@ -124,6 +124,69 @@ print(os.path.basename(path))</code></pre>
 </div>
       <h3 class="sub">تمارين المستوى</h3>
       <p>١) اكتب برنامج بياخد اسم ملف، ويطبع عدد سطوره وعدد الكلمات. ٢) اكتب دالة <code dir="ltr">append_log(msg)</code> بتضيف سطر بتاريخ ووقت في ملف <code dir="ltr">log.txt</code> من غير ما تمسح القديم. ٣) اقرا ملف CSV وقول أعلى درجة واسم صاحبها.</p>
+      <h3 class="sub">نصيحة عملية: اكتب في نص، اقرا كـJSON</h3>
+      <p>لو محتاج تحفظ إعدادات برنامجك، متعملش صيغة من دماغك. اكتب قاموس بـjson.dump واقراه بـjson.load. الصيغة جاهزة، ومقروءة، وأي حد يقدر يعدّلها من غير كود.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>import json
+
+cfg = {&quot;theme&quot;: &quot;light&quot;, &quot;levels&quot;: 50}
+with open(&quot;cfg.json&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+    json.dump(cfg, f, ensure_ascii=False, indent=1)
+
+with open(&quot;cfg.json&quot;, encoding=&quot;utf-8&quot;) as f:
+    print(json.load(f)[&quot;levels&quot;])</code></pre>
+  <p class="gz-out" hidden>50</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">النسخ الاحتياطي قبل الكتابة</h3>
+      <p>لو هتكتب على ملف فيه بيانات مهمة، اعمل نسخة منه الأول. سطر واحد بيوفر عليك يوم شغل، خصوصًا وانت بتجرّب.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>import os, shutil
+
+shutil.copy(&quot;notes.txt&quot;, &quot;notes.bak&quot;)
+print(os.path.exists(&quot;notes.bak&quot;))</code></pre>
+  <p class="gz-out" hidden>True</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">إزاي تتعامل مع ملف كبير من غير ما تقرا كله</h3>
+      <p>ثلاث أدوات: حلقة على الملف سطر سطر، قراءة عدد محدود من البايتات بـread(n)، أو مولد بيرجع سطر لكل مرة. التالت أنضف لو هتستخدم النتيجة في كذا مكان.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>def head(path, n=2):
+    with open(path, encoding=&quot;utf-8&quot;) as f:
+        for i, line in enumerate(f):
+            if i &gt;= n:
+                return
+            yield line.strip()
+
+print(list(head(&quot;notes.txt&quot;, 1)))</code></pre>
+  <p class="gz-out" hidden>[&#x27;أول سطر&#x27;]</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">حالة استخدام: سجل أخطاء بيتقرا بعدين</h3>
+      <p>التطبيق بيكتب سطر لكل خطأ، وانت بعد أسبوع بتقرا الملف وتعرف إيه اللي اتكرر. ده أرخص وأسرع من أي نظام مراقبة، وكفاية جدًا لتطبيق صغير.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>from datetime import datetime
+
+def log_error(msg):
+    line = datetime.now().strftime(&quot;%Y-%m-%d %H:%M&quot;) + &quot; | &quot; + msg + &quot;\n&quot;
+    with open(&quot;errors.log&quot;, &quot;a&quot;, encoding=&quot;utf-8&quot;) as f:
+        f.write(line)
+    return line.strip()
+
+print(log_error(&quot;فشل الاتصال&quot;)[:10])</code></pre>
+  <p class="gz-out" hidden>2026-12-18</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">تحذير: الكتابة المتكررة على الملف بطيئة</h3>
+      <p>كل <code dir="ltr">open("a")</code> بيفتح الملف ويقفل. لو بتكتب ١٠٠٠ سطر في الثانية، افتح الملف مرة واحدة واكتب فيه، أو اجمع السطور واكتبهم مرة واحدة. في التطبيقات الصغيرة الفرق مش ملحوظ، لكن اعرف إنه موجود.</p>
     </section>
   </section>
   </div>

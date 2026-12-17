@@ -149,6 +149,36 @@ print(age(date(2000, 5, 1), date(2026, 12, 18)))</code></pre>
       <ul class="body-list"><li>نسيان أن الشهور مختلفة الطول — timedelta(days=30) مش شهر.</li><li>مقارنة نص تاريخ بنص تاريخ تاني من شكل مختلف.</li><li>استخدام %m بدل %M أو العكس.</li><li>تخزين وقت محلي من غير منطقة زمنية.</li></ul>
       <h3 class="sub">تمارين المستوى</h3>
       <p>١) احسب عدد الأيام بين تاريخين من إدخال المستخدم. ٢) اطبع التاريخ بعد ٤٥ يوم من النهاردة. ٣) احسب العمر بالسنين بدقة من تاريخ ميلاد.</p>
+      <h3 class="sub">الوقت بيتحرك: خد بالك من الحسابات</h3>
+      <p>لو حسبت الفرق بين وقتين وخزّنت النتيجة، خد بالك إن <code dir="ltr">datetime.now()</code> بتتغير كل ما تناديها. ناديها مرة واحدة، خزّن القيمة، واستخدمها — وإلا الحساب هيطلع غلط بفروق ثواني مش مفهومة.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>from datetime import datetime, timedelta
+
+t0 = datetime(2026, 12, 18, 9, 0)
+t1 = t0 + timedelta(hours=3, minutes=30)
+print(t1.strftime(&quot;%H:%M&quot;))
+print((t1 - t0).total_seconds() / 3600)</code></pre>
+  <p class="gz-out" hidden>12:30
+3.5</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">المناطق الزمنية في سطرين</h3>
+      <p><code dir="ltr">datetime.now()</code> بترجع وقت محلي من غير منطقة زمنية. <code dir="ltr">datetime.now(timezone.utc)</code> بترجع وقت عالمي معروف. القاعدة: خزّن UTC، واعرض محلي. لو خلطت الاتنين، الفرق ساعتين بيظهر في تقرير ويبقى مش مفهوم.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>from datetime import datetime, timezone, timedelta
+
+utc = datetime(2026, 12, 18, 12, 0, tzinfo=timezone.utc)
+cairo = utc.astimezone(timezone(timedelta(hours=2)))
+print(cairo.hour)</code></pre>
+  <p class="gz-out" hidden>14</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">تنسيق التاريخ للعرض</h3>
+      <p>العرض مش التخزين. خزّن التاريخ كـISO (سنة-شهر-يوم) عشان الترتيب يبقى صح، واعرض للمستخدم بالشكل اللي يفهمه. لو خزّنت «١٨/١٢/٢٠٢٦» هتلاقي نفسك بتعمل محلل نصي لكل حاجة بعدين.</p>
     </section>
   </section>
   </div>
