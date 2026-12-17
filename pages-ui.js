@@ -71,8 +71,17 @@
   if ($('pfName') && A) {
     try { var cn = A.cachedName && A.cachedName(); if (cn) $('pfName').textContent = cn; } catch (e) {}
     $('pfBell').addEventListener('click', function () { var p = $('pfPop'); p.hidden = !p.hidden; });
-    var ACH = { trophy: function (s) { return s.finished >= 1; }, py: function (s) { return !!(s.per.python && s.per.python.passed); },
+    var ACH = { trophy: function (s) { return (s.finished || 0) >= 1; }, py: function (s) { return !!(s.per && s.per.python && s.per.python.passed); },
       dev: function (s) { return s.lessons >= 10; }, fire: function (s) { return s.lessons >= 20; } };
+    /* كل قسم بيتحط في try/catch لوحده: لو قسم وقع، الباقي يتملا عادي،
+       والقسم اللي مفيش له بيانات بيقول رسالة مفهومة بدل ما يفضل فاضي */
+    var LIST = window.BM_COURSES || [];
+    function sect(id, fn) {
+      var e = $(id); if (!e) return;
+      try { e.innerHTML = fn(); } catch (err) {
+        e.innerHTML = '<p class="mk-dim">مش قادرين نحمّل البيانات دلوقتي — اسحب الصفحة لتحت وحدّثها.</p>';
+      }
+    }
     var paint = function (st) {
       if (!st) { show('pfIn', true); $('pfName').textContent = (A.cachedName && A.cachedName()) || 'متعلم برمجة في دقيقة'; Array.prototype.forEach.call(document.querySelectorAll('.pf-tiles,.pf-box,.pf-rows'), function (e) { e.style.opacity = .45; }); return; }
       var u = st.user, m = u.user_metadata || {};
@@ -108,14 +117,19 @@
           achs.parentNode.insertBefore(an, achs.nextSibling);
         }
       }
-      var certs = st.courses.filter(function (c) { return c.cert && st.per[c.id].passed; });
-      $('pfCerts').innerHTML = certs.length ? certs.map(function (c) {
-        return '<div class="pf-cert"><img src="assets/mock/medal.webp" alt=""><div><b>شهادة إتمام كورس</b><span>' + esc(c.name) + '</span></div><a class="mk-btn" href="' + c.cert + '">شاهد الشهادة</a></div>';
-      }).join('') : '<p class="mk-dim">لسه مفيش شهادات. خلّص كورس وامتحانه عشان تظهر هنا.</p>';
+      var PER = st.per || {};
+      sect('pfCerts', function () {
+        var certs = LIST.filter(function (c) { return c.cert && PER[c.id] && PER[c.id].passed; });
+        return certs.length ? certs.map(function (c) {
+          return '<div class="pf-cert"><img src="assets/mock/medal.webp" alt=""><div><b>شهادة إتمام كورس</b><span>' + esc(c.name) + '</span></div><a class="mk-btn" href="' + c.cert + '">شاهد الشهادة</a></div>';
+        }).join('') : '<p class="mk-dim">لسه مفيش شهادات. خلّص كورس وامتحانه عشان تظهر هنا.</p>';
+      });
       A.profile().then(function (p) {
         var nm = p && p.first_name ? (p.first_name + ' ' + (p.last_name || '')).trim() : (p && p.display_name) || m.full_name || 'متعلم برمجة في دقيقة';
         $('pfName').textContent = nm;
-        $('pfAcctB').innerHTML = '<dl class="mk-dl"><dt>الاسم</dt><dd>' + esc(nm) + '</dd><dt>الإيميل</dt><dd>' + esc(u.email || '—') + '</dd><dt>الموبايل</dt><dd>' + esc((p && p.phone) || '—') + '</dd></dl>';
+        sect('pfAcctB', function () {
+          return '<dl class="mk-dl"><dt>الاسم</dt><dd>' + esc(nm) + '</dd><dt>الإيميل</dt><dd>' + esc(u.email || '—') + '</dd><dt>الموبايل</dt><dd>' + esc((p && p.phone) || '—') + '</dd></dl>';
+        });
         if (A.leaderboard && st.points > 0) A.leaderboard().then(function (rows) {
           var top = rows && rows[0];
           var dn = p && p.display_name;
@@ -123,22 +137,33 @@
           var e = document.querySelector('[data-ach="crown"]'); if (e) e.classList.toggle('on', !!king);
         });
       });
-      $('pfStatsB').innerHTML = st.courses.map(function (c) { var p = st.per[c.id];
-        return '<div class="pf-prow"><span>' + esc(c.name) + '</span><span class="mk-bar"><i style="width:' + p.pct + '%"></i></span><b>' + ar(p.done) + ' / ' + ar(p.levels) + '</b></div>'; }).join('');
-      $('pfNotifB').innerHTML = '<p class="mk-dim">الإشعارات لسه مش متاحة على الموقع.</p>';
-      $('pfHelpB').innerHTML = '<p class="mk-dim">أي سؤال أو مشكلة، ابعتلنا.</p><a class="mk-btn" href="mailto:' + 'omarhani.python@gmail.com' + '">تواصل معنا</a>';
+      sect('pfStatsB', function () {
+        if (!LIST.length) return '<p class="mk-dim">مفيش بيانات تقدم لسه.</p>';
+        return LIST.map(function (c) {
+          var p = PER[c.id] || { done: 0, levels: (c.to - c.from + 1), pct: 0 };
+          return '<div class="pf-prow"><span>' + esc(c.name) + '</span><span class="mk-bar"><i style="width:' + (p.pct || 0) + '%"></i></span><b>' + ar(p.done || 0) + ' / ' + ar(p.levels || 0) + '</b></div>';
+        }).join('');
+      });
+      sect('pfNotifB', function () { return '<p class="mk-dim">الإشعارات لسه مش متاحة على الموقع.</p>'; });
+      sect('pfHelpB', function () { return '<p class="mk-dim">أي سؤال أو مشكلة، ابعتلنا.</p><a class="mk-btn" href="mailto:' + 'omarhani.python@gmail.com' + '">تواصل معنا</a>'; });
     };
     if (window.BM_STATS) paint(window.BM_STATS);
     var got = !!window.BM_STATS;
-    document.addEventListener('bm:stats', function (ev) { got = true; paint(ev.detail); });
+    document.addEventListener('bm:stats', function (ev) { got = true; try { paint(ev.detail); } catch (e) { console.error('pf paint', (e && e.stack) || e); } });
     /* لو الإحصائيات وصلت قبل ما نسمع الحدث، أو وصلت متأخرة: نرسمها برضه */
     if (!got && window.BM_STATS) { got = true; paint(window.BM_STATS); }
     var tries = 0;
+    function anyEmpty() {
+      return ['pfCerts', 'pfAcctB', 'pfStatsB', 'pfNotifB', 'pfHelpB'].some(function (id) {
+        var e = $(id); return e && !e.innerHTML.trim();
+      });
+    }
     var iv = setInterval(function () {
-      if (window.BM_STATS) {
-        clearInterval(iv);
-        if (!got) { got = true; paint(window.BM_STATS); }
-      } else if (++tries > 240) { clearInterval(iv); }
+      if (window.BM_STATS && anyEmpty()) {
+        got = true;
+        try { paint(window.BM_STATS); } catch (e) { console.error('pf paint', (e && e.stack) || e); }
+      }
+      if (++tries > 240 || (window.BM_STATS && !anyEmpty())) clearInterval(iv);
     }, 250);
   }
 })();
