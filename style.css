@@ -1221,3 +1221,9 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{
 .pj-g[data-a="#c026d3"]{background:linear-gradient(135deg,#c026d3,#701a75) !important}
 .pj-g[data-a="#4d7c0f"]{background:linear-gradient(135deg,#4d7c0f,#365314) !important}
 .pj-g[data-a="#b91c1c"]{background:linear-gradient(135deg,#b91c1c,#450a0a) !important}
+
+/* كويز إنجليزي: اتجاه من الشمال لليمين */
+.quiz[dir="ltr"]{direction:ltr;text-align:left}
+.quiz[dir="ltr"] .q-t,.quiz[dir="ltr"] .quiz-intro,.quiz[dir="ltr"] .q-why,.quiz[dir="ltr"] .feedback{text-align:left}
+.quiz[dir="ltr"] .q-opts label{text-align:left}
+.quiz[dir="ltr"] h2{text-align:left}
