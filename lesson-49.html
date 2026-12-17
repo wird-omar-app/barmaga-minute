@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://accounts.google.com/gsi/client; connect-src 'self' https://qvsyozhqpjgipdcqisux.supabase.co wss://qvsyozhqpjgipdcqisux.supabase.co https://accounts.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://accounts.google.com https://qvsyozhqpjgipdcqisux.supabase.co; base-uri 'self'; form-action 'self' https://accounts.google.com; object-src 'none'">
 <link rel="canonical" href="https://wird-omar-app.github.io/barmaga-minute/lesson-49.html">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>برمجة في دقيقة — الدرس ٤٩: المشروع الكبير ١: تحليل ملف مبيعات من الأول</title>
+<title>برمجة في دقيقة — الدرس ٣٥: المشروع الكبير ١: تحليل ملف مبيعات من الأول</title>
 <meta name="description" content="درس ٣٥ في بايثون بالمصري: مشروع: تحليل مبيعات — شرح مكتوب، تدريبات، وتتبّع أخطاء.">
 <meta name="theme-color" content="#070b1f">
 <meta property="og:type" content="website">
@@ -20,7 +20,6 @@
 <link rel="stylesheet" href="style.css?v=55">
 <link rel="stylesheet" href="mock.css?v=20">
 <link rel="stylesheet" href="theme.css?v=4">
-<link rel="stylesheet" href="guess.css?v=1">
 </head>
 <body data-lesson="49" data-total="50">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -42,127 +41,142 @@
   </div>
 </header>
 <main>
-  <div class="lsn-row"><div class="lr-prog"><small>التقدم</small><span class="lr-bar"><i id="ccFill"></i></span><b id="ccPct">0%</b></div><div class="lr-mid"><button class="mk-fav lsn-fav" type="button" data-fav="lesson-49.html" data-kind="lesson" data-title="بايثون من الصفر - المشروع الكبير ١: تحليل ملف مبيعات من الأول" aria-label="المفضلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button><b>بايثون من الصفر</b><span>المشروع الكبير ١: تحليل ملف مبيعات من الأول</span></div><div class="lr-cnt"><small>الدرس</small><b id="ccCount"><i>49</i> / <em>50</em></b></div></div>
+  <div class="lsn-row"><div class="lr-prog"><small>التقدم</small><span class="lr-bar"><i id="ccFill"></i></span><b id="ccPct">0%</b></div><div class="lr-mid"><button class="mk-fav lsn-fav" type="button" data-fav="lesson-49.html" data-kind="lesson" data-title="بايثون من الصفر - المشروع الكبير ١: تحليل ملف مبيعات من الأول" aria-label="المفضلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button><b>بايثون من الصفر</b><span>المشروع الكبير ١: تحليل ملف مبيعات من الأول</span></div><div class="lr-cnt"><small>الدرس</small><b id="ccCount"><i>35</i> / <em>٥٠</em></b></div></div>
   <div class="crumb"><a class="bc" href="courses.html"><span class="bc-home">🏠</span><span>الكورسات</span><span class="bc-sep">‹</span><span>بايثون من الصفر</span><span class="bc-sep">‹</span><span class="bc-cur">الدرس ٣٥</span></a><span class="pill done" id="donePill" hidden></span></div>
   <div class="lesson-wrap">
   <div class="lesson-main">
   <div id="gate" class="gate" hidden><p>الدرس ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الفيديو والشرح والمحرّرين والتحميل بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
-  <div class="player"><div class="video-note">فيديو المستوى ده لسه بيتصوّر. الشرح المكتوب والأمثلة والمحرّر والكويز شغالين دلوقتي.</div><div class="player-cap"><h1 class="lesson-h1">المشروع الكبير ١: تحليل ملف مبيعات من الأول</h1><p class="lesson-lede">ده أول مشروع حقيقي: بيانات فيها مشاكل، وانت محتاج تطلع منها تقرير تثق فيه. الخطوات هنا هي نفسها في أي شغل تحليل بيانات.</p></div></div>
+  <div class="player"><div class="video-note">فيديو المستوى ده لسه بيتصوّر. الشرح المكتوب والأمثلة والمحرّر والكويز شغالين دلوقتي.</div><div class="player-cap"><h1 class="lesson-h1">المشروع الكبير ١: تحليل ملف مبيعات من الأول</h1><p class="lesson-lede">ده أول مشروع كبير في الكورس. مش درس عن فكرة واحدة — ده شغل حقيقي من الأول للآخر: عندك ملف مبيعات، ومطلوب منك تقرير يقول إيه اللي حصل وإيه اللي تعمله. هتمشي بالترتيب الصح: تشوف البيانات، تنضّفها، تحسب، وتطلّع نتيجة تتفهم.</p></div></div>
   
   <div class="tabs" id="lessonTabs" hidden><button class="tab" type="button" data-tab="code"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 7 3.500 12l5 5M15.500 7l5 5-5 5M13.500 5l-3 14" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><span>الكود</span></button><button class="tab is-active" type="button" data-tab="sharh"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4.3 8.7 4.2 12 6c3.3-1.8 6.5-1.7 9-.5V19c-2.500-1.200-5.700-1.100-9 .7-3.300-1.800-6.500-1.900-9-.7z"/></svg><span>شرح الدرس</span></button><button class="tab" type="button" data-tab="quiz"><span class="ti q" aria-hidden="true">?</span><span>اختبار الفهم</span></button></div>
   <div id="lesson-body">
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>شرح الدرس</b></div><p class="panel-body">الدرس ده بيقفل بايثون الأساسي: تختار النوع الصح للبيانات، وتكتب حلقة كاملة في سطر. وده بالظبط اللي هتحتاجه أول ما تبدأ تحلل بيانات.</p></div>
   <section class="read">
-      <p>ده أول مشروع حقيقي: بيانات فيها مشاكل، وانت محتاج تطلع منها تقرير تثق فيه. الخطوات هنا هي نفسها في أي شغل تحليل بيانات.</p>
-      <h3 class="sub">الخطوة ١: افهم الشكل</h3>
-      <p>قبل ما تكتب أي كود، عايز تعرف: إيه الأعمدة، إيه أنواعها، وإيه المشاكل المتوقعة. هنا الأسعار نص مش رقم، وفيه أسماء فاضية، وفيه كمية مكتوبة حرف.</p>
-      <h3 class="sub">الخطوة ٢: نضّف قبل ما تحسب</h3>
-      <p>التنظيف مش رفاهية: لو حسبت على بيانات بايظة النتيجة هتطلع غلط وانت مش هتعرف. القاعدة: كل صف مش مفهوم — تخطاه وسجّل إنك خطيته.</p>
+      <p>ده أول مشروع كبير في الكورس. مش درس عن فكرة واحدة — ده شغل حقيقي من الأول للآخر: عندك ملف مبيعات، ومطلوب منك تقرير يقول إيه اللي حصل وإيه اللي تعمله. هتمشي بالترتيب الصح: تشوف البيانات، تنضّفها، تحسب، وتطلّع نتيجة تتفهم.</p>
+      <h3 class="sub">الملف اللي عندك</h3>
+      <p>ملف <code dir="ltr">sales.csv</code> فيه أربع أعمدة: التاريخ، المنتج، الكمية، السعر. بعض الصفوف فيها سعر فاضي، وبعضها تاريخه بصيغة مختلفة، وبعضها كمية نص مش رقم. ده طبيعي — البيانات الحقيقية دايمًا فيها خربطة.</p>
 <div class="gz" data-ms="5000">
   <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
-  <pre dir="ltr"><code>name = (row[&quot;item&quot;] or &quot;&quot;).strip()
-if not name:
-    skipped += 1
-    continue</code></pre>
-  <p class="gz-out" hidden>(خطأ متوقع) SyntaxError: &#x27;continue&#x27; not properly in loop</p>
+  <pre dir="ltr"><code>import csv
+
+rows = [
+    {&quot;day&quot;: &quot;2026-12-01&quot;, &quot;item&quot;: &quot;قلم&quot;, &quot;qty&quot;: &quot;3&quot;, &quot;price&quot;: &quot;10&quot;},
+    {&quot;day&quot;: &quot;2026-12-01&quot;, &quot;item&quot;: &quot;كراسة&quot;, &quot;qty&quot;: &quot;2&quot;, &quot;price&quot;: &quot;25&quot;},
+    {&quot;day&quot;: &quot;2026-12-02&quot;, &quot;item&quot;: &quot;قلم&quot;, &quot;qty&quot;: &quot;&quot;, &quot;price&quot;: &quot;10&quot;},
+]
+print(len(rows))
+print(rows[0][&quot;item&quot;])</code></pre>
+  <p class="gz-out" hidden>3
+قلم</p>
   <button class="gz-btn" type="button">وريني الناتج</button>
   <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
 </div>
-      <h3 class="sub">الخطوة ٣: حوّل الأنواع بحماية</h3>
-      <p>int() وfloat() بيرموا ValueError لو النص مش رقم. التحويل جوّه try/except معناه إن الصف الواحد الغلط ما يوقفش التقرير كله.</p>
-      <h3 class="sub">الخطوة ٤: جمّع ورتّب</h3>
-      <p>التجميع بـ dict والعدّاد بـ get(k, 0) + v، والترتيب بـ sorted مع key. النتيجة تقرير مرتب من الأعلى للأقل، وده اللي بيتقرا فعلاً.</p>
-      <h3 class="sub">الخطوة ٥: الشفافية</h3>
-      <p>اطبع عدد الصفوف اللي اتخطت. التقرير اللي ما بيقولش إن فيه بيانات ناقصة بيبقى تقرير مضلّل، حتى لو أرقامه صح.</p>
-      <h3 class="sub">خمّن الناتج — ٣ أسئلة سريعة</h3>
-      <p>شوف الكود، خد ٥ ثواني تقراه في دماغك، وبعدها الناتج هيظهر لوحده. لو خمّنت صح قبل ما يظهر يبقى فهمت الدرس فعلاً.</p>
+      <h3 class="sub">الخطوة ١: شوف البيانات قبل ما تحسب</h3>
+      <p>أول غلطة في أي مشروع بيانات: تبدأ تحسب على طول. القاعدة: اطبع عدد الصفوف، شوف أول ٣ صفوف، وعدّ القيم الناقصة في كل عمود. خمس دقايق هنا بيوفروا ساعات بعدين.</p>
 <div class="gz" data-ms="5000">
   <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
-  <pre dir="ltr"><code>rows = [{&quot;q&quot;: &quot;2&quot;, &quot;p&quot;: &quot;5&quot;}, {&quot;q&quot;: &quot;x&quot;, &quot;p&quot;: &quot;5&quot;}]
-total = 0
-skipped = 0
-for r in rows:
-    try:
-        total += int(r[&quot;q&quot;]) * float(r[&quot;p&quot;])
-    except ValueError:
-        skipped += 1
-print(total, skipped)</code></pre>
-  <p class="gz-out" hidden>10.0 1</p>
+  <pre dir="ltr"><code>def audit(rows):
+    bad = 0
+    for r in rows:
+        if not r[&quot;qty&quot;] or not r[&quot;price&quot;]:
+            bad += 1
+    return {&quot;rows&quot;: len(rows), &quot;bad&quot;: bad}
+
+print(audit(rows))</code></pre>
+  <p class="gz-out" hidden>{&#x27;rows&#x27;: 3, &#x27;bad&#x27;: 1}</p>
   <button class="gz-btn" type="button">وريني الناتج</button>
   <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
 </div>
+      <h3 class="sub">الخطوة ٢: تنظيف بلا رحمة</h3>
+      <p>التنظيف مش رفاهية. الصف اللي الكمية بتاعته فاضية مش هيضيف حاجة، والصف اللي سعره نص مش رقم هيكسر الجمع كله. القرار هنا: نتخطى الصفوف الغلط، ونعدّهم، ونقول عددهم في التقرير — مش نخبيهم.</p>
 <div class="gz" data-ms="5000">
   <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
-  <pre dir="ltr"><code>t = {}
-for k, v in [(&quot;a&quot;, 2), (&quot;b&quot;, 3), (&quot;a&quot;, 5)]:
-    t[k] = t.get(k, 0) + v
-print(sorted(t.items()))</code></pre>
-  <p class="gz-out" hidden>[(&#x27;a&#x27;, 7), (&#x27;b&#x27;, 3)]</p>
+  <pre dir="ltr"><code>def clean(rows):
+    good, skipped = [], 0
+    for r in rows:
+        try:
+            qty = int(r[&quot;qty&quot;])
+            price = float(r[&quot;price&quot;])
+        except (ValueError, KeyError):
+            skipped += 1
+            continue
+        if qty &lt;= 0 or price &lt;= 0:
+            skipped += 1
+            continue
+        good.append({&quot;day&quot;: r[&quot;day&quot;], &quot;item&quot;: r[&quot;item&quot;], &quot;qty&quot;: qty, &quot;price&quot;: price, &quot;total&quot;: qty * price})
+    return good, skipped
+
+clean_rows, skipped = clean(rows)
+print(len(clean_rows), skipped)</code></pre>
+  <p class="gz-out" hidden>2 1</p>
   <button class="gz-btn" type="button">وريني الناتج</button>
   <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
 </div>
+      <p>لاحظ إننا حسبنا الإجمالي مرة واحدة هنا. حسابه في مكان واحد بيمنع اختلاف الأرقام بين تقرير وتقرير — ده نوع البق اللي بيخلي الناس تشك في كل الأرقام.</p>
+      <h3 class="sub">الخطوة ٣: احسب اللي يهم</h3>
+      <p>التقرير المفيد بيجاوب أسئلة: كام بعنا؟ إيه أفضل منتج؟ إيه اليوم الأقوى؟ الأرقام لوحدها مش تقرير، الأرقام مربوطة بسؤال هي التقرير.</p>
 <div class="gz" data-ms="5000">
   <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
-  <pre dir="ltr"><code>vals = {&quot;a&quot;: 3, &quot;b&quot;: 9, &quot;c&quot;: 1}
-print(sorted(vals.items(), key=lambda kv: -kv[1])[0])</code></pre>
-  <p class="gz-out" hidden>(&#x27;b&#x27;, 9)</p>
+  <pre dir="ltr"><code>from collections import defaultdict
+
+def by_item(rows):
+    out = defaultdict(float)
+    for r in rows:
+        out[r[&quot;item&quot;]] += r[&quot;total&quot;]
+    return dict(sorted(out.items(), key=lambda x: -x[1]))
+
+print(by_item(clean_rows))</code></pre>
+  <p class="gz-out" hidden>{&#x27;كراسة&#x27;: 50.0, &#x27;قلم&#x27;: 30.0}</p>
   <button class="gz-btn" type="button">وريني الناتج</button>
   <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
 </div>
+      <p><code dir="ltr">defaultdict(float)</code> بيوفر عليك فحص «هل المفتاح موجود؟» قبل كل جمع. ده واحد من أهم أدوات بايثون في الشغل اليومي.</p>
+      <h3 class="sub">الخطوة ٤: أعلى يوم</h3>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>def best_day(rows):
+    days = defaultdict(float)
+    for r in rows:
+        days[r[&quot;day&quot;]] += r[&quot;total&quot;]
+    return max(days.items(), key=lambda x: x[1])
+
+print(best_day(clean_rows))</code></pre>
+  <p class="gz-out" hidden>(&#x27;2026-12-01&#x27;, 80.0)</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">الخطوة ٥: التقرير</h3>
+      <p>التقرير النهائي لازم يقول: الإجمالي، عدد الصفوف المتخطّاة، أفضل منتج، أفضل يوم، وتوصية واحدة. التوصية هي اللي بتحوّل التقرير من أرقام لقرار.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>def report(rows, skipped):
+    total = sum(r[&quot;total&quot;] for r in rows)
+    top = max(by_item(rows).items(), key=lambda x: x[1])
+    day = best_day(rows)
+    lines = [
+        &quot;الإجمالي: &quot; + str(round(total, 2)),
+        &quot;صفوف متخطّاة: &quot; + str(skipped),
+        &quot;أفضل منتج: &quot; + top[0] + &quot; (&quot; + str(top[1]) + &quot;)&quot;,
+        &quot;أفضل يوم: &quot; + day[0] + &quot; (&quot; + str(day[1]) + &quot;)&quot;,
+        &quot;التوصية: ركّز على &quot; + top[0] + &quot; وزوّد المخزون قبله&quot;,
+    ]
+    return &quot;\n&quot;.join(lines)
+
+print(report(clean_rows, skipped))</code></pre>
+  <p class="gz-out" hidden>الإجمالي: 80.0
+صفوف متخطّاة: 1
+أفضل منتج: كراسة (50.0)
+أفضل يوم: 2026-12-01 (80.0)
+التوصية: ركّز على كراسة وزوّد المخزون قبله</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">إيه اللي يخلّي المشروع ده «كبير»</h3>
+      <ul class="body-list"><li>البيانات مش نظيفة وانت اللي بتنضّفها.</li><li>كل خطوة دالة لوحدها — تقدر تختبرها وتعدّلها.</li><li>التقرير بيقول قرار، مش أرقام بس.</li><li>الصفوف المتخطّاة مذكورة، مش مخبّية.</li></ul>
+      <h3 class="sub">تسليم المشروع</h3>
+      <p>سلّم ٣ حاجات: الملف اللي شغّلت عليه، الكود مقسّم على دوال، والتقرير النهائي في ٥ سطور. ولو البيانات فيها مشكلة مش عارف تحلّها، اكتبها في التسليم — ده جزء من الشغل المحترف.</p>
     </section>
-  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>grades = [70, 85, 90]
-grades.append(60)
-grades[0] = 75
-print(grades)
-print(len(grades), sum(grades) / len(grades))</code></pre></div></section>
-  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>tuple: سجل ثابت</b></div><div class="lcard-body"><p>الناتج: <code dir="ltr">[75, 85, 90, 60] | 4 77.5</code></p><p>التابل بتتقرا زي القائمة بس مش بتتغير. بتستخدمها لما القيم تمثّل سجل واحد: إحداثيات، تاريخ، أو دالة بترجع أكتر من قيمة. لو حاولت تعدّل فيها بايثون بيرمي TypeError، وده مش عيب — ده الحماية اللي انت عايزها.</p></div></section>
-  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>def min_max(nums):
-    return min(nums), max(nums)
-
-low, high = min_max([4, 9, 2])
-print(low, high)
-
-point = (3, 5)
-x, y = point
-print(x, y)</code></pre></div></section>
-  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>set: من غير تكرار</b></div><div class="lcard-body"><p>المجموعة بتشيل التكرار من الأصل، والسؤال «العنصر ده موجود؟» فيها سريع. وعندها عمليات جاهزة بتقارن قائمتين: التقاطع (&amp;) للحاجات المشتركة، والفرق (-) للحاجات اللي في واحدة بس.</p></div></section>
-  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>week1 = {&quot;قلم&quot;, &quot;كراسة&quot;, &quot;مسطرة&quot;}
-week2 = {&quot;كراسة&quot;, &quot;حاسبة&quot;, &quot;قلم&quot;}
-print(sorted(week1 &amp; week2))
-print(sorted(week1 - week2))
-print(&quot;حاسبة&quot; in week2)</code></pre></div></section>
-  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>dict: مفتاح ← قيمة</b></div><div class="lcard-body"><p>الناتج: <code dir="ltr">[&#x27;قلم&#x27;, &#x27;كراسة&#x27;] | [&#x27;مسطرة&#x27;] | True</code></p><p>القاموس بيربط اسم بقيمة، وده اللي بتجمّع بيه حسب مفتاح من غير ما تكون عارف المفاتيح مقدّمًا. العدّاد بـ get(key, 0) + 1 هو أشهر استخدام، وهو أساس أي تجميع (group by) هتشوفه في تحليل البيانات.</p></div></section>
-  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>words = [&quot;قلم&quot;, &quot;كراسة&quot;, &quot;قلم&quot;, &quot;مسطرة&quot;, &quot;قلم&quot;]
-count = {}
-for w in words:
-    count[w] = count.get(w, 0) + 1
-print(count[&quot;قلم&quot;], len(count))
-print(sorted(count.items(), key=lambda kv: -kv[1]))</code></pre></div></section>
-  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>list comprehension: حلقة كاملة في سطر</b></div><div class="lcard-body"><p>الناتج: <code dir="ltr">3 3 | [(&#x27;قلم&#x27;, 3), (&#x27;كراسة&#x27;, 1), (&#x27;مسطرة&#x27;, 1)]</code></p><p>لما الحلقة كلها بتعمل حاجة واحدة (تحوّل العناصر أو تفلترها)، اكتبها في سطر واحد. الصيغة: <code dir="ltr">[التعبير for العنصر in القائمة if شرط]</code> — والشرط اختياري.</p></div></section>
-  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>nums = [4, 7, 2, 9, 2]
-doubled = [n * 2 for n in nums]
-big = [n for n in nums if n &gt; 4]
-pairs = [(n, n * n) for n in nums if n % 2 == 0]
-print(doubled)
-print(big)
-print(pairs)</code></pre></div></section>
-  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>إزاي تختار النوع</b></div><div class="lcard-body"><p>الناتج: <code dir="ltr">[8, 14, 4, 18, 4] | [7, 9] | [(4, 16), (2, 4), (2, 4)]</code></p><ul class="body-list">
-        <li>عايز ترتيب وتعديل؟ list.</li>
-        <li>سجل ثابت مش المفروض يتغير؟ tuple.</li>
-        <li>عايز تشيل التكرار أو تسأل «موجود ولا لأ» بسرعة؟ set.</li>
-        <li>عايز توصل لقيمة باسمها وتجمّع حسب مفتاح؟ dict.</li>
-        <li>عايز تحوّل قائمة لقائمة تانية في سطر؟ list comprehension.</li>
-      </ul><p>ومهم للتحليل: set مش بيضمن ترتيب، فلو محتاج ترتيب ثابت استخدم sorted(set(...)). والقاعدة اللي هتخدمك بعد كده: اختار النوع اللي يمنع الغلط من الأصل بدل ما تصلّحه بعدين.</p></div></section>
-  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
-    <li>اختار النوع على حسب الاستخدام: ترتيب؟ تعديل؟ أسماء؟ وجود؟</li>
-    <li>لو عايز تشيل التكرار: sorted(set(items))</li>
-    <li>لو بتجمّع حسب مفتاح: totals[k] = totals.get(k, 0) + v</li>
-    <li>حوّل الحلقة البسيطة لcomprehension: [f(x) for x in xs if شرط]</li>
-    <li>اتأكد إن set مش بيتقرا بالفهرس: مفيش s[0]</li>
-</ol>
-</div></section>
-  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">★</span><b>معلومة إضافية</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/mock/rocket.webp" alt="" width="64" height="64"><p class="tip-t">أشهر غلطة: تحاول تقرا set بالفهرس (s[0]) أو تفتكر إنه محافظ على الترتيب. الاتنين مش مضمونين — لو محتاج ترتيب حوّله لقائمة بـ sorted.</p></div></div></section>
   </section>
   </div>
   <div class="tabpanel" data-tab="code">
@@ -192,7 +206,7 @@ print(doubled)</textarea>
     <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>
   <section class="exercise" data-lesson="49">
     <h2>تمرين</h2>
-    <p>خد القائمة rows فوق، وزوّد عليها ٣ صفوف من عندك فيها مشاكل مختلفة (سعر سالب، اسم فيه مسافات، كمية صفر)، واطبع نفس التقرير مع سبب تخطي كل صف.</p>
+    <p>خد ملف مبيعاتك الحقيقي (أو الملف اللي في التمرين)، ونفّذ الخطوات الخمسة كلها، وسلّم: الكود + التقرير النهائي + ملاحظة واحدة عن أسوأ جودة في البيانات عندك.</p>
     <section class="editor ex" data-lesson="49">
       <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
       <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
@@ -248,21 +262,21 @@ print(doubled)</textarea>
   <aside class="side" id="side">
     <div class="side-card">
       <div class="side-head"><div class="sh-tx"><b>محتوى الكورس</b><small>بايثون من الصفر</small></div><img class="sh-logo" src="assets/python-logo.svg" alt="" width="34" height="34"></div>
-      <div class="side-meta"><span id="sideCount">الدرس ٤٩ من ٥٠</span><span class="side-pct" id="sidePct">٠٪</span></div>
+      <div class="side-meta"><span id="sideCount">الدرس ٣٥ من ٥٠</span><span class="side-pct" id="sidePct">٠٪</span></div>
       <div class="side-bar"><span id="sideFill"></span></div>
       <nav class="side-list">        <a href="lesson-01.html" data-lesson="1" class=""><span class="sl"></span><span class="sn">١</span><span class="st">يعني إيه برمجة وأول برنامج</span></a>
         <a href="lesson-02.html" data-lesson="2" class=""><span class="sl"></span><span class="sn">٢</span><span class="st">المتغيرات</span></a>
         <a href="lesson-03.html" data-lesson="3" class=""><span class="sl"></span><span class="sn">٣</span><span class="st">الحساب والنصوص</span></a>
-        <a href="lesson-04.html" data-lesson="4" class=""><span class="sl"></span><span class="sn">٤</span><span class="st">الشروط if</span></a>
+        <a href="lesson-04.html" data-lesson="4" class=""><span class="sl"></span><span class="sn">٤</span><span class="st">الشروط <bdi dir="ltr">if</bdi></span></a>
         <a href="lesson-05.html" data-lesson="5" class=""><span class="sl"></span><span class="sn">٥</span><span class="st">الحلقات</span></a>
         <a href="lesson-06.html" data-lesson="6" class=""><span class="sl"></span><span class="sn">٦</span><span class="st">القوائم</span></a>
         <a href="lesson-07.html" data-lesson="7" class=""><span class="sl"></span><span class="sn">٧</span><span class="st">الدوال</span></a>
         <a href="lesson-08.html" data-lesson="8" class=""><span class="sl"></span><span class="sn">٨</span><span class="st">القواميس</span></a>
         <a href="lesson-09.html" data-lesson="9" class=""><span class="sl"></span><span class="sn">٩</span><span class="st">النصوص</span></a>
         <a href="lesson-10.html" data-lesson="10" class=""><span class="sl"></span><span class="sn">١٠</span><span class="st">التوبل والمجموعات</span></a>
-        <a href="lesson-11.html" data-lesson="11" class=""><span class="sl"></span><span class="sn">١١</span><span class="st">enumerate و zip</span></a>
+        <a href="lesson-11.html" data-lesson="11" class=""><span class="sl"></span><span class="sn">١١</span><span class="st"><bdi dir="ltr">enumerate</bdi> و <bdi dir="ltr">zip</bdi></span></a>
         <a href="lesson-12.html" data-lesson="12" class=""><span class="sl"></span><span class="sn">١٢</span><span class="st">معالجة الأخطاء</span></a>
-        <a href="lesson-13.html" data-lesson="13" class=""><span class="sl"></span><span class="sn">١٣</span><span class="st">args و kwargs</span></a>
+        <a href="lesson-13.html" data-lesson="13" class=""><span class="sl"></span><span class="sn">١٣</span><span class="st"><bdi dir="ltr">args</bdi> و <bdi dir="ltr">kwargs</bdi></span></a>
         <a href="lesson-14.html" data-lesson="14" class=""><span class="sl"></span><span class="sn">١٤</span><span class="st">المكتبات</span></a>
         <a href="lesson-15.html" data-lesson="15" class=""><span class="sl"></span><span class="sn">١٥</span><span class="st">الكلاسات</span></a>
         <a href="lesson-16.html" data-lesson="16" class=""><span class="sl"></span><span class="sn">١٦</span><span class="st">الوراثة</span></a>
@@ -273,30 +287,30 @@ print(doubled)</textarea>
         <a href="lesson-21.html" data-lesson="21" class=""><span class="sl"></span><span class="sn">٢١</span><span class="st">مشروع تاني: لعبة تخمين الرقم</span></a>
         <a href="lesson-22.html" data-lesson="22" class=""><span class="sl"></span><span class="sn">٢٢</span><span class="st">ازاي تحل مسألة: مثال أجرة تاكسي</span></a>
         <a href="lesson-23.html" data-lesson="23" class=""><span class="sl"></span><span class="sn">٢٣</span><span class="st">مشروع تالت: إدارة مهام</span></a>
-        <a href="lesson-24.html" data-lesson="24" class=""><span class="sl"></span><span class="sn">٢٤</span><span class="st">النصوص المتقدمة: split و join و strip</span></a>
+        <a href="lesson-24.html" data-lesson="24" class=""><span class="sl"></span><span class="sn">٢٤</span><span class="st">النصوص المتقدمة: <bdi dir="ltr">split</bdi> و <bdi dir="ltr">join</bdi> و <bdi dir="ltr">strip</bdi></span></a>
         <a href="lesson-25.html" data-lesson="25" class=""><span class="sl"></span><span class="sn">٢٥</span><span class="st">العودية: دالة بتنادي نفسها</span></a>
-        <a href="lesson-26.html" data-lesson="26" class=""><span class="sl"></span><span class="sn">٢٦</span><span class="st">الترتيب المتقدم: key و lambda</span></a>
+        <a href="lesson-26.html" data-lesson="26" class=""><span class="sl"></span><span class="sn">٢٦</span><span class="st">الترتيب المتقدم: <bdi dir="ltr">key</bdi> و <bdi dir="ltr">lambda</bdi></span></a>
         <a href="lesson-27.html" data-lesson="27" class=""><span class="sl"></span><span class="sn">٢٧</span><span class="st">كلاس عملي: حساب بنكي</span></a>
         <a href="lesson-28.html" data-lesson="28" class=""><span class="sl"></span><span class="sn">٢٨</span><span class="st">مشروع رابع: تقرير درجات</span></a>
         <a href="lesson-29.html" data-lesson="29" class=""><span class="sl"></span><span class="sn">٢٩</span><span class="st">كود نضيف: عادات بتفرق</span></a>
         <a href="lesson-30.html" data-lesson="30" class=""><span class="sl"></span><span class="sn">٣٠</span><span class="st">المشروع الأخير: نظام مخزون + خطواتك الجاية</span></a>
         <a href="lesson-31.html" data-lesson="31" class=""><span class="sl"></span><span class="sn">٣١</span><span class="st">الملفات: قراءة وكتابة</span></a>
-        <a href="lesson-32.html" data-lesson="32" class=""><span class="sl"></span><span class="sn">٣٢</span><span class="st">CSV و JSON: بيانات حقيقية</span></a>
-        <a href="lesson-33.html" data-lesson="33" class=""><span class="sl"></span><span class="sn">٣٣</span><span class="st">تنظيم المشروع: ملفات و pip و venv</span></a>
+        <a href="lesson-32.html" data-lesson="32" class=""><span class="sl"></span><span class="sn">٣٢</span><span class="st"><bdi dir="ltr">CSV</bdi> و <bdi dir="ltr">JSON</bdi>: بيانات حقيقية</span></a>
+        <a href="lesson-33.html" data-lesson="33" class=""><span class="sl"></span><span class="sn">٣٣</span><span class="st">تنظيم المشروع: ملفات و <bdi dir="ltr">pip</bdi> و <bdi dir="ltr">venv</bdi></span></a>
         <a href="lesson-34.html" data-lesson="34" class=""><span class="sl"></span><span class="sn">٣٤</span><span class="st">المشروع المتوسط: خط معالجة بيانات</span></a>
         <a href="lesson-49.html" data-lesson="49" class=""><span class="sl"></span><span class="sn">٣٥</span><span class="st">مشروع: تحليل مبيعات</span></a>
-        <a href="lesson-36.html" data-lesson="36" class=""><span class="sl"></span><span class="sn">٣٦</span><span class="st">الدوال المتقدمة: args وkwargs</span></a>
+        <a href="lesson-36.html" data-lesson="36" class=""><span class="sl"></span><span class="sn">٣٦</span><span class="st">الدوال المتقدمة: <bdi dir="ltr">args</bdi> و<bdi dir="ltr">kwargs</bdi></span></a>
         <a href="lesson-37.html" data-lesson="37" class=""><span class="sl"></span><span class="sn">٣٧</span><span class="st">الملفات: قراءة وكتابة</span></a>
-        <a href="lesson-38.html" data-lesson="38" class=""><span class="sl"></span><span class="sn">٣٨</span><span class="st">الاستثناءات: try وexcept</span></a>
+        <a href="lesson-38.html" data-lesson="38" class=""><span class="sl"></span><span class="sn">٣٨</span><span class="st">الاستثناءات: <bdi dir="ltr">try</bdi> و<bdi dir="ltr">except</bdi></span></a>
         <a href="lesson-39.html" data-lesson="39" class=""><span class="sl"></span><span class="sn">٣٩</span><span class="st">الوحدات والحزم</span></a>
         <a href="lesson-40.html" data-lesson="40" class=""><span class="sl"></span><span class="sn">٤٠</span><span class="st">الكلاسات والكائنات</span></a>
         <a href="lesson-41.html" data-lesson="41" class=""><span class="sl"></span><span class="sn">٤١</span><span class="st">الوراثة وإعادة الاستخدام</span></a>
-        <a href="lesson-42.html" data-lesson="42" class=""><span class="sl"></span><span class="sn">٤٢</span><span class="st">generators وyield</span></a>
+        <a href="lesson-42.html" data-lesson="42" class=""><span class="sl"></span><span class="sn">٤٢</span><span class="st"><bdi dir="ltr">generators</bdi> و<bdi dir="ltr">yield</bdi></span></a>
         <a href="lesson-43.html" data-lesson="43" class=""><span class="sl"></span><span class="sn">٤٣</span><span class="st">الديكوريتورز</span></a>
-        <a href="lesson-44.html" data-lesson="44" class=""><span class="sl"></span><span class="sn">٤٤</span><span class="st">JSON وAPIs</span></a>
-        <a href="lesson-45.html" data-lesson="45" class=""><span class="sl"></span><span class="sn">٤٥</span><span class="st">قواعد البيانات بـSQLite</span></a>
-        <a href="lesson-46.html" data-lesson="46" class=""><span class="sl"></span><span class="sn">٤٦</span><span class="st">الاختبارات وassert</span></a>
-        <a href="lesson-47.html" data-lesson="47" class=""><span class="sl"></span><span class="sn">٤٧</span><span class="st">regex: البحث عن نمط</span></a>
+        <a href="lesson-44.html" data-lesson="44" class=""><span class="sl"></span><span class="sn">٤٤</span><span class="st"><bdi dir="ltr">JSON</bdi> و<bdi dir="ltr">APIs</bdi></span></a>
+        <a href="lesson-45.html" data-lesson="45" class=""><span class="sl"></span><span class="sn">٤٥</span><span class="st">قواعد البيانات بـ<bdi dir="ltr">SQLite</bdi></span></a>
+        <a href="lesson-46.html" data-lesson="46" class=""><span class="sl"></span><span class="sn">٤٦</span><span class="st">الاختبارات و<bdi dir="ltr">assert</bdi></span></a>
+        <a href="lesson-47.html" data-lesson="47" class=""><span class="sl"></span><span class="sn">٤٧</span><span class="st"><bdi dir="ltr">regex</bdi>: البحث عن نمط</span></a>
         <a href="lesson-48.html" data-lesson="48" class=""><span class="sl"></span><span class="sn">٤٨</span><span class="st">التواريخ وحساب المدة</span></a>
         <a href="lesson-49.html" data-lesson="49" class="on"><span class="sl play">▶</span><span class="sn">٤٩</span><span class="st">مشروع: تحليل مبيعات</span></a>
         <a href="lesson-50.html" data-lesson="50" class=""><span class="sl"></span><span class="sn">٥٠</span><span class="st">مشروع: التقرير النهائي</span></a>
@@ -337,8 +351,8 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="courses-ui.js?v=3"></script>
 <script src="course-data.js?v=4"></script>
 <script src="coursework.js?v=2"></script>
-<script src="guess.js?v=2"></script>
 <script src="level-band.js?v=1"></script>
+<script src="guess.js?v=2"></script>
 <script src="fx.js?v=1"></script>
 </body>
 </html>
