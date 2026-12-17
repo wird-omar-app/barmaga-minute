@@ -202,6 +202,21 @@ print(m.group(&quot;year&quot;), m.group(&quot;day&quot;))</code></pre>
   <button class="gz-btn" type="button">وريني الناتج</button>
   <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
 </div>
+      <h3 class="sub">إزاي تبني نمط خطوة خطوة</h3>
+      <p>متكتبش النمط كامل من أول مرة. ابدأ بأبسط شكل بيلاقي حاجة واحدة، جرّبه، وبعدها زوّد شرط. ده أسرع بكتير من نمط كبير بيفشل ومش عارف ليه. وكل خطوة جرّبها على حالتين: واحدة لازم تنجح وواحدة لازم ترفض.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>import re
+
+step1 = re.findall(r&quot;\d+&quot;, &quot;a1b22c333&quot;)
+step2 = re.findall(r&quot;\d{2,}&quot;, &quot;a1b22c333&quot;)
+print(step1)
+print(step2)</code></pre>
+  <p class="gz-out" hidden>[&#x27;1&#x27;, &#x27;22&#x27;, &#x27;333&#x27;]
+[&#x27;22&#x27;, &#x27;333&#x27;]</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
     </section>
   </section>
   </div>
@@ -245,39 +260,42 @@ print(doubled)</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="47">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="47" data-lang="en">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
       <li class="q" data-a="0">
-        <p class="q-t">إيه معنى r&quot;\d+&quot;؟</p>
+        <p class="q-t">What does the pattern `\d{4}` match?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q47-0" value="0"><span>رقم واحد أو أكتر</span></label>
-          <label><input type="radio" name="q47-0" value="1"><span>حرف d متكرر</span></label>
-          <label><input type="radio" name="q47-0" value="2"><span>مسافة</span></label>
+          <label><input type="radio" name="q47-0" value="0"><span>Exactly four digits</span></label>
+          <label><input type="radio" name="q47-0" value="1"><span>Four or more digits</span></label>
+          <label><input type="radio" name="q47-0" value="2"><span>Any four characters</span></label>
+          <label><input type="radio" name="q47-0" value="3"><span>A number followed by four spaces</span></label>
         </div>
-        <p class="q-why" hidden>\d رقم و+ واحد أو أكتر.</p>
+        <p class="q-why" hidden>{4} means exactly four repetitions.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">ليه بنكتب r قبل النمط؟</p>
+        <p class="q-t">Why add ^ and $ when validating user input?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q47-1" value="0"><span>عشان الباك سلاش يوصل لregex زي ما هو</span></label>
-          <label><input type="radio" name="q47-1" value="1"><span>عشان النمط يبقى أسرع</span></label>
-          <label><input type="radio" name="q47-1" value="2"><span>مش مهمة</span></label>
+          <label><input type="radio" name="q47-1" value="0"><span>So the whole string must match, not just part of it</span></label>
+          <label><input type="radio" name="q47-1" value="1"><span>To make the pattern faster</span></label>
+          <label><input type="radio" name="q47-1" value="2"><span>To escape special characters</span></label>
+          <label><input type="radio" name="q47-1" value="3"><span>They are required in Python 3</span></label>
         </div>
-        <p class="q-why" hidden>من غير r بايثون بيفسّر الباك سلاش قبل ما يوصل للنمط.</p>
+        <p class="q-why" hidden>Without anchors a valid substring is enough for a match.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">re.fullmatch بترجّع إيه لو النص كله مطابق؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What is the difference between `.*` and `.*?`?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q47-2" value="0"><span>None</span></label>
-          <label><input type="radio" name="q47-2" value="1"><span>كائن مطابقة</span></label>
-          <label><input type="radio" name="q47-2" value="2"><span>True</span></label>
+          <label><input type="radio" name="q47-2" value="0"><span>Greedy takes the longest match, lazy takes the shortest</span></label>
+          <label><input type="radio" name="q47-2" value="1"><span>Lazy is faster</span></label>
+          <label><input type="radio" name="q47-2" value="2"><span>Greedy works only on numbers</span></label>
+          <label><input type="radio" name="q47-2" value="3"><span>There is no difference</span></label>
         </div>
-        <p class="q-why" hidden>بترجّع كائن مطابقة، وNone لو مش مطابق — عشان كده بنلفها بـ bool.</p>
+        <p class="q-why" hidden>The lazy quantifier stops at the first possible match.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>
@@ -370,7 +388,7 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="video-gate.js?v=9"></script>
 <script src="auth.js?v=47"></script>
 <script src="checks.js?v=5"></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 <script src="path.js?v=1"></script>
 <script src="path-ui.js?v=1"></script>
 <script src="shell.js?v=16"></script>

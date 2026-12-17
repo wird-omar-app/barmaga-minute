@@ -290,6 +290,26 @@
      قواعد أومر: ٣ محاولات كحد أقصى، الصح أخضر والغلط أحمر، درجة ونسبة،
      ومفيش تعديل بعد التسليم لحد ما يضغط «محاولة تانية». لو كله صح خلاص. */
   function initQuiz(root) {
+    var QUIZ_LANG = root.getAttribute('data-lang') === 'en' ? 'en' : 'ar';
+    var T = QUIZ_LANG === 'en' ? {
+      again: 'Try again',
+      done: 'You finished this quiz with every answer correct. No need to retake it.',
+      unanswered: function (a, n) { return 'Answer all questions first (' + a + ' of ' + n + ').'; },
+      allright: function (sc) { return 'All answers correct (' + sc + '). Level complete, the next one is unlocked.'; },
+      score: function (sc, left) {
+        return 'Your score ' + sc + '. The correct answer is green, your wrong pick is red, and the explanation is under each wrong question.' +
+          (left > 0 ? ' You have ' + left + ' attempt(s) left.' : ' That was your last attempt on this quiz.');
+      }
+    } : {
+      again: 'محاولة تانية',
+      done: 'خلصت الكويز ده بنجاح — كل الإجابات صح. مش محتاج تعيده.',
+      unanswered: function (a, n) { return 'جاوب على كل الأسئلة الأول (' + a + ' من ' + n + ').'; },
+      allright: function (sc) { return 'تمام! كل الإجابات صح (' + sc + '). الدرس خلص واللي بعده اتفتح.'; },
+      score: function (sc, left) {
+        return 'درجتك ' + sc + '. الإجابة الصح بالأخضر والغلط بالأحمر، واقرأ التفسير تحت كل سؤال غلط.' +
+          (left > 0 ? ' فاضل لك ' + left + ' محاولة.' : ' دي كانت آخر محاولة في الكويز.');
+      }
+    };
     var btn = root.querySelector('.quiz-submit');
     var fb = root.querySelector('.quiz-fb');
     if (!btn || !fb) return;
@@ -306,7 +326,7 @@
     var again = document.createElement('button');
     again.type = 'button';
     again.className = 'btn quiz-again';
-    again.textContent = 'محاولة تانية';
+    again.textContent = T.again;
     again.hidden = true;
     again.addEventListener('click', function () {
       Array.prototype.forEach.call(root.querySelectorAll('.q'), function (q) {
@@ -332,7 +352,7 @@
     if (done) {
       fb.className = 'feedback quiz-fb show ok';
       try { if (window.BMFX) { window.BMFX.ok(); window.BMFX.anim(fb); } } catch (e) {}
-      fb.textContent = 'خلصت الكويز ده بنجاح — كل الإجابات صح. مش محتاج تعيده.';
+      fb.textContent = T.done;
       lock();
     }
 
@@ -364,18 +384,18 @@
       if (answered < qs.length) {
         fb.className = 'feedback quiz-fb show bad';
       try { if (window.BMFX) { window.BMFX.bad(); window.BMFX.anim(fb); } } catch (e) {}
-        fb.textContent = 'جاوب على كل الأسئلة الأول (' + answered + ' من ' + qs.length + ').';
+        fb.textContent = T.unanswered(answered, qs.length);
         return;
       }
       tries += 1;
       try { localStorage.setItem(KEY, String(tries)); } catch (e) {}
       var pct = Math.round(right / qs.length * 100);
-      var score = right + ' من ' + qs.length + ' — ' + pct + '%';
+      var score = QUIZ_LANG === 'en' ? (right + ' of ' + qs.length + ' — ' + pct + '%') : (right + ' من ' + qs.length + ' — ' + pct + '%');
       if (right === qs.length) {
         done = true;
         try { localStorage.setItem(KEY_DONE, '1'); } catch (e) {}
         fb.className = 'feedback quiz-fb show ok';
-        fb.textContent = 'تمام! كل الإجابات صح (' + score + '). الدرس خلص واللي بعده اتفتح.';
+        fb.textContent = T.allright(score);
         lock();
         if (window.BM_onQuizPassed) window.BM_onQuizPassed(lessonN);
         return;
@@ -383,8 +403,7 @@
       lock();
       var left = MAX - tries;
       fb.className = 'feedback quiz-fb show bad';
-      fb.textContent = 'درجتك ' + score + '. الإجابة الصح بالأخضر والغلط بالأحمر، واقرأ التفسير تحت كل سؤال غلط.' +
-        (left > 0 ? ' فاضل لك ' + left + ' محاولة.' : ' دي كانت آخر محاولة في الكويز.');
+      fb.textContent = T.score(score, left);
       if (left > 0) again.hidden = false;
     });
   }

@@ -296,39 +296,42 @@ print(doubled)</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="43">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="43" data-lang="en">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
       <li class="q" data-a="0">
-        <p class="q-t">الديكوريتور بيشتغل إزاي؟</p>
+        <p class="q-t">What is a decorator?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q43-0" value="0"><span>دالة بتاخد دالة وبترجّع دالة تانية بتلفها</span></label>
-          <label><input type="radio" name="q43-0" value="1"><span>بيعدّل كود الدالة الأصلي</span></label>
-          <label><input type="radio" name="q43-0" value="2"><span>بيشغّل الدالة مرتين</span></label>
+          <label><input type="radio" name="q43-0" value="0"><span>A function that takes a function and returns a new function</span></label>
+          <label><input type="radio" name="q43-0" value="1"><span>A class attribute</span></label>
+          <label><input type="radio" name="q43-0" value="2"><span>A special kind of loop</span></label>
+          <label><input type="radio" name="q43-0" value="3"><span>A built-in module</span></label>
         </div>
-        <p class="q-why" hidden>@deco معناها f = deco(f)، فالاسم بيشاور على الغلاف.</p>
-      </li>
-      <li class="q" data-a="1">
-        <p class="q-t">نسيت return wrapper في الديكوريتور؟</p>
-        <div class="q-opts">
-          <label><input type="radio" name="q43-1" value="0"><span>هيشتغل عادي</span></label>
-          <label><input type="radio" name="q43-1" value="1"><span>الدالة بتتحول لـ None والنداء بيدي TypeError</span></label>
-          <label><input type="radio" name="q43-1" value="2"><span>بيتجاهلها بايثون</span></label>
-        </div>
-        <p class="q-why" hidden>من غير الإرجاع الاسم بيبقى None، والنداء بيفشل.</p>
+        <p class="q-why" hidden>A decorator wraps a function to add behaviour without changing its body.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">ليه الغلاف بياخد *args و**kwargs؟</p>
+        <p class="q-t">Why does the inner function need *args and **kwargs?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q43-2" value="0"><span>عشان يقبل أي وسائط للدالة الأصلية</span></label>
-          <label><input type="radio" name="q43-2" value="1"><span>عشان يسرّع التنفيذ</span></label>
-          <label><input type="radio" name="q43-2" value="2"><span>عشان يمنع الوسائط</span></label>
+          <label><input type="radio" name="q43-1" value="0"><span>So the wrapper works with any signature of the wrapped function</span></label>
+          <label><input type="radio" name="q43-1" value="1"><span>To make it faster</span></label>
+          <label><input type="radio" name="q43-1" value="2"><span>To avoid using return</span></label>
+          <label><input type="radio" name="q43-1" value="3"><span>Because decorators are async</span></label>
         </div>
-        <p class="q-why" hidden>من غيرهم أي دالة بوسائط هتكسر.</p>
+        <p class="q-why" hidden>Without them, any decorated function with arguments raises TypeError.</p>
+      </li>
+      <li class="q" data-a="0">
+        <p class="q-t">What does functools.wraps preserve?</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q43-2" value="0"><span>The original function&#x27;s name and docstring</span></label>
+          <label><input type="radio" name="q43-2" value="1"><span>The function&#x27;s return value</span></label>
+          <label><input type="radio" name="q43-2" value="2"><span>The global variables</span></label>
+          <label><input type="radio" name="q43-2" value="3"><span>The exception traceback</span></label>
+        </div>
+        <p class="q-why" hidden>wraps copies metadata so the wrapper looks like the wrapped function.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>
@@ -421,7 +424,7 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="video-gate.js?v=9"></script>
 <script src="auth.js?v=47"></script>
 <script src="checks.js?v=5"></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 <script src="path.js?v=1"></script>
 <script src="path-ui.js?v=1"></script>
 <script src="shell.js?v=16"></script>

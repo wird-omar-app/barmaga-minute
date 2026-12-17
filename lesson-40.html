@@ -270,39 +270,42 @@ print(doubled)</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="40">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="40" data-lang="en">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
       <li class="q" data-a="0">
-        <p class="q-t">إيه دور self؟</p>
+        <p class="q-t">What does `self` refer to?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q40-0" value="0"><span>إنه بيشاور على الكائن نفسه</span></label>
-          <label><input type="radio" name="q40-0" value="1"><span>إنه كلمة محجوزة لازم تتكتب في كل دالة عادية</span></label>
-          <label><input type="radio" name="q40-0" value="2"><span>إنه بيرجّع الكلاس</span></label>
+          <label><input type="radio" name="q40-0" value="0"><span>The instance the method was called on</span></label>
+          <label><input type="radio" name="q40-0" value="1"><span>The class itself</span></label>
+          <label><input type="radio" name="q40-0" value="2"><span>The parent class</span></label>
+          <label><input type="radio" name="q40-0" value="3"><span>A global variable</span></label>
         </div>
-        <p class="q-why" hidden>self هو الكائن اللي الدالة بتشتغل عليه، عشان كل كائن يبقى ليه بياناته.</p>
+        <p class="q-why" hidden>self is the instance passed automatically by Python.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">إمتى بيتنفذ __init__؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">Where should a per-instance list attribute be created?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q40-1" value="0"><span>لما تعرّف الكلاس</span></label>
-          <label><input type="radio" name="q40-1" value="1"><span>لما تعمل كائن جديد</span></label>
-          <label><input type="radio" name="q40-1" value="2"><span>لما تنادي أي دالة</span></label>
+          <label><input type="radio" name="q40-1" value="0"><span>Inside __init__ with self.items = []</span></label>
+          <label><input type="radio" name="q40-1" value="1"><span>At class level as items = []</span></label>
+          <label><input type="radio" name="q40-1" value="2"><span>In a module-level variable</span></label>
+          <label><input type="radio" name="q40-1" value="3"><span>In __str__</span></label>
         </div>
-        <p class="q-why" hidden>__init__ بيتنفذ وقت الإنشاء عشان يهيّئ الحقول.</p>
+        <p class="q-why" hidden>A class-level list is shared by every instance; __init__ gives each one its own.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">a = Account(&#x27;عمر&#x27;) و b = Account(&#x27;سارة&#x27;) — إيه علاقة بياناتهم؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What is __str__ for?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q40-2" value="0"><span>مشتركة</span></label>
-          <label><input type="radio" name="q40-2" value="1"><span>كل واحد ليه بياناته لوحده</span></label>
-          <label><input type="radio" name="q40-2" value="2"><span>التابع بيمسح الأول</span></label>
+          <label><input type="radio" name="q40-2" value="0"><span>The human-readable text used when the object is printed</span></label>
+          <label><input type="radio" name="q40-2" value="1"><span>The object&#x27;s memory address</span></label>
+          <label><input type="radio" name="q40-2" value="2"><span>Converting the object to JSON</span></label>
+          <label><input type="radio" name="q40-2" value="3"><span>Deleting the object</span></label>
         </div>
-        <p class="q-why" hidden>كل كائن نسخة مستقلة، والقيم بتتخزن على self بتاعه.</p>
+        <p class="q-why" hidden>__str__ returns the readable form used by print().</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>
@@ -395,7 +398,7 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="video-gate.js?v=9"></script>
 <script src="auth.js?v=47"></script>
 <script src="checks.js?v=5"></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 <script src="path.js?v=1"></script>
 <script src="path-ui.js?v=1"></script>
 <script src="shell.js?v=16"></script>

@@ -257,39 +257,42 @@ print(doubled)</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="36">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="36" data-lang="en">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
       <li class="q" data-a="0">
-        <p class="q-t">إيه وظيفة *args في تعريف الدالة؟</p>
+        <p class="q-t">What does *args collect inside a function?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q36-0" value="0"><span>إنها تجمع أي وسائط زيادة في tuple</span></label>
-          <label><input type="radio" name="q36-0" value="1"><span>إنها بتخلي كل الوسائط أسماء</span></label>
-          <label><input type="radio" name="q36-0" value="2"><span>إنها بتمنع تمرير أي وسائط</span></label>
+          <label><input type="radio" name="q36-0" value="0"><span>A tuple of the extra positional arguments</span></label>
+          <label><input type="radio" name="q36-0" value="1"><span>A list of all arguments</span></label>
+          <label><input type="radio" name="q36-0" value="2"><span>A dict of named arguments</span></label>
+          <label><input type="radio" name="q36-0" value="3"><span>Only the first argument</span></label>
         </div>
-        <p class="q-why" hidden>النجمة الواحدة بتجمع الوسائط الزيادة في tuple، والاسم args عُرف مش شرط.</p>
+        <p class="q-why" hidden>*args packs every extra positional argument into a tuple.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">def f(a, b=2): … إيه الترتيب الصح للوسائط؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">Why is `def add(item, box=[])` dangerous?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q36-1" value="0"><span>اللي ليه قيمة افتراضية الأول</span></label>
-          <label><input type="radio" name="q36-1" value="1"><span>اللي ليه قيمة افتراضية بعد العادي</span></label>
-          <label><input type="radio" name="q36-1" value="2"><span>أي ترتيب مقبول</span></label>
+          <label><input type="radio" name="q36-1" value="0"><span>The list is created once and shared by every call</span></label>
+          <label><input type="radio" name="q36-1" value="1"><span>It raises SyntaxError</span></label>
+          <label><input type="radio" name="q36-1" value="2"><span>It makes item optional too</span></label>
+          <label><input type="radio" name="q36-1" value="3"><span>It copies the list on each call</span></label>
         </div>
-        <p class="q-why" hidden>الوسائط اللي ليها قيمة افتراضية لازم تيجي بعد العادية، وإلا بايثون بيرفض التعريف.</p>
+        <p class="q-why" hidden>Default values are evaluated once at definition time, so the same list is reused.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">def f(**kw): … لما تنادي f(x=1, y=2) إيه اللي يوصل جوه الدالة؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What does **kwargs collect?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q36-2" value="0"><span>tuple فيه (1, 2)</span></label>
-          <label><input type="radio" name="q36-2" value="1"><span>dict فيه {&#x27;x&#x27;: 1, &#x27;y&#x27;: 2}</span></label>
-          <label><input type="radio" name="q36-2" value="2"><span>خطأ لأن مفيش وسائط عادية</span></label>
+          <label><input type="radio" name="q36-2" value="0"><span>Extra keyword arguments as a dict</span></label>
+          <label><input type="radio" name="q36-2" value="1"><span>Extra positional arguments as a tuple</span></label>
+          <label><input type="radio" name="q36-2" value="2"><span>The function&#x27;s return value</span></label>
+          <label><input type="radio" name="q36-2" value="3"><span>Nothing unless named explicitly</span></label>
         </div>
-        <p class="q-why" hidden>النجمتين بتجمعوا الوسائط المسمّاة في dict.</p>
+        <p class="q-why" hidden>**kwargs gathers keyword arguments into a dict.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>
@@ -382,7 +385,7 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="video-gate.js?v=9"></script>
 <script src="auth.js?v=47"></script>
 <script src="checks.js?v=5"></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 <script src="path.js?v=1"></script>
 <script src="path-ui.js?v=1"></script>
 <script src="shell.js?v=16"></script>

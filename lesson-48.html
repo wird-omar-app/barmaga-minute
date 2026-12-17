@@ -251,39 +251,42 @@ print(doubled)</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="48">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="48" data-lang="en">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
       <li class="q" data-a="0">
-        <p class="q-t">إيه أنضف طريقة تحسب فرق أيام بين تاريخين؟</p>
+        <p class="q-t">What does subtracting two date objects return?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q48-0" value="0"><span>اطرحهم مباشرة</span></label>
-          <label><input type="radio" name="q48-0" value="1"><span>اضرب عدد الشهور في 30</span></label>
-          <label><input type="radio" name="q48-0" value="2"><span>اجمع الثواني</span></label>
+          <label><input type="radio" name="q48-0" value="0"><span>A timedelta</span></label>
+          <label><input type="radio" name="q48-0" value="1"><span>An int</span></label>
+          <label><input type="radio" name="q48-0" value="2"><span>A string</span></label>
+          <label><input type="radio" name="q48-0" value="3"><span>A datetime</span></label>
         </div>
-        <p class="q-why" hidden>طرح تاريخين بيديك timedelta و.days هو عدد الأيام بدقة.</p>
+        <p class="q-why" hidden>The difference between two dates is a timedelta.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">strptime بتعمل إيه؟</p>
+        <p class="q-t">Why is timedelta(days=30) not one month?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q48-1" value="0"><span>بتقرا نص وترجّع تاريخ</span></label>
-          <label><input type="radio" name="q48-1" value="1"><span>بتنسّق تاريخ لنص</span></label>
-          <label><input type="radio" name="q48-1" value="2"><span>بتقارن تاريخين</span></label>
+          <label><input type="radio" name="q48-1" value="0"><span>Months have different lengths (28 to 31 days)</span></label>
+          <label><input type="radio" name="q48-1" value="1"><span>timedelta counts weeks only</span></label>
+          <label><input type="radio" name="q48-1" value="2"><span>It returns hours instead</span></label>
+          <label><input type="radio" name="q48-1" value="3"><span>30 days is exactly one month</span></label>
         </div>
-        <p class="q-why" hidden>parse = من نص لتاريخ. strftime العكس.</p>
+        <p class="q-why" hidden>A month is not a fixed number of days.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">ليه بنخزّن UTC؟</p>
+        <p class="q-t">How should timestamps be stored for users in different time zones?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q48-2" value="0"><span>عشان المقارنة تبقى صحيحة مهما كانت المنطقة الزمنية</span></label>
-          <label><input type="radio" name="q48-2" value="1"><span>عشان أسرع</span></label>
-          <label><input type="radio" name="q48-2" value="2"><span>عشان التاريخ يبقى أقصر</span></label>
+          <label><input type="radio" name="q48-2" value="0"><span>In UTC, converted to local time for display</span></label>
+          <label><input type="radio" name="q48-2" value="1"><span>In local time of the server</span></label>
+          <label><input type="radio" name="q48-2" value="2"><span>As a plain string without zone</span></label>
+          <label><input type="radio" name="q48-2" value="3"><span>As a Unix timestamp in local time</span></label>
         </div>
-        <p class="q-why" hidden>المقارنة بين مناطق مختلفة بتغلط لو مش على UTC.</p>
+        <p class="q-why" hidden>Store UTC and convert on display to avoid ambiguity.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>
@@ -376,7 +379,7 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="video-gate.js?v=9"></script>
 <script src="auth.js?v=47"></script>
 <script src="checks.js?v=5"></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 <script src="path.js?v=1"></script>
 <script src="path-ui.js?v=1"></script>
 <script src="shell.js?v=16"></script>

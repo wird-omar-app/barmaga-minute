@@ -279,39 +279,42 @@ print(doubled)</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="41">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="41" data-lang="en">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
       <li class="q" data-a="0">
-        <p class="q-t">إيه وظيفة super().__init__()؟</p>
+        <p class="q-t">What does `class Savings(Account):` mean?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q41-0" value="0"><span>بتنادي تهيئة الأب</span></label>
-          <label><input type="radio" name="q41-0" value="1"><span>بتنشئ كائن جديد</span></label>
-          <label><input type="radio" name="q41-0" value="2"><span>بتمنع الوراثة</span></label>
+          <label><input type="radio" name="q41-0" value="0"><span>Savings inherits from Account</span></label>
+          <label><input type="radio" name="q41-0" value="1"><span>Account inherits from Savings</span></label>
+          <label><input type="radio" name="q41-0" value="2"><span>Savings replaces Account</span></label>
+          <label><input type="radio" name="q41-0" value="3"><span>It creates a copy of Account</span></label>
         </div>
-        <p class="q-why" hidden>من غيرها حقول الأب مش هتتعمل، والخطأ بيظهر بعدين في مكان تاني.</p>
+        <p class="q-why" hidden>The class in parentheses is the parent.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">class Car(Vehicle) معناها إيه؟</p>
+        <p class="q-t">What is super() used for?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q41-1" value="0"><span>Car هو نوع من Vehicle</span></label>
-          <label><input type="radio" name="q41-1" value="1"><span>Vehicle جوه Car</span></label>
-          <label><input type="radio" name="q41-1" value="2"><span>Car بيستورد Vehicle</span></label>
+          <label><input type="radio" name="q41-1" value="0"><span>Calling the parent class implementation</span></label>
+          <label><input type="radio" name="q41-1" value="1"><span>Creating a new instance</span></label>
+          <label><input type="radio" name="q41-1" value="2"><span>Deleting parent attributes</span></label>
+          <label><input type="radio" name="q41-1" value="3"><span>Importing the parent module</span></label>
         </div>
-        <p class="q-why" hidden>الوراثة علاقة «هو نوع من»، ولو العلاقة «فيه» يبقى تركيبة أنضف.</p>
+        <p class="q-why" hidden>super() reaches the parent&#x27;s method, usually its __init__.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">لو عرّفت دالة بنفس الاسم في الابن؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">Which relationship is a good fit for inheritance?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q41-2" value="0"><span>بيحصل خطأ</span></label>
-          <label><input type="radio" name="q41-2" value="1"><span>الابن بيغطي على الأب (override)</span></label>
-          <label><input type="radio" name="q41-2" value="2"><span>الأب بيلغي الابن</span></label>
+          <label><input type="radio" name="q41-2" value="0"><span>SavingsAccount is a kind of Account</span></label>
+          <label><input type="radio" name="q41-2" value="1"><span>Order has a Customer</span></label>
+          <label><input type="radio" name="q41-2" value="2"><span>Report uses a Formatter</span></label>
+          <label><input type="radio" name="q41-2" value="3"><span>Cart contains Items</span></label>
         </div>
-        <p class="q-why" hidden>إعادة التعريف بتغيّر السلوك، وتقدر تنادي الأب بـ super().</p>
+        <p class="q-why" hidden>Inheritance models an is-a relationship; the others are composition.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>
@@ -404,7 +407,7 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="video-gate.js?v=9"></script>
 <script src="auth.js?v=47"></script>
 <script src="checks.js?v=5"></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 <script src="path.js?v=1"></script>
 <script src="path-ui.js?v=1"></script>
 <script src="shell.js?v=16"></script>

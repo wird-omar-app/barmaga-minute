@@ -268,39 +268,42 @@ print(doubled)</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="42">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="42" data-lang="en">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
       <li class="q" data-a="0">
-        <p class="q-t">إيه اللي بيميز المولد عن القائمة؟</p>
+        <p class="q-t">What does `yield` do?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q42-0" value="0"><span>بيولّد القيم واحدة واحدة من غير ما يحملها كلها</span></label>
-          <label><input type="radio" name="q42-0" value="1"><span>بيشتغل أسرع دايماً</span></label>
-          <label><input type="radio" name="q42-0" value="2"><span>بيحفظ القيم في ملف</span></label>
+          <label><input type="radio" name="q42-0" value="0"><span>Produces a value and pauses the function, keeping its state</span></label>
+          <label><input type="radio" name="q42-0" value="1"><span>Ends the function like return</span></label>
+          <label><input type="radio" name="q42-0" value="2"><span>Creates a list of all values</span></label>
+          <label><input type="radio" name="q42-0" value="3"><span>Raises StopIteration immediately</span></label>
         </div>
-        <p class="q-why" hidden>المولد بيوفّر الذاكرة لأنه مش بيبني كل القيم مرة واحدة.</p>
+        <p class="q-why" hidden>A generator suspends at yield and resumes on the next request.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">قرأت مولد مرتين بـ for — إيه اللي يحصل في المرة التانية؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">Why does the second `sum(g)` return 0 for a generator `g`?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q42-1" value="0"><span>هيرجع نفس القيم</span></label>
-          <label><input type="radio" name="q42-1" value="1"><span>هيرجع فاضي</span></label>
-          <label><input type="radio" name="q42-1" value="2"><span>هيرمي خطأ</span></label>
+          <label><input type="radio" name="q42-1" value="0"><span>The generator is exhausted after the first pass</span></label>
+          <label><input type="radio" name="q42-1" value="1"><span>sum() resets the generator</span></label>
+          <label><input type="radio" name="q42-1" value="2"><span>Generators always return 0</span></label>
+          <label><input type="radio" name="q42-1" value="3"><span>The values were cached</span></label>
         </div>
-        <p class="q-why" hidden>المولد بيخلص من أول لفة، والمرة التانية مفيش قيم.</p>
+        <p class="q-why" hidden>A generator can only be consumed once.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">دالة فيها yield — امتى بتتنفذ؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">Which form creates a generator, not a list?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q42-2" value="0"><span>عند النداء فورًا</span></label>
-          <label><input type="radio" name="q42-2" value="1"><span>لما تطلب القيمة اللي بعدها</span></label>
-          <label><input type="radio" name="q42-2" value="2"><span>عند الاستيراد</span></label>
+          <label><input type="radio" name="q42-2" value="0"><span>(x for x in data)</span></label>
+          <label><input type="radio" name="q42-2" value="1"><span>[x for x in data]</span></label>
+          <label><input type="radio" name="q42-2" value="2"><span>{x for x in data}</span></label>
+          <label><input type="radio" name="q42-2" value="3"><span>list(x for x in data)</span></label>
         </div>
-        <p class="q-why" hidden>النداء بيرجّع مولد، والتنفيذ بيبدأ مع next() أو الحلقة.</p>
+        <p class="q-why" hidden>Parentheses create a generator expression.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>
@@ -393,7 +396,7 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="video-gate.js?v=9"></script>
 <script src="auth.js?v=47"></script>
 <script src="checks.js?v=5"></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 <script src="path.js?v=1"></script>
 <script src="path-ui.js?v=1"></script>
 <script src="shell.js?v=16"></script>

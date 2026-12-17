@@ -254,39 +254,42 @@ print(doubled)</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="50">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="50" data-lang="en">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
       <li class="q" data-a="0">
-        <p class="q-t">إيه فايدة تقسيم الكود لدوال صغيرة؟</p>
+        <p class="q-t">Why split the project into data.py, calc.py, report.py and main.py?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q50-0" value="0"><span>تعرف مكان الخطأ وتختبر كل جزء لوحده</span></label>
-          <label><input type="radio" name="q50-0" value="1"><span>بيخلي الملف أطول</span></label>
-          <label><input type="radio" name="q50-0" value="2"><span>بيبطّأ التشغيل</span></label>
+          <label><input type="radio" name="q50-0" value="0"><span>Each file has one responsibility, so changes stay local</span></label>
+          <label><input type="radio" name="q50-0" value="1"><span>Python requires at least four files</span></label>
+          <label><input type="radio" name="q50-0" value="2"><span>It makes the program run faster</span></label>
+          <label><input type="radio" name="q50-0" value="3"><span>It avoids using functions</span></label>
         </div>
-        <p class="q-why" hidden>كل دالة مسؤولية واحدة = تصليح واختبار أسهل.</p>
+        <p class="q-why" hidden>Separation of concerns keeps the code testable and readable.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">إرجاع سبب الرفض مع كل صف بيفيد في إيه؟</p>
+        <p class="q-t">Where should the code that runs the whole project live?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q50-1" value="0"><span>بيخلي التقرير قابل للتصديق والمراجعة</span></label>
-          <label><input type="radio" name="q50-1" value="1"><span>بيزوّد الحجم</span></label>
-          <label><input type="radio" name="q50-1" value="2"><span>مش مفيد</span></label>
+          <label><input type="radio" name="q50-1" value="0"><span>Inside `if __name__ == &quot;__main__&quot;:` in main.py</span></label>
+          <label><input type="radio" name="q50-1" value="1"><span>At the top of every module</span></label>
+          <label><input type="radio" name="q50-1" value="2"><span>In a global variable</span></label>
+          <label><input type="radio" name="q50-1" value="3"><span>Inside __str__</span></label>
         </div>
-        <p class="q-why" hidden>تقدر تقول بالظبط ليه اترفض صف معين.</p>
+        <p class="q-why" hidden>That guard keeps imports side-effect free.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">أول ما حد يشغّل المشروع على ملف فاضي؟</p>
+        <p class="q-t">What belongs in the final submission?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q50-2" value="0"><span>لازم يطلع تقرير فاضي مش خطأ</span></label>
-          <label><input type="radio" name="q50-2" value="1"><span>لازم يقف</span></label>
-          <label><input type="radio" name="q50-2" value="2"><span>لازم يرمي KeyError</span></label>
+          <label><input type="radio" name="q50-2" value="0"><span>The code, the generated report file, tests, and a note on data issues</span></label>
+          <label><input type="radio" name="q50-2" value="1"><span>Only a screenshot of the output</span></label>
+          <label><input type="radio" name="q50-2" value="2"><span>The raw data file only</span></label>
+          <label><input type="radio" name="q50-2" value="3"><span>A link with no explanation</span></label>
         </div>
-        <p class="q-why" hidden>الحالة الفاضية جزء من الاختبار، وأشهر سبب لسقوط المشاريع.</p>
+        <p class="q-why" hidden>The deliverable includes code, output and known limitations.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>
@@ -379,7 +382,7 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="video-gate.js?v=9"></script>
 <script src="auth.js?v=47"></script>
 <script src="checks.js?v=5"></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 <script src="path.js?v=1"></script>
 <script src="path-ui.js?v=1"></script>
 <script src="shell.js?v=16"></script>

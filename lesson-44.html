@@ -244,39 +244,42 @@ print(doubled)</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="44">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="44" data-lang="en">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
       <li class="q" data-a="0">
-        <p class="q-t">json.loads بيعمل إيه؟</p>
+        <p class="q-t">What does json.loads() do?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q44-0" value="0"><span>بيحوّل نص JSON لقاموس/قائمة بايثون</span></label>
-          <label><input type="radio" name="q44-0" value="1"><span>بيحوّل قاموس لنص</span></label>
-          <label><input type="radio" name="q44-0" value="2"><span>بيقرا ملف مباشرة</span></label>
+          <label><input type="radio" name="q44-0" value="0"><span>Converts a JSON string into Python objects</span></label>
+          <label><input type="radio" name="q44-0" value="1"><span>Reads a JSON file from disk</span></label>
+          <label><input type="radio" name="q44-0" value="2"><span>Writes a dict to a file</span></label>
+          <label><input type="radio" name="q44-0" value="3"><span>Validates an HTTP request</span></label>
         </div>
-        <p class="q-why" hidden>loads = من نص لكائن. load بتشتغل مع الملف.</p>
+        <p class="q-why" hidden>loads works on a string; load works on a file.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">القيمة الجاية من JSON رقم؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">Which status code means the user is not signed in?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q44-1" value="0"><span>أيوه دايمًا رقم</span></label>
-          <label><input type="radio" name="q44-1" value="1"><span>لأ، ممكن تكون نص لازم تحوّله</span></label>
-          <label><input type="radio" name="q44-1" value="2"><span>بتيجي bool</span></label>
+          <label><input type="radio" name="q44-1" value="0"><span>401</span></label>
+          <label><input type="radio" name="q44-1" value="1"><span>404</span></label>
+          <label><input type="radio" name="q44-1" value="2"><span>500</span></label>
+          <label><input type="radio" name="q44-1" value="3"><span>200</span></label>
         </div>
-        <p class="q-why" hidden>كتير بتيجي نص، و&quot;125&quot; + 1 هيدي TypeError.</p>
+        <p class="q-why" hidden>401 Unauthorized means authentication is missing or invalid.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">إزاي تمنع KeyError مع مفتاح ممكن يكون ناقص؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What is the safest way to read a nested key that may be missing?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q44-2" value="0"><span>data[&#x27;k&#x27;]</span></label>
-          <label><input type="radio" name="q44-2" value="1"><span>data.get(&#x27;k&#x27;, default)</span></label>
-          <label><input type="radio" name="q44-2" value="2"><span>del data[&#x27;k&#x27;]</span></label>
+          <label><input type="radio" name="q44-2" value="0"><span>data.get(&#x27;a&#x27;, {}).get(&#x27;b&#x27;, default)</span></label>
+          <label><input type="radio" name="q44-2" value="1"><span>data[&#x27;a&#x27;][&#x27;b&#x27;]</span></label>
+          <label><input type="radio" name="q44-2" value="2"><span>data.a.b</span></label>
+          <label><input type="radio" name="q44-2" value="3"><span>eval(data)</span></label>
         </div>
-        <p class="q-why" hidden>get بترجّع قيمة افتراضية بدل ما ترمي خطأ.</p>
+        <p class="q-why" hidden>Chained get() calls with defaults avoid KeyError on missing levels.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>
@@ -369,7 +372,7 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="video-gate.js?v=9"></script>
 <script src="auth.js?v=47"></script>
 <script src="checks.js?v=5"></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 <script src="path.js?v=1"></script>
 <script src="path-ui.js?v=1"></script>
 <script src="shell.js?v=16"></script>

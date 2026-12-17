@@ -224,39 +224,42 @@ print(doubled)</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="45">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="45" data-lang="en">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
-      <li class="q" data-a="1">
-        <p class="q-t">نسيت commit بعد INSERT؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">Why use ? placeholders instead of building SQL strings?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q45-0" value="0"><span>التغيير بيتثبت عادي</span></label>
-          <label><input type="radio" name="q45-0" value="1"><span>التغيير بيضيع لما تقفل الاتصال</span></label>
-          <label><input type="radio" name="q45-0" value="2"><span>الجدول بيتمسح</span></label>
+          <label><input type="radio" name="q45-0" value="0"><span>They prevent SQL injection and handle quoting correctly</span></label>
+          <label><input type="radio" name="q45-0" value="1"><span>They run faster on every query</span></label>
+          <label><input type="radio" name="q45-0" value="2"><span>They are required by SQLite</span></label>
+          <label><input type="radio" name="q45-0" value="3"><span>They allow multiple databases</span></label>
         </div>
-        <p class="q-why" hidden>commit هو اللي بيثبّت التغيير فعلاً.</p>
+        <p class="q-why" hidden>Parameterised queries keep data separate from SQL code.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">ليه بنستخدم ? مكان القيمة في SQL؟</p>
+        <p class="q-t">What happens if you forget commit() after an INSERT?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q45-1" value="0"><span>عشان نمنع حقن SQL</span></label>
-          <label><input type="radio" name="q45-1" value="1"><span>عشان الاستعلام يبقى أسرع</span></label>
-          <label><input type="radio" name="q45-1" value="2"><span>عشان العربي يشتغل</span></label>
+          <label><input type="radio" name="q45-1" value="0"><span>The change is not saved to the database file</span></label>
+          <label><input type="radio" name="q45-1" value="1"><span>The row is saved twice</span></label>
+          <label><input type="radio" name="q45-1" value="2"><span>SQLite raises an error</span></label>
+          <label><input type="radio" name="q45-1" value="3"><span>The table is dropped</span></label>
         </div>
-        <p class="q-why" hidden>لصق القيمة في النص بيفتح باب SQL injection.</p>
+        <p class="q-why" hidden>Without commit the transaction is rolled back when the connection closes.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">إيه اللي بيفتح قاعدة البيانات؟</p>
+        <p class="q-t">What does `with con:` do around several statements?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q45-2" value="0"><span>sqlite3.connect(&#x27;app.db&#x27;)</span></label>
-          <label><input type="radio" name="q45-2" value="1"><span>sqlite3.open(&#x27;app.db&#x27;)</span></label>
-          <label><input type="radio" name="q45-2" value="2"><span>sqlite3.load(&#x27;app.db&#x27;)</span></label>
+          <label><input type="radio" name="q45-2" value="0"><span>Commits if everything succeeds, rolls back on an error</span></label>
+          <label><input type="radio" name="q45-2" value="1"><span>Closes the database immediately</span></label>
+          <label><input type="radio" name="q45-2" value="2"><span>Creates a new database</span></label>
+          <label><input type="radio" name="q45-2" value="3"><span>Disables indexes</span></label>
         </div>
-        <p class="q-why" hidden>connect بتفتح الملف أو بتعمله لو مش موجود.</p>
+        <p class="q-why" hidden>It wraps the statements in a single transaction.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>
@@ -349,7 +352,7 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="video-gate.js?v=9"></script>
 <script src="auth.js?v=47"></script>
 <script src="checks.js?v=5"></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 <script src="path.js?v=1"></script>
 <script src="path-ui.js?v=1"></script>
 <script src="shell.js?v=16"></script>

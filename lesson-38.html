@@ -248,39 +248,42 @@ print(doubled)</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="38">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="38" data-lang="en">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
-      <li class="q" data-a="1">
-        <p class="q-t">إيه الفرق بين except ValueError وexcept: لوحده؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What happens if an exception is raised and nothing catches it?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q38-0" value="0"><span>مفيش فرق</span></label>
-          <label><input type="radio" name="q38-0" value="1"><span>الأول بيمسك نوع خطأ محدد والتاني بيمسك أي خطأ</span></label>
-          <label><input type="radio" name="q38-0" value="2"><span>التاني أسرع</span></label>
+          <label><input type="radio" name="q38-0" value="0"><span>The program stops and prints a traceback</span></label>
+          <label><input type="radio" name="q38-0" value="1"><span>Python ignores it and continues</span></label>
+          <label><input type="radio" name="q38-0" value="2"><span>It returns None</span></label>
+          <label><input type="radio" name="q38-0" value="3"><span>It retries the statement</span></label>
         </div>
-        <p class="q-why" hidden>المسك العام بيخفي أخطاء انت مش فاهمها وبيخلي البرنامج يكمل ببيانات غلط.</p>
+        <p class="q-why" hidden>An uncaught exception ends the program with a traceback.</p>
       </li>
-      <li class="q" data-a="2">
-        <p class="q-t">إمتى بيتنفذ finally؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">Which block always runs, with or without an error?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q38-1" value="0"><span>لو مفيش خطأ بس</span></label>
-          <label><input type="radio" name="q38-1" value="1"><span>لو حصل خطأ بس</span></label>
-          <label><input type="radio" name="q38-1" value="2"><span>في كل الحالات</span></label>
+          <label><input type="radio" name="q38-1" value="0"><span>finally</span></label>
+          <label><input type="radio" name="q38-1" value="1"><span>else</span></label>
+          <label><input type="radio" name="q38-1" value="2"><span>except</span></label>
+          <label><input type="radio" name="q38-1" value="3"><span>raise</span></label>
         </div>
-        <p class="q-why" hidden>finally بيتنفذ دايمًا — مناسب للتنظيف وقفل الملفات.</p>
+        <p class="q-why" hidden>finally runs in every case, which makes it the place to release resources.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">raise ValueError(&#x27;مبلغ غلط&#x27;) جوه دالة معناه إيه؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">Why is `except Exception: pass` a bad habit?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q38-2" value="0"><span>الدالة بترجع نص</span></label>
-          <label><input type="radio" name="q38-2" value="1"><span>الدالة بتوقف وتنقل الخطأ للمكان اللي بينادي</span></label>
-          <label><input type="radio" name="q38-2" value="2"><span>البرنامج بيكمل عادي</span></label>
+          <label><input type="radio" name="q38-2" value="0"><span>It hides real bugs and lets the program continue with wrong values</span></label>
+          <label><input type="radio" name="q38-2" value="1"><span>It is slower than except ValueError</span></label>
+          <label><input type="radio" name="q38-2" value="2"><span>It only works in Python 2</span></label>
+          <label><input type="radio" name="q38-2" value="3"><span>It closes the program immediately</span></label>
         </div>
-        <p class="q-why" hidden>raise بيرفع استثناء، واللي بينادي هو اللي يقرر يمسكه ولا لأ.</p>
+        <p class="q-why" hidden>Catching everything silently removes the evidence you need to fix bugs.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>
@@ -373,7 +376,7 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="video-gate.js?v=9"></script>
 <script src="auth.js?v=47"></script>
 <script src="checks.js?v=5"></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 <script src="path.js?v=1"></script>
 <script src="path-ui.js?v=1"></script>
 <script src="shell.js?v=16"></script>

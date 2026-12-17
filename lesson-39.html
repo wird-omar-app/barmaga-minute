@@ -227,39 +227,42 @@ print(doubled)</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="39">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="39" data-lang="en">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
       <li class="q" data-a="0">
-        <p class="q-t">أشهر غلطة في أسماء الملفات؟</p>
+        <p class="q-t">What is a Python module?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q39-0" value="0"><span>تسمية ملفك بنفس اسم وحدة جاهزة زي random.py</span></label>
-          <label><input type="radio" name="q39-0" value="1"><span>استخدام حروف صغيرة</span></label>
-          <label><input type="radio" name="q39-0" value="2"><span>تقسيم الكود على ملفات</span></label>
+          <label><input type="radio" name="q39-0" value="0"><span>Any .py file</span></label>
+          <label><input type="radio" name="q39-0" value="1"><span>Only a built-in library</span></label>
+          <label><input type="radio" name="q39-0" value="2"><span>A folder with data</span></label>
+          <label><input type="radio" name="q39-0" value="3"><span>A compiled file</span></label>
         </div>
-        <p class="q-why" hidden>ساعتها import random بيجيب ملفك انت والوحدة الأصلية بتختفي.</p>
+        <p class="q-why" hidden>Every .py file is a module you can import.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">إيه وظيفة if __name__ == &#x27;__main__&#x27;؟</p>
+        <p class="q-t">What does `if __name__ == &quot;__main__&quot;:` protect?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q39-1" value="0"><span>بتخلي الملف يتنفذ لما تشغّله مباشرة بس</span></label>
-          <label><input type="radio" name="q39-1" value="1"><span>بتمنع الاستيراد</span></label>
-          <label><input type="radio" name="q39-1" value="2"><span>بتسرّع التشغيل</span></label>
+          <label><input type="radio" name="q39-1" value="0"><span>Code that should run only when the file is executed directly</span></label>
+          <label><input type="radio" name="q39-1" value="1"><span>Code that should never run</span></label>
+          <label><input type="radio" name="q39-1" value="2"><span>Imports of third-party packages</span></label>
+          <label><input type="radio" name="q39-1" value="3"><span>The file&#x27;s encoding</span></label>
         </div>
-        <p class="q-why" hidden>الكود تحتها بيتنفذ عند التشغيل المباشر، مش عند الاستيراد.</p>
+        <p class="q-why" hidden>When the file is imported, __name__ is the module name, so the block is skipped.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">from math import sqrt — إيه اللي بيتاح؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">Why is naming a file `random.py` a problem?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q39-2" value="0"><span>الوحدة كلها</span></label>
-          <label><input type="radio" name="q39-2" value="1"><span>دالة sqrt بس</span></label>
-          <label><input type="radio" name="q39-2" value="2"><span>كل الدوال بأسماء مختصرة</span></label>
+          <label><input type="radio" name="q39-2" value="0"><span>It shadows the standard library module with the same name</span></label>
+          <label><input type="radio" name="q39-2" value="1"><span>Python refuses short names</span></label>
+          <label><input type="radio" name="q39-2" value="2"><span>It breaks the encoding</span></label>
+          <label><input type="radio" name="q39-2" value="3"><span>It cannot be imported at all</span></label>
         </div>
-        <p class="q-why" hidden>الاستيراد المسمّى بيجيب الحاجة المحددة بس.</p>
+        <p class="q-why" hidden>Your file wins over the standard library and imports behave unexpectedly.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>
@@ -352,7 +355,7 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="video-gate.js?v=9"></script>
 <script src="auth.js?v=47"></script>
 <script src="checks.js?v=5"></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 <script src="path.js?v=1"></script>
 <script src="path-ui.js?v=1"></script>
 <script src="shell.js?v=16"></script>

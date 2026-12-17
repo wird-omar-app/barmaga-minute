@@ -252,39 +252,42 @@ print(doubled)</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="46">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="46" data-lang="en">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
       <li class="q" data-a="0">
-        <p class="q-t">إيه اللي بيعمله assert؟</p>
+        <p class="q-t">What is the purpose of a unit test?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q46-0" value="0"><span>بيوقف البرنامج لو الشرط غلط</span></label>
-          <label><input type="radio" name="q46-0" value="1"><span>بيتجاهل الشرط</span></label>
-          <label><input type="radio" name="q46-0" value="2"><span>بيطبع الشرط</span></label>
+          <label><input type="radio" name="q46-0" value="0"><span>To check that a specific piece of code returns the expected result</span></label>
+          <label><input type="radio" name="q46-0" value="1"><span>To make the program run faster</span></label>
+          <label><input type="radio" name="q46-0" value="2"><span>To replace documentation</span></label>
+          <label><input type="radio" name="q46-0" value="3"><span>To deploy the application</span></label>
         </div>
-        <p class="q-why" hidden>assert للتحقق السريع في الاختبارات.</p>
+        <p class="q-why" hidden>A unit test verifies one behaviour in isolation.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">أنسب اختبار بيكشف الأخطاء الحقيقية؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">Which case is most likely to reveal a bug?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q46-1" value="0"><span>الحالة العادية بس</span></label>
-          <label><input type="radio" name="q46-1" value="1"><span>الحالات الحدّية زي صفر وقائمة فاضية</span></label>
-          <label><input type="radio" name="q46-1" value="2"><span>أكبر بيانات ممكنة</span></label>
+          <label><input type="radio" name="q46-1" value="0"><span>An edge case such as an empty list or zero</span></label>
+          <label><input type="radio" name="q46-1" value="1"><span>A typical value the developer already tried</span></label>
+          <label><input type="radio" name="q46-1" value="2"><span>A value copied from the docs</span></label>
+          <label><input type="radio" name="q46-1" value="3"><span>Any value, they are all equal</span></label>
         </div>
-        <p class="q-why" hidden>الكود بيشتغل في الحالة العادية عادةً، والمشكلة في الحدود.</p>
+        <p class="q-why" hidden>Edge cases expose assumptions that normal values hide.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">assertEqual(2 + 2, 5) هيعمل إيه؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">How do you assert that a function raises ValueError?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q46-2" value="0"><span>ينجح</span></label>
-          <label><input type="radio" name="q46-2" value="1"><span>يفشل ويقول المتوقع والفعلي</span></label>
-          <label><input type="radio" name="q46-2" value="2"><span>يتجاهل</span></label>
+          <label><input type="radio" name="q46-2" value="0"><span>with self.assertRaises(ValueError):</span></label>
+          <label><input type="radio" name="q46-2" value="1"><span>self.assertRaises(ValueError)</span></label>
+          <label><input type="radio" name="q46-2" value="2"><span>assert ValueError</span></label>
+          <label><input type="radio" name="q46-2" value="3"><span>try: fn()</span></label>
         </div>
-        <p class="q-why" hidden>assertEqual بيقارن ويفشل لو مش متساويين، وبيوضّح الفرق.</p>
+        <p class="q-why" hidden>assertRaises is a context manager that expects the exception inside it.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>
@@ -377,7 +380,7 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="video-gate.js?v=9"></script>
 <script src="auth.js?v=47"></script>
 <script src="checks.js?v=5"></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 <script src="path.js?v=1"></script>
 <script src="path-ui.js?v=1"></script>
 <script src="shell.js?v=16"></script>

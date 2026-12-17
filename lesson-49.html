@@ -262,39 +262,42 @@ print(doubled)</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="49">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="49" data-lang="en">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
-      <li class="q" data-a="1">
-        <p class="q-t">إيه أول خطوة في أي تحليل بيانات؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What should you do before calculating totals?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q49-0" value="0"><span>تحسب الإجمالي</span></label>
-          <label><input type="radio" name="q49-0" value="1"><span>تفهم شكل البيانات وأنواعها ومشاكلها</span></label>
-          <label><input type="radio" name="q49-0" value="2"><span>ترسم graph</span></label>
+          <label><input type="radio" name="q49-0" value="0"><span>Audit and clean the data, counting skipped rows</span></label>
+          <label><input type="radio" name="q49-0" value="1"><span>Sort the file alphabetically</span></label>
+          <label><input type="radio" name="q49-0" value="2"><span>Convert everything to strings</span></label>
+          <label><input type="radio" name="q49-0" value="3"><span>Delete rows with missing values silently</span></label>
         </div>
-        <p class="q-why" hidden>من غير فهم الشكل والأنواع، أي حساب معرّض يطلع غلط.</p>
+        <p class="q-why" hidden>Cleaning first prevents wrong totals and rework.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">صف فيه كمية مكتوبة حرف — إيه الصح؟</p>
+        <p class="q-t">Why count the skipped rows?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q49-1" value="0"><span>تتخطاه وتسجّل إنه اتخطى</span></label>
-          <label><input type="radio" name="q49-1" value="1"><span>تحسبه صفر</span></label>
-          <label><input type="radio" name="q49-1" value="2"><span>توقف البرنامج</span></label>
+          <label><input type="radio" name="q49-1" value="0"><span>So the report shows how much data was excluded</span></label>
+          <label><input type="radio" name="q49-1" value="1"><span>To make the program slower</span></label>
+          <label><input type="radio" name="q49-1" value="2"><span>Because SQLite requires it</span></label>
+          <label><input type="radio" name="q49-1" value="3"><span>To avoid using functions</span></label>
         </div>
-        <p class="q-why" hidden>التخطي مع التسجيل بيحفظ دقة التقرير وشفافيته.</p>
+        <p class="q-why" hidden>Skipped rows are a data-quality fact the reader needs.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">ليه بنطبع عدد الصفوف المتخطاة؟</p>
+        <p class="q-t">What makes a report useful rather than just numbers?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q49-2" value="0"><span>عشان التقرير يبقى شفاف ومحدش يتخدع</span></label>
-          <label><input type="radio" name="q49-2" value="1"><span>عشان الشكل</span></label>
-          <label><input type="radio" name="q49-2" value="2"><span>مش مهم</span></label>
+          <label><input type="radio" name="q49-2" value="0"><span>It answers a question and ends with a specific recommendation</span></label>
+          <label><input type="radio" name="q49-2" value="1"><span>It contains every row of the file</span></label>
+          <label><input type="radio" name="q49-2" value="2"><span>It uses many decimal places</span></label>
+          <label><input type="radio" name="q49-2" value="3"><span>It is printed in colour</span></label>
         </div>
-        <p class="q-why" hidden>تقرير مش بيقول إن فيه بيانات ناقصة يبقى مضلّل حتى لو أرقامه صح.</p>
+        <p class="q-why" hidden>A report should support a decision.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>
@@ -387,7 +390,7 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="video-gate.js?v=9"></script>
 <script src="auth.js?v=47"></script>
 <script src="checks.js?v=5"></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 <script src="path.js?v=1"></script>
 <script src="path-ui.js?v=1"></script>
 <script src="shell.js?v=16"></script>
