@@ -32,8 +32,8 @@
   function boot() {
     var wrap = $('#nameEdit');
     if (!wrap || !A.authUser) return;
-    var first = $('#nmFirst');
-    var rest = $('#nmRest');
+    var N1 = $('#nmN1'), N2 = $('#nmN2'), N3 = $('#nmN3'), N4 = $('#nmN4');
+    var first = N1, rest = N2;
     var save = $('#nmSave');
     var box = $('#nmFeedback');
     var uid = null;
@@ -43,24 +43,27 @@
       wrap.hidden = false;
       api('bm_profiles?select=first_name,last_name,display_name&limit=1').then(function (rows) {
         var p = (rows && rows[0]) || {};
-        if (first) first.value = p.first_name || '';
-        if (rest) rest.value = p.last_name || '';
-        if (!p.first_name && !p.last_name && p.display_name && first && rest) {
-          var parts = String(p.display_name).trim().split(/\s+/);
-          first.value = parts.shift() || '';
-          rest.value = parts.join(' ');
-        }
+        var parts = String(p.display_name || '').trim().split(/\s+/).filter(Boolean);
+        var ls = String(p.last_name || '').trim().split(/\s+/).filter(Boolean);
+        if (N1) N1.value = p.first_name || parts[0] || '';
+        if (N2) N2.value = ls[0] || parts[1] || '';
+        if (N3) N3.value = ls[1] || parts[2] || '';
+        if (N4) N4.value = ls[2] || parts[3] || '';
       }).catch(function () {
         feedback(box, 'bad', 'مش قادرين نقرا اسمك دلوقتي، حدّث الصفحة.');
       });
     });
     if (!save) return;
     save.addEventListener('click', function () {
-      var fn = (first && first.value || '').trim();
-      var ln = (rest && rest.value || '').trim();
+      var q1 = (N1 && N1.value || '').trim();
+      var q2 = (N2 && N2.value || '').trim();
+      var q3 = (N3 && N3.value || '').trim();
+      var q4 = (N4 && N4.value || '').trim();
+      var fn = q1;
+      var ln = [q2, q3, q4].filter(Boolean).join(' ');
       var full = (fn + ' ' + ln).trim();
       var err = A.checkName ? A.checkName(full) : (full.length < 2 ? 'اكتب الاسم.' : '');
-      if (!err && fn.length < 2) err = 'اكتب اسمك الأول.';
+      if (!err && [q1, q2, q3, q4].some(function (v) { return v.length < 2; })) err = 'اكتب الاسم الرباعي كامل: الاسم الأول واسم الأب واسم الجد واللقب.';
       if (err) { feedback(box, 'bad', err); return; }
       if (!uid) { feedback(box, 'bad', 'سجّل دخولك الأول.'); return; }
       save.disabled = true;

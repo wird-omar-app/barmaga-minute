@@ -739,9 +739,11 @@
     o.className = 'bm-pm';
     o.innerHTML = '<div class="bm-pm-card">' +
       '<p class="bm-pm-t">\u0623\u0648\u0644 \u062d\u0627\u062c\u0629: \u0627\u0633\u0645\u0643</p>' +
-      '<p class="bm-pm-s">\u0627\u0644\u0627\u0633\u0645 \u0628\u064a\u0638\u0647\u0631 \u0641\u064a \u0635\u0641\u062d\u0629 \u0627\u0644\u0623\u0648\u0627\u0626\u0644\u060c \u0648\u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644 \u0628\u0646\u0633\u062a\u062e\u062f\u0645\u0647 \u0639\u0634\u0627\u0646 \u0646\u062a\u0623\u0643\u062f \u0645\u0646 \u0627\u0644\u062d\u0633\u0627\u0628\u060c \u0648\u0645\u0634 \u0628\u0646\u0634\u0631\u0647.</p>' +
-      '<label class="bm-pm-l">\u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0623\u0648\u0644<input id="bmFn" type="text" autocomplete="given-name" maxlength="40" value="' + esc(m.given_name || '') + '"></label>' +
-      '<label class="bm-pm-l">\u0627\u0633\u0645 \u0627\u0644\u0623\u0628 \u0648\u0627\u0644\u062c\u062f<input id="bmLn" type="text" autocomplete="family-name" maxlength="60" placeholder="\u0627\u0644\u0627\u0633\u0645 \u0643\u0627\u0645\u0644 \u0632\u064a \u0645\u0627 \u0647\u0648 \u0641\u064a \u0627\u0644\u0628\u0637\u0627\u0642\u0629" value="' + esc(m.family_name || '') + '"></label>' +
+      '<p class="bm-pm-s">\u0627\u0643\u062a\u0628 \u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0631\u0628\u0627\u0639\u064a \u0632\u064a \u0645\u0627 \u0647\u0648 \u0641\u064a \u0627\u0644\u0628\u0637\u0627\u0642\u0629. \u0627\u0644\u0627\u0633\u0645 \u0628\u064a\u0638\u0647\u0631 \u0641\u064a \u0635\u0641\u062d\u0629 \u0627\u0644\u0623\u0648\u0627\u0626\u0644\u060c \u0648\u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644 \u0628\u0646\u0633\u062a\u062e\u062f\u0645\u0647 \u0639\u0634\u0627\u0646 \u0646\u062a\u0623\u0643\u062f \u0645\u0646 \u0627\u0644\u062d\u0633\u0627\u0628\u060c \u0648\u0645\u0634 \u0628\u0646\u0634\u0631\u0647.</p>' +
+      '<label class="bm-pm-l">\u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0623\u0648\u0644<input id="bmN1" type="text" autocomplete="given-name" maxlength="40" value="' + esc(m.given_name || '') + '"></label>' +
+      '<label class="bm-pm-l">\u0627\u0633\u0645 \u0627\u0644\u0623\u0628<input id="bmN2" type="text" maxlength="40" value=""></label>' +
+      '<label class="bm-pm-l">\u0627\u0633\u0645 \u0627\u0644\u062c\u062f<input id="bmN3" type="text" maxlength="40" value=""></label>' +
+      '<label class="bm-pm-l">\u0627\u0644\u0644\u0642\u0628 \u0028\u0627\u0644\u0639\u0627\u0626\u0644\u0629\u0029<input id="bmN4" type="text" autocomplete="family-name" maxlength="40" value="' + esc(m.family_name || '') + '"></label>' +
       '<label class="bm-pm-l">\u0631\u0642\u0645 \u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644<input id="bmPh" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" value="' + esc((p && p.phone) || '') + '"></label>' +
       '<p class="bm-pm-mail">\u0627\u0644\u0625\u064a\u0645\u064a\u0644: ' + esc((u && u.email) || '') + ' <b>\u0645\u062a\u0623\u0643\u062f \u2713</b></p>' +
       '<div class="bm-pm-err" id="bmPmErr"></div>' +
@@ -756,13 +758,20 @@
     o.querySelector('#bmPmSave').onclick = function () {
       var btn = o.querySelector('#bmPmSave');
       var err = o.querySelector('#bmPmErr');
-      var fn = o.querySelector('#bmFn').value.trim();
-      var ln = o.querySelector('#bmLn').value.trim();
+      var p1 = o.querySelector('#bmN1').value.trim();
+      var p2 = o.querySelector('#bmN2').value.trim();
+      var p3 = o.querySelector('#bmN3').value.trim();
+      var p4 = o.querySelector('#bmN4').value.trim();
+      var fn = p1;
+      var ln = [p2, p3, p4].filter(Boolean).join(' ');
       var ph = o.querySelector('#bmPh').value.trim();
       var digits = ph.replace(/[^0-9]/g, '');
       err.textContent = '';
       var nmErr = checkName((fn + ' ' + ln).trim());
-      if (!nmErr && fn.length < 2) nmErr = 'اكتب اسمك الأول.';
+      var parts4 = [p1, p2, p3, p4];
+      for (var pi = 0; pi < 4; pi++) {
+        if (!nmErr && parts4[pi].length < 2) nmErr = 'اكتب الاسم الرباعي كامل: الاسم الأول واسم الأب واسم الجد واللقب.';
+      }
       if (nmErr) { err.textContent = nmErr; return; }
       if (ph && digits.length < 8) { err.textContent = '\u0631\u0642\u0645 \u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644 \u0645\u0634 \u0645\u0638\u0628\u0648\u0637\u060c \u0627\u0643\u062a\u0628\u0647 \u0628\u0627\u0644\u0623\u0631\u0642\u0627\u0645.'; return; }
       btn.disabled = true;
