@@ -71,8 +71,132 @@
       }).then(function () {
         return { out: buf, err: null, vars: collectVars() };
       }, function (e) {
-        return { out: buf, err: errText(e), vars: collectVars() };
+        return { out: buf, err: errText(e), errObj: e, vars: collectVars() };
       });
+    });
+  }
+
+
+  /* ---------- شرح الأخطاء بالمصري (نفس مكتبة صفحة «جرّب بنفسك») ---------- */
+  var exPromise = null;
+  function loadExplainer() {
+    if (window.BM_TRY_ERRORS) return Promise.resolve(window.BM_TRY_ERRORS);
+    if (exPromise) return exPromise;
+    exPromise = addScript('try-errors.js?v=4').then(function () {
+      return window.BM_TRY_ERRORS;
+    });
+    exPromise.catch(function () { exPromise = null; });
+    return exPromise;
+  }
+
+  function parseError(e) {
+    var name = '', msg = '', line = 0, m;
+    if (e && e.tp$name) name = String(e.tp$name);
+    try {
+      if (e && e.args && e.args.v && e.args.v.length && e.args.v[0] && e.args.v[0].v != null) msg = String(e.args.v[0].v);
+    } catch (x) {}
+    var s = String(e == null ? '' : e).trim();
+    m = /^([A-Za-z]+Error|[A-Za-z]+Exception|[A-Za-z]+):\s*([\s\S]*?)\s+on line (\d+)\s*$/.exec(s);
+    if (m) {
+      if (!name) name = m[1];
+      if (!msg) msg = m[2];
+      line = parseInt(m[3], 10) || 0;
+    }
+    if (!name) {
+      m = /^([A-Za-z]+Error|[A-Za-z]+Exception|[A-Za-z]+):/.exec(s);
+      name = m ? m[1] : 'Error';
+    }
+    if (!msg) msg = s.replace(/^[A-Za-z]+(Error|Exception)?:\s*/, '');
+    if (!line) {
+      m = /line (\d+)/.exec(s);
+      if (m) line = parseInt(m[1], 10) || 0;
+    }
+    return { name: name, message: msg, line: line || 1 };
+  }
+
+  function escHtml(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function copyCode(txt, btn) {
+    var done = function () {
+      var old = btn.textContent;
+      btn.textContent = 'اتنسخ ✓';
+      setTimeout(function () { btn.textContent = old; }, 2000);
+    };
+    var legacy = function () {
+      try {
+        var t = document.createElement('textarea');
+        t.value = txt; t.style.position = 'fixed'; t.style.top = '-1000px';
+        document.body.appendChild(t); t.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(t);
+        return ok;
+      } catch (e) { return false; }
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done, function () { if (legacy()) done(); });
+        return;
+      }
+    } catch (e) {}
+    if (legacy()) done();
+  }
+
+  function showExplain(anchor, errObj, code) {
+    if (!anchor || !anchor.parentNode) return;
+    var old = anchor.parentNode.querySelector('.bm-explain');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var box = document.createElement('div');
+    box.className = 'bm-explain';
+    box.setAttribute('dir', 'rtl');
+    box.style.cssText = 'margin-top:12px;border:1px solid #BE5527;background:#FFF9EA;padding:12px;' +
+      'font-family:"Baloo Bhaijaan 2","Cairo",system-ui,sans-serif;color:#3B2C1F;line-height:1.9;font-size:14px;text-align:right';
+    box.textContent = 'بنفهم الغلط…';
+    anchor.parentNode.insertBefore(box, anchor.nextSibling);
+    loadExplainer().then(function (E) {
+      if (!E) throw new Error('no explainer');
+      var info = E.explain(parseError(errObj), code);
+      var ar = E.arNum || function (n) { return String(n); };
+      var h = '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px">' +
+        '<span style="border:1px solid #8A3B2A;color:#C4654F;padding:2px 8px;font-size:12px;font-weight:600">السطر ' +
+        ar(info.line || 1) + (info.col ? ' · العمود ' + ar(info.col) : '') + '</span>' +
+        '<b style="color:#C4654F">' + escHtml(info.title || '') + '</b>' +
+        '<code dir="ltr" style="font-size:11px;color:#6B5641;border:1px solid #CDB994;padding:1px 6px">' + escHtml(info.ar || '') + '</code></div>';
+      if (info.said) {
+        h += '<p style="margin:0 0 8px;padding:8px 10px;background:#FBE9DE;border-right:3px solid #BE5527;font-weight:600">' +
+          escHtml(info.said) + '</p>';
+      }
+      h += '<p style="margin:0 0 8px">' + escHtml(info.why || '') + '</p>';
+      if (info.hint) h += '<p style="margin:0"><b style="color:#BE5527">جرّب كذا:</b> ' + escHtml(info.hint) + '</p>';
+      box.innerHTML = h;
+      var sug = info.fix && info.fix.code != null ? info.fix.code : info.demo;
+      if (sug) {
+        var wrap = document.createElement('div');
+        wrap.style.cssText = 'border:1px solid #D8C6A4;margin-top:10px';
+        var head = document.createElement('div');
+        head.style.cssText = 'padding:6px 10px;border-bottom:1px solid #D8C6A4;font-size:12px;color:#BE5527;font-weight:600';
+        head.textContent = info.fix ? 'الكود الصح' : 'مثال بيصلّح الغلط';
+        var pre = document.createElement('pre');
+        pre.setAttribute('dir', 'ltr');
+        pre.style.cssText = 'margin:0;padding:10px;background:#F2F7EC;color:#245C3B;font-family:ui-monospace,Menlo,Consolas,monospace;' +
+          'font-size:12.5px;white-space:pre-wrap;text-align:left;direction:ltr';
+        pre.textContent = sug;
+        wrap.appendChild(head);
+        wrap.appendChild(pre);
+        box.appendChild(wrap);
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = 'نسخ الكود';
+        btn.style.cssText = 'margin-top:8px;padding:6px 14px;border:1px solid #BE5527;background:transparent;color:#3B2C1F;' +
+          'font:inherit;cursor:pointer';
+        btn.addEventListener('click', function () { copyCode(sug, btn); });
+        box.appendChild(btn);
+      }
+    }, function () {
+      box.textContent = 'مش قادرين نحمّل شرح الأخطاء دلوقتي — جرّب تحدّث الصفحة.';
     });
   }
 
@@ -95,7 +219,8 @@
         if (r.err) {
           out.textContent = (r.out ? r.out + '\n' : '') + r.err;
           out.className = 'out err';
-          status.textContent = 'الكود وقف على غلط، شوف الرسالة تحت.';
+          status.textContent = 'الكود وقف على غلط، والشرح بالمصري تحت.';
+          showExplain(out, r.errObj, ta.value);
         } else {
           status.textContent = 'خلص.';
         }
@@ -133,7 +258,8 @@
       runCode(ta.value).then(function (r) {
         if (status) status.textContent = '';
         if (r.err) {
-          show('bad', 'الكود وقف على غلط قبل ما يوصل للناتج: ' + r.err + ' — صلّح السطر ده وجرّب تاني.');
+          show('bad', 'الكود وقف على غلط قبل ما يوصل للناتج — الشرح بالمصري تحت، صلّحه وجرّب تاني.');
+          showExplain(fb, r.errObj, ta.value);
           return;
         }
         var res = check.check(ta.value, r.out, r.vars);
