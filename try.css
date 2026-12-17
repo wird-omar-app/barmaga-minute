@@ -54,6 +54,7 @@
 .try-err-code .try-ln{display:block;white-space:pre}
 .try-err-code .try-ln i{display:inline-block;width:2.4em;color:#A89372;font-style:normal;margin-right:10px;-webkit-user-select:none;user-select:none}
 .try-err-code .try-ln.bad{background:#FBE3DA;color:#C4654F;border-inline-start:2px solid #A33A2A}
+.try-err-code .try-hit{background:#F2A98F;color:#5E1B0C;font-weight:700;border-radius:2px;padding:0 1px}
 .try-link{margin-top:12px;background:none;border:0;color:#6B5641;font-family:"Baloo Bhaijaan 2","Cairo",system-ui,sans-serif;font-size:.8rem;text-decoration:underline;cursor:pointer;padding:0}
 .try-link:hover{color:#3B2C1F}
 
@@ -63,7 +64,11 @@
 .try-fix-h b{color:#BE5527;font-size:.82rem;font-weight:600}
 .try-fix-h span{color:#8A7561;font-size:.74rem}
 .try-fix-code{margin:0;padding:10px 12px;direction:ltr;text-align:left;font-family:"PlexMon",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84rem;line-height:1.75;white-space:pre-wrap;word-break:break-word;color:#245C3B;background:#F2F7EC}
-.try-apply{margin:10px 12px 12px;font-size:.84rem;padding:7px 14px;background:#BE5527;border-color:#BE5527;color:#FFF6E6}
+.try-fix-act{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px 12px}
+.try-copy{font-size:.84rem;padding:7px 14px;color:#3B2C1F;border-color:#BE5527}
+.try-copy:hover{background:#FBE9DE;border-color:#BE5527}
+.try-copy.try-copied{background:#245C3B;border-color:#245C3B;color:#F2F7EC}
+.try-apply{margin:0;font-size:.84rem;padding:7px 14px;background:#BE5527;border-color:#BE5527;color:#FFF6E6}
 .try-apply:hover{background:#D9803F;border-color:#D9803F}
 .try-fix-demo{border-color:#D8C6A4}
 .try-fix-demo .try-fix-h b{color:#6B5641}
@@ -96,5 +101,6 @@
   .try-err{padding:12px}
   .try-err-code{font-size:.76rem}
   .try-fix-code{font-size:.76rem}
-  .try-apply{display:block;width:calc(100% - 24px);text-align:center}
+  .try-fix-act{gap:6px}
+  .try-copy,.try-apply{flex:1 1 auto;text-align:center}
 }

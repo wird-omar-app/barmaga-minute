@@ -100,21 +100,85 @@
     return out.join('');
   }
 
+  function snippet(code, line, col, span) {
+    var lines = String(code).split('\n');
+    var from = Math.max(1, line - 1), to = Math.min(lines.length, line + 1), out = [];
+    for (var i = from; i <= to; i++) {
+      var txt = lines[i - 1];
+      var body = esc(txt);
+      if (i === line && col && col >= 1 && col <= txt.length + 1) {
+        var n = span || 1;
+        var a = txt.slice(0, col - 1), b = txt.slice(col - 1, col - 1 + n), c = txt.slice(col - 1 + n);
+        if (!b) b = ' ';
+        body = esc(a) + '<b class="try-hit">' + esc(b) + '</b>' + esc(c);
+      }
+      out.push('<span class="try-ln' + (i === line ? ' bad' : '') + '"><i>' + i + '</i>' + body + '</span>');
+    }
+    return out.join('');
+  }
+
+  var copyTexts = [];
+
+  function copyText(txt, btn) {
+    var done = function () {
+      if (btn.getAttribute('data-busy')) return;
+      var old = btn.textContent;
+      btn.setAttribute('data-busy', '1');
+      btn.textContent = 'اتنسخ ✓';
+      btn.className = btn.className.replace(' try-copied', '') + ' try-copied';
+      setTimeout(function () {
+        btn.textContent = old;
+        btn.className = btn.className.replace(' try-copied', '');
+        btn.removeAttribute('data-busy');
+      }, 2000);
+    };
+    var fail = function () {
+      var old = btn.textContent;
+      btn.textContent = 'حدد الكود وانسخه';
+      setTimeout(function () { btn.textContent = old; }, 2200);
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done, function () { legacyCopy(txt) ? done() : fail(); });
+        return;
+      }
+    } catch (e) {}
+    if (legacyCopy(txt)) done(); else fail();
+  }
+
+  function legacyCopy(txt) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, txt.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
   function showError(info, code, canForce) {
     var ar = E && E.arNum ? E.arNum : function (n) { return String(n); };
     var auto = (E && E.autofix) ? E.autofix(code) : null;
     var canAuto = !!(auto && auto.changes.length && auto.code !== code);
+    copyTexts = [];
     errBox.hidden = false;
     errBox.innerHTML =
       '<div class="try-err-top">' +
-      '<span class="try-where">السطر ' + ar(info.line || 1) + '</span>' +
+      '<span class="try-where">السطر ' + ar(info.line || 1) + (info.col ? ' · العمود ' + ar(info.col) : '') + '</span>' +
       '<b class="try-err-title">' + esc(info.title || 'مشكلة في الكود') + '</b>' +
       '<code class="try-err-type" dir="ltr">' + esc(info.ar || '') + '</code>' +
       '</div>' +
       '<p class="try-err-why">' + esc(info.why || '') + '</p>' +
       (info.hint ? '<p class="try-err-hint"><b>جرّب كذا:</b> ' + esc(info.hint) + '</p>' : '') +
       fixBlock(info) +
-      '<pre class="try-err-code" dir="ltr">' + snippet(code, info.line || 1) + '</pre>' +
+      '<pre class="try-err-code" dir="ltr">' + snippet(code, info.line || 1, info.col, info.span) + '</pre>' +
       '<div class="try-err-actions">' +
       (canForce ? '<button type="button" class="try-link" id="tryForce">شغّله برضه</button>' : '') +
       (canAuto ? '<button type="button" class="try-link" id="tryAuto">صلّح كل اللي ينفع يتصلّح (' + ar(auto.changes.length) + ')</button>' : '') +
@@ -127,22 +191,33 @@
     if (ap) ap.addEventListener('click', function () { applyLineFix(info.fix); });
     var au = document.getElementById('tryAuto');
     if (au) au.addEventListener('click', function () { applyAuto(auto); });
+    var cps = errBox.querySelectorAll('.try-copy');
+    for (var ci = 0; ci < cps.length; ci++) {
+      (function (btn, idx) {
+        btn.addEventListener('click', function () { copyText(copyTexts[idx], btn); });
+      })(cps[ci], ci);
+    }
   }
 
-  /* كارت التصحيح: السطر الصح + زرار يطبّقه، أو مثال بيوضّح الحل */
+  /* كارت التصحيح: السطر الصح + زرار نسخ وزرار تطبيق، أو مثال بيوضّح الحل */
   function fixBlock(info) {
     var h = '';
     if (info.fix && info.fix.code != null) {
+      copyTexts.push(info.fix.code);
       h += '<div class="try-fix">' +
         '<div class="try-fix-h"><b>الكود الصح</b>' + (info.fix.label ? '<span>' + esc(info.fix.label) + '</span>' : '') + '</div>' +
         '<pre class="try-fix-code" dir="ltr">' + esc(info.fix.code) + '</pre>' +
+        '<div class="try-fix-act">' +
+        '<button type="button" class="try-btn try-copy">نسخ الكود</button>' +
         '<button type="button" class="try-btn try-apply" id="tryApply">طبّق التصحيح على الكود</button>' +
-        '</div>';
+        '</div></div>';
     }
     if (info.demo) {
+      copyTexts.push(info.demo);
       h += '<div class="try-fix try-fix-demo">' +
         '<div class="try-fix-h"><b>مثال بيصلّح الغلط</b><span>جرّبه في المحرّر</span></div>' +
         '<pre class="try-fix-code" dir="ltr">' + esc(info.demo) + '</pre>' +
+        '<div class="try-fix-act"><button type="button" class="try-btn try-copy">نسخ الكود</button></div>' +
         '</div>';
     }
     return h;

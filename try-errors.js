@@ -25,9 +25,23 @@
   function isSkippable(l) { return !l.trim() || /^\s*#/.test(l); }
 
   var KEYWORD = /^(if|elif|else|for|while|def|class|try|except|finally|with|async\s+(?:def|for|with))\b/;
+  var KW = ['if', 'elif', 'else', 'for', 'while', 'def', 'class', 'try', 'except', 'finally', 'with', 'lambda',
+    'return', 'yield', 'import', 'from', 'as', 'pass', 'break', 'continue', 'global', 'nonlocal', 'del',
+    'assert', 'raise', 'and', 'or', 'not', 'in', 'is', 'None', 'True', 'False', 'async', 'await', 'print'];
   var BUILTINS = ['print', 'len', 'range', 'input', 'int', 'str', 'float', 'list', 'dict', 'set', 'tuple',
     'sum', 'min', 'max', 'abs', 'round', 'sorted', 'reversed', 'enumerate', 'zip', 'type', 'bool',
-    'any', 'all', 'map', 'filter', 'open', 'isinstance', 'format', 'chr', 'ord', 'divmod', 'pow'];
+    'any', 'all', 'map', 'filter', 'open', 'isinstance', 'format', 'chr', 'ord', 'divmod', 'pow',
+    'hex', 'bin', 'oct', 'repr', 'hash', 'id', 'callable', 'iter', 'next', 'slice', 'object', 'super',
+    'property', 'staticmethod', 'classmethod', 'frozenset', 'complex', 'bytearray', 'issubclass',
+    'getattr', 'setattr', 'hasattr', 'delattr', 'vars', 'dir', 'globals', 'locals', 'eval', 'exec',
+    'compile', 'memoryview', 'bytes', 'quit', 'exit'];
+
+  var KW_SET = {}, BI_SET = {};
+  (function () {
+    var i;
+    for (i = 0; i < KW.length; i++) KW_SET[KW[i]] = 1;
+    for (i = 0; i < BUILTINS.length; i++) BI_SET[BUILTINS[i]] = 1;
+  })();
 
   /* قناع السطر: بنشيل محتوى النصوص والتعليقات عشان مانفحصش كلام المستخدم
      كأنه كود، وبنرجّع حالة النص لو كان مفتوح لآخر السطر. */
@@ -48,8 +62,8 @@
       if (c === '#') break;
       if (c === '"' || c === "'") {
         var t3 = line.substr(i, 3);
-        if (t3 === '"""' || t3 === "'''") { out += t3; i += 3; st.q = t3; continue; }
-        out += c; i++; st.q = c; continue;
+        if (t3 === '"""' || t3 === "'''") { out += t3; i += 3; st.q = t3; st.qcol = i - 2; continue; }
+        out += c; i++; st.q = c; st.qcol = i; continue;
       }
       out += c; i++;
     }
@@ -261,8 +275,49 @@
     return null;
   }
 
+  /* رقم العمود اللي فيه الغلط (عشان نقوله السطر والعمود) */
+  function colFor(it, lines) {
+    var raw = lines[it.line - 1];
+    if (raw == null || it.col) return null;
+    var t = it.title, i;
+    if (t === 'علامة تنصيص غريبة') { i = raw.search(/[“”„‟‘’‚‛]/); return i < 0 ? null : [i + 1, 1]; }
+    if (t === 'فاصلة أو علامة عربية جوه الكود') { i = raw.search(/[،؛؟]/); return i < 0 ? null : [i + 1, 1]; }
+    if (t === 'رقم عربي جوه الكود') { i = raw.search(/[٠-٩۰-۹]/); return i < 0 ? null : [i + 1, 1]; }
+    if (t === 'أقواس أو علامات عربية') { i = raw.search(/[（）［］｛｝：＝]/); return i < 0 ? null : [i + 1, 1]; }
+    if (t === 'ناقص نقطتين (:)') return [trimRight(raw).length + 1, 0];
+    if (t === 'استخدمت = بدل ==') {
+      var at = findBareAssign(mask(raw, { q: null }));
+      return at < 0 ? null : [at + 1, 1];
+    }
+    if (t === 'print محتاج أقواس') { i = raw.indexOf('print'); return i < 0 ? null : [i + 1, 5]; }
+    if (t === 'بايثون مافيهوش else if') { i = raw.indexOf('else'); return i < 0 ? null : [i + 1, 4]; }
+    if (t === 'الدالة ناقصة أقواس') { i = raw.indexOf(':'); return i < 0 ? null : [i + 1, 0]; }
+    if (t === 'قوس مقفول مش مفتوح') { return it.need != null ? [it.need + 1, 1] : null; }
+    if (t === 'قوس مفتوح ومش مقفول') {
+      var msk = mask(raw, { q: null }), stk = [], c2;
+      for (i = 0; i < msk.length; i++) {
+        c2 = msk.charAt(i);
+        if (c2 === '(' || c2 === '[' || c2 === '{') stk.push(i);
+        else if (c2 === ')' || c2 === ']' || c2 === '}') stk.pop();
+      }
+      return stk.length ? [stk[0] + 1, 1] : null;
+    }
+    if (t === 'مسافات وتاب مختلطين' || t === 'مفيش مسافة جوه البلوك') return [1, 0];
+    if (t === 'زيادة مسافات مش متوقعة' || t === 'المسافات مش مظبوطة') { i = raw.search(/[^ \t]/); return i < 0 ? null : [i + 1, 0]; }
+    if (t === 'الاسم ده كلمة محجوزة في بايثون' || t === 'return بره دالة') { i = raw.search(/[^ \t]/); return i < 0 ? null : [i + 1, 0]; }
+    if (t === 'علامة مقارنة مقلوبة') { i = raw.search(/=>|=</); return i < 0 ? null : [i + 1, 2]; }
+    if (t === 'السطر مكمّل ومش مكتمل') return [trimRight(raw).length + 1, 0];
+    if (t === 'نص طويل (""") مش مقفول') {
+      i = raw.indexOf('"""'); if (i < 0) i = raw.indexOf("'''");
+      return i < 0 ? null : [i + 1, 3];
+    }
+    return null;
+  }
+
   function attachFixes(issues, lines) {
     for (var i = 0; i < issues.length; i++) {
+      var c = colFor(issues[i], lines);
+      if (c) { issues[i].col = c[0]; issues[i].span = c[1]; }
       if (issues[i].fix) continue;
       var f = fixFor(issues[i], lines);
       if (f) { issues[i].fix = f; issues[i].fixLabel = f.label; }
@@ -270,14 +325,67 @@
     return issues;
   }
 
+  /* ================= شرح غلطة الحروف ================= */
+  /* مقارنة الكلمة اللي اتكتبت بالكلمة الصح وبترجّع العمليات حرف حرف */
+  function diffOps(a, b) {
+    var m = a.length, n = b.length, d = [], i, j;
+    for (i = 0; i <= m; i++) { d[i] = []; d[i][0] = i; }
+    for (j = 0; j <= n; j++) d[0][j] = j;
+    for (i = 1; i <= m; i++) {
+      for (j = 1; j <= n; j++) {
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+      }
+    }
+    var ops = [];
+    i = m; j = n;
+    while (i > 0 || j > 0) {
+      if (i > 0 && j > 0 && a.charAt(i - 1) === b.charAt(j - 1) && d[i][j] === d[i - 1][j - 1]) { i--; j--; continue; }
+      if (i > 0 && j > 0 && d[i][j] === d[i - 1][j - 1] + 1) { ops.push({ op: 'sub', from: a.charAt(i - 1), to: b.charAt(j - 1) }); i--; j--; continue; }
+      if (j > 0 && d[i][j] === d[i][j - 1] + 1) { ops.push({ op: 'ins', ch: b.charAt(j - 1) }); j--; continue; }
+      if (i > 0 && d[i][j] === d[i - 1][j] + 1) { ops.push({ op: 'del', ch: a.charAt(i - 1) }); i--; continue; }
+      break;
+    }
+    return ops.reverse();
+  }
+
+  /* شرح الغلطة بالمصري: «ناقص حرف n» ، «الحرفين مكان بعض» ، «حرف زيادة» */
+  function editScript(a, b) {
+    a = String(a || ''); b = String(b || '');
+    if (!a || !b || a === b) return '';
+    if (a.length === b.length) {
+      var diffs = [], i;
+      for (i = 0; i < a.length; i++) if (a.charAt(i) !== b.charAt(i)) diffs.push(i);
+      if (diffs.length === 2 && diffs[1] === diffs[0] + 1 &&
+          a.charAt(diffs[0]) === b.charAt(diffs[1]) && a.charAt(diffs[1]) === b.charAt(diffs[0])) {
+        return 'الحرفين «' + a.charAt(diffs[0]) + '» و«' + a.charAt(diffs[1]) + '» مكان بعض';
+      }
+    }
+    var ops = diffOps(a, b);
+    if (!ops.length) return '';
+    if (ops.length === 1) {
+      var o = ops[0];
+      if (o.op === 'ins') return 'ناقص حرف «' + o.ch + '»';
+      if (o.op === 'del') return 'فيه حرف زيادة «' + o.ch + '»';
+      if (o.op === 'sub') return 'الحرف «' + o.from + '» مكتوب مكان «' + o.to + '»';
+    }
+    if (ops.length === 2 && ops[0].op === 'ins' && ops[1].op === 'ins') {
+      return 'ناقص حرفين «' + ops[0].ch + ops[1].ch + '»';
+    }
+    if (ops.length === 2 && ops[0].op === 'del' && ops[1].op === 'del') {
+      return 'فيه حرفين زيادة «' + ops[0].ch + ops[1].ch + '»';
+    }
+    return 'الكلمة فيها ' + ar(ops.length) + ' حروف غلط';
+  }
+
   /* الأسماء اللي الكود نفسه بيعرّفها (عشان نقول للمستخدم: أنت عرّفتها بعد كده) */
   function definedNames(lines, upto) {
     var out = {}, i, m, re = /^([A-Za-z_]\w*)\s*(?:=[^=]|[-+*\/%]?=)/, dre = /^def\s+([A-Za-z_]\w*)/,
+      cre = /^class\s+([A-Za-z_]\w*)/,
       fre = /^for\s+([A-Za-z_]\w*)/, im = /^import\s+([A-Za-z_][\w.]*)/, fm = /^from\s+([A-Za-z_][\w.]*)/;
     for (i = 0; i < lines.length; i++) {
       if (upto != null && i + 1 > upto) break;
       var s = lines[i].replace(/^\s+/, '');
-      if ((m = re.exec(s)) || (m = dre.exec(s)) || (m = fre.exec(s))) out[m[1]] = i + 1;
+      if ((m = re.exec(s)) || (m = dre.exec(s)) || (m = cre.exec(s)) || (m = fre.exec(s))) out[m[1]] = i + 1;
       else if ((m = im.exec(s)) || (m = fm.exec(s))) out[m[1].split('.')[0]] = i + 1;
     }
     return out;
@@ -294,6 +402,8 @@
     var stack = [0];            // مستويات المسافات المفتوحة
     var pendingHeader = null;   // هيدر بلوك مفتوح على أكتر من سطر
     var i;
+    var defsAll = definedNames(lines, null);
+    var knownPool = BUILTINS.concat(KW).concat(Object.keys(defsAll));
 
     function push(o) {
       o.line = o.line || 1;
@@ -487,6 +597,56 @@
         // سطر مكمّل لبلوك على أكتر من سطر
         prev = prev || { line: n, indent: widthOf(ind), opens: false };
         prev.opens = /:\s*$/.test(stripped) || prev.opens;
+      }
+
+      /* --- اسم دالة مكتوب غلط: prit بدل print --- */
+      var callRe = /([A-Za-z_]\w*)\s*\(/g, cm;
+      while ((cm = callRe.exec(codeOnly))) {
+        var cn = cm[1];
+        if (KW_SET[cn] || BI_SET[cn] || defsAll[cn]) continue;
+        if (cm.index > 0 && codeOnly.charAt(cm.index - 1) === '.') continue;
+        var nearName = closest(cn, knownPool);
+        if (!nearName) continue;
+        var at0 = cm.index;
+        var es = editScript(cn, nearName);
+        push({
+          line: n, kind: 'syntax', ar: 'NameError', title: 'اسم الدالة أو الأمر غلط',
+          col: at0 + 1, span: cn.length,
+          why: 'في السطر ' + ar(n) + ' عمود ' + ar(at0 + 1) + ' كتبت «' + cn + '»، وبايثون مافيهوش حاجة اسمها كده. ' +
+            (es ? 'الغلط في الكلمة: ' + es + '، والصح «' + nearName + '».' : 'أقرب اسم صح هو «' + nearName + '».'),
+          hint: 'بدّل «' + cn + '» بـ «' + nearName + '».',
+          fix: {
+            line: n,
+            code: raw.slice(0, at0) + nearName + raw.slice(at0 + cn.length),
+            label: 'بدّل «' + cn + '» بـ «' + nearName + '»'
+          }
+        });
+      }
+
+      /* --- كلمة في أول السطر مكتوبة غلط: whlie بدل while --- */
+      var firstWord = /^([A-Za-z_]\w*)/.exec(stripped);
+      if (firstWord) {
+        var fw = firstWord[1];
+        var isCallWord = /^[A-Za-z_]\w*\s*\(/.test(stripped);
+        if (!isCallWord && !KW_SET[fw] && !BI_SET[fw] && !defsAll[fw]) {
+          var fwNear = closest(fw, KW.concat(BUILTINS));
+          if (fwNear) {
+            var fwAt = raw.indexOf(fw);
+            var fwEs = editScript(fw, fwNear);
+            push({
+              line: n, kind: 'syntax', ar: 'SyntaxError', title: 'الكلمة الأولى في السطر غلط',
+              col: fwAt + 1, span: fw.length,
+              why: 'في السطر ' + ar(n) + ' عمود ' + ar(fwAt + 1) + ' السطر بيبدأ بـ «' + fw + '»، وبايثون مش عارف الكلمة دي. ' +
+                (fwEs ? 'الغلط في الكلمة: ' + fwEs + '، والصح «' + fwNear + '».' : 'أقرب كلمة صح هي «' + fwNear + '».'),
+              hint: 'بدّل «' + fw + '» بـ «' + fwNear + '».',
+              fix: {
+                line: n,
+                code: raw.slice(0, fwAt) + fwNear + raw.slice(fwAt + fw.length),
+                label: 'بدّل «' + fw + '» بـ «' + fwNear + '»'
+              }
+            });
+          }
+        }
       }
 
       /* --- كلمة محجوزة استخدمتها كاسم --- */
@@ -836,16 +996,25 @@
       m = /name '([^']+)' is not defined/.exec(msg);
       var nm = m ? m[1] : '';
       if (!nm) return info;
+      var nmAt = raw.indexOf(nm);
+      if (nmAt >= 0) { info.col = nmAt + 1; info.span = nm.length; }
       if (/^(true|false|none|null)$/i.test(nm)) {
         var good = /^t/i.test(nm) ? 'True' : (/^f/i.test(nm) ? 'False' : 'None');
         setFix(new RegExp('\\b' + nm + '\\b', 'g'), good, 'اكتب ' + good + ' بحرف كبير');
         return info;
       }
       var defs = definedNames(lines, info.line);
-      var near = closest(nm, BUILTINS.concat(Object.keys(defs)));
+      var near = closest(nm, BUILTINS.concat(KW).concat(Object.keys(definedNames(lines, null))));
       if (near) {
+        var es = editScript(nm, near);
+        if (es) {
+          info.why = 'في السطر ' + ar(info.line) + (nmAt >= 0 ? ' عمود ' + ar(nmAt + 1) : '') + ' الاسم «' + nm + '» مش موجود في بايثون. الغلط في الكلمة: ' + es + '، والصح «' + near + '».';
+        }
+        info.hint = 'بدّل «' + nm + '» بـ «' + near + '».';
         setFix(new RegExp('\\b' + nm + '\\b', 'g'), near, 'بدّل «' + nm + '» بـ «' + near + '»');
       } else if (defs[nm] && defs[nm] > info.line) {
+        info.why = 'الاسم «' + nm + '» مستخدم في السطر ' + ar(info.line) + ' قبل ما تعرّفه. بايثون بيقرا من فوق لتحت، فالسطر ' + ar(defs[nm]) + ' لسه مجاش.';
+        info.hint = 'انقل السطر ' + ar(defs[nm]) + ' (اللي فيه ' + nm + ') فوق السطر ' + ar(info.line) + '.';
         demo('...\n# السطر ' + ar(defs[nm]) + ' فيه «' + nm + '»، فانقله فوق السطر ' + ar(info.line) + '\n...');
       } else {
         demo(nm + ' = ...   # عرّف المتغير الأول\nprint(' + nm + ')');
@@ -906,13 +1075,17 @@
     }
 
     if (type === 'IndexError') {
-      demo('marks = [80, 90]\nprint(len(marks))    # عدد العناصر = ٢\nprint(marks[0])      # الأول\nprint(marks[-1])     # الأخير، من غير ما تخرج بره الليستة');
+      var lv = /([A-Za-z_]\w*)\s*\[/.exec(raw);
+      var vn = lv ? lv[1] : 'marks';
+      demo(vn + ' = [80, 90]\nprint(len(' + vn + '))    # عدد العناصر = ٢\nprint(' + vn + '[0])      # الأول\nprint(' + vn + '[-1])     # الأخير، من غير ما تخرج بره الليستة');
       return info;
     }
 
     if (type === 'KeyError') {
       m = /^'?([^']+)'?$/.exec(msg.trim());
       var key = m ? m[1] : '';
+      var kAt = key ? raw.indexOf(key) : -1;
+      if (kAt >= 0) { info.col = kAt + 1; info.span = key.length; }
       var mk = /([A-Za-z_]\w*(?:\[[^\]]*\])?)\[\s*(["'])([^"']*)\2\s*\]/.exec(raw);
       if (mk && (!key || mk[3] === key)) {
         info.fix = {
@@ -927,7 +1100,9 @@
     }
 
     if (type === 'ZeroDivisionError') {
-      demo('marks = [80, 90]\ntotal = sum(marks)\nif len(marks) != 0:\n    print(total / len(marks))\nelse:\n    print("مفيش درجات")');
+      var expr = /\/\s*([A-Za-z_]\w*|\d+)/.exec(raw);
+      var div = expr ? expr[1] : '0';
+      demo('total = 10\ncount = ' + div + '      # المقام\nif count != 0:\n    print(total / count)\nelse:\n    print("مينفعش أقسم على صفر")');
       return info;
     }
 
@@ -935,6 +1110,8 @@
       m = /'([\w]+)' object has no attribute '([\w]+)'/.exec(msg);
       if (m) {
         var ot = m[1], at = m[2];
+        var atAt = raw.indexOf(at);
+        if (atAt >= 0) { info.col = atAt + 1; info.span = at.length; }
         if (ot === 'str' && at === 'append') {
           var ma = /^(\s*)([A-Za-z_]\w*)\.append\((.*)\)\s*$/.exec(raw);
           if (ma) {
