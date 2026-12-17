@@ -125,58 +125,6 @@ print(os.path.basename(path))</code></pre>
       <h3 class="sub">تمارين المستوى</h3>
       <p>١) اكتب برنامج بياخد اسم ملف، ويطبع عدد سطوره وعدد الكلمات. ٢) اكتب دالة <code dir="ltr">append_log(msg)</code> بتضيف سطر بتاريخ ووقت في ملف <code dir="ltr">log.txt</code> من غير ما تمسح القديم. ٣) اقرا ملف CSV وقول أعلى درجة واسم صاحبها.</p>
     </section>
-  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>grades = [70, 85, 90]
-grades.append(60)
-grades[0] = 75
-print(grades)
-print(len(grades), sum(grades) / len(grades))</code></pre></div></section>
-  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>tuple: سجل ثابت</b></div><div class="lcard-body"><p>الناتج: <code dir="ltr">[75, 85, 90, 60] | 4 77.5</code></p><p>التابل بتتقرا زي القائمة بس مش بتتغير. بتستخدمها لما القيم تمثّل سجل واحد: إحداثيات، تاريخ، أو دالة بترجع أكتر من قيمة. لو حاولت تعدّل فيها بايثون بيرمي TypeError، وده مش عيب — ده الحماية اللي انت عايزها.</p></div></section>
-  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>def min_max(nums):
-    return min(nums), max(nums)
-
-low, high = min_max([4, 9, 2])
-print(low, high)
-
-point = (3, 5)
-x, y = point
-print(x, y)</code></pre></div></section>
-  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>set: من غير تكرار</b></div><div class="lcard-body"><p>المجموعة بتشيل التكرار من الأصل، والسؤال «العنصر ده موجود؟» فيها سريع. وعندها عمليات جاهزة بتقارن قائمتين: التقاطع (&amp;) للحاجات المشتركة، والفرق (-) للحاجات اللي في واحدة بس.</p></div></section>
-  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>week1 = {&quot;قلم&quot;, &quot;كراسة&quot;, &quot;مسطرة&quot;}
-week2 = {&quot;كراسة&quot;, &quot;حاسبة&quot;, &quot;قلم&quot;}
-print(sorted(week1 &amp; week2))
-print(sorted(week1 - week2))
-print(&quot;حاسبة&quot; in week2)</code></pre></div></section>
-  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>dict: مفتاح ← قيمة</b></div><div class="lcard-body"><p>الناتج: <code dir="ltr">[&#x27;قلم&#x27;, &#x27;كراسة&#x27;] | [&#x27;مسطرة&#x27;] | True</code></p><p>القاموس بيربط اسم بقيمة، وده اللي بتجمّع بيه حسب مفتاح من غير ما تكون عارف المفاتيح مقدّمًا. العدّاد بـ get(key, 0) + 1 هو أشهر استخدام، وهو أساس أي تجميع (group by) هتشوفه في تحليل البيانات.</p></div></section>
-  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>words = [&quot;قلم&quot;, &quot;كراسة&quot;, &quot;قلم&quot;, &quot;مسطرة&quot;, &quot;قلم&quot;]
-count = {}
-for w in words:
-    count[w] = count.get(w, 0) + 1
-print(count[&quot;قلم&quot;], len(count))
-print(sorted(count.items(), key=lambda kv: -kv[1]))</code></pre></div></section>
-  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>list comprehension: حلقة كاملة في سطر</b></div><div class="lcard-body"><p>الناتج: <code dir="ltr">3 3 | [(&#x27;قلم&#x27;, 3), (&#x27;كراسة&#x27;, 1), (&#x27;مسطرة&#x27;, 1)]</code></p><p>لما الحلقة كلها بتعمل حاجة واحدة (تحوّل العناصر أو تفلترها)، اكتبها في سطر واحد. الصيغة: <code dir="ltr">[التعبير for العنصر in القائمة if شرط]</code> — والشرط اختياري.</p></div></section>
-  <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>nums = [4, 7, 2, 9, 2]
-doubled = [n * 2 for n in nums]
-big = [n for n in nums if n &gt; 4]
-pairs = [(n, n * n) for n in nums if n % 2 == 0]
-print(doubled)
-print(big)
-print(pairs)</code></pre></div></section>
-  <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>إزاي تختار النوع</b></div><div class="lcard-body"><p>الناتج: <code dir="ltr">[8, 14, 4, 18, 4] | [7, 9] | [(4, 16), (2, 4), (2, 4)]</code></p><ul class="body-list">
-        <li>عايز ترتيب وتعديل؟ list.</li>
-        <li>سجل ثابت مش المفروض يتغير؟ tuple.</li>
-        <li>عايز تشيل التكرار أو تسأل «موجود ولا لأ» بسرعة؟ set.</li>
-        <li>عايز توصل لقيمة باسمها وتجمّع حسب مفتاح؟ dict.</li>
-        <li>عايز تحوّل قائمة لقائمة تانية في سطر؟ list comprehension.</li>
-      </ul><p>ومهم للتحليل: set مش بيضمن ترتيب، فلو محتاج ترتيب ثابت استخدم sorted(set(...)). والقاعدة اللي هتخدمك بعد كده: اختار النوع اللي يمنع الغلط من الأصل بدل ما تصلّحه بعدين.</p></div></section>
-  <section class="lcard "><div class="lcard-head"><span class="lc-ic">✍️</span><b>جرّب بنفسك</b></div><div class="lcard-body"><ol class="steps">
-    <li>اختار النوع على حسب الاستخدام: ترتيب؟ تعديل؟ أسماء؟ وجود؟</li>
-    <li>لو عايز تشيل التكرار: sorted(set(items))</li>
-    <li>لو بتجمّع حسب مفتاح: totals[k] = totals.get(k, 0) + v</li>
-    <li>حوّل الحلقة البسيطة لcomprehension: [f(x) for x in xs if شرط]</li>
-    <li>اتأكد إن set مش بيتقرا بالفهرس: مفيش s[0]</li>
-</ol>
-</div></section>
-  <section class="lcard tip"><div class="lcard-head"><span class="lc-ic">★</span><b>معلومة إضافية</b></div><div class="lcard-body"><div class="tip-row"><img class="lc-bot" src="assets/mock/rocket.webp" alt="" width="64" height="64"><p class="tip-t">أشهر غلطة: تحاول تقرا set بالفهرس (s[0]) أو تفتكر إنه محافظ على الترتيب. الاتنين مش مضمونين — لو محتاج ترتيب حوّله لقائمة بـ sorted.</p></div></div></section>
   </section>
   </div>
   <div class="tabpanel" data-tab="code">
@@ -206,7 +154,7 @@ print(doubled)</textarea>
     <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>
   <section class="exercise" data-lesson="37">
     <h2>تمرين</h2>
-    <p>اكتب برنامج صغير: بيقرا ملف &lt;code dir=&quot;ltr&quot;&gt;expenses.csv&lt;/code&gt; فيه عمودين (البند، المبلغ)، ويطبع مجموع المصاريف، وأكبر بند، وعدد البنود. لو الملف مش موجود، يطبع رسالة واضحة بدل ما يقع.</p>
+    <p>اكتب برنامج صغير: بيقرا ملف <code dir="ltr">expenses.csv</code> فيه عمودين (البند، المبلغ)، ويطبع مجموع المصاريف، وأكبر بند، وعدد البنود. لو الملف مش موجود، يطبع رسالة واضحة بدل ما يقع.</p>
     <section class="editor ex" data-lesson="37">
       <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
       <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
