@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://accounts.google.com/gsi/client; connect-src 'self' https://qvsyozhqpjgipdcqisux.supabase.co wss://qvsyozhqpjgipdcqisux.supabase.co https://accounts.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://accounts.google.com https://qvsyozhqpjgipdcqisux.supabase.co; base-uri 'self'; form-action 'self' https://accounts.google.com; object-src 'none'">
 <link rel="canonical" href="https://wird-omar-app.github.io/barmaga-minute/lesson-39.html">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>برمجة في دقيقة — الدرس ٣٩: الوحدات والحزم: تنظيم الكود على ملفات</title>
+<title>برمجة في دقيقة — الدرس ٣٥: الوحدات والحزم: تنظيم الكود على ملفات</title>
 <meta name="description" content="درس ٣٥ في بايثون بالمصري: الوحدات والحزم — شرح مكتوب، تدريبات، وتتبّع أخطاء.">
 <meta name="theme-color" content="#070b1f">
 <meta property="og:type" content="website">
@@ -20,7 +20,6 @@
 <link rel="stylesheet" href="style.css?v=55">
 <link rel="stylesheet" href="mock.css?v=20">
 <link rel="stylesheet" href="theme.css?v=4">
-<link rel="stylesheet" href="guess.css?v=1">
 </head>
 <body data-lesson="39" data-total="50">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -42,78 +41,120 @@
   </div>
 </header>
 <main>
-  <div class="lsn-row"><div class="lr-prog"><small>التقدم</small><span class="lr-bar"><i id="ccFill"></i></span><b id="ccPct">0%</b></div><div class="lr-mid"><button class="mk-fav lsn-fav" type="button" data-fav="lesson-39.html" data-kind="lesson" data-title="بايثون من الصفر - الوحدات والحزم: تنظيم الكود على ملفات" aria-label="المفضلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button><b>بايثون من الصفر</b><span>الوحدات والحزم: تنظيم الكود على ملفات</span></div><div class="lr-cnt"><small>الدرس</small><b id="ccCount"><i>39</i> / <em>50</em></b></div></div>
+  <div class="lsn-row"><div class="lr-prog"><small>التقدم</small><span class="lr-bar"><i id="ccFill"></i></span><b id="ccPct">0%</b></div><div class="lr-mid"><button class="mk-fav lsn-fav" type="button" data-fav="lesson-39.html" data-kind="lesson" data-title="بايثون من الصفر - الوحدات والحزم: تنظيم الكود على ملفات" aria-label="المفضلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button><b>بايثون من الصفر</b><span>الوحدات والحزم: تنظيم الكود على ملفات</span></div><div class="lr-cnt"><small>الدرس</small><b id="ccCount"><i>35</i> / <em>٥٠</em></b></div></div>
   <div class="crumb"><a class="bc" href="courses.html"><span class="bc-home">🏠</span><span>الكورسات</span><span class="bc-sep">‹</span><span>بايثون من الصفر</span><span class="bc-sep">‹</span><span class="bc-cur">الدرس ٣٥</span></a><span class="pill done" id="donePill" hidden></span></div>
   <div class="lesson-wrap">
   <div class="lesson-main">
   <div id="gate" class="gate" hidden><p>الدرس ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الفيديو والشرح والمحرّرين والتحميل بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
-  <div class="player"><div class="video-note">فيديو المستوى ده لسه بيتصوّر. الشرح المكتوب والأمثلة والمحرّر والكويز شغالين دلوقتي.</div><div class="player-cap"><h1 class="lesson-h1">الوحدات والحزم: تنظيم الكود على ملفات</h1><p class="lesson-lede">لما البرنامج يكبر، ملف واحد بيبقى مستحيل. الدرس ده عن تقسيم الكود: وحدات جاهزة من بايثون، وملفاتك انت اللي بتستوردها.</p></div></div>
+  <div class="player"><div class="video-note">فيديو المستوى ده لسه بيتصوّر. الشرح المكتوب والأمثلة والمحرّر والكويز شغالين دلوقتي.</div><div class="player-cap"><h1 class="lesson-h1">الوحدات والحزم: تنظيم الكود على ملفات</h1><p class="lesson-lede">لما البرنامج يكبر، ملف واحد بيبقى مستحيل: ٢٠٠٠ سطر، دوال بتلف على بعضها، وأي تعديل بيخاف يكسر حاجة تانية. الدرس ده عن تقسيم الكود: تستخدم وحدات بايثون الجاهزة، وتعمل وحداتك انت، وتعرف إمتى الملف بيتنفّذ وإمتى بيتستورد.</p></div></div>
   
   <div class="tabs" id="lessonTabs" hidden><button class="tab" type="button" data-tab="code"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 7 3.500 12l5 5M15.500 7l5 5-5 5M13.500 5l-3 14" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><span>الكود</span></button><button class="tab is-active" type="button" data-tab="sharh"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4.3 8.7 4.2 12 6c3.3-1.8 6.5-1.7 9-.5V19c-2.500-1.200-5.700-1.100-9 .7-3.300-1.800-6.500-1.900-9-.7z"/></svg><span>شرح الدرس</span></button><button class="tab" type="button" data-tab="quiz"><span class="ti q" aria-hidden="true">?</span><span>اختبار الفهم</span></button></div>
   <div id="lesson-body">
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>شرح الدرس</b></div><p class="panel-body">الدرس ده بيقفل بايثون الأساسي: تختار النوع الصح للبيانات، وتكتب حلقة كاملة في سطر. وده بالظبط اللي هتحتاجه أول ما تبدأ تحلل بيانات.</p></div>
   <section class="read">
-      <p>لما البرنامج يكبر، ملف واحد بيبقى مستحيل. الدرس ده عن تقسيم الكود: وحدات جاهزة من بايثون، وملفاتك انت اللي بتستوردها.</p>
-      <h3 class="sub">import و from</h3>
-      <p>import module بيجيب الوحدة كلها، و from module import name بيجيب حاجة واحدة بس. الاتنين شغالين — لكن من غير import * لأنك مش هتعرف إيه اللي اتضاف.</p>
+      <p>لما البرنامج يكبر، ملف واحد بيبقى مستحيل: ٢٠٠٠ سطر، دوال بتلف على بعضها، وأي تعديل بيخاف يكسر حاجة تانية. الدرس ده عن تقسيم الكود: تستخدم وحدات بايثون الجاهزة، وتعمل وحداتك انت، وتعرف إمتى الملف بيتنفّذ وإمتى بيتستورد.</p>
+      <h3 class="sub">الوحدة هي ملف بايثون</h3>
+      <p>أي ملف بينتهي بـ<code dir="ltr">.py</code> هو وحدة (module). لما بتعمل <code dir="ltr">import math</code>، بايثون بتدوّر على ملف اسمه math.py في مسارات محددة، بتنفّذه مرة واحدة، وبتحط محتواه في اسم. مش أكتر من كده.</p>
 <div class="gz" data-ms="5000">
   <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
   <pre dir="ltr"><code>import math
-from math import sqrt, floor
 
-print(math.ceil(4.2))
-print(sqrt(81), floor(4.9))</code></pre>
-  <p class="gz-out" hidden>5 | 9.0 4</p>
+print(math.sqrt(81))
+print(math.pi &gt; 3.14)</code></pre>
+  <p class="gz-out" hidden>9.0
+True</p>
   <button class="gz-btn" type="button">وريني الناتج</button>
   <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
 </div>
-      <h3 class="sub">ملفاتك انت</h3>
-      <p>أي ملف .py في نفس الفولدر تقدر تستورده بالاسم من غير .py. ده أبسط تقسيم: دالة الحساب في calc.py، والتشغيل في main.py.</p>
+      <p>لاحظ إننا بننادي الدالة بالاسم الكامل <code dir="ltr">math.sqrt</code>. ده مقصود: بيقول للقارئ الدالة جاية منين، وبيمنع تعارض الأسماء لو عندك دالة اسمها sqrt انت كاتبها.</p>
+      <h3 class="sub">from import: تختصر الاسم</h3>
+      <p>لو بتستخدم حاجة واحدة كتير، تقدر تجيبها بالاسم على طول. المفاضلة: كود أقصر، بس مصدر الاسم بيبقى أقل وضوحًا.</p>
 <div class="gz" data-ms="5000">
   <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
-  <pre dir="ltr"><code># calc.py
-def total(nums):
-    return sum(nums)
+  <pre dir="ltr"><code>from math import sqrt, pi
+from datetime import date as d
+
+print(sqrt(16), round(pi, 2))
+print(d.today().year)</code></pre>
+  <p class="gz-out" hidden>4.0 3.14
+2026</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <p><code dir="ltr">as</code> بيعمل اسم مختصر أو بيمنع تعارض: <code dir="ltr">import datetime as dt</code>. في المشاريع الكبيرة الاختصار بيساعد، وفي الكود التعليمي الوضوح أهم.</p>
+      <h3 class="sub">مكتبة بايثون القياسية: قبل ما تكتب، دوّر</h3>
+      <p>بايثون جواها مئات الوحدات الجاهزة. أغلب اللي هتحتاجه موجود: تواريخ، رياضيات، عشوائية، JSON، مسارات، إحصائيات، نصوص، وقت. القاعدة: قبل ما تكتب دالة، اسأل نفسك لو موجودة.</p>
+      <ul class="body-list"><li><b>json</b> — تحويل البيانات لصيغة نصية والعكس، أساس أي API.</li><li><b>random</b> — اختيار عشوائي وتوزيعات.</li><li><b>datetime</b> — تواريخ وفروق وقت.</li><li><b>pathlib</b> — مسارات ملفات بطريقة أنضف من os.path.</li><li><b>statistics</b> — متوسط ووسيط وانحراف.</li><li><b>collections</b> — Counter وdefaultdict لحاجات بتتكرر كتير.</li></ul>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>import json
+import statistics as st
+
+cfg = {&quot;level&quot;: 3, &quot;lang&quot;: &quot;ar&quot;}
+text = json.dumps(cfg, ensure_ascii=False)
+print(text)
+print(json.loads(text)[&quot;level&quot;])
+print(st.mean([10, 20, 30]))</code></pre>
+  <p class="gz-out" hidden>{&quot;level&quot;: 3, &quot;lang&quot;: &quot;ar&quot;}
+3
+20</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <p><code dir="ltr">ensure_ascii=False</code> بيخلي العربي يطلع عربي مش \u0663. لو هتخزن أو تبعت بيانات فيها نص عربي، ده الفرق بين ملف مقروء وملف مش مفهوم.</p>
+      <h3 class="sub">وحداتك انت: أول ملفين</h3>
+      <p>تخيّل مشروع فيه حساب للدرجات. تحط الدوال في ملف <code dir="ltr">grades.py</code>، والبرنامج اللي بيستخدمها في <code dir="ltr">main.py</code>. الاستيراد بيشتغل لأن الملفين في نفس المجلد.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code># grades.py
+def average(nums):
+    return sum(nums) / len(nums)
 
 # main.py
-from calc import total
-print(total([10, 20, 30]))</code></pre>
-  <p class="gz-out" hidden>(خطأ متوقع) ModuleNotFoundError: No module named &#x27;calc&#x27;</p>
+from grades import average
+print(average([80, 90, 100]))</code></pre>
+  <p class="gz-out" hidden>90.0</p>
   <button class="gz-btn" type="button">وريني الناتج</button>
   <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
 </div>
-      <h3 class="sub">الوحدات الجاهزة اللي هتحتاجها كتير</h3>
-      <ul class="body-list"><li>math للحساب المتقدم.</li><li>random للاختيار والخلط.</li><li>datetime للتاريخ والوقت.</li><li>json لقراءة وكتابة بيانات جاهزة.</li><li>os وpathlib للمسارات والملفات.</li><li>collections لعدّادات ومجموعات جاهزة.</li></ul>
-      <h3 class="sub">الفرق بين التشغيل والاستيراد</h3>
-      <p>الكود اللي تحت if __name__ == "__main__": بيتنفذ بس لما تشغّل الملف مباشرة، مش لما حد يستورده. ده اللي بيخلي الملف صالح للاتنين.</p>
-      <h3 class="sub">خمّن الناتج — ٣ أسئلة سريعة</h3>
-      <p>شوف الكود، خد ٥ ثواني تقراه في دماغك، وبعدها الناتج هيظهر لوحده. لو خمّنت صح قبل ما يظهر يبقى فهمت الدرس فعلاً.</p>
+      <p>ثلاث قواعد عملية: اسم الملف بحروف صغيرة، والدوال بتبدأ من غير آثار جانبية، والملف مايطبعش حاجة وقت الاستيراد. لو الملف بيطبع، أي استيراد هيطبع — وده بيقفل الشغل في مشاريع كبيرة.</p>
+      <h3 class="sub">__name__ == "__main__" : إمتى الكود يتنفّذ</h3>
+      <p>ده أهم سطر في الدرس. وقت ما بايثون بتستورد ملف، بتحط في المتغير __name__ اسم الوحدة. لكن لما تشغّل الملف مباشرة، بتحط فيه النص <code dir="ltr">"__main__"</code>. يعني تقدر تفصل «الكود اللي بيتنفّذ لما أشغّل الملف» عن «الكود اللي بيتستورد».</p>
 <div class="gz" data-ms="5000">
   <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
-  <pre dir="ltr"><code>import math
-print(math.floor(4.9), math.ceil(4.1))</code></pre>
-  <p class="gz-out" hidden>4 5</p>
+  <pre dir="ltr"><code>def double(x):
+    return x * 2
+
+if __name__ == &quot;__main__&quot;:
+    print(&quot;بيتشاف لما أشغل الملف بس&quot;)
+    print(double(5))</code></pre>
+  <p class="gz-out" hidden>بيتشاف لما أشغل الملف بس
+10</p>
   <button class="gz-btn" type="button">وريني الناتج</button>
   <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
 </div>
+      <p>من غير الشرط ده، أي ملف بيستورد <code dir="ltr">double</code> هيلاقي طباعة غريبة في نص شغله. القاعدة: كل ملف فيه دوال للاستخدام، آخر سطوره بتبقى جوه الشرط ده.</p>
+      <h3 class="sub">الحزم: مجلد فيه وحدات</h3>
+      <p>لما الوحدات تكتر، بتجمعها في مجلد (package). المجلد بيحتاج ملف <code dir="ltr">__init__.py</code> (فاضي غالبًا) عشان بايثون تعرفه كحزمة. بعد كده الاستيراد بيكون بالنقط: <code dir="ltr">from mypkg.grades import average</code>.</p>
 <div class="gz" data-ms="5000">
   <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
-  <pre dir="ltr"><code>from math import sqrt
-print(sqrt(16), sqrt(16) == 4)</code></pre>
-  <p class="gz-out" hidden>4.0 True</p>
+  <pre dir="ltr"><code># شكل المشروع
+# app.py
+# mypkg/__init__.py
+# mypkg/grades.py
+# mypkg/report.py
+
+print(&quot;app -&gt; mypkg.report -&gt; mypkg.grades&quot;)</code></pre>
+  <p class="gz-out" hidden>app -&gt; mypkg.report -&gt; mypkg.grades</p>
   <button class="gz-btn" type="button">وريني الناتج</button>
   <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
 </div>
-<div class="gz" data-ms="5000">
-  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
-  <pre dir="ltr"><code>print(round(2.675, 2))
-print(round(2.5), round(3.5))</code></pre>
-  <p class="gz-out" hidden>2.67
-2 4</p>
-  <button class="gz-btn" type="button">وريني الناتج</button>
-  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
-</div>
+      <p>ترتيب الاعتماديات مهم: app بيستورد report، وreport بيستورد grades. لو grades استوردت app تاني، بايثون بتقع في استيراد دائري (circular import). الحل دايمًا: الاتجاه واحد من الأعلى للأدنى.</p>
+      <h3 class="sub">أخطاء شائعة</h3>
+      <ul class="body-list"><li><b>اسم ملف زي وحدة جاهزة</b> (random.py أو json.py) — بيداري على الوحدة الحقيقية وتطلع أخطاء غريبة.</li><li><b>استيراد دائري</b> — ملفين بيستوردوا بعض.</li><li><b>كود بيتنفّذ وقت الاستيراد</b> — طباعة أو قراءة ملف في أعلى الوحدة.</li><li><b>from x import *</b> — بتلوّث الأسماء ومش هتعرف مصدر أي اسم.</li></ul>
+      <h3 class="sub">تمارين المستوى</h3>
+      <p>١) اعمل ملف <code dir="ltr">calc.py</code> فيه جمع وقسمة آمنة، وملف <code dir="ltr">main.py</code> بيستخدمهم. ٢) ضيف للـmain حماية <code dir="ltr">__main__</code>، وجرّب تستورد calc من ملف تالت وشوف مفيش طباعة. ٣) اقرا ملف JSON واطبعه بـensure_ascii=False.</p>
     </section>
   <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>grades = [70, 85, 90]
 grades.append(60)
@@ -196,7 +237,7 @@ print(doubled)</textarea>
     <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>
   <section class="exercise" data-lesson="39">
     <h2>تمرين</h2>
-    <p>اعمل ملفين: helpers.py فيه دالتين (average وclean_names)، و main.py بيستوردهم ويستخدمهم على بيانات تجريبية. وتأكد إن helpers بيشتغل لوحده من غير أخطاء.</p>
+    <p>اعمل مجلد &lt;code dir=&quot;ltr&quot;&gt;tools/&lt;/code&gt; فيه &lt;code dir=&quot;ltr&quot;&gt;__init__.py&lt;/code&gt; و&lt;code dir=&quot;ltr&quot;&gt;text.py&lt;/code&gt; فيه دالتين: واحدة بتشيل المسافات الزيادة، وواحدة بتعدّ الكلمات. بعدين ملف &lt;code dir=&quot;ltr&quot;&gt;app.py&lt;/code&gt; يستخدمهم ويطبع النتيجة، مع حماية __main__ في الملفين.</p>
     <section class="editor ex" data-lesson="39">
       <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
       <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
@@ -252,7 +293,7 @@ print(doubled)</textarea>
   <aside class="side" id="side">
     <div class="side-card">
       <div class="side-head"><div class="sh-tx"><b>محتوى الكورس</b><small>بايثون من الصفر</small></div><img class="sh-logo" src="assets/python-logo.svg" alt="" width="34" height="34"></div>
-      <div class="side-meta"><span id="sideCount">الدرس ٣٩ من ٥٠</span><span class="side-pct" id="sidePct">٠٪</span></div>
+      <div class="side-meta"><span id="sideCount">الدرس ٣٥ من ٥٠</span><span class="side-pct" id="sidePct">٠٪</span></div>
       <div class="side-bar"><span id="sideFill"></span></div>
       <nav class="side-list">        <a href="lesson-01.html" data-lesson="1" class=""><span class="sl"></span><span class="sn">١</span><span class="st">يعني إيه برمجة وأول برنامج</span></a>
         <a href="lesson-02.html" data-lesson="2" class=""><span class="sl"></span><span class="sn">٢</span><span class="st">المتغيرات</span></a>
@@ -341,8 +382,8 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="courses-ui.js?v=3"></script>
 <script src="course-data.js?v=4"></script>
 <script src="coursework.js?v=2"></script>
-<script src="guess.js?v=2"></script>
 <script src="level-band.js?v=1"></script>
+<script src="guess.js?v=2"></script>
 <script src="fx.js?v=1"></script>
 </body>
 </html>
