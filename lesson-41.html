@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://accounts.google.com/gsi/client; connect-src 'self' https://qvsyozhqpjgipdcqisux.supabase.co wss://qvsyozhqpjgipdcqisux.supabase.co https://accounts.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://accounts.google.com https://qvsyozhqpjgipdcqisux.supabase.co; base-uri 'self'; form-action 'self' https://accounts.google.com; object-src 'none'">
 <link rel="canonical" href="https://wird-omar-app.github.io/barmaga-minute/lesson-41.html">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>برمجة في دقيقة — الدرس ٤١: الوراثة: تبني على كلاس موجود من غير ما تكرر</title>
+<title>برمجة في دقيقة — الدرس ٣٥: الوراثة: تبني على كلاس موجود من غير ما تكرر</title>
 <meta name="description" content="درس ٣٥ في بايثون بالمصري: الوراثة وإعادة الاستخدام — شرح مكتوب، تدريبات، وتتبّع أخطاء.">
 <meta name="theme-color" content="#070b1f">
 <meta property="og:type" content="website">
@@ -20,7 +20,6 @@
 <link rel="stylesheet" href="style.css?v=55">
 <link rel="stylesheet" href="mock.css?v=20">
 <link rel="stylesheet" href="theme.css?v=4">
-<link rel="stylesheet" href="guess.css?v=1">
 </head>
 <body data-lesson="41" data-total="50">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -42,105 +41,115 @@
   </div>
 </header>
 <main>
-  <div class="lsn-row"><div class="lr-prog"><small>التقدم</small><span class="lr-bar"><i id="ccFill"></i></span><b id="ccPct">0%</b></div><div class="lr-mid"><button class="mk-fav lsn-fav" type="button" data-fav="lesson-41.html" data-kind="lesson" data-title="بايثون من الصفر - الوراثة: تبني على كلاس موجود من غير ما تكرر" aria-label="المفضلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button><b>بايثون من الصفر</b><span>الوراثة: تبني على كلاس موجود من غير ما تكرر</span></div><div class="lr-cnt"><small>الدرس</small><b id="ccCount"><i>41</i> / <em>50</em></b></div></div>
+  <div class="lsn-row"><div class="lr-prog"><small>التقدم</small><span class="lr-bar"><i id="ccFill"></i></span><b id="ccPct">0%</b></div><div class="lr-mid"><button class="mk-fav lsn-fav" type="button" data-fav="lesson-41.html" data-kind="lesson" data-title="بايثون من الصفر - الوراثة: تبني على كلاس موجود من غير ما تكرر" aria-label="المفضلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button><b>بايثون من الصفر</b><span>الوراثة: تبني على كلاس موجود من غير ما تكرر</span></div><div class="lr-cnt"><small>الدرس</small><b id="ccCount"><i>35</i> / <em>٥٠</em></b></div></div>
   <div class="crumb"><a class="bc" href="courses.html"><span class="bc-home">🏠</span><span>الكورسات</span><span class="bc-sep">‹</span><span>بايثون من الصفر</span><span class="bc-sep">‹</span><span class="bc-cur">الدرس ٣٥</span></a><span class="pill done" id="donePill" hidden></span></div>
   <div class="lesson-wrap">
   <div class="lesson-main">
   <div id="gate" class="gate" hidden><p>الدرس ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الفيديو والشرح والمحرّرين والتحميل بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
-  <div class="player"><div class="video-note">فيديو المستوى ده لسه بيتصوّر. الشرح المكتوب والأمثلة والمحرّر والكويز شغالين دلوقتي.</div><div class="player-cap"><h1 class="lesson-h1">الوراثة: تبني على كلاس موجود من غير ما تكرر</h1><p class="lesson-lede">لما تلاقي نفسك بتنسخ كلاس وتغيّر سطرين، الوراثة هي الحل: الكلاس الجديد بياخد كل حاجة من القديم ويزوّد عليها.</p></div></div>
+  <div class="player"><div class="video-note">فيديو المستوى ده لسه بيتصوّر. الشرح المكتوب والأمثلة والمحرّر والكويز شغالين دلوقتي.</div><div class="player-cap"><h1 class="lesson-h1">الوراثة: تبني على كلاس موجود من غير ما تكرر</h1><p class="lesson-lede">عندك كلاس شغال، ومحتاج نسخة منه بفارق صغير. الغلط الشائع إنك تنسخ الكلاس كله وتعدّل فيه — وبعد شهر تصلّح بق في الأول وتنسى التاني. الوراثة هي الحل: كلاس جديد بيورث كل حاجة من القديم، وبيضيف أو يغيّر اللي محتاجه بس.</p></div></div>
   
   <div class="tabs" id="lessonTabs" hidden><button class="tab" type="button" data-tab="code"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 7 3.500 12l5 5M15.500 7l5 5-5 5M13.500 5l-3 14" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><span>الكود</span></button><button class="tab is-active" type="button" data-tab="sharh"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4.3 8.7 4.2 12 6c3.3-1.8 6.5-1.7 9-.5V19c-2.500-1.200-5.700-1.100-9 .7-3.300-1.800-6.500-1.900-9-.7z"/></svg><span>شرح الدرس</span></button><button class="tab" type="button" data-tab="quiz"><span class="ti q" aria-hidden="true">?</span><span>اختبار الفهم</span></button></div>
   <div id="lesson-body">
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>شرح الدرس</b></div><p class="panel-body">الدرس ده بيقفل بايثون الأساسي: تختار النوع الصح للبيانات، وتكتب حلقة كاملة في سطر. وده بالظبط اللي هتحتاجه أول ما تبدأ تحلل بيانات.</p></div>
   <section class="read">
-      <p>لما تلاقي نفسك بتنسخ كلاس وتغيّر سطرين، الوراثة هي الحل: الكلاس الجديد بياخد كل حاجة من القديم ويزوّد عليها.</p>
-      <h3 class="sub">الابن بيورث كل حاجة</h3>
-      <p>Savings هنا عنده deposit وbalance من غير ما تكتبهم تاني. اللي بيفرق إنه زوّد rate وadd_interest.</p>
-      <h3 class="sub">super() بينادي الأب</h3>
-      <p>جوّه __init__ بتاع الابن، super().__init__(...) بينفّذ تهيئة الأب الأول، وبعدها تزوّد اللي خاص بالابن. لو نسيتها، الحقول بتاعة الأب مش هتتعمل.</p>
-<div class="gz" data-ms="5000">
-  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
-  <pre dir="ltr"><code>class Savings(Account):
-    def __init__(self, owner, balance=0, rate=0.1):
-        super().__init__(owner, balance)
-        self.rate = rate
-
-s = Savings(&quot;سارة&quot;, 200)
-print(s.owner, s.balance, s.rate)</code></pre>
-  <p class="gz-out" hidden>سارة 200 0.1</p>
-  <button class="gz-btn" type="button">وريني الناتج</button>
-  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
-</div>
-      <h3 class="sub">تعديل سلوك موروث</h3>
-      <p>تقدر تعيد تعريف دالة موجودة في الأب عشان تغيّر سلوكها. ده اسمه override، وهو اللي بيخلي نفس النداء يشتغل بشكل مختلف حسب نوع الكائن.</p>
+      <p>عندك كلاس شغال، ومحتاج نسخة منه بفارق صغير. الغلط الشائع إنك تنسخ الكلاس كله وتعدّل فيه — وبعد شهر تصلّح بق في الأول وتنسى التاني. الوراثة هي الحل: كلاس جديد بيورث كل حاجة من القديم، وبيضيف أو يغيّر اللي محتاجه بس.</p>
+      <h3 class="sub">ليه الوراثة أصلًا</h3>
+      <p>تخيّل عندك <code dir="ltr">Account</code> فيه إيداع وسحب. محتاج <code dir="ltr">SavingsAccount</code> بفايدة، و<code dir="ltr">BusinessAccount</code> برسوم. القواعد المشتركة واحدة: الرصيد، التحقق من المبلغ، طريقة السحب. لو نسخت الكود، أي إصلاح لازم يتكرر في مكانين — وده مصدر بق مضمون.</p>
 <div class="gz" data-ms="5000">
   <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
   <pre dir="ltr"><code>class Account:
     def __init__(self, owner, balance=0):
         self.owner = owner
         self.balance = balance
+
+    def deposit(self, amount):
+        self.balance += amount
+        return self.balance
+
+class Savings(Account):
+    def add_interest(self, rate=0.05):
+        self.balance += self.balance * rate
+        return round(self.balance, 2)
+
+s = Savings(&quot;عمر&quot;, 100)
+s.deposit(50)
+print(s.add_interest())</code></pre>
+  <p class="gz-out" hidden>157.5</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <p><code dir="ltr">Savings(Account)</code> معناه: Savings بيورث من Account. كل خاصية وميثود في Account موجودة في Savings تلقائيًا، وزوّدنا ميثود واحدة بس.</p>
+      <h3 class="sub">super(): تكمّل شغل الأب</h3>
+      <p>لو عايز __init__ بتاع الابن يضيف حاجة على الأب، بتنادي <code dir="ltr">super().__init__(...)</code>. من غيرها، الأب مش هيتنفّذ والخصائص الأساسية هتضيع.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>class Account:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.balance = balance
+
+class Business(Account):
+    def __init__(self, owner, fee=5):
+        super().__init__(owner)
+        self.fee = fee
+
+b = Business(&quot;شركة&quot;)
+print(b.owner, b.balance, b.fee)</code></pre>
+  <p class="gz-out" hidden>شركة 0 5</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">إعادة التعريف: الابن يغيّر سلوك الأب</h3>
+      <p>لو عرّفت ميثود بنفس الاسم في الابن، الابن بيكسب. ده اللي بيسمح بتخصيص السلوك من غير ما تلمس الأب.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>class Account:
+    def __init__(self, balance=100):
+        self.balance = balance
+
     def withdraw(self, amount):
         self.balance -= amount
         return self.balance
 
 class Savings(Account):
     def withdraw(self, amount):
-        if self.balance - amount &lt; 100:
-            raise ValueError(&quot;الحساب لازم يفضل فيه ١٠٠ على الأقل&quot;)
+        if self.balance - amount &lt; 50:
+            raise ValueError(&quot;لازم يفضل 50 على الأقل&quot;)
         return super().withdraw(amount)
 
-s = Savings(&quot;عمر&quot;, 300)
-print(s.withdraw(150))
+s = Savings(200)
+print(s.withdraw(100))
 try:
-    s.withdraw(200)
+    s.withdraw(100)
 except ValueError as e:
-    print(&quot;مرفوض:&quot;, e)</code></pre>
-  <p class="gz-out" hidden>150 | مرفوض: الحساب لازم يفضل فيه ١٠٠ على الأقل</p>
+    print(e)</code></pre>
+  <p class="gz-out" hidden>100
+لازم يفضل 50 على الأقل</p>
   <button class="gz-btn" type="button">وريني الناتج</button>
   <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
 </div>
-      <h3 class="sub">متى تستخدمها ومتى لأ</h3>
-      <p>استخدمها لما يكون فيه «هو نوع من» حقيقي: حساب توفير هو حساب. لو العلاقة «فيه» مش «هو»، يبقى تركيبة (كائن جوه كائن) أنضف من الوراثة.</p>
-      <h3 class="sub">خمّن الناتج — ٣ أسئلة سريعة</h3>
-      <p>شوف الكود، خد ٥ ثواني تقراه في دماغك، وبعدها الناتج هيظهر لوحده. لو خمّنت صح قبل ما يظهر يبقى فهمت الدرس فعلاً.</p>
+      <p>لاحظ إننا استخدمنا super() جوه الابن، فالقاعدة الأصلية اتنفّذت بعد الفحص الإضافي. ده النمط الصح: تفحص، بعدين تسيب الأب يعمل شغله.</p>
+      <h3 class="sub">isinstance: تعرف نوع الكائن</h3>
 <div class="gz" data-ms="5000">
   <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
-  <pre dir="ltr"><code>class A:
-    def who(self):
-        return &quot;A&quot;
-class B(A):
-    def who(self):
-        return &quot;B&quot; + super().who()
-print(B().who())</code></pre>
-  <p class="gz-out" hidden>BA</p>
+  <pre dir="ltr"><code>class Account: pass
+class Savings(Account): pass
+
+for x in [Account(), Savings()]:
+    print(type(x).__name__, isinstance(x, Account))</code></pre>
+  <p class="gz-out" hidden>Account True
+Savings True</p>
   <button class="gz-btn" type="button">وريني الناتج</button>
   <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
 </div>
-<div class="gz" data-ms="5000">
-  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
-  <pre dir="ltr"><code>class P:
-    def __init__(self, x):
-        self.x = x
-class C(P):
-    def __init__(self, x, y):
-        super().__init__(x)
-        self.y = y
-print(C(1, 2).x, C(1, 2).y)</code></pre>
-  <p class="gz-out" hidden>1 2</p>
-  <button class="gz-btn" type="button">وريني الناتج</button>
-  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
-</div>
-<div class="gz" data-ms="5000">
-  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
-  <pre dir="ltr"><code>class S(str):
-    def shout(self):
-        return self.upper() + &quot;!&quot;
-print(S(&quot;بطل&quot;).shout())</code></pre>
-  <p class="gz-out" hidden>بطل!</p>
-  <button class="gz-btn" type="button">وريني الناتج</button>
-  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
-</div>
+      <h3 class="sub">إمتى تستخدم الوراثة وإمتى لأ</h3>
+      <p>الوراثة مناسبة لما تكون العلاقة «هو نوع من»: حساب توفير هو نوع من الحساب. مش مناسبة لما تكون العلاقة «عنده»: العميل عنده حساب، مش نوع من الحساب — دي تتحل بخاصية جوه الكلاس مش بوراثة.</p>
+      <ul class="body-list"><li>وراثة: Savings هو Account.</li><li>تركيب (composition): Order عنده Customer، وAccount عنده Transactions.</li><li>الغلط الشائع: وراثة عشان تعيد استخدام كود مش عشان العلاقة منطقية.</li></ul>
+      <h3 class="sub">أخطاء شائعة</h3>
+      <ul class="body-list"><li>نسيان super().__init__ — الخصائص الأساسية بتفضل ناقصة.</li><li>وراثة عميقة ٤ مستويات — بتصعّب التتبع؛ خليها ٢ أو ٣ بالكتير.</li><li>إعادة تعريف ميثود بالكامل ونسيان سلوك الأب اللي محتاجه.</li><li>استخدام الوراثة بدل التركيب.</li></ul>
+      <h3 class="sub">تمارين المستوى</h3>
+      <p>١) اعمل <code dir="ltr">Shape</code> فيه <code dir="ltr">area()</code>، وورّث منه <code dir="ltr">Rect</code> و<code dir="ltr">Circle</code>. ٢) اعمل <code dir="ltr">Employee</code> وورّث منه <code dir="ltr">Manager</code> بزيادة مكافأة، مع super. ٣) اعمل كلاس <code dir="ltr">PremiumAccount</code> بيرفض السحب لو الرصيد هيقل عن ١٠٠، مستخدم super.</p>
     </section>
   <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>grades = [70, 85, 90]
 grades.append(60)
@@ -223,7 +232,7 @@ print(doubled)</textarea>
     <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>
   <section class="exercise" data-lesson="41">
     <h2>تمرين</h2>
-    <p>اعمل كلاس Vehicle فيه name وspeed وdescribe()، وكلاس Car بيورثه وبيزوّد doors، وبيكتب describe() بتاعه هو (بيستخدم الأب ويزوّد عدد الأبواب).</p>
+    <p>اعمل &lt;code dir=&quot;ltr&quot;&gt;Employee(name, salary)&lt;/code&gt;، وورّث منه &lt;code dir=&quot;ltr&quot;&gt;Manager(name, salary, team_size)&lt;/code&gt; بياخد مكافأة ٢٠٪ على الراتب، و&lt;code dir=&quot;ltr&quot;&gt;Intern(name, salary)&lt;/code&gt; براتب ٥٠٪. اطبع الراتب النهائي لكل واحد.</p>
     <section class="editor ex" data-lesson="41">
       <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
       <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
@@ -279,7 +288,7 @@ print(doubled)</textarea>
   <aside class="side" id="side">
     <div class="side-card">
       <div class="side-head"><div class="sh-tx"><b>محتوى الكورس</b><small>بايثون من الصفر</small></div><img class="sh-logo" src="assets/python-logo.svg" alt="" width="34" height="34"></div>
-      <div class="side-meta"><span id="sideCount">الدرس ٤١ من ٥٠</span><span class="side-pct" id="sidePct">٠٪</span></div>
+      <div class="side-meta"><span id="sideCount">الدرس ٣٥ من ٥٠</span><span class="side-pct" id="sidePct">٠٪</span></div>
       <div class="side-bar"><span id="sideFill"></span></div>
       <nav class="side-list">        <a href="lesson-01.html" data-lesson="1" class=""><span class="sl"></span><span class="sn">١</span><span class="st">يعني إيه برمجة وأول برنامج</span></a>
         <a href="lesson-02.html" data-lesson="2" class=""><span class="sl"></span><span class="sn">٢</span><span class="st">المتغيرات</span></a>
@@ -368,8 +377,8 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="courses-ui.js?v=3"></script>
 <script src="course-data.js?v=4"></script>
 <script src="coursework.js?v=2"></script>
-<script src="guess.js?v=2"></script>
 <script src="level-band.js?v=1"></script>
+<script src="guess.js?v=2"></script>
 <script src="fx.js?v=1"></script>
 </body>
 </html>

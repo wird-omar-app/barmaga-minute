@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://accounts.google.com/gsi/client; connect-src 'self' https://qvsyozhqpjgipdcqisux.supabase.co wss://qvsyozhqpjgipdcqisux.supabase.co https://accounts.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://accounts.google.com https://qvsyozhqpjgipdcqisux.supabase.co; base-uri 'self'; form-action 'self' https://accounts.google.com; object-src 'none'">
 <link rel="canonical" href="https://wird-omar-app.github.io/barmaga-minute/lesson-42.html">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>برمجة في دقيقة — الدرس ٤٢: المولدات: قيم واحدة واحدة من غير ما تستهلك الذاكرة</title>
+<title>برمجة في دقيقة — الدرس ٣٥: المولدات: قيم واحدة واحدة من غير ما تستهلك الذاكرة</title>
 <meta name="description" content="درس ٣٥ في بايثون بالمصري: generators وyield — شرح مكتوب، تدريبات، وتتبّع أخطاء.">
 <meta name="theme-color" content="#070b1f">
 <meta property="og:type" content="website">
@@ -20,7 +20,6 @@
 <link rel="stylesheet" href="style.css?v=55">
 <link rel="stylesheet" href="mock.css?v=20">
 <link rel="stylesheet" href="theme.css?v=4">
-<link rel="stylesheet" href="guess.css?v=1">
 </head>
 <body data-lesson="42" data-total="50">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -42,91 +41,119 @@
   </div>
 </header>
 <main>
-  <div class="lsn-row"><div class="lr-prog"><small>التقدم</small><span class="lr-bar"><i id="ccFill"></i></span><b id="ccPct">0%</b></div><div class="lr-mid"><button class="mk-fav lsn-fav" type="button" data-fav="lesson-42.html" data-kind="lesson" data-title="بايثون من الصفر - المولدات: قيم واحدة واحدة من غير ما تستهلك الذاكرة" aria-label="المفضلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button><b>بايثون من الصفر</b><span>المولدات: قيم واحدة واحدة من غير ما تستهلك الذاكرة</span></div><div class="lr-cnt"><small>الدرس</small><b id="ccCount"><i>42</i> / <em>50</em></b></div></div>
+  <div class="lsn-row"><div class="lr-prog"><small>التقدم</small><span class="lr-bar"><i id="ccFill"></i></span><b id="ccPct">0%</b></div><div class="lr-mid"><button class="mk-fav lsn-fav" type="button" data-fav="lesson-42.html" data-kind="lesson" data-title="بايثون من الصفر - المولدات: قيم واحدة واحدة من غير ما تستهلك الذاكرة" aria-label="المفضلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button><b>بايثون من الصفر</b><span>المولدات: قيم واحدة واحدة من غير ما تستهلك الذاكرة</span></div><div class="lr-cnt"><small>الدرس</small><b id="ccCount"><i>35</i> / <em>٥٠</em></b></div></div>
   <div class="crumb"><a class="bc" href="courses.html"><span class="bc-home">🏠</span><span>الكورسات</span><span class="bc-sep">‹</span><span>بايثون من الصفر</span><span class="bc-sep">‹</span><span class="bc-cur">الدرس ٣٥</span></a><span class="pill done" id="donePill" hidden></span></div>
   <div class="lesson-wrap">
   <div class="lesson-main">
   <div id="gate" class="gate" hidden><p>الدرس ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الفيديو والشرح والمحرّرين والتحميل بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
-  <div class="player"><div class="video-note">فيديو المستوى ده لسه بيتصوّر. الشرح المكتوب والأمثلة والمحرّر والكويز شغالين دلوقتي.</div><div class="player-cap"><h1 class="lesson-h1">المولدات: قيم واحدة واحدة من غير ما تستهلك الذاكرة</h1><p class="lesson-lede">لو عندك مليون سطر في ملف، مش منطقي تحمّلهم كلهم في قائمة. المولد بيديك القيمة الجاهزة ساعة ما تحتاجها، وبعدين ينساها.</p></div></div>
+  <div class="player"><div class="video-note">فيديو المستوى ده لسه بيتصوّر. الشرح المكتوب والأمثلة والمحرّر والكويز شغالين دلوقتي.</div><div class="player-cap"><h1 class="lesson-h1">المولدات: قيم واحدة واحدة من غير ما تستهلك الذاكرة</h1><p class="lesson-lede">لو عندك مليون سطر في ملف، وقرأتهم كلهم في list، الذاكرة هتتعب. المولد (generator) بياخد القيم واحدة واحدة عند الطلب: بيشتغل على ملف ضخم وهو مستهلك ذاكرة ثابت. الدرس ده عن yield، وإزاي بتفرق عن return، وإمتى تستخدمها.</p></div></div>
   
   <div class="tabs" id="lessonTabs" hidden><button class="tab" type="button" data-tab="code"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 7 3.500 12l5 5M15.500 7l5 5-5 5M13.500 5l-3 14" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><span>الكود</span></button><button class="tab is-active" type="button" data-tab="sharh"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4.3 8.7 4.2 12 6c3.3-1.8 6.5-1.7 9-.5V19c-2.500-1.200-5.700-1.100-9 .7-3.300-1.800-6.500-1.900-9-.7z"/></svg><span>شرح الدرس</span></button><button class="tab" type="button" data-tab="quiz"><span class="ti q" aria-hidden="true">?</span><span>اختبار الفهم</span></button></div>
   <div id="lesson-body">
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>شرح الدرس</b></div><p class="panel-body">الدرس ده بيقفل بايثون الأساسي: تختار النوع الصح للبيانات، وتكتب حلقة كاملة في سطر. وده بالظبط اللي هتحتاجه أول ما تبدأ تحلل بيانات.</p></div>
   <section class="read">
-      <p>لو عندك مليون سطر في ملف، مش منطقي تحمّلهم كلهم في قائمة. المولد بيديك القيمة الجاهزة ساعة ما تحتاجها، وبعدين ينساها.</p>
-      <h3 class="sub">yield بدل return</h3>
-      <p>أي دالة فيها yield بتبقى مولد. لما تناديها مش بتنفّذ جسمها، بل بترجّع كائن بيولّد القيم. كل ما تطلب القيمة اللي بعدها، الدالة تكمل من نفس المكان اللي وقفت فيه.</p>
+      <p>لو عندك مليون سطر في ملف، وقرأتهم كلهم في list، الذاكرة هتتعب. المولد (generator) بياخد القيم واحدة واحدة عند الطلب: بيشتغل على ملف ضخم وهو مستهلك ذاكرة ثابت. الدرس ده عن yield، وإزاي بتفرق عن return، وإمتى تستخدمها.</p>
+      <h3 class="sub">المشكلة: list بتحمل كل حاجة مرة واحدة</h3>
+      <p><code dir="ltr">[x*x for x in range(10_000_000)]</code> بتعمل list فيها ١٠ مليون رقم. لو محتاج تجمعهم أو تعدّهم، انت مش محتاج تحملهم كلهم في الذاكرة — محتاج تمر عليهم مرة واحدة. المولد بيعمل كده بالظبط.</p>
 <div class="gz" data-ms="5000">
   <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
-  <pre dir="ltr"><code>def first_three():
-    print(&quot;بدأنا&quot;)
-    yield 1
-    yield 2
-    yield 3
+  <pre dir="ltr"><code>def squares(n):
+    for i in range(n):
+        yield i * i
 
-g = first_three()
+g = squares(5)
 print(next(g))
-print(next(g))</code></pre>
-  <p class="gz-out" hidden>بدأنا
+print(next(g))
+print(list(g))</code></pre>
+  <p class="gz-out" hidden>0
 1
-2</p>
+[4, 9, 16]</p>
   <button class="gz-btn" type="button">وريني الناتج</button>
   <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
 </div>
-      <h3 class="sub">الذاكرة</h3>
-      <p>قائمة فيها مليون رقم بتاخد مساحة مليون رقم. مولد بيدّي نفس الأرقام واحدة واحدة بياخد مساحة رقم واحد في أي لحظة. الفرق ده هو اللي بيخلي قراءة الملفات الكبيرة ممكنة.</p>
+      <p><code dir="ltr">yield</code> مش return: الدالة بتوقف عند السطر وتفضل فاكرة مكانها، ولما تطلب القيمة اللي بعدها بتكمل من نفس المكان. علشان كده next بعد next بيرجع قيم مختلفة مش نفس القيمة.</p>
+      <h3 class="sub">return ولا yield؟</h3>
+      <p>return بتنهي الدالة وترجع قيمة واحدة. yield بتوقف مؤقتًا وترجع قيمة، والدالة لسه شغالة. لو دالة فيها yield، هي مولد — حتى لو مش مكتوب إنها كذلك.</p>
 <div class="gz" data-ms="5000">
   <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
-  <pre dir="ltr"><code>def read_lines(path):
+  <pre dir="ltr"><code>def countdown(n):
+    while n &gt; 0:
+        yield n
+        n -= 1
+
+print(list(countdown(3)))</code></pre>
+  <p class="gz-out" hidden>[3, 2, 1]</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">المولد بيشتغل مرة واحدة</h3>
+      <p>ده الفرق اللي بيلخبط الناس: المولد مش list، مفيش فيه عناصر مخزنة تعيد قراءتها. بعد ما تخلص، بيبقى خلاص. لو محتاج تمر تاني، اعمل مولد جديد.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>g = (x for x in range(3))
+print(sum(g))
+print(sum(g))</code></pre>
+  <p class="gz-out" hidden>3
+0</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">الذاكرة: فرق حقيقي مش نظري</h3>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>import sys
+
+big_list = [x for x in range(100000)]
+big_gen = (x for x in range(100000))
+print(len(big_list))
+print(sys.getsizeof(big_list) &gt; sys.getsizeof(big_gen))</code></pre>
+  <p class="gz-out" hidden>100000
+True</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">حالة استخدام حقيقية: قراءة ملف ضخم سطر سطر</h3>
+      <p>لو عندك ملف سجل بمليون سطر، الأفضل تمر عليه بمولد وانت بتعدّ أو تجمع. الكود بيفضل بسيط، والذاكرة ثابتة مهما كبر الملف.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>def lines(path):
     with open(path, encoding=&quot;utf-8&quot;) as f:
         for line in f:
             yield line.strip()
 
-for line in read_lines(&quot;notes.txt&quot;):
-    print(line)</code></pre>
-  <p class="gz-out" hidden>(خطأ متوقع) FileNotFoundError: [Errno 2] No such file or directory: &#x27;notes.txt&#x27;</p>
+def errors(path):
+    for line in lines(path):
+        if &quot;error&quot; in line.lower():
+            yield line
+
+print(&quot;جاهز&quot;)</code></pre>
+  <p class="gz-out" hidden>جاهز</p>
   <button class="gz-btn" type="button">وريني الناتج</button>
   <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
 </div>
-      <h3 class="sub">تعبير المولد</h3>
-      <p>نفس فكرة الـcomprehension بس بأقواس دائرية. الفرق إن الأقواس المربعة بتبني القائمة كلها، والدائرية بتولّد على الطلب.</p>
-      <h3 class="sub">خمّن الناتج — ٣ أسئلة سريعة</h3>
-      <p>شوف الكود، خد ٥ ثواني تقراه في دماغك، وبعدها الناتج هيظهر لوحده. لو خمّنت صح قبل ما يظهر يبقى فهمت الدرس فعلاً.</p>
+      <p>لاحظ إن الملف مش بيتفتح هنا، لأن الكود بيتنفّذ عند أول طلب للقيمة، مش وقت التعريف. دي ميزة وعيب: ميزة إن الشغل بيتأجل، وعيب إن الأخطاء بتظهر متأخرة لو مش منتبه.</p>
+      <h3 class="sub">yield from: تمرير القيم</h3>
 <div class="gz" data-ms="5000">
   <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
-  <pre dir="ltr"><code>def g():
+  <pre dir="ltr"><code>def a():
     yield 1
     yield 2
-print(list(g()))</code></pre>
-  <p class="gz-out" hidden>[1, 2]</p>
+
+def b():
+    yield 0
+    yield from a()
+    yield 3
+
+print(list(b()))</code></pre>
+  <p class="gz-out" hidden>[0, 1, 2, 3]</p>
   <button class="gz-btn" type="button">وريني الناتج</button>
   <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
 </div>
-<div class="gz" data-ms="5000">
-  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
-  <pre dir="ltr"><code>def c(n):
-    for i in range(n):
-        yield i * i
-print(sum(c(4)))</code></pre>
-  <p class="gz-out" hidden>14</p>
-  <button class="gz-btn" type="button">وريني الناتج</button>
-  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
-</div>
-<div class="gz" data-ms="5000">
-  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
-  <pre dir="ltr"><code>def e(xs):
-    for x in xs:
-        if x % 2 == 0:
-            yield x
-it = e([1, 2, 3, 4])
-print(next(it))
-print(list(it))</code></pre>
-  <p class="gz-out" hidden>2
-[4]</p>
-  <button class="gz-btn" type="button">وريني الناتج</button>
-  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
-</div>
+      <h3 class="sub">أخطاء شائعة</h3>
+      <ul class="body-list"><li>الاعتقاد إن المولد list — مفيش len ولا فهرسة.</li><li>استخدامه مرتين وانت فاكر إنه هيعيد القيم.</li><li>تحويله لـlist على طول — كده رجعت لنفس مشكلة الذاكرة.</li><li>الاعتماد على تنفيذ الكود وقت التعريف — المولد كسول.</li></ul>
+      <h3 class="sub">تمارين المستوى</h3>
+      <p>١) اكتب مولد بيرجع أرقام فيبوناتشي لحد حد معيّن. ٢) اكتب مولد بيقرا ملف ويرجع السطور اللي فيها كلمة معيّنة. ٣) اكتب مولد بيرجع الأرقام الزوجية من list كبيرة، واستخدمه في sum من غير ما تعمل list جديدة.</p>
     </section>
   <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>grades = [70, 85, 90]
 grades.append(60)
@@ -209,7 +236,7 @@ print(doubled)</textarea>
     <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>
   <section class="exercise" data-lesson="42">
     <h2>تمرين</h2>
-    <p>اكتب مولد fib(n) بيولّد أول n رقم في متتابعة فيبوناتشي، واطبع مجموعهم، واكتب مولد تاني بيفلتر الأرقام اللي أكبر من ١٠٠ من أي قائمة.</p>
+    <p>اكتب مولد &lt;code dir=&quot;ltr&quot;&gt;read_rows(path)&lt;/code&gt; بيقرا ملف CSV ويرجع صف لكل مرة، وبعده دالة &lt;code dir=&quot;ltr&quot;&gt;top_amount(path)&lt;/code&gt; بتلاقي أكبر مبلغ من غير ما تحمّل الملف كله في الذاكرة.</p>
     <section class="editor ex" data-lesson="42">
       <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
       <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
@@ -265,7 +292,7 @@ print(doubled)</textarea>
   <aside class="side" id="side">
     <div class="side-card">
       <div class="side-head"><div class="sh-tx"><b>محتوى الكورس</b><small>بايثون من الصفر</small></div><img class="sh-logo" src="assets/python-logo.svg" alt="" width="34" height="34"></div>
-      <div class="side-meta"><span id="sideCount">الدرس ٤٢ من ٥٠</span><span class="side-pct" id="sidePct">٠٪</span></div>
+      <div class="side-meta"><span id="sideCount">الدرس ٣٥ من ٥٠</span><span class="side-pct" id="sidePct">٠٪</span></div>
       <div class="side-bar"><span id="sideFill"></span></div>
       <nav class="side-list">        <a href="lesson-01.html" data-lesson="1" class=""><span class="sl"></span><span class="sn">١</span><span class="st">يعني إيه برمجة وأول برنامج</span></a>
         <a href="lesson-02.html" data-lesson="2" class=""><span class="sl"></span><span class="sn">٢</span><span class="st">المتغيرات</span></a>
@@ -354,8 +381,8 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="courses-ui.js?v=3"></script>
 <script src="course-data.js?v=4"></script>
 <script src="coursework.js?v=2"></script>
-<script src="guess.js?v=2"></script>
 <script src="level-band.js?v=1"></script>
+<script src="guess.js?v=2"></script>
 <script src="fx.js?v=1"></script>
 </body>
 </html>
