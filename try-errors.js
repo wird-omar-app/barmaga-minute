@@ -292,6 +292,10 @@
     if (t === 'print محتاج أقواس') { i = raw.indexOf('print'); return i < 0 ? null : [i + 1, 5]; }
     if (t === 'بايثون مافيهوش else if') { i = raw.indexOf('else'); return i < 0 ? null : [i + 1, 4]; }
     if (t === 'الدالة ناقصة أقواس') { i = raw.indexOf(':'); return i < 0 ? null : [i + 1, 0]; }
+    if (t === 'علامة تنصيص مفتوحة ومش مقفولة') {
+      i = raw.lastIndexOf(it.need || '"');
+      return i < 0 ? null : [i + 1, 1];
+    }
     if (t === 'قوس مقفول مش مفتوح') { return it.need != null ? [it.need + 1, 1] : null; }
     if (t === 'قوس مفتوح ومش مقفول') {
       var msk = mask(raw, { q: null }), stk = [], c2;
@@ -314,13 +318,85 @@
     return null;
   }
 
+  /* «انت كتبت X بدل Y» — صياغة موحّدة لكل غلط، من فرق السطر الغلط والسطر الصح */
+  var SAID = {
+    'قسمة على صفر': 'انت قسمت على صفر',
+    'العنصر مش موجود': 'انت طلبت عنصر برقم أكبر من اللي في الليستة',
+    'المفتاح مش موجود': 'انت طلبت مفتاح مش موجود في الديكشنري',
+    'نوع البيانات غلط': 'انت استخدمت نوع بيانات في مكان نوع تاني',
+    'قيمة غلط': 'انت مرّرت قيمة مش مناسبة',
+    'الحاجة دي مافيهاش الخاصية': 'انت استخدمت خاصية مش موجودة في النوع ده',
+    'اسم مش موجود': 'انت استخدمت اسم مش موجود',
+    'المكتبة مش موجودة': 'انت استوردت مكتبة مش موجودة في المتصفح',
+    'دالة بتنادي نفسها بلا توقف': 'الدالة بتلف على نفسها من غير شرط توقف',
+    'البلوك فاضي': 'انت فتحت بلوك ومكتبتش جواه حاجة',
+    'الاسم ده كلمة محجوزة في بايثون': 'انت استخدمت كلمة من كلمات بايثون كاسم متغير',
+    'return بره دالة': 'انت كتبت return بره دالة',
+    'السطر مكمّل ومش مكتمل': 'انت وقفت السطر عند علامة ومكملتوش',
+    'قوس مقفول مش مفتوح': 'انت قفلت قوس مش مفتوح',
+    'مفيش مسافة جوه البلوك': 'انت نسيت الزحزحة جوه البلوك',
+    'زيادة مسافات مش متوقعة': 'انت زودت زحزحة مش متوقعة',
+    'المسافات مش مظبوطة': 'انت كتبت مسافات مش مظبوطة',
+    'مسافات وتاب مختلطين': 'انت خلطت تاب ومسافات في أول السطر',
+    'نص طويل (""") مش مقفول': 'انت نسيت تقفل النص الطويل'
+  };
+
+  function wordAround(s, i, j) {
+    var st = i, en = j;
+    while (st > 0 && /[A-Za-z0-9_]/.test(s.charAt(st - 1))) st--;
+    while (en < s.length && /[A-Za-z0-9_]/.test(s.charAt(en))) en++;
+    return s.slice(st, en);
+  }
+
+  function saidFor(info, lines) {
+    if (info.said) return info.said;
+    var raw = lines[(info.line || 1) - 1];
+    if (raw == null) return '';
+    if (info.fix && info.fix.code != null && info.fix.line === info.line) {
+      var a = raw, b = info.fix.code, i = 0, la = a.length, lb = b.length, ja, jb;
+      if (b === '# ' + a && SAID[info.title]) return SAID[info.title];
+      while (i < la && i < lb && a.charAt(i) === b.charAt(i)) i++;
+      ja = la - 1; jb = lb - 1;
+      while (ja >= i && jb >= i && a.charAt(ja) === b.charAt(jb)) { ja--; jb--; }
+      var wrote = a.slice(i, ja + 1), want = b.slice(i, jb + 1);
+      var probe = (wrote + want).replace(/\s+/g, '');
+      if (probe && /[A-Za-z0-9_]/.test(probe.charAt(0))) {
+        var wa = wordAround(a, i, ja + 1), wb = wordAround(b, i, jb + 1);
+        if (wa && wb && wa.replace(/\s/g, '') !== wb.replace(/\s/g, '')) { wrote = wa; want = wb; }
+      } else if ((a.charAt(i) === '[' || a.charAt(i) === '.') && i > 0) {
+        var st3 = i;
+        while (st3 > 0 && /[A-Za-z0-9_]/.test(a.charAt(st3 - 1))) st3--;
+        if (st3 < i) { wrote = a.slice(st3, ja + 1); want = b.slice(st3, jb + 1); }
+      }
+      wrote = wrote.replace(/^\s+/, '').replace(/\s+$/, '');
+      want = want.replace(/^\s+/, '').replace(/\s+$/, '');
+      if (!wrote && want) {
+        var ch0 = want.charAt(0);
+        var same = want.split('').every(function (c) { return c === ch0; });
+        if (same && a.charAt(i - 1) === ch0) return 'انت كتبت «' + ch0 + '» بدل «' + (want.length > 1 ? want : ch0 + ch0) + '»';
+        return want.length > 1 && same ? 'انت نسيت «' + ch0 + '» تانية (لازم «' + want + '»)' : 'انت نسيت «' + want + '»';
+      }
+      if (wrote && !want) return 'انت زودت «' + wrote + '»';
+      if (wrote && want) return 'انت كتبت «' + wrote + '» بدل «' + want + '»';
+    }
+    if (info.col && info.span && raw) {
+      var w = raw.slice(info.col - 1, info.col - 1 + info.span);
+      if (w && SAID[info.title]) return SAID[info.title] + ' («' + w + '»)';
+    }
+    if (SAID[info.title]) return SAID[info.title];
+    return '';
+  }
+
   function attachFixes(issues, lines) {
     for (var i = 0; i < issues.length; i++) {
       var c = colFor(issues[i], lines);
       if (c) { issues[i].col = c[0]; issues[i].span = c[1]; }
-      if (issues[i].fix) continue;
-      var f = fixFor(issues[i], lines);
-      if (f) { issues[i].fix = f; issues[i].fixLabel = f.label; }
+      if (!issues[i].fix) {
+        var f = fixFor(issues[i], lines);
+        if (f) { issues[i].fix = f; issues[i].fixLabel = f.label; }
+      }
+      var s = saidFor(issues[i], lines);
+      if (s) issues[i].said = s;
     }
     return issues;
   }
@@ -385,6 +461,11 @@
     for (i = 0; i < lines.length; i++) {
       if (upto != null && i + 1 > upto) break;
       var s = lines[i].replace(/^\s+/, '');
+      var multi = /^([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)+)\s*=(?!=)/.exec(s);
+      if (multi) {
+        multi[1].split(',').forEach(function (t) { out[t.trim()] = i + 1; });
+        continue;
+      }
       if ((m = re.exec(s)) || (m = dre.exec(s)) || (m = cre.exec(s)) || (m = fre.exec(s))) out[m[1]] = i + 1;
       else if ((m = im.exec(s)) || (m = fm.exec(s))) out[m[1].split('.')[0]] = i + 1;
     }
@@ -628,7 +709,8 @@
       if (firstWord) {
         var fw = firstWord[1];
         var isCallWord = /^[A-Za-z_]\w*\s*\(/.test(stripped);
-        if (!isCallWord && !KW_SET[fw] && !BI_SET[fw] && !defsAll[fw]) {
+        var hasAssign = findBareAssign(mask(raw, { q: null })) >= 0;
+        if (!isCallWord && !hasAssign && !KW_SET[fw] && !BI_SET[fw] && !defsAll[fw]) {
           var fwNear = closest(fw, KW.concat(BUILTINS));
           if (fwNear) {
             var fwAt = raw.indexOf(fw);
@@ -1186,7 +1268,33 @@
     var lines = toLines(code);
     var info = explainCore(err, code);
     try { runtimeFix(info, err, lines); } catch (e) {}
+    try { runtimeCol(info, err, lines); } catch (e) {}
+    try {
+      var s = saidFor(info, lines);
+      if (s) info.said = s;
+    } catch (e) {}
     try { return aiLayer(info, code, err); } catch (e) { return info; }
+  }
+
+  /* عمود الغلط في أخطاء التشغيل (محرّك بايثون مابيديش عمود) */
+  function runtimeCol(info, err, lines) {
+    if (info.col) return;
+    var raw = lines[(info.line || 1) - 1];
+    if (!raw) return;
+    var msg = (err && err.message) || '';
+    var type = info.ar || '';
+    var at = -1, span = 1, mm;
+    if (type === 'ZeroDivisionError') at = raw.indexOf('/');
+    else if (type === 'IndexError' || /list indices/.test(msg)) at = raw.indexOf('[');
+    else if (/concatenate|operand/.test(msg)) at = raw.indexOf('+');
+    else if (/has no len/.test(msg)) { at = raw.indexOf('len('); span = 3; }
+    else if (/invalid literal for int/.test(msg)) { at = raw.indexOf('int('); span = 3; }
+    else if (/not callable/.test(msg)) at = raw.indexOf('(');
+    else if (type === 'ModuleNotFoundError' || type === 'ImportError') {
+      mm = /(?:No module named|File not found:?)\s*'?([\w.]+)'?/.exec(msg);
+      if (mm) { at = raw.indexOf(mm[1]); span = mm[1].length; }
+    }
+    if (at >= 0) { info.col = at + 1; info.span = span; }
   }
 
   /* ================= تطبيق التصحيح ================= */

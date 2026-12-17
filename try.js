@@ -175,6 +175,7 @@
       '<b class="try-err-title">' + esc(info.title || 'مشكلة في الكود') + '</b>' +
       '<code class="try-err-type" dir="ltr">' + esc(info.ar || '') + '</code>' +
       '</div>' +
+      (info.said ? '<p class="try-said">' + esc(info.said) + '</p>' : '') +
       '<p class="try-err-why">' + esc(info.why || '') + '</p>' +
       (info.hint ? '<p class="try-err-hint"><b>جرّب كذا:</b> ' + esc(info.hint) + '</p>' : '') +
       fixBlock(info) +
