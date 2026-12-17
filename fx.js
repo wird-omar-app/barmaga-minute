@@ -37,20 +37,37 @@
   function setMute(v) {
     muted = !!v;
     try { localStorage.setItem(KEY, muted ? '1' : '0'); } catch (e) {}
-    var b = document.getElementById('bmFxBtn');
-    if (b) { b.innerHTML = muted ? SVG_OFF : SVG_ON; b.setAttribute('aria-pressed', muted ? 'true' : 'false'); }
+    paintAll();
   }
-  /* زرار الكتم */
+  /* زرار الكتم: جوه بلوك التخمين والكويز نفسهم، مش عايم فوق المحتوى */
   function btn() {
-    if (document.getElementById('bmFxBtn')) return;
-    if (!document.querySelector('.gz, .quiz')) return;
+    var host, i;
+    var gzs = document.querySelectorAll('.gz');
+    for (i = 0; i < gzs.length; i++) {
+      host = gzs[i].querySelector('.gz-q');
+      if (host && !host.querySelector('.bm-fx-btn')) host.appendChild(mk());
+    }
+    var qs = document.querySelectorAll('.quiz h2');
+    for (i = 0; i < qs.length; i++) {
+      if (!qs[i].querySelector('.bm-fx-btn')) qs[i].appendChild(mk());
+    }
+    paintAll();
+  }
+  function mk() {
     var b = document.createElement('button');
-    b.id = 'bmFxBtn'; b.type = 'button';
+    b.type = 'button';
+    b.className = 'bm-fx-btn';
     b.title = 'الصوت';
     b.setAttribute('aria-label', 'تشغيل أو كتم الصوت');
-    b.innerHTML = muted ? SVG_OFF : SVG_ON;
     b.onclick = function () { setMute(!muted); if (!muted) FX.tick(); };
-    document.body.appendChild(b);
+    return b;
+  }
+  function paintAll() {
+    var bs = document.querySelectorAll('.bm-fx-btn');
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].innerHTML = muted ? SVG_OFF : SVG_ON;
+      bs[i].setAttribute('aria-pressed', muted ? 'true' : 'false');
+    }
   }
   /* حركة ظهور النتيجة */
   function anim(el) {

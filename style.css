@@ -1183,9 +1183,9 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{
 .pj-go{display:block;text-align:center;padding:12px;border-radius:12px;background:#2563eb;color:#fff;font-weight:700;text-decoration:none}
 
 /* ==== مؤثرات ==== */
-#bmFxBtn{position:fixed;left:10px;bottom:96px;z-index:60;width:34px;height:34px;padding:0;border-radius:50%;border:0;background:rgba(15,23,42,.45);color:#fff;box-shadow:0 3px 10px rgba(15,23,42,.18);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(2px);opacity:.72}
-#bmFxBtn:active{opacity:1}
-#bmFxBtn svg{display:block}
+.bm-fx-btn{flex:0 0 auto;width:26px;height:26px;padding:0;border:0;border-radius:50%;background:rgba(15,23,42,.10);color:#3B2C1F;display:inline-flex;align-items:center;justify-content:center;margin:0 6px;vertical-align:middle}
+.bm-fx-btn svg{display:block;width:16px;height:16px}
+.bm-fx-btn[aria-pressed="true"]{background:rgba(15,23,42,.16);color:#8a7a6a}
 #bmFxBtn[aria-pressed="true"]{opacity:.6}
 @keyframes bmPop{0%{transform:scale(.92);opacity:0}60%{transform:scale(1.03);opacity:1}100%{transform:scale(1)}}
 .bm-pop{animation:bmPop .32s cubic-bezier(.2,.9,.3,1.2)}
