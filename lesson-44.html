@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://accounts.google.com/gsi/client; connect-src 'self' https://qvsyozhqpjgipdcqisux.supabase.co wss://qvsyozhqpjgipdcqisux.supabase.co https://accounts.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://accounts.google.com https://qvsyozhqpjgipdcqisux.supabase.co; base-uri 'self'; form-action 'self' https://accounts.google.com; object-src 'none'">
 <link rel="canonical" href="https://wird-omar-app.github.io/barmaga-minute/lesson-44.html">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>برمجة في دقيقة — الدرس ٤٤: JSON وواجهات البرمجة: تجيب بيانات من النت</title>
+<title>برمجة في دقيقة — الدرس ٣٥: JSON وواجهات البرمجة: تجيب بيانات من النت</title>
 <meta name="description" content="درس ٣٥ في بايثون بالمصري: JSON وAPIs — شرح مكتوب، تدريبات، وتتبّع أخطاء.">
 <meta name="theme-color" content="#070b1f">
 <meta property="og:type" content="website">
@@ -20,7 +20,6 @@
 <link rel="stylesheet" href="style.css?v=55">
 <link rel="stylesheet" href="mock.css?v=20">
 <link rel="stylesheet" href="theme.css?v=4">
-<link rel="stylesheet" href="guess.css?v=1">
 </head>
 <body data-lesson="44" data-total="50">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -42,87 +41,120 @@
   </div>
 </header>
 <main>
-  <div class="lsn-row"><div class="lr-prog"><small>التقدم</small><span class="lr-bar"><i id="ccFill"></i></span><b id="ccPct">0%</b></div><div class="lr-mid"><button class="mk-fav lsn-fav" type="button" data-fav="lesson-44.html" data-kind="lesson" data-title="بايثون من الصفر - JSON وواجهات البرمجة: تجيب بيانات من النت" aria-label="المفضلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button><b>بايثون من الصفر</b><span>JSON وواجهات البرمجة: تجيب بيانات من النت</span></div><div class="lr-cnt"><small>الدرس</small><b id="ccCount"><i>44</i> / <em>50</em></b></div></div>
+  <div class="lsn-row"><div class="lr-prog"><small>التقدم</small><span class="lr-bar"><i id="ccFill"></i></span><b id="ccPct">0%</b></div><div class="lr-mid"><button class="mk-fav lsn-fav" type="button" data-fav="lesson-44.html" data-kind="lesson" data-title="بايثون من الصفر - JSON وواجهات البرمجة: تجيب بيانات من النت" aria-label="المفضلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button><b>بايثون من الصفر</b><span>JSON وواجهات البرمجة: تجيب بيانات من النت</span></div><div class="lr-cnt"><small>الدرس</small><b id="ccCount"><i>35</i> / <em>٥٠</em></b></div></div>
   <div class="crumb"><a class="bc" href="courses.html"><span class="bc-home">🏠</span><span>الكورسات</span><span class="bc-sep">‹</span><span>بايثون من الصفر</span><span class="bc-sep">‹</span><span class="bc-cur">الدرس ٣٥</span></a><span class="pill done" id="donePill" hidden></span></div>
   <div class="lesson-wrap">
   <div class="lesson-main">
   <div id="gate" class="gate" hidden><p>الدرس ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الفيديو والشرح والمحرّرين والتحميل بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
-  <div class="player"><div class="video-note">فيديو المستوى ده لسه بيتصوّر. الشرح المكتوب والأمثلة والمحرّر والكويز شغالين دلوقتي.</div><div class="player-cap"><h1 class="lesson-h1">JSON وواجهات البرمجة: تجيب بيانات من النت</h1><p class="lesson-lede">كل واجهة برمجة (API) بتكلمك بنفس اللغة: JSON. الدرس ده عن قراءة الرد وتحويله لبيانات بايثون، وكتابته تاني.</p></div></div>
+  <div class="player"><div class="video-note">فيديو المستوى ده لسه بيتصوّر. الشرح المكتوب والأمثلة والمحرّر والكويز شغالين دلوقتي.</div><div class="player-cap"><h1 class="lesson-h1">JSON وواجهات البرمجة: تجيب بيانات من النت</h1><p class="lesson-lede">كل التطبيقات اللي بتستخدمها بتكلّم سيرفرات: الطقس، الأسعار، الرسايل. الحلقة دي اسمها واجهة برمجة (API)، واللغة المشتركة بينها وبين أي لغة برمجة اسمها JSON. الدرس ده عن قراءة JSON، بناء طلب، والتعامل مع اللي بيرجع — بما فيه لما يفشل.</p></div></div>
   
   <div class="tabs" id="lessonTabs" hidden><button class="tab" type="button" data-tab="code"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 7 3.500 12l5 5M15.500 7l5 5-5 5M13.500 5l-3 14" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><span>الكود</span></button><button class="tab is-active" type="button" data-tab="sharh"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4.3 8.7 4.2 12 6c3.3-1.8 6.5-1.7 9-.5V19c-2.500-1.200-5.700-1.100-9 .7-3.300-1.800-6.500-1.900-9-.7z"/></svg><span>شرح الدرس</span></button><button class="tab" type="button" data-tab="quiz"><span class="ti q" aria-hidden="true">?</span><span>اختبار الفهم</span></button></div>
   <div id="lesson-body">
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>شرح الدرس</b></div><p class="panel-body">الدرس ده بيقفل بايثون الأساسي: تختار النوع الصح للبيانات، وتكتب حلقة كاملة في سطر. وده بالظبط اللي هتحتاجه أول ما تبدأ تحلل بيانات.</p></div>
   <section class="read">
-      <p>كل واجهة برمجة (API) بتكلمك بنفس اللغة: JSON. الدرس ده عن قراءة الرد وتحويله لبيانات بايثون، وكتابته تاني.</p>
-      <h3 class="sub">من نص لقاموس والعكس</h3>
-      <ul class="body-list"><li>json.loads(text) بيحوّل نص JSON لقاموس/قائمة.</li><li>json.dumps(obj) بيحوّل قاموس لنص JSON.</li><li>json.load(file) وjson.dump(obj, file) مع الملفات.</li><li>ensure_ascii=False عشان العربي يطلع عربي مش \uXXXX.</li></ul>
+      <p>كل التطبيقات اللي بتستخدمها بتكلّم سيرفرات: الطقس، الأسعار، الرسايل. الحلقة دي اسمها واجهة برمجة (API)، واللغة المشتركة بينها وبين أي لغة برمجة اسمها JSON. الدرس ده عن قراءة JSON، بناء طلب، والتعامل مع اللي بيرجع — بما فيه لما يفشل.</p>
+      <h3 class="sub">JSON: نص بشكل منظم</h3>
+      <p>JSON هو نص بيمثّل بيانات: قاموس، list، رقم، نص، True/False/null. أي لغة تقدر تقراه، علشان كده هو الوسيط بين الأنظمة. في بايثون بيتحوّل لقاموس وlist على طول.</p>
 <div class="gz" data-ms="5000">
   <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
   <pre dir="ltr"><code>import json
 
-data = {&quot;user&quot;: {&quot;name&quot;: &quot;عمر&quot;, &quot;level&quot;: 3}, &quot;points&quot;: 125}
-
-with open(&quot;state.json&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
-    json.dump(data, f, ensure_ascii=False, indent=2)
-
-with open(&quot;state.json&quot;, encoding=&quot;utf-8&quot;) as f:
-    back = json.load(f)
-print(back[&quot;user&quot;][&quot;level&quot;], back[&quot;points&quot;])</code></pre>
-  <p class="gz-out" hidden>3 125</p>
+text = &#x27;{&quot;name&quot;: &quot;عمر&quot;, &quot;scores&quot;: [90, 85], &quot;active&quot;: true}&#x27;
+d = json.loads(text)
+print(d[&quot;name&quot;], d[&quot;scores&quot;][0], d[&quot;active&quot;])
+print(json.dumps(d, ensure_ascii=False))</code></pre>
+  <p class="gz-out" hidden>عمر 90 True
+{&quot;name&quot;: &quot;عمر&quot;, &quot;scores&quot;: [90, 85], &quot;active&quot;: true}</p>
   <button class="gz-btn" type="button">وريني الناتج</button>
   <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
 </div>
-      <h3 class="sub">شكل الرد النموذجي</h3>
-      <p>معظم الواجهات بترجّع قاموس فيه قائمة: {"items": [...]}. فبتوصل للبيانات بـ response["items"] وبعدها بتلف عليها. لو الرد مش JSON (صفحة خطأ مثلاً) التحويل بيرمي JSONDecodeError — امسكه.</p>
+      <p>لاحظ true في JSON بتبقى True في بايثون. الفرق في الحروف الكبيرة مهم: لو كتبت true في كود بايثون هتطلع NameError.</p>
+      <h3 class="sub">الشكل اللي بيوصلك من أي API</h3>
+      <p>أغلب الردود بتبقى قاموس فيه قايمة: <code dir="ltr">{"items": [...]}</code> أو <code dir="ltr">{"data": {...}}</code>. أول حاجة تعملها: اطبع المفاتيح، بعدها افتح اللي محتاجه.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>resp = {&quot;ok&quot;: True, &quot;data&quot;: {&quot;items&quot;: [{&quot;id&quot;: 1, &quot;price&quot;: 30}, {&quot;id&quot;: 2, &quot;price&quot;: 45}]}}
+items = resp[&quot;data&quot;][&quot;items&quot;]
+print(len(items))
+print(sum(i[&quot;price&quot;] for i in items))</code></pre>
+  <p class="gz-out" hidden>2
+75</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <p>الطريقة الآمنة للوصول: <code dir="ltr">resp.get("data", {}).get("items", [])</code> — كده لو المفتاح مش موجود مش هتقع، هتاخد قايمة فاضية.</p>
+      <h3 class="sub">قراءة ملف JSON من القرص</h3>
 <div class="gz" data-ms="5000">
   <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
   <pre dir="ltr"><code>import json
 
-raw = &#x27;{&quot;items&quot;: [{&quot;name&quot;: &quot;قلم&quot;, &quot;price&quot;: 5}, {&quot;name&quot;: &quot;كراسة&quot;, &quot;price&quot;: 15}]}&#x27;
-data = json.loads(raw)
+with open(&quot;cfg.json&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+    json.dump({&quot;level&quot;: 3, &quot;lang&quot;: &quot;ar&quot;}, f, ensure_ascii=False)
 
-total = 0
-for item in data[&quot;items&quot;]:
-    total += item[&quot;price&quot;]
-    print(item[&quot;name&quot;], item[&quot;price&quot;])
-print(&quot;الإجمالي&quot;, total)</code></pre>
-  <p class="gz-out" hidden>قلم 5
-كراسة 15
-الإجمالي 20</p>
+with open(&quot;cfg.json&quot;, encoding=&quot;utf-8&quot;) as f:
+    cfg = json.load(f)
+print(cfg[&quot;level&quot;])</code></pre>
+  <p class="gz-out" hidden>3</p>
   <button class="gz-btn" type="button">وريني الناتج</button>
   <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
 </div>
-      <h3 class="sub">مفاتيح مش مضمونة</h3>
-      <p>في بيانات حقيقية فيه حقول ناقصة. استخدم .get("key", default) بدل data["key"] عشان السطر ما يقعش لو المفتاح مش موجود.</p>
-      <h3 class="sub">خمّن الناتج — ٣ أسئلة سريعة</h3>
-      <p>شوف الكود، خد ٥ ثواني تقراه في دماغك، وبعدها الناتج هيظهر لوحده. لو خمّنت صح قبل ما يظهر يبقى فهمت الدرس فعلاً.</p>
+      <p>الفرق في الأسماء: <code dir="ltr">loads/dumps</code> بيتعاملوا مع نص، و<code dir="ltr">load/dump</code> مع ملف. الحرف الزيادة هو الفرق بين الاتنين، وغلطة متكررة.</p>
+      <h3 class="sub">الطلب نفسه: urllib من غير مكتبات</h3>
+      <p>بايثون فيها urllib جاهزة، فمش محتاج تثبّت حاجة عشان تجيب بيانات. الفكرة واحدة في أي مكتبة: افتح الاتصال، اقرا الرد، حوّله من JSON.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>import urllib.request, json
+
+req = urllib.request.Request(&quot;https://example.com/api&quot;, headers={&quot;User-Agent&quot;: &quot;barmaga&quot;})
+print(req.get_header(&quot;User-agent&quot;))</code></pre>
+  <p class="gz-out" hidden>barmaga</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">لما الشبكة تفشل: ده الطبيعي مش الاستثناء</h3>
+      <p>في الشغل الحقيقي، الشبكة بتفصل، والسيرفر بيرجع 500، والرد ممكن يكون HTML مش JSON. الكود المحترم بيمسك الحالات دي وبيقول للمستخدم حاجة مفيدة، وبيعيد المحاولة مرة أو مرتين.</p>
 <div class="gz" data-ms="5000">
   <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
   <pre dir="ltr"><code>import json
-d = json.loads(&#x27;{&quot;a&quot;: [1, 2], &quot;b&quot;: 3}&#x27;)
-print(len(d[&quot;a&quot;]) + d[&quot;b&quot;])</code></pre>
-  <p class="gz-out" hidden>5</p>
+
+def parse(text):
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        return None
+
+print(parse(&#x27;{&quot;a&quot;: 1}&#x27;))
+print(parse(&quot;&lt;html&gt;error&lt;/html&gt;&quot;))</code></pre>
+  <p class="gz-out" hidden>{&#x27;a&#x27;: 1}
+None</p>
   <button class="gz-btn" type="button">وريني الناتج</button>
   <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
 </div>
+      <p>خد بالك: لو حاولت <code dir="ltr">json.loads</code> على HTML هتطلع JSONDecodeError، ولو مسكتهاش البرنامج بيقف. في التطبيقات الحقيقية ده بيحصل كل يوم.</p>
+      <h3 class="sub">حالة استخدام: تجيب بيانات وتعرضها</h3>
+      <p>النمط المتكرر: طلب ← تحقق من الحالة ← تحويل ← استخراج ← عرض. أي خطوة من دول ممكن تفشل، وكل واحدة ليها رسالة مختلفة للمستخدم.</p>
 <div class="gz" data-ms="5000">
   <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
-  <pre dir="ltr"><code>import json
-print(json.dumps({&quot;x&quot;: 1}, ensure_ascii=False))</code></pre>
-  <p class="gz-out" hidden>{&quot;x&quot;: 1}</p>
+  <pre dir="ltr"><code>def pick(data, path, default=None):
+    cur = data
+    for key in path.split(&quot;.&quot;):
+        if not isinstance(cur, dict) or key not in cur:
+            return default
+        cur = cur[key]
+    return cur
+
+print(pick({&quot;a&quot;: {&quot;b&quot;: 5}}, &quot;a.b&quot;))
+print(pick({&quot;a&quot;: {}}, &quot;a.c&quot;, 0))</code></pre>
+  <p class="gz-out" hidden>5
+0</p>
   <button class="gz-btn" type="button">وريني الناتج</button>
   <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
 </div>
-<div class="gz" data-ms="5000">
-  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
-  <pre dir="ltr"><code>import json
-d = {&quot;items&quot;: [{&quot;p&quot;: 5}, {&quot;p&quot;: 7}]}
-print(sum(i[&quot;p&quot;] for i in d[&quot;items&quot;]))</code></pre>
-  <p class="gz-out" hidden>12</p>
-  <button class="gz-btn" type="button">وريني الناتج</button>
-  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
-</div>
+      <h3 class="sub">أخطاء شائعة</h3>
+      <ul class="body-list"><li>نسيان تحويل الرد من JSON لقاموس.</li><li>افتراض إن كل الردود ناجحة.</li><li>خلط load مع loads.</li><li>قراءة مفاتيح بعمق من غير فحص — KeyError أو TypeError.</li></ul>
+      <h3 class="sub">تمارين المستوى</h3>
+      <p>١) اقرا ملف JSON فيه قائمة كتب واطبع أطول كتاب. ٢) اكتب دالة بتجيب قيمة من قاموس متداخل بمسار نصي زي a.b.c بقيمة افتراضية. ٣) خد نص مش JSON وارجع رسالة واضحة بدل ما البرنامج يقع.</p>
     </section>
   <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>grades = [70, 85, 90]
 grades.append(60)
@@ -205,7 +237,7 @@ print(doubled)</textarea>
     <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>
   <section class="exercise" data-lesson="44">
     <h2>تمرين</h2>
-    <p>عندك نص JSON فيه قائمة طلبات (اسم، كمية، سعر) وفيه طلب واحد ناقصه السعر. اطبع إجمالي كل طلب، وتخطى الناقص بسجل، واطبع الإجمالي الكلي.</p>
+    <p>اكتب دالة &lt;code dir=&quot;ltr&quot;&gt;total_from(payload)&lt;/code&gt; بتاخد قاموس فيه data.items، وترجع مجموع الأسعار. لازم ترجع 0 لو أي جزء ناقص، وترفض أي عنصر سعره مش رقم برسالة واضحة.</p>
     <section class="editor ex" data-lesson="44">
       <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
       <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
@@ -261,7 +293,7 @@ print(doubled)</textarea>
   <aside class="side" id="side">
     <div class="side-card">
       <div class="side-head"><div class="sh-tx"><b>محتوى الكورس</b><small>بايثون من الصفر</small></div><img class="sh-logo" src="assets/python-logo.svg" alt="" width="34" height="34"></div>
-      <div class="side-meta"><span id="sideCount">الدرس ٤٤ من ٥٠</span><span class="side-pct" id="sidePct">٠٪</span></div>
+      <div class="side-meta"><span id="sideCount">الدرس ٣٥ من ٥٠</span><span class="side-pct" id="sidePct">٠٪</span></div>
       <div class="side-bar"><span id="sideFill"></span></div>
       <nav class="side-list">        <a href="lesson-01.html" data-lesson="1" class=""><span class="sl"></span><span class="sn">١</span><span class="st">يعني إيه برمجة وأول برنامج</span></a>
         <a href="lesson-02.html" data-lesson="2" class=""><span class="sl"></span><span class="sn">٢</span><span class="st">المتغيرات</span></a>
@@ -350,8 +382,8 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="courses-ui.js?v=3"></script>
 <script src="course-data.js?v=4"></script>
 <script src="coursework.js?v=2"></script>
-<script src="guess.js?v=2"></script>
 <script src="level-band.js?v=1"></script>
+<script src="guess.js?v=2"></script>
 <script src="fx.js?v=1"></script>
 </body>
 </html>
