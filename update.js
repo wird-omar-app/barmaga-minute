@@ -7,8 +7,8 @@
 (function () {
   'use strict';
   var LOCAL_VER = 'app-version.json';
-  var REMOTE_VER = window.BM_UPDATE_VER || 'https://wird-omar-app.github.io/tareeqak/version.json';
-  var APK_URL = 'https://wird-omar-app.github.io/tareeqak/barmaga.apk';
+  var REMOTE_VER = window.BM_UPDATE_VER || 'https://wird-omar-app.github.io/barmaga-minute/version.json';
+  var APK_URL = 'https://wird-omar-app.github.io/barmaga-minute/barmaga.apk';
   var KEY = 'bm_update_state';
   var AR = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
   function ar(n) { return String(n == null ? '' : n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
