@@ -1181,3 +1181,14 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{
 .pj-body li{position:relative;padding:0 18px 0 0;margin:0 0 5px;font-size:.83rem;color:#41607f}
 .pj-body li:before{content:"•";position:absolute;right:4px;color:#2563eb}
 .pj-go{display:block;text-align:center;padding:12px;border-radius:12px;background:#2563eb;color:#fff;font-weight:700;text-decoration:none}
+
+/* ==== مؤثرات ==== */
+#bmFxBtn{position:fixed;left:12px;bottom:86px;z-index:9000;width:42px;height:42px;border-radius:50%;border:1px solid #d7e8ff;background:#fff;color:#0f2b52;font-size:1.1rem;box-shadow:0 6px 18px rgba(15,43,82,.16);display:flex;align-items:center;justify-content:center}
+#bmFxBtn[aria-pressed="true"]{opacity:.6}
+@keyframes bmPop{0%{transform:scale(.92);opacity:0}60%{transform:scale(1.03);opacity:1}100%{transform:scale(1)}}
+.bm-pop{animation:bmPop .32s cubic-bezier(.2,.9,.3,1.2)}
+.gz-out.bm-pop,.quiz-fb.bm-pop,.feedback.bm-pop{animation:bmPop .32s cubic-bezier(.2,.9,.3,1.2)}
+.gz.done .gz-timer{color:#166534}
+.gz.done pre{box-shadow:0 0 0 2px #86efac inset;transition:box-shadow .3s ease}
+.gz pre{transition:box-shadow .3s ease}
+.gz-out{transition:opacity .25s ease,transform .25s ease}

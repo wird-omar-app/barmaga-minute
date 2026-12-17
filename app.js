@@ -331,6 +331,7 @@
 
     if (done) {
       fb.className = 'feedback quiz-fb show ok';
+      try { if (window.BMFX) { window.BMFX.ok(); window.BMFX.anim(fb); } } catch (e) {}
       fb.textContent = 'خلصت الكويز ده بنجاح — كل الإجابات صح. مش محتاج تعيده.';
       lock();
     }
@@ -362,6 +363,7 @@
       });
       if (answered < qs.length) {
         fb.className = 'feedback quiz-fb show bad';
+      try { if (window.BMFX) { window.BMFX.bad(); window.BMFX.anim(fb); } } catch (e) {}
         fb.textContent = 'جاوب على كل الأسئلة الأول (' + answered + ' من ' + qs.length + ').';
         return;
       }

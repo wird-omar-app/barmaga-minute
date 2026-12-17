@@ -18,6 +18,7 @@
         clearInterval(iv);
         out.hidden = false;
         box.classList.add('done');
+        try { if (window.BMFX) { window.BMFX.reveal(); window.BMFX.anim(out); } } catch (e) {}
         timer.textContent = '\u2713';
         if (btn) btn.textContent = '\u0627\u0644\u0646\u0627\u062a\u062c \u0638\u0627\u0647\u0631';
       }
@@ -25,6 +26,7 @@
         left -= 1;
         if (left <= 0) { reveal(); return; }
         timer.textContent = left;
+        try { if (left <= 3 && window.BMFX) window.BMFX.tick(); } catch (e) {}
       }, 1000);
       if (btn) btn.addEventListener('click', reveal);
       var pre = box.querySelector('pre');
