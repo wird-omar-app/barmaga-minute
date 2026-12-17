@@ -207,24 +207,22 @@ print(json.dumps(sample)[:20])</code></pre>
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="44">
     <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
-    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">nums = [4, 7, 2, 9, 2]
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">import json
 
-print(sorted(set(nums)))
-print(nums[0], nums[-1])
+text = &#x27;{&quot;name&quot;: &quot;عمر&quot;, &quot;points&quot;: 125, &quot;courses&quot;: [&quot;بايثون&quot;, &quot;بيانات&quot;]}&#x27;
+data = json.loads(text)
 
-prices = {"قلم": 5, "كراسة": 15}
-prices["مسطرة"] = 7
-print(prices["كراسة"], len(prices))
+print(data[&quot;name&quot;], data[&quot;points&quot;])
+print(len(data[&quot;courses&quot;]))
 
-doubled = [n * 2 for n in nums if n &gt; 2]
-print(doubled)</textarea>
+out = json.dumps(data, ensure_ascii=False)
+print(out[:40])</textarea>
     <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
     <div class="status" aria-live="polite"></div>
     <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr" aria-live="polite">[2, 4, 7, 9]
-4 2
-15 3
-[8, 14, 18]</pre>
+    <pre class="out" dir="ltr" aria-live="polite">عمر 125
+2
+{&quot;name&quot;: &quot;عمر&quot;, &quot;points&quot;: 125, &quot;courses&quot;</pre>
   </section>
   </div>
   <div class="tabpanel" data-tab="quiz">

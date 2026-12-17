@@ -211,24 +211,21 @@ except InsufficientFunds as e:
   <div class="tabpanel" data-tab="code">
   <section class="editor" data-lesson="38">
     <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
-    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">nums = [4, 7, 2, 9, 2]
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">def read_number(text):
+    try:
+        return int(text)
+    except ValueError:
+        print(&quot;ده مش رقم:&quot;, text)
+        return None
 
-print(sorted(set(nums)))
-print(nums[0], nums[-1])
-
-prices = {"قلم": 5, "كراسة": 15}
-prices["مسطرة"] = 7
-print(prices["كراسة"], len(prices))
-
-doubled = [n * 2 for n in nums if n &gt; 2]
-print(doubled)</textarea>
+print(read_number(&quot;12&quot;))
+print(read_number(&quot;اثنا عشر&quot;))</textarea>
     <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
     <div class="status" aria-live="polite"></div>
     <div class="out-label">الناتج</div>
-    <pre class="out" dir="ltr" aria-live="polite">[2, 4, 7, 9]
-4 2
-15 3
-[8, 14, 18]</pre>
+    <pre class="out" dir="ltr" aria-live="polite">12
+ده مش رقم: اثنا عشر
+None</pre>
   </section>
   </div>
   <div class="tabpanel" data-tab="quiz">
