@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://accounts.google.com/gsi/client; connect-src 'self' https://qvsyozhqpjgipdcqisux.supabase.co wss://qvsyozhqpjgipdcqisux.supabase.co https://accounts.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://accounts.google.com https://qvsyozhqpjgipdcqisux.supabase.co; base-uri 'self'; form-action 'self' https://accounts.google.com; object-src 'none'">
 <link rel="canonical" href="https://wird-omar-app.github.io/barmaga-minute/lesson-38.html">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>برمجة في دقيقة — الدرس ٣٨: الاستثناءات: برنامجك ما يقفش في وش المستخدم</title>
+<title>برمجة في دقيقة — الدرس ٣٥: الاستثناءات: برنامجك ما يقفش في وش المستخدم</title>
 <meta name="description" content="درس ٣٥ في بايثون بالمصري: الاستثناءات: try وexcept — شرح مكتوب، تدريبات، وتتبّع أخطاء.">
 <meta name="theme-color" content="#070b1f">
 <meta property="og:type" content="website">
@@ -20,7 +20,6 @@
 <link rel="stylesheet" href="style.css?v=55">
 <link rel="stylesheet" href="mock.css?v=20">
 <link rel="stylesheet" href="theme.css?v=4">
-<link rel="stylesheet" href="guess.css?v=1">
 </head>
 <body data-lesson="38" data-total="50">
 <script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -42,47 +41,73 @@
   </div>
 </header>
 <main>
-  <div class="lsn-row"><div class="lr-prog"><small>التقدم</small><span class="lr-bar"><i id="ccFill"></i></span><b id="ccPct">0%</b></div><div class="lr-mid"><button class="mk-fav lsn-fav" type="button" data-fav="lesson-38.html" data-kind="lesson" data-title="بايثون من الصفر - الاستثناءات: برنامجك ما يقفش في وش المستخدم" aria-label="المفضلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button><b>بايثون من الصفر</b><span>الاستثناءات: برنامجك ما يقفش في وش المستخدم</span></div><div class="lr-cnt"><small>الدرس</small><b id="ccCount"><i>38</i> / <em>50</em></b></div></div>
+  <div class="lsn-row"><div class="lr-prog"><small>التقدم</small><span class="lr-bar"><i id="ccFill"></i></span><b id="ccPct">0%</b></div><div class="lr-mid"><button class="mk-fav lsn-fav" type="button" data-fav="lesson-38.html" data-kind="lesson" data-title="بايثون من الصفر - الاستثناءات: برنامجك ما يقفش في وش المستخدم" aria-label="المفضلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button><b>بايثون من الصفر</b><span>الاستثناءات: برنامجك ما يقفش في وش المستخدم</span></div><div class="lr-cnt"><small>الدرس</small><b id="ccCount"><i>35</i> / <em>٥٠</em></b></div></div>
   <div class="crumb"><a class="bc" href="courses.html"><span class="bc-home">🏠</span><span>الكورسات</span><span class="bc-sep">‹</span><span>بايثون من الصفر</span><span class="bc-sep">‹</span><span class="bc-cur">الدرس ٣٥</span></a><span class="pill done" id="donePill" hidden></span></div>
   <div class="lesson-wrap">
   <div class="lesson-main">
   <div id="gate" class="gate" hidden><p>الدرس ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الفيديو والشرح والمحرّرين والتحميل بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
-  <div class="player"><div class="video-note">فيديو المستوى ده لسه بيتصوّر. الشرح المكتوب والأمثلة والمحرّر والكويز شغالين دلوقتي.</div><div class="player-cap"><h1 class="lesson-h1">الاستثناءات: برنامجك ما يقفش في وش المستخدم</h1><p class="lesson-lede">أي برنامج حقيقي بيقابل مدخلات غلط: المستخدم كتب حروف بدل رقم، ملف مش موجود، اتصال قطع. الفرق بين برنامج محترف وبرنامج بيكراش هو الدرس ده.</p></div></div>
+  <div class="player"><div class="video-note">فيديو المستوى ده لسه بيتصوّر. الشرح المكتوب والأمثلة والمحرّر والكويز شغالين دلوقتي.</div><div class="player-cap"><h1 class="lesson-h1">الاستثناءات: برنامجك ما يقفش في وش المستخدم</h1><p class="lesson-lede">أي برنامج حقيقي بيقابل مدخلات غلط: المستخدم كتب حروف بدل رقم، ملف مش موجود، اتصال قطع في نص الشغل. الفرق بين برنامج محترف وبرنامج بيقع في وش المستخدم مش إن الأول مابيغلطش — الفرق إنه بيتوقع الغلط ويتعامل معاه. الدرس ده عن الاستثناءات: إزاي تمسك الخطأ، تعالجه، وتقول للمستخدم حاجة مفيدة.</p></div></div>
   
   <div class="tabs" id="lessonTabs" hidden><button class="tab" type="button" data-tab="code"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 7 3.500 12l5 5M15.500 7l5 5-5 5M13.500 5l-3 14" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><span>الكود</span></button><button class="tab is-active" type="button" data-tab="sharh"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4.3 8.7 4.2 12 6c3.3-1.8 6.5-1.7 9-.5V19c-2.500-1.200-5.700-1.100-9 .7-3.300-1.800-6.500-1.900-9-.7z"/></svg><span>شرح الدرس</span></button><button class="tab" type="button" data-tab="quiz"><span class="ti q" aria-hidden="true">?</span><span>اختبار الفهم</span></button></div>
   <div id="lesson-body">
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>شرح الدرس</b></div><p class="panel-body">الدرس ده بيقفل بايثون الأساسي: تختار النوع الصح للبيانات، وتكتب حلقة كاملة في سطر. وده بالظبط اللي هتحتاجه أول ما تبدأ تحلل بيانات.</p></div>
   <section class="read">
-      <p>أي برنامج حقيقي بيقابل مدخلات غلط: المستخدم كتب حروف بدل رقم، ملف مش موجود، اتصال قطع. الفرق بين برنامج محترف وبرنامج بيكراش هو الدرس ده.</p>
-      <h3 class="sub">الخطأ نوع، مش مشكلة عامة</h3>
-      <p>بايثون بيرمي استثناء بنوع معين: ValueError للقيمة الغلط، KeyError للمفتاح الغايب، FileNotFoundError للملف الغايب. من غير ما تحدد النوع انت بتخفي كل الأخطاء — وده بيخلي التصليح أصعب.</p>
-<pre class="snippet" dir="ltr"><code>try:
-    qty = int(&quot;3&quot;)
-    price = 0
-except ValueError:
-    print(&quot;مدخل غلط&quot;)
-except ZeroDivisionError:
-    print(&quot;قسمة على صفر&quot;)</code></pre>
-      <h3 class="sub">else وfinally</h3>
-      <ul class="body-list"><li>else بيتنفذ لو مفيش خطأ — مكانه بعد الـtry.</li><li>finally بيتنفذ في كل الحالات — مناسب لتقفيل ملف أو اتصال.</li></ul>
+      <p>أي برنامج حقيقي بيقابل مدخلات غلط: المستخدم كتب حروف بدل رقم، ملف مش موجود، اتصال قطع في نص الشغل. الفرق بين برنامج محترف وبرنامج بيقع في وش المستخدم مش إن الأول مابيغلطش — الفرق إنه بيتوقع الغلط ويتعامل معاه. الدرس ده عن الاستثناءات: إزاي تمسك الخطأ، تعالجه، وتقول للمستخدم حاجة مفيدة.</p>
+      <h3 class="sub">الخطأ مش عيب، الخطأ معلومة</h3>
+      <p>لما بايثون بتقابل حاجة مش قادرة تكملها، بترمي استثناء (exception). لو مفيش حد ماسكه، البرنامج بيقف ويطبع traceback. الـtraceback مفيد ليك وانت بتطوّر، لكنه كارثة في وش المستخدم.</p>
 <div class="gz" data-ms="5000">
   <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
-  <pre dir="ltr"><code>try:
-    value = int(&quot;5&quot;)
-except ValueError:
-    print(&quot;غلط&quot;)
-else:
-    print(&quot;تمام:&quot;, value)
-finally:
-    print(&quot;خلصنا&quot;)</code></pre>
-  <p class="gz-out" hidden>تمام: 5
-خلصنا</p>
+  <pre dir="ltr"><code>n = int(&quot;12a&quot;)
+print(n)</code></pre>
+  <p class="gz-out" hidden>ValueError: invalid literal for int() with base 10: &#x27;12a&#x27;</p>
   <button class="gz-btn" type="button">وريني الناتج</button>
   <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
 </div>
-      <h3 class="sub">ارمي انت كمان</h3>
-      <p>raise بيخليك ترفض قيمة مش منطقية بدل ما تكمل ببيانات بايظة. القاعدة: ارمي في المكان اللي بيكتشف المشكلة، وامسك في المكان اللي يعرف يعمل إيه.</p>
+      <p>لاحظ إن الخطأ نوعه ValueError، ومعاه رسالة بتقول إيه اللي حصل. نوع الخطأ هو اللي بتستخدمه في المتابعة، مش نص الرسالة.</p>
+      <h3 class="sub">try / except: امسك النوع الصح</h3>
+      <p>الشكل الأساسي: جرّب حاجة، ولو حصل خطأ من نوع معيّن اعملي حاجة تانية. الأهم: امسك النوع اللي بتتوقعه، مش أي خطأ.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>def read_age(text):
+    try:
+        return int(text)
+    except ValueError:
+        return None
+
+print(read_age(&quot;30&quot;))
+print(read_age(&quot;ثلاثين&quot;))</code></pre>
+  <p class="gz-out" hidden>30
+None</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <p>امساك ValueError بس معناه إن أي خطأ تاني هيظهر وانت شايفه — وده مطلوب. لو مسكت Exception لكل حاجة، هتخفي أخطاء برمجتك الحقيقية وتقعد تدوّر عليها ساعات.</p>
+      <h3 class="sub">else وfinally: التقسيم الصح</h3>
+      <p>else بيتنفّذ لو مفيش خطأ (يعني الكود اللي بيكمل الشغل العادي)، وfinally بيتنفّذ في كل الحالات — ده مكان إغلاق الملف أو الاتصال.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>def load(path):
+    try:
+        f = open(path, encoding=&quot;utf-8&quot;)
+    except FileNotFoundError:
+        print(&quot;الملف مش موجود&quot;)
+        return None
+    else:
+        with f:
+            return f.read()
+    finally:
+        print(&quot;خلصنا المحاولة&quot;)
+
+print(load(&quot;nope.txt&quot;))</code></pre>
+  <p class="gz-out" hidden>الملف مش موجود
+خلصنا المحاولة
+None</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">raise: ارمي انت الخطأ</h3>
+      <p>أحيانًا انت اللي بتكتشف إن القيمة غلط، مش بايثون. ساعتها ترمي خطأ بنفسك، برسالة تقول للمستخدم إيه المشكلة بالظبط. ده اللي بيمنع القيم الغلط إنها تكمّل في البرنامج وتظهر كمشكلة بعيدة عن سببها.</p>
 <div class="gz" data-ms="5000">
   <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
   <pre dir="ltr"><code>def withdraw(balance, amount):
@@ -92,51 +117,52 @@ finally:
         raise ValueError(&quot;الرصيد مش كفاية&quot;)
     return balance - amount
 
-print(withdraw(100, 30))
 try:
+    print(withdraw(100, 30))
     withdraw(100, 500)
 except ValueError as e:
     print(&quot;مرفوض:&quot;, e)</code></pre>
-  <p class="gz-out" hidden>70 | مرفوض: الرصيد مش كفاية</p>
+  <p class="gz-out" hidden>70
+مرفوض: الرصيد مش كفاية</p>
   <button class="gz-btn" type="button">وريني الناتج</button>
   <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
 </div>
-      <h3 class="sub">خمّن الناتج — ٣ أسئلة سريعة</h3>
-      <p>شوف الكود، خد ٥ ثواني تقراه في دماغك، وبعدها الناتج هيظهر لوحده. لو خمّنت صح قبل ما يظهر يبقى فهمت الدرس فعلاً.</p>
+      <h3 class="sub">أنواع الأخطاء اللي بتقابلك</h3>
+      <ul class="body-list"><li><b>ValueError</b> — القيمة شكلها صح والنوع غلط (نص مكان رقم).</li><li><b>TypeError</b> — بتجمع نص مع رقم، أو بتنادي دالة بوسائط غلط.</li><li><b>KeyError</b> — بتسأل قاموس عن مفتاح مش موجود.</li><li><b>IndexError</b> — بتسأل list عن مكان أكبر من طولها.</li><li><b>FileNotFoundError</b> — المسار غلط.</li><li><b>ZeroDivisionError</b> — قسمة على صفر.</li></ul>
+      <h3 class="sub">get بدل [] : أسلوب بيوفّر استثناء كامل</h3>
+      <p>مش كل حاجة محتاجة try. لو بتسأل قاموس عن مفتاح ممكن يكون مش موجود، الأسهل والأسرع إنك تستخدم get بقيمة افتراضية بدل ما تمسك KeyError.</p>
 <div class="gz" data-ms="5000">
   <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
-  <pre dir="ltr"><code>try:
-    print(int(&quot;5&quot;) + 1)
-except ValueError:
-    print(&quot;غلط&quot;)</code></pre>
-  <p class="gz-out" hidden>6</p>
+  <pre dir="ltr"><code>scores = {&quot;عمر&quot;: 95}
+print(scores.get(&quot;منى&quot;, 0))
+print(scores[&quot;منى&quot;])</code></pre>
+  <p class="gz-out" hidden>0
+KeyError: &#x27;منى&#x27;</p>
   <button class="gz-btn" type="button">وريني الناتج</button>
   <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
 </div>
+      <h3 class="sub">حالة استخدام حقيقية: مدخلات المستخدم</h3>
+      <p>ده أشهر مكان للاستثناءات: المستخدم بيكتب أي حاجة. البرنامج المحترم بيشرح الغلط ويطلب تاني، مش بيقفل.</p>
 <div class="gz" data-ms="5000">
   <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
-  <pre dir="ltr"><code>try:
-    print(10 / 0)
-except ZeroDivisionError:
-    print(&quot;مينفعش&quot;)</code></pre>
-  <p class="gz-out" hidden>مينفعش</p>
+  <pre dir="ltr"><code>def ask_number(prompt):
+    while True:
+        raw = input(prompt)
+        try:
+            return float(raw)
+        except ValueError:
+            print(&quot;ده مش رقم. اكتب رقم زي 12 أو 3.5&quot;)
+
+print(&quot;تمام&quot;)</code></pre>
+  <p class="gz-out" hidden>(بيفضل يسأل لحد ما تدخل رقم صح)</p>
   <button class="gz-btn" type="button">وريني الناتج</button>
   <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
 </div>
-<div class="gz" data-ms="5000">
-  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
-  <pre dir="ltr"><code>def f(n):
-    if n &lt; 0:
-        raise ValueError(&quot;سالب&quot;)
-    return n * 2
-try:
-    print(f(-1))
-except ValueError as e:
-    print(&quot;مرفوض:&quot;, e)</code></pre>
-  <p class="gz-out" hidden>مرفوض: سالب</p>
-  <button class="gz-btn" type="button">وريني الناتج</button>
-  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
-</div>
+      <p>لاحظ إن الحلقة here هي اللي بتخلي البرنامج يكمّل. الاستثناء مش غاية، هو أداة تتحكم في مسار الشغل.</p>
+      <h3 class="sub">try صغير أحسن من try كبير</h3>
+      <p>لو حطيت ٥٠ سطر جوه try، هتخفي أي خطأ منهم كلهم في نفس المكان، ومش هتعرف مصدره. القاعدة: try حوالين السطر اللي متوقع منه الخطأ بس، وبعدين كمّل الشغل العادي برة.</p>
+      <h3 class="sub">تمارين المستوى</h3>
+      <p>١) اكتب دالة <code dir="ltr">safe_div(a, b)</code> ترجع الناتج، أو None لو المقام صفر. ٢) اكتب دالة بتقرا رقم من المستخدم وتعيد السؤال ٣ مرات بعدها ترفع خطأ. ٣) اكتب دالة <code dir="ltr">parse_row(row)</code> بتحوّل صف CSV لأرقام، وترفض الصف برسالة واضحة لو فيه عمود مش رقم.</p>
     </section>
   <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>grades = [70, 85, 90]
 grades.append(60)
@@ -219,7 +245,7 @@ print(doubled)</textarea>
     <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>
   <section class="exercise" data-lesson="38">
     <h2>تمرين</h2>
-    <p>اكتب دالة avg(numbers) بترمي ValueError لو القائمة فاضية، وبتقرا قائمة أسعار من المستخدم وتطبع المتوسط، وتتعامل مع أي مدخل مش رقم من غير ما تقع.</p>
+    <p>اكتب برنامج بيقرا ملف أرقام (سطر لكل رقم) ويطبع المجموع. لازم: لو الملف مش موجود يقول رسالة واضحة، ولو فيه سطر مش رقم يتخطاه ويعدّهم ويقول في الآخر كام سطر اتخطى.</p>
     <section class="editor ex" data-lesson="38">
       <div class="card-head"><span>اكتب حلّك هنا</span><span>بايثون</span></div>
       <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر التمرين"></textarea>
@@ -275,7 +301,7 @@ print(doubled)</textarea>
   <aside class="side" id="side">
     <div class="side-card">
       <div class="side-head"><div class="sh-tx"><b>محتوى الكورس</b><small>بايثون من الصفر</small></div><img class="sh-logo" src="assets/python-logo.svg" alt="" width="34" height="34"></div>
-      <div class="side-meta"><span id="sideCount">الدرس ٣٨ من ٥٠</span><span class="side-pct" id="sidePct">٠٪</span></div>
+      <div class="side-meta"><span id="sideCount">الدرس ٣٥ من ٥٠</span><span class="side-pct" id="sidePct">٠٪</span></div>
       <div class="side-bar"><span id="sideFill"></span></div>
       <nav class="side-list">        <a href="lesson-01.html" data-lesson="1" class=""><span class="sl"></span><span class="sn">١</span><span class="st">يعني إيه برمجة وأول برنامج</span></a>
         <a href="lesson-02.html" data-lesson="2" class=""><span class="sl"></span><span class="sn">٢</span><span class="st">المتغيرات</span></a>
@@ -364,8 +390,8 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="courses-ui.js?v=3"></script>
 <script src="course-data.js?v=4"></script>
 <script src="coursework.js?v=2"></script>
-<script src="guess.js?v=2"></script>
 <script src="level-band.js?v=1"></script>
+<script src="guess.js?v=2"></script>
 <script src="fx.js?v=1"></script>
 </body>
 </html>
