@@ -10,7 +10,7 @@ OUT = os.environ.get('BM_OUT', '/tmp/bm/').rstrip('/') + '/'
 CSP = (
     "default-src 'self'; "
     "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://accounts.google.com/gsi/client; "
-    "connect-src 'self' https://qvsyozhqpjgipdcqisux.supabase.co wss://qvsyozhqpjgipdcqisux.supabase.co https://accounts.google.com; "
+    "connect-src 'self' https://qvsyozhqpjgipdcqisux.supabase.co wss://qvsyozhqpjgipdcqisux.supabase.co https://accounts.google.com https://barmaga-try-ai.omarhani-python.workers.dev; "
     "img-src 'self' data: blob: https:; "
     "style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.googleapis.com; "
     "font-src 'self' data: https://fonts.gstatic.com; "
