@@ -3,6 +3,15 @@
 import html
 from data_f import _guess
 
+
+import re as _re
+_LAT = _re.compile(r'((?:\*\*?)?[A-Za-z][A-Za-z0-9_\.]*(?:\(\))?)')
+def _bidi(t):
+    """يلف الكلمات اللاتينية بـbdi عشان اتجاه العنوان يظبط."""
+    if '<bdi' in t:
+        return t
+    return _LAT.sub(lambda m: '<bdi dir="ltr">%s</bdi>' % m.group(1), t)
+
 def _body(lede, blocks):
     out = ['    <section class="read">', '      <p>%s</p>' % lede]
     i = 0
@@ -10,7 +19,7 @@ def _body(lede, blocks):
         b = blocks[i]
         if b[0] == 'code' and i + 1 < len(blocks) and blocks[i + 1][0] == 'out':
             out.append(_guess(b[1], blocks[i + 1][1])); i += 2; continue
-        if b[0] == 'h':   out.append('      <h3 class="sub">%s</h3>' % b[1])
+        if b[0] == 'h':   out.append('      <h3 class="sub">%s</h3>' % _bidi(b[1]))
         elif b[0] == 'p': out.append('      <p>%s</p>' % b[1])
         elif b[0] == 'code': out.append('<pre class="snippet" dir="ltr"><code>%s</code></pre>' % html.escape(b[1]))
         elif b[0] == 'out':  out.append('      <p>الناتج: <code dir="ltr">%s</code></p>' % html.escape(b[1]))

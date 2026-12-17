@@ -77,7 +77,7 @@ print(a.deposit(50))</code></pre>
   <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
 </div>
       <p><code dir="ltr">class</code> بتعرّف الشكل. <code dir="ltr">Account("عمر")</code> بتنشئ نسخة (object) من الشكل ده، و<code dir="ltr">__init__</code> بتشتغل تلقائيًا وقت الإنشاء عشان تحط القيم الأولية.</p>
-      <h3 class="sub">self: مش كلمة سحرية</h3>
+      <h3 class="sub"><bdi dir="ltr">self</bdi>: مش كلمة سحرية</h3>
       <p>self هو أول وسيط في أي دالة جوه الكلاس، وبيمثل النسخة اللي بتنادي الدالة. بايثون بتحطه لوحدها لما بتنادي <code dir="ltr">a.deposit(50)</code> — يعني النداء ده فعليًا <code dir="ltr">Account.deposit(a, 50)</code>. علشان كده أي دالة جوه الكلاس لازم يكون أول وسيط فيها self، وإلا هتطلع TypeError وقت النداء.</p>
 <div class="gz" data-ms="5000">
   <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
@@ -139,7 +139,7 @@ print(y.members)</code></pre>
   <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
 </div>
       <p>الفريق التاني لقى عضو الفريق الأول. السبب إن members اتعملت مرة واحدة على الكلاس، مش على كل نسخة. الحل: <code dir="ltr">self.members = []</code> جوه __init__.</p>
-      <h3 class="sub">__str__ : شكل الكائن لما يتطبع</h3>
+      <h3 class="sub">__<bdi dir="ltr">str__</bdi> : شكل الكائن لما يتطبع</h3>
       <p>لو طبعت كائن على طول، بايثون بتطبع حاجة زي <code dir="ltr">&lt;__main__.Account object at 0x...&gt;</code>. مفيدة للمبرمج، مش للمستخدم. __str__ بتخليك تحدد الشكل اللي يطلع.</p>
 <div class="gz" data-ms="5000">
   <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>

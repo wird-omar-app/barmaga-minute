@@ -55,7 +55,7 @@
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>شرح الدرس</b></div><p class="panel-body">الدرس ده بيقفل بايثون الأساسي: تختار النوع الصح للبيانات، وتكتب حلقة كاملة في سطر. وده بالظبط اللي هتحتاجه أول ما تبدأ تحلل بيانات.</p></div>
   <section class="read">
       <p>كل التطبيقات اللي بتستخدمها بتكلّم سيرفرات: الطقس، الأسعار، الرسايل. الحلقة دي اسمها واجهة برمجة (API)، واللغة المشتركة بينها وبين أي لغة برمجة اسمها JSON. الدرس ده عن قراءة JSON، بناء طلب، والتعامل مع اللي بيرجع — بما فيه لما يفشل.</p>
-      <h3 class="sub">JSON: نص بشكل منظم</h3>
+      <h3 class="sub"><bdi dir="ltr">JSON</bdi>: نص بشكل منظم</h3>
       <p>JSON هو نص بيمثّل بيانات: قاموس، list، رقم، نص، True/False/null. أي لغة تقدر تقراه، علشان كده هو الوسيط بين الأنظمة. في بايثون بيتحوّل لقاموس وlist على طول.</p>
 <div class="gz" data-ms="5000">
   <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
@@ -71,7 +71,7 @@ print(json.dumps(d, ensure_ascii=False))</code></pre>
   <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
 </div>
       <p>لاحظ true في JSON بتبقى True في بايثون. الفرق في الحروف الكبيرة مهم: لو كتبت true في كود بايثون هتطلع NameError.</p>
-      <h3 class="sub">الشكل اللي بيوصلك من أي API</h3>
+      <h3 class="sub">الشكل اللي بيوصلك من أي <bdi dir="ltr">API</bdi></h3>
       <p>أغلب الردود بتبقى قاموس فيه قايمة: <code dir="ltr">{"items": [...]}</code> أو <code dir="ltr">{"data": {...}}</code>. أول حاجة تعملها: اطبع المفاتيح، بعدها افتح اللي محتاجه.</p>
 <div class="gz" data-ms="5000">
   <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
@@ -85,7 +85,7 @@ print(sum(i[&quot;price&quot;] for i in items))</code></pre>
   <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
 </div>
       <p>الطريقة الآمنة للوصول: <code dir="ltr">resp.get("data", {}).get("items", [])</code> — كده لو المفتاح مش موجود مش هتقع، هتاخد قايمة فاضية.</p>
-      <h3 class="sub">قراءة ملف JSON من القرص</h3>
+      <h3 class="sub">قراءة ملف <bdi dir="ltr">JSON</bdi> من القرص</h3>
 <div class="gz" data-ms="5000">
   <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
   <pre dir="ltr"><code>import json
@@ -101,7 +101,7 @@ print(cfg[&quot;level&quot;])</code></pre>
   <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
 </div>
       <p>الفرق في الأسماء: <code dir="ltr">loads/dumps</code> بيتعاملوا مع نص، و<code dir="ltr">load/dump</code> مع ملف. الحرف الزيادة هو الفرق بين الاتنين، وغلطة متكررة.</p>
-      <h3 class="sub">الطلب نفسه: urllib من غير مكتبات</h3>
+      <h3 class="sub">الطلب نفسه: <bdi dir="ltr">urllib</bdi> من غير مكتبات</h3>
       <p>بايثون فيها urllib جاهزة، فمش محتاج تثبّت حاجة عشان تجيب بيانات. الفكرة واحدة في أي مكتبة: افتح الاتصال، اقرا الرد، حوّله من JSON.</p>
 <div class="gz" data-ms="5000">
   <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
@@ -156,7 +156,7 @@ print(pick({&quot;a&quot;: {}}, &quot;a.c&quot;, 0))</code></pre>
       <ul class="body-list"><li>نسيان تحويل الرد من JSON لقاموس.</li><li>افتراض إن كل الردود ناجحة.</li><li>خلط load مع loads.</li><li>قراءة مفاتيح بعمق من غير فحص — KeyError أو TypeError.</li></ul>
       <h3 class="sub">تمارين المستوى</h3>
       <p>١) اقرا ملف JSON فيه قائمة كتب واطبع أطول كتاب. ٢) اكتب دالة بتجيب قيمة من قاموس متداخل بمسار نصي زي a.b.c بقيمة افتراضية. ٣) خد نص مش JSON وارجع رسالة واضحة بدل ما البرنامج يقع.</p>
-      <h3 class="sub">الرموز والحالة: أهم تفصيل في الـAPI</h3>
+      <h3 class="sub">الرموز والحالة: أهم تفصيل في الـ<bdi dir="ltr">API</bdi></h3>
       <p>الرد بييجي بحالة (status): 200 تمام، 400 طلب غلط، 401 مش مسجل، 403 ممنوع، 404 مش موجود، 500 مشكلة عند السيرفر. الرسالة النصية ممكن تكون مش مفهومة، لكن الحالة بتقولك بسرعة مين المشكلة: انت ولا السيرفر.</p>
 <div class="gz" data-ms="5000">
   <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
