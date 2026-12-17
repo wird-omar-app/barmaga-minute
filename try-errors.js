@@ -3,7 +3,14 @@
    الطريقة: بنفهم الكود بنفسنا الأول (سطر سطر) عشان نعرف الغلط فين بالظبط،
    لأن محرّك بايثون اللي في المتصفح بيرجّع أغلب أخطاء الكتابة كرسالة واحدة
    مش مفهومة ("bad input"). لو الكود عدّى الفحص ووقف بعدين، بنترجم رسالة
-   بايثون نفسها لشرح عربي. */
+   بايثون نفسها لشرح عربي.
+
+   وكل غلط بيرجّع معاه كمان تصحيح جاهز: السطر مكتوب صح في fix، ولو الغلط
+   محتاج أكتر من سطر بيبقى في demo. الصفحة بتعرض التصحيح وبتقدر تطبّقه
+   بزرار واحد، وكمان فيه autofix بيصلّح كل اللي ينفع يتصلّح لوحده.
+
+   كل ده شغال أوفلاين جوه المتصفح: مافيش سيرفر، مافيش مفتاح، مافيش نت.
+   ولو حبينا نضيف طبقة AI بعدين، المكان الوحيد هو aiLayer تحت. */
 (function (root) {
   'use strict';
 
@@ -78,15 +85,189 @@
 
   function closest(word, pool) {
     var best = null, bestD = 99, w = String(word || '').toLowerCase();
-    if (!w) return null;
+    if (!w || w.length < 3) return null;
     for (var i = 0; i < pool.length; i++) {
       var p = pool[i];
       if (!p || p === word) continue;
-      var d = lev(w, String(p).toLowerCase());
+      var pl = String(p).toLowerCase();
+      var d = lev(w, pl);
       var limit = w.length >= 6 ? 2 : 1;
-      if (d <= limit && d < bestD) { bestD = d; best = p; }
+      var anagram = d === 2 && w.length === pl.length && w.split('').sort().join('') === pl.split('').sort().join('');
+      if ((d <= limit || anagram) && d < bestD) { bestD = d; best = p; }
     }
     return best;
+  }
+
+  /* ================= أدوات التصحيح ================= */
+  /* بتمشي على السطر وبتغيّر بره النصوص والتعليقات بس (عشان مانلمسش كلام المستخدم) */
+  function mapOutside(line, fn) {
+    var out = '', q = null, i = 0, n = line.length;
+    while (i < n) {
+      var c = line.charAt(i);
+      if (q) {
+        out += c;
+        if (c === '\\') { out += line.charAt(i + 1); i += 2; continue; }
+        if (c === q) q = null;
+        i++; continue;
+      }
+      if (c === '#') { out += line.slice(i); break; }
+      if (c === '"' || c === "'") { q = c; out += c; i++; continue; }
+      var r = fn(c, i);
+      out += (r == null ? c : r);
+      i++;
+    }
+    return out;
+  }
+
+  function asciiDigit(ch) {
+    var a = '٠١٢٣٤٥٦٧٨٩', b = '۰۱۲۳۴۵۶۷۸۹';
+    var i = a.indexOf(ch);
+    if (i >= 0) return String(i);
+    i = b.indexOf(ch);
+    return i >= 0 ? String(i) : ch;
+  }
+
+  function trimRight(s) { return String(s).replace(/\s+$/, ''); }
+
+  /* بتحسب أقرب سطر فوق منه مسافته أقل (عشان نرجّع السطر لمستواه الصح) */
+  function prevLessIndent(lines, n, width) {
+    for (var i = n - 2; i >= 0; i--) {
+      if (isSkippable(lines[i])) continue;
+      if (widthOf(indentOf(lines[i])) < width) return indentOf(lines[i]);
+    }
+    return '';
+  }
+
+  /* بترجّع السطر بعد ما تقفل علامة التنصيص والقوس اللي فضلوا مفتوحين */
+  function closeTail(line, quote) {
+    var out = trimRight(line);
+    var q = null, opens = [], i;
+    for (i = 0; i < out.length; i++) {
+      var c = out.charAt(i);
+      if (q) { if (c === '\\') { i++; continue; } if (c === q) q = null; continue; }
+      if (c === '#') break;
+      if (c === '"' || c === "'") { q = c; continue; }
+      if (c === '(' || c === '[' || c === '{') opens.push(c);
+      else if (c === ')' || c === ']' || c === '}') opens.pop();
+    }
+    if (quote && q === quote) out += quote;
+    for (i = opens.length - 1; i >= 0; i--) {
+      out += opens[i] === '(' ? ')' : (opens[i] === '[' ? ']' : '}');
+    }
+    return out;
+  }
+
+  /* التصحيح الميكانيكي لكل نوع غلط في الفحص اللي قبل التشغيل.
+     بيرجّع {line, code, label} — السطر الصح كامل، عشان الزرار يبدّله. */
+  function fixFor(it, lines) {
+    var raw = lines[it.line - 1];
+    if (raw == null) return null;
+    var t = it.title, m, code;
+
+    if (t === 'علامة تنصيص مفتوحة ومش مقفولة') {
+      return { line: it.line, code: closeTail(raw, it.need || '"'), label: 'اقفل علامة التنصيص' };
+    }
+    if (t === 'علامة تنصيص غريبة') {
+      code = raw.replace(/[“”„‟]/g, '"').replace(/[‘’‚‛]/g, "'");
+      if (code !== raw) return { line: it.line, code: code, label: 'بدّلها بعلامة تنصيص عادية' };
+    }
+    if (t === 'فاصلة أو علامة عربية جوه الكود') {
+      var ch = it.need || '،';
+      var to = ch === '؛' ? ';' : (ch === '؟' ? '?' : ',');
+      code = mapOutside(raw, function (c) { return c === ch ? to : null; });
+      if (code !== raw) return { line: it.line, code: code, label: 'بدّل «' + ch + '» بـ «' + to + '»' };
+    }
+    if (t === 'رقم عربي جوه الكود') {
+      code = mapOutside(raw, function (c) { return /[٠-٩۰-۹]/.test(c) ? asciiDigit(c) : null; });
+      if (code !== raw) return { line: it.line, code: code, label: 'اكتب الأرقام بالإنجليزي' };
+    }
+    if (t === 'أقواس أو علامات عربية') {
+      code = raw.replace(/（/g, '(').replace(/）/g, ')').replace(/［/g, '[').replace(/］/g, ']')
+                .replace(/｛/g, '{').replace(/｝/g, '}').replace(/：/g, ':').replace(/＝/g, '=');
+      if (code !== raw) return { line: it.line, code: code, label: 'بدّلها بعلامات إنجليزي' };
+    }
+    if (t === 'مسافات وتاب مختلطين') {
+      code = indentOf(raw).replace(/\t/g, '    ') + raw.replace(/^[ \t]*/, '');
+      if (code !== raw) return { line: it.line, code: code, label: 'خلي المسافات كلها مسافات' };
+    }
+    if (t === 'بايثون مافيهوش else if') {
+      code = raw.replace(/^(\s*)else\s+if\b/, '$1elif');
+      if (code !== raw) return { line: it.line, code: code, label: 'بدّل else if بـ elif' };
+    }
+    if (t === 'print محتاج أقواس') {
+      code = raw.replace(/^(\s*)print\b(.*)$/, function (all, ind, rest) {
+        return ind + 'print(' + trimRight(rest.replace(/^\s+/, '')) + ')';
+      });
+      if (code !== raw) return { line: it.line, code: code, label: 'حط اللي هيتطبع بين قوسين' };
+    }
+    if (t === 'ناقص نقطتين (:)') {
+      code = trimRight(raw);
+      if (code.indexOf('#') > 0) {
+        code = trimRight(code.slice(0, code.indexOf('#'))) + ':' + code.slice(code.indexOf('#'));
+      } else {
+        code += ':';
+      }
+      return { line: it.line, code: code, label: 'حط «:» في آخر السطر' };
+    }
+    if (t === 'استخدمت = بدل ==') {
+      var masked = mask(raw, { q: null });
+      var at = findBareAssign(masked);
+      if (at >= 0) {
+        code = raw.slice(0, at) + '==' + raw.slice(at + 1);
+        return { line: it.line, code: code, label: 'بدّل = بـ ==' };
+      }
+    }
+    if (t === 'الدالة ناقصة أقواس') {
+      code = raw.replace(/^(\s*def\s+[A-Za-z_]\w*)\s*:/, '$1():');
+      if (code !== raw) return { line: it.line, code: code, label: 'زوّد الأقواس بعد اسم الدالة' };
+    }
+    if (t === 'مفيش مسافة جوه البلوك') {
+      var base = '';
+      for (var k = it.line - 2; k >= 0; k--) {
+        if (isSkippable(lines[k])) continue;
+        base = indentOf(lines[k]);
+        break;
+      }
+      code = base + '    ' + raw.replace(/^[ \t]*/, '');
+      return { line: it.line, code: code, label: 'زحزح السطر جوه البلوك' };
+    }
+    if (t === 'زيادة مسافات مش متوقعة' || t === 'المسافات مش مظبوطة') {
+      var w = widthOf(indentOf(raw));
+      code = prevLessIndent(lines, it.line, w) + raw.replace(/^[ \t]*/, '');
+      return { line: it.line, code: code, label: 'رجّع السطر لمستواه الصح' };
+    }
+    if (t === 'قوس مفتوح ومش مقفول') {
+      var add = it.need || '';
+      if (!add) return null;
+      var last = lines.length - 1;
+      while (last > 0 && isSkippable(lines[last])) last--;
+      /* لو السطر اللي فتح القوس خلص عند القوس نفسه، يبقى التكميل في آخر الكود */
+      var endsOpen = /[([{,:+\-*/%=]$/.test(trimRight(raw));
+      var target = endsOpen ? last : it.line - 1;
+      return { line: target + 1, code: trimRight(lines[target]) + add, label: 'اقفل القوس الناقص' };
+    }
+    if (t === 'قوس مقفول مش مفتوح') {
+      if (it.need == null) return null;
+      code = raw.slice(0, it.need) + raw.slice(it.need + 1);
+      return { line: it.line, code: code, label: 'شيل القوس الزيادة' };
+    }
+    if (t === 'نص طويل (""") مش مقفول') {
+      return { line: it.line, code: trimRight(raw) + (it.need || '"""'), label: 'اقفل النص بثلاث علامات' };
+    }
+    if (t === 'علامة مقارنة مقلوبة') {
+      code = raw.replace(/=>/g, '>=').replace(/=</g, '<=');
+      if (code !== raw) return { line: it.line, code: code, label: 'صحّح علامة المقارنة' };
+    }
+    return null;
+  }
+
+  function attachFixes(issues, lines) {
+    for (var i = 0; i < issues.length; i++) {
+      if (issues[i].fix) continue;
+      var f = fixFor(issues[i], lines);
+      if (f) { issues[i].fix = f; issues[i].fixLabel = f.label; }
+    }
+    return issues;
   }
 
   /* الأسماء اللي الكود نفسه بيعرّفها (عشان نقول للمستخدم: أنت عرّفتها بعد كده) */
@@ -122,7 +303,9 @@
     for (i = 0; i < lines.length; i++) {
       var raw = lines[i], n = i + 1;
       var startDepth = depth;
+      var q0 = st.q;
       var codeOnly = mask(raw, st);
+      if (!q0 && st.q) st.at = n;
       var ind = indentOf(raw);
       var trimmed = codeOnly.replace(/^\s+/, '');
       var stripped = trimmed.replace(/\s+$/, '');
@@ -132,7 +315,8 @@
         push({
           line: n, kind: 'syntax', ar: 'SyntaxError', title: 'علامة تنصيص مفتوحة ومش مقفولة',
           why: 'في السطر ' + ar(n) + ' فتحت علامة تنصيص ' + st.q + ' ومقفلتهاش، فبايثون فاكر إن كل اللي بعدها جوه النص.',
-          hint: 'اقفل النص بنفس العلامة ' + st.q + ' في آخر السطر ' + ar(n) + '. لو جوه النص علامة زيها، حط قبلها \\ .'
+          hint: 'اقفل النص بنفس العلامة ' + st.q + ' في آخر السطر ' + ar(n) + '. لو جوه النص علامة زيها، حط قبلها \\ .',
+          need: st.q
         });
         st.q = null;
       }
@@ -146,7 +330,17 @@
         push({
           line: n, kind: 'syntax', ar: 'SyntaxError', title: 'فاصلة أو علامة عربية جوه الكود',
           why: 'في السطر ' + ar(n) + ' فيه علامة «' + arPunct[0] + '» عربية. بايثون بيفهم الفاصلة الإنجليزية , بس.',
-          hint: 'بدّل «' + arPunct[0] + '» بالعلامة الإنجليزية المناسبة: الفاصلة , أو الفاصلة المنقوطة ;.'
+          hint: 'بدّل «' + arPunct[0] + '» بالعلامة الإنجليزية المناسبة: الفاصلة , أو الفاصلة المنقوطة ;.',
+          need: arPunct[0]
+        });
+      }
+      var widePunct = /[（）［］｛｝：＝]/.exec(trimmed);
+      if (widePunct) {
+        push({
+          line: n, kind: 'syntax', ar: 'SyntaxError', title: 'أقواس أو علامات عربية',
+          why: 'في السطر ' + ar(n) + ' فيه علامة «' + widePunct[0] + '» من كيبورد عربي أو صيني. بايثون بيفهم الأقواس الإنجليزية ( ) و[ ] و{ } بس.',
+          hint: 'بدّل «' + widePunct[0] + '» بالعلامة الإنجليزية اللي زيها، وخلي كيبوردك على الإنجليزي وإنت بتكتب كود.',
+          need: widePunct[0]
         });
       }
       var arDigit = /[٠-٩۰-۹]/.exec(trimmed);
@@ -187,7 +381,9 @@
             push({
               line: n, kind: 'syntax', ar: 'SyntaxError', title: 'قوس مقفول مش مفتوح',
               why: 'في السطر ' + ar(n) + ' فيه قوس مقفول ' + ch + ' من غير قوس مفتوح زييه قبله.',
-              hint: 'شوف الأقواس في السطر ده: كل قوس مقفول لازم يكون قبله قوس مفتوح من نفس النوع ( ) أو [ ] أو { }.'
+              hint: 'شوف الأقواس في السطر ده: كل قوس مقفول لازم يكون قبله قوس مفتوح من نفس النوع ( ) أو [ ] أو { }.',
+              need: k,
+              demo: 'print("مرحبا")   # قوس مفتوح وقوس مقفول'
             });
             brackets = [];
             depth = 0;
@@ -214,7 +410,8 @@
       }
 
       /* --- نقطتين بعد الهيدر + = بدل == --- */
-      var isHeader = KEYWORD.test(stripped) && startDepth === 0;
+      var kwName = /^(class|def|return|import|for|while|if|else|elif|try|except|finally|with|lambda|pass|break|continue|global|del|assert|yield|from|as|in|is|not|and|or)\s*=/.exec(stripped);
+      var isHeader = KEYWORD.test(stripped) && startDepth === 0 && !kwName;
       if (isHeader && depth > 0) {
         pendingHeader = pendingHeader || { line: n, text: stripped };
       } else if (pendingHeader) {
@@ -235,7 +432,7 @@
         if (/^(if|elif|while)\b/.test(stripped)) {
           var cond = colon >= 0 ? stripped.slice(0, colon) : stripped;
           var at = findBareAssign(cond);
-          if (at >= 0) {
+          if (at >= 0 && !/=>|=</.test(cond)) {
             push({
               line: n, kind: 'syntax', ar: 'SyntaxError', title: 'استخدمت = بدل ==',
               why: 'في السطر ' + ar(n) + ' الشرط مكتوب بـ «=». العلامة «=» معناها «خزّن القيمة»، والعلامة «==» معناها «هل ده يساوي ده؟».',
@@ -291,20 +488,102 @@
         prev = prev || { line: n, indent: widthOf(ind), opens: false };
         prev.opens = /:\s*$/.test(stripped) || prev.opens;
       }
+
+      /* --- كلمة محجوزة استخدمتها كاسم --- */
+      if (kwName) {
+        push({
+          line: n, kind: 'syntax', ar: 'SyntaxError', title: 'الاسم ده كلمة محجوزة في بايثون',
+          why: 'في السطر ' + ar(n) + ' بتستخدم «' + kwName[1] + '» كاسم متغير، وهي كلمة من كلمات بايثون نفسها.',
+          hint: 'غيّر الاسم لحاجة تانية زي my_' + kwName[1] + ' أو قيمة_' + kwName[1] + '.',
+          demo: kwName[1] === 'class' ? 'my_class = 5   # بدل class\nprint(my_class)' : 'my_' + kwName[1] + ' = 5   # بدل ' + kwName[1]
+        });
+      }
+
+      /* --- return بره دالة --- */
+      if (/^return\b/.test(stripped) && startDepth === 0) {
+        var inFunc = false;
+        for (var f2 = n - 2; f2 >= 0; f2--) {
+          if (isSkippable(lines[f2])) continue;
+          if (widthOf(indentOf(lines[f2])) < widthOf(ind) && /^\s*(async\s+)?def\b/.test(lines[f2])) {
+            inFunc = true;
+            break;
+          }
+        }
+        if (!inFunc) {
+          push({
+            line: n, kind: 'syntax', ar: 'SyntaxError', title: 'return بره دالة',
+            why: 'في السطر ' + ar(n) + ' فيه return ومفيش دالة (def) حواليها. return بيرجّع قيمة من دالة بس.',
+            hint: 'حط الكود جوه دالة: def الاسم(): وبعدين return، أو استخدم print لو عايز تعرض القيمة.',
+            demo: 'def get_number():\n    return 5\n\nprint(get_number())'
+          });
+        }
+      }
+
+      /* --- السطر بيكمّل ومفيش حاجة بعده --- */
+      if (!st.q && depth === 0) {
+        var tail = stripped.replace(/\s+$/, '');
+        if (/(\+|-|\*|\/|%|==|!=|<=|>=|,|=|\band|\bor|\bnot|\bin|\bis)$/.test(tail) && !/:$/.test(tail)) {
+          push({
+            line: n, kind: 'syntax', ar: 'SyntaxError', title: 'السطر مكمّل ومش مكتمل',
+            why: 'السطر ' + ar(n) + ' واقف عند «' + (/([+\-*\/%==!=<>,]|\b\w+)$/.exec(tail) || [''])[0] + '» ومفيش بعده حاجة، فبايثون مش عارف يكمّل العملية.',
+            hint: 'كمّل السطر: حط القيمة أو النص اللي بعد العلامة، أو شيل العلامة من آخره.',
+            demo: 'total = 5 + 3   # السطر لازم يخلص بقيمة'
+          });
+        }
+      }
+
+      /* --- علامة مقارنة مقلوبة --- */
+      if (/=>|=</.test(trimmed)) {
+        push({
+          line: n, kind: 'syntax', ar: 'SyntaxError', title: 'علامة مقارنة مقلوبة',
+          why: 'في السطر ' + ar(n) + ' فيه «=>» أو «=<». بايثون عايز العلامتين بترتيب معين: >= أو <=.',
+          hint: 'لو عايز «أكبر من أو يساوي» اكتب >= ، ولو «أصغر من أو يساوي» اكتب <=.'
+        });
+      }
     }
 
     /* --- أقواس فضلت مفتوحة لآخر الكود --- */
     if (brackets.length) {
       var first = brackets[0];
-      var close = first.ch === '(' ? ')' : (first.ch === '[' ? ']' : '}');
+      var closers = '';
+      for (var b2 = brackets.length - 1; b2 >= 0; b2--) {
+        closers += brackets[b2].ch === '(' ? ')' : (brackets[b2].ch === '[' ? ']' : '}');
+      }
       push({
         line: first.line, kind: 'syntax', ar: 'SyntaxError', title: 'قوس مفتوح ومش مقفول',
-        why: 'في السطر ' + ar(first.line) + ' فتحت قوس ' + first.ch + ' ومقفلتهوش لآخر الكود. بايثون بيفضل يقرا لحد ما يلاقيه.',
-        hint: 'اقفل القوس ' + close + ' في نفس السطر ' + ar(first.line) + '، أو في آخر السطر اللي الكلام بيكمل فيه.'
+        why: 'في السطر ' + ar(first.line) + ' فتحت قوس ' + first.ch + ' ومقفلتهوش لآخر الكود. بايثون بيفضل يقرا لحد ما يلاقاه.',
+        hint: 'اقفل القوس في نفس السطر ' + ar(first.line) + '، أو في آخر السطر اللي الكلام بيكمل فيه.',
+        need: closers
       });
     }
 
+    /* --- نص طويل (""") فضل مفتوح لآخر الكود --- */
+    if (st.q && st.q.length === 3) {
+      push({
+        line: st.at || lines.length, kind: 'syntax', ar: 'SyntaxError', title: 'نص طويل (""") مش مقفول',
+        why: 'فتحت نص بثلاث علامات تنصيص ' + st.q + ' ومقفلتهوش لآخر الكود، فبايثون فاكر إن كل اللي بعده جوه النص.',
+        hint: 'اقفل النص بنفس الثلاث علامات ' + st.q + ' في آخر سطر منه.',
+        need: st.q
+      });
+    }
+
+    /* --- السطر اللي قبله بلوك مفتوح وآخر الكود خلص من غير جسم --- */
+    var lastReal = lines.length - 1;
+    while (lastReal >= 0 && isSkippable(lines[lastReal])) lastReal--;
+    if (lastReal >= 0) {
+      var lastMasked = mask(lines[lastReal], { q: null }).replace(/\s+$/, '');
+      if (/:\s*(#.*)?$/.test(lastMasked) && !/^\)/.test(lastMasked)) {
+        push({
+          line: lastReal + 1, kind: 'indent', ar: 'IndentationError', title: 'البلوك فاضي',
+          why: 'السطر ' + ar(lastReal + 1) + ' بيفتح بلوك (بآخره «:») ومفيش بعده أي سطر جواه.',
+          hint: 'اكتب السطر اللي جوه البلوك مزحزح لليمين، ولو مش عايز تكتب حاجة دلوقتي اكتب pass.',
+          demo: 'if True:\n    pass   # بلوك فاضي مؤقت'
+        });
+      }
+    }
+
     issues.sort(function (a, b) { return a.line - b.line; });
+    attachFixes(issues, lines);
     return issues;
   }
 
@@ -321,7 +600,7 @@
     return m[t] || t;
   }
 
-  function explainErr(err, code) {
+  function explainCore(err, code) {
     var lines = toLines(code);
     var type = err && err.name ? err.name : 'Error';
     var msg = (err && err.message) || '';
@@ -532,11 +811,249 @@
     return base;
   }
 
+  /* ================= تصحيح أخطاء التشغيل ================= */
+  /* الغلط اللي بيبان بعد ما الكود يشتغل (NameError و TypeError وغيره):
+     بنبني التصحيح من السطر نفسه لو ينفع، ولو مش ينفع بنحط مثال صغير
+     بيوضّح الصح. نفس التصحيح بيتعرض في الكارت وبيتطبّق بزرار. */
+  function runtimeFix(info, err, lines) {
+    var raw = lines[(info.line || 1) - 1];
+    if (raw == null) return info;
+    var type = info.ar || '';
+    var msg = (err && err.message) || '';
+    var m;
+
+    function setFix(re, rep, label) {
+      var code = raw.replace(re, rep);
+      if (code !== raw) {
+        info.fix = { line: info.line, code: code, label: label };
+        return true;
+      }
+      return false;
+    }
+    function demo(code) { info.demo = code; }
+
+    if (type === 'NameError') {
+      m = /name '([^']+)' is not defined/.exec(msg);
+      var nm = m ? m[1] : '';
+      if (!nm) return info;
+      if (/^(true|false|none|null)$/i.test(nm)) {
+        var good = /^t/i.test(nm) ? 'True' : (/^f/i.test(nm) ? 'False' : 'None');
+        setFix(new RegExp('\\b' + nm + '\\b', 'g'), good, 'اكتب ' + good + ' بحرف كبير');
+        return info;
+      }
+      var defs = definedNames(lines, info.line);
+      var near = closest(nm, BUILTINS.concat(Object.keys(defs)));
+      if (near) {
+        setFix(new RegExp('\\b' + nm + '\\b', 'g'), near, 'بدّل «' + nm + '» بـ «' + near + '»');
+      } else if (defs[nm] && defs[nm] > info.line) {
+        demo('...\n# السطر ' + ar(defs[nm]) + ' فيه «' + nm + '»، فانقله فوق السطر ' + ar(info.line) + '\n...');
+      } else {
+        demo(nm + ' = ...   # عرّف المتغير الأول\nprint(' + nm + ')');
+      }
+      return info;
+    }
+
+    if (type === 'TypeError') {
+      if (/concatenate|unsupported operand type\(s\) for \+/.test(msg)) {
+        var c1 = raw.replace(/(["'])\s*\+\s*([A-Za-z_]\w*)(?!\s*\()/g, function (all, q, name) {
+          return q + ' + str(' + name + ')';
+        });
+        var c2 = c1.replace(/\b([A-Za-z_]\w*)\s*\+\s*(["'])/g, function (all, name, q) {
+          return 'str(' + name + ') + ' + q;
+        });
+        if (c2 !== raw) {
+          info.fix = { line: info.line, code: c2, label: 'حوّل الرقم لنص بـ str()' };
+        } else {
+          demo('age = 15\nprint("عندي " + str(age) + " سنة")\n# أو أسهل: print(f"عندي {age} سنة")');
+        }
+        return info;
+      }
+      m = /'([\w]+)' object is not callable/.exec(msg);
+      if (m) {
+        var mc = /^(\s*)([A-Za-z_]\w*)\(\)\s*$/.exec(raw);
+        if (mc) {
+          info.fix = { line: info.line, code: mc[1] + mc[2], label: 'شيل الأقواس' };
+        } else {
+          demo('value = 5      # ده متغير مش دالة\nprint(value)    # من غير أقواس');
+        }
+        return info;
+      }
+      if (/missing \d+ required argument|takes \d+ positional/.test(msg)) {
+        demo('def greet(name):\n    return "أهلاً يا " + name\n\nprint(greet("عمر"))   # لازم تبعت القيمة اللي الدالة مستنياها');
+        return info;
+      }
+      if (/has no len\(\)/.test(msg)) {
+        demo('text = "عمر"\nprint(len(text))        # طول النص\nmarks = [80, 90]\nprint(len(marks))      # عدد العناصر');
+        return info;
+      }
+      if (/list indices must be integers/.test(msg)) {
+        demo('marks = [80, 90]\nprint(marks[0])   # العنصر الأول، رقم مش نص');
+        return info;
+      }
+      return info;
+    }
+
+    if (type === 'ValueError') {
+      if (/invalid literal for int|could not convert string to float/.test(msg)) {
+        demo('value = input("اكتب رقم: ").strip()\nif value.isdigit():\n    number = int(value)\n    print(number * 2)\nelse:\n    print("ده مش رقم")');
+        return info;
+      }
+      if (/values to unpack/.test(msg)) {
+        demo('pair = (1, 2)\na, b = pair        # عدد المتغيرات = عدد القيم\nprint(a, b)');
+        return info;
+      }
+      return info;
+    }
+
+    if (type === 'IndexError') {
+      demo('marks = [80, 90]\nprint(len(marks))    # عدد العناصر = ٢\nprint(marks[0])      # الأول\nprint(marks[-1])     # الأخير، من غير ما تخرج بره الليستة');
+      return info;
+    }
+
+    if (type === 'KeyError') {
+      m = /^'?([^']+)'?$/.exec(msg.trim());
+      var key = m ? m[1] : '';
+      var mk = /([A-Za-z_]\w*(?:\[[^\]]*\])?)\[\s*(["'])([^"']*)\2\s*\]/.exec(raw);
+      if (mk && (!key || mk[3] === key)) {
+        info.fix = {
+          line: info.line,
+          code: raw.replace(mk[0], mk[1] + '.get(' + mk[2] + mk[3] + mk[2] + ')'),
+          label: 'استخدم .get() بدل []'
+        };
+        return info;
+      }
+      demo('student = {"name": "عمر"}\nprint(student.get("age"))   # بيرجع None بدل ما يوقف');
+      return info;
+    }
+
+    if (type === 'ZeroDivisionError') {
+      demo('marks = [80, 90]\ntotal = sum(marks)\nif len(marks) != 0:\n    print(total / len(marks))\nelse:\n    print("مفيش درجات")');
+      return info;
+    }
+
+    if (type === 'AttributeError') {
+      m = /'([\w]+)' object has no attribute '([\w]+)'/.exec(msg);
+      if (m) {
+        var ot = m[1], at = m[2];
+        if (ot === 'str' && at === 'append') {
+          var ma = /^(\s*)([A-Za-z_]\w*)\.append\((.*)\)\s*$/.exec(raw);
+          if (ma) {
+            info.fix = { line: info.line, code: ma[1] + ma[2] + ' = ' + ma[2] + ' + ' + ma[3], label: 'النص بيتجمع بـ +' };
+            return info;
+          }
+        }
+        if (ot === 'dict' && at === 'append') {
+          var md = /^(\s*)([A-Za-z_]\w*)\.append\(\s*(.+?)\s*,\s*(.+?)\s*\)\s*$/.exec(raw);
+          if (md) {
+            info.fix = { line: info.line, code: md[1] + md[2] + '[' + md[3] + '] = ' + md[4], label: 'الديكشنري بيتزوّد بمفتاح' };
+            return info;
+          }
+        }
+        if (ot === 'int' || ot === 'float') {
+          var mi = /([A-Za-z_]\w*)\.(\w+)\(/.exec(raw);
+          if (mi) {
+            info.fix = { line: info.line, code: raw.replace(mi[0], 'str(' + mi[1] + ').' + mi[2] + '('), label: 'حوّل الرقم لنص الأول' };
+            return info;
+          }
+        }
+      }
+      return info;
+    }
+
+    if (type === 'ImportError' || type === 'ModuleNotFoundError' || /File not found/i.test(msg)) {
+      if (/^\s*(import|from)\b/.test(raw)) {
+        info.fix = { line: info.line, code: '# ' + raw, label: 'علّق سطر الاستيراد' };
+      }
+      return info;
+    }
+
+    if (type === 'RecursionError') {
+      demo('def countdown(n):\n    if n <= 0:      # شرط التوقف الأول\n        return\n    print(n)\n    countdown(n - 1)');
+      return info;
+    }
+
+    if (/time limit|execLimit/i.test(msg)) {
+      demo('i = 0\nwhile i < 10:    # شرط بيوقف اللوب\n    print(i)\n    i = i + 1');
+      return info;
+    }
+
+    return info;
+  }
+
+  /* ================= طبقة الذكاء الاصطناعي (اختيارية وفاضية) ================= */
+  /* مكان واحد بس لو حبينا نضيف AI بعدين. عرّف window.BM_TRY_AI قبل تحميل الملف:
+       window.BM_TRY_AI = function (ctx) {
+         return { why: '...', hint: '...', fix: {line: 3, code: '...'}, demo: '...' };
+       };
+     ctx = { code: الكود كله, error: {name, message, line}, info: الشرح المحلي }.
+     لو رجّع null أو مافيش دالة، بنكمّل بالشرح المحلي زي ما هو.
+     مهم: الشرح المحلي ده شغال أوفلاين ١٠٠٪، وأي طبقة AI محتاجة نت ومفتاح،
+     فسيبها فاضية لحد ما نقرر نضيفها (الصفحة والأبلكيشن شغالين من غيرها). */
+  function aiLayer(info, code, err) {
+    var fn = root.BM_TRY_AI;
+    if (typeof fn !== 'function') return info;
+    try {
+      var r = fn({ code: code, error: err || null, info: info });
+      if (r && typeof r === 'object') {
+        if (r.why) info.why = r.why;
+        if (r.hint) info.hint = r.hint;
+        if (r.fix && r.fix.code) info.fix = r.fix;
+        if (r.demo) info.demo = r.demo;
+        info.ai = true;
+      }
+    } catch (e) {}
+    return info;
+  }
+
+  function explainErr(err, code) {
+    var lines = toLines(code);
+    var info = explainCore(err, code);
+    try { runtimeFix(info, err, lines); } catch (e) {}
+    try { return aiLayer(info, code, err); } catch (e) { return info; }
+  }
+
+  /* ================= تطبيق التصحيح ================= */
+  function applyFix(code, fix) {
+    var lines = toLines(code);
+    if (!fix || !fix.line || fix.line < 1 || fix.line > lines.length) return code;
+    lines[fix.line - 1] = fix.code;
+    return lines.join('\n');
+  }
+
+  /* بيصلّح كل غلط معروف في الكود لوحده، واحد ورا التاني، لحد ما مفيش
+     تصحيح ميكانيكي ناقص. بيرجّع الكود الجديد + اللي اتغيّر + اللي فاضل. */
+  function autofix(code) {
+    var cur = String(code == null ? '' : code);
+    var changes = [], left = [], i, j;
+    for (i = 0; i < 12; i++) {
+      var issues = analyze(cur);
+      var did = false;
+      for (j = 0; j < issues.length; j++) {
+        if (issues[j].fix && issues[j].fix.code != null) {
+          var before = cur;
+          cur = applyFix(cur, issues[j].fix);
+          if (cur !== before) {
+            changes.push(issues[j].fix.label || ('تصحيح السطر ' + ar(issues[j].line)));
+            did = true;
+            break;
+          }
+        }
+      }
+      if (!did) {
+        left = issues.filter(function (x) { return !x.fix; });
+        break;
+      }
+    }
+    return { code: cur, changes: changes, left: left };
+  }
+
   root.BM_TRY_ERRORS = {
     analyze: analyze,
     explain: explainErr,
     explainError: explainErr,
     closest: closest,
+    autofix: autofix,
+    applyFix: applyFix,
     arNum: ar
   };
 })(window);

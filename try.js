@@ -102,6 +102,8 @@
 
   function showError(info, code, canForce) {
     var ar = E && E.arNum ? E.arNum : function (n) { return String(n); };
+    var auto = (E && E.autofix) ? E.autofix(code) : null;
+    var canAuto = !!(auto && auto.changes.length && auto.code !== code);
     errBox.hidden = false;
     errBox.innerHTML =
       '<div class="try-err-top">' +
@@ -111,12 +113,62 @@
       '</div>' +
       '<p class="try-err-why">' + esc(info.why || '') + '</p>' +
       (info.hint ? '<p class="try-err-hint"><b>جرّب كذا:</b> ' + esc(info.hint) + '</p>' : '') +
+      fixBlock(info) +
       '<pre class="try-err-code" dir="ltr">' + snippet(code, info.line || 1) + '</pre>' +
-      (canForce ? '<button type="button" class="try-link" id="tryForce">شغّله برضه</button>' : '');
+      '<div class="try-err-actions">' +
+      (canForce ? '<button type="button" class="try-link" id="tryForce">شغّله برضه</button>' : '') +
+      (canAuto ? '<button type="button" class="try-link" id="tryAuto">صلّح كل اللي ينفع يتصلّح (' + ar(auto.changes.length) + ')</button>' : '') +
+      '</div>';
     if (canForce) {
       var f = document.getElementById('tryForce');
       if (f) f.addEventListener('click', function () { execute(true); });
     }
+    var ap = document.getElementById('tryApply');
+    if (ap) ap.addEventListener('click', function () { applyLineFix(info.fix); });
+    var au = document.getElementById('tryAuto');
+    if (au) au.addEventListener('click', function () { applyAuto(auto); });
+  }
+
+  /* كارت التصحيح: السطر الصح + زرار يطبّقه، أو مثال بيوضّح الحل */
+  function fixBlock(info) {
+    var h = '';
+    if (info.fix && info.fix.code != null) {
+      h += '<div class="try-fix">' +
+        '<div class="try-fix-h"><b>الكود الصح</b>' + (info.fix.label ? '<span>' + esc(info.fix.label) + '</span>' : '') + '</div>' +
+        '<pre class="try-fix-code" dir="ltr">' + esc(info.fix.code) + '</pre>' +
+        '<button type="button" class="try-btn try-apply" id="tryApply">طبّق التصحيح على الكود</button>' +
+        '</div>';
+    }
+    if (info.demo) {
+      h += '<div class="try-fix try-fix-demo">' +
+        '<div class="try-fix-h"><b>مثال بيصلّح الغلط</b><span>جرّبه في المحرّر</span></div>' +
+        '<pre class="try-fix-code" dir="ltr">' + esc(info.demo) + '</pre>' +
+        '</div>';
+    }
+    return h;
+  }
+
+  function setCode(txt) {
+    codeEl.value = txt;
+    paintGutter();
+    try { codeEl.setSelectionRange(txt.length, txt.length); } catch (e) {}
+  }
+
+  function applyLineFix(fix) {
+    if (!fix || fix.code == null) return;
+    var lines = codeEl.value.replace(/\r\n?/g, '\n').split('\n');
+    if (fix.line >= 1 && fix.line <= lines.length) {
+      lines[fix.line - 1] = fix.code;
+      setCode(lines.join('\n'));
+      execute(false);
+    }
+  }
+
+  function applyAuto(auto) {
+    if (!auto || !auto.changes.length) return;
+    setCode(auto.code);
+    statusEl.textContent = 'اتصلّح ' + auto.changes.length + ' غلط. بنشغّل الكود تاني…';
+    execute(false);
   }
   function hideError() { errBox.hidden = true; errBox.innerHTML = ''; }
 
@@ -245,13 +297,28 @@
   var BUGS = [
     { k: 'colon', label: 'نسيت النقطتين', code: 'x = 5\nif x > 3\n    print("كبير")\n' },
     { k: 'bracket', label: 'قوس مش مقفول', code: 'print("مرحبا"\n' },
+    { k: 'quote', label: 'علامة تنصيص مفتوحة', code: 'print("أهلاً)\n' },
+    { k: 'indent', label: 'نسيت الزحزحة', code: 'x = 5\nif x > 3:\nprint("كبير")\n' },
+    { k: 'extra', label: 'زحزحة زيادة', code: 'x = 5\n    print(x)\n' },
+    { k: 'elseif', label: 'else if', code: 'x = 5\nelse if x > 3:\n    print("كبير")\n' },
+    { k: 'defparen', label: 'دالة من غير أقواس', code: 'def greet:\n    return "أهلاً"\n' },
+    { k: 'smart', label: 'علامات تنصيص من وورد', code: 'print(“أهلاً يا عمر”)\n' },
+    { k: 'arcomma', label: 'فاصلة عربية', code: 'print("أهلاً"، "عمر")\n' },
+    { k: 'ardigit', label: 'أرقام عربية', code: 'x = ٥\nprint(x)\n' },
     { k: 'name', label: 'اسم متغير غلط', code: 'name = "عمر"\nprint(nmae)\n' },
     { k: 'type', label: 'جمع نص ورقم', code: 'age = 15\nprint("عندي " + age + " سنة")\n' },
+    { k: 'len', label: 'len على رقم', code: 'x = 5\nprint(len(x))\n' },
+    { k: 'call', label: 'بتنادي متغير', code: 'x = 5\nprint(x())\n' },
+    { k: 'arg', label: 'دالة ناقصة قيمة', code: 'def greet(name):\n    return name\n\nprint(greet())\n' },
     { k: 'eq', label: '= بدل ==', code: 'x = 5\nif x = 5:\n    print("خمسة")\n' },
+    { k: 'value', label: 'تحويل نص مش رقم', code: 'age = "خمستاشر"\nprint(int(age))\n' },
     { k: 'zero', label: 'قسمة على صفر', code: 'marks = []\ntotal = 0\nprint("المتوسط:", total / len(marks))\n' },
     { k: 'index', label: 'عنصر مش موجود', code: 'marks = [80, 90]\nprint(marks[2])\n' },
     { k: 'key', label: 'مفتاح غلط', code: 'student = {"name": "عمر"}\nprint(student["age"])\n' },
     { k: 'attr', label: 'append على نص', code: 'name = "عمر"\nname.append(" هاني")\nprint(name)\n' },
+    { k: 'unpack', label: 'عدد المتغيرات غلط', code: 'pair = (1, 2)\na, b, c = pair\n' },
+    { k: 'import', label: 'مكتبة مش موجودة', code: 'import numpy as np\nprint(np.array([1, 2]))\n' },
+    { k: 'recursion', label: 'دالة بتلف على نفسها', code: 'def f(n):\n    return f(n + 1)\n\nf(1)\n' },
     { k: 'print', label: 'print من غير أقواس', code: 'print "أهلاً"\n' }
   ];
 

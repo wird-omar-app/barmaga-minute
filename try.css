@@ -57,6 +57,20 @@
 .try-link{margin-top:12px;background:none;border:0;color:#6B5641;font-family:"Baloo Bhaijaan 2","Cairo",system-ui,sans-serif;font-size:.8rem;text-decoration:underline;cursor:pointer;padding:0}
 .try-link:hover{color:#3B2C1F}
 
+/* كارت التصحيح: السطر الصح + زرار يطبّقه */
+.try-fix{margin-top:12px;border:1px solid #BE5527;background:#FFFBF1}
+.try-fix-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 12px;border-bottom:1px solid #D8C6A4}
+.try-fix-h b{color:#BE5527;font-size:.82rem;font-weight:600}
+.try-fix-h span{color:#8A7561;font-size:.74rem}
+.try-fix-code{margin:0;padding:10px 12px;direction:ltr;text-align:left;font-family:"PlexMon",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84rem;line-height:1.75;white-space:pre-wrap;word-break:break-word;color:#245C3B;background:#F2F7EC}
+.try-apply{margin:10px 12px 12px;font-size:.84rem;padding:7px 14px;background:#BE5527;border-color:#BE5527;color:#FFF6E6}
+.try-apply:hover{background:#D9803F;border-color:#D9803F}
+.try-fix-demo{border-color:#D8C6A4}
+.try-fix-demo .try-fix-h b{color:#6B5641}
+.try-fix-demo .try-fix-code{background:#FBF2DE;color:#3B2C1F}
+.try-err-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:12px}
+.try-err-actions .try-link{margin-top:0}
+
 /* أخطاء شائعة */
 .try-chips{margin-top:26px}
 .try-chips h2{font-family:"Baloo Bhaijaan 2","Cairo",system-ui,sans-serif;font-size:1rem;margin:0 0 6px;color:#3B2C1F}
@@ -81,4 +95,6 @@
   .try-out{font-size:.8rem;max-height:240px}
   .try-err{padding:12px}
   .try-err-code{font-size:.76rem}
+  .try-fix-code{font-size:.76rem}
+  .try-apply{display:block;width:calc(100% - 24px);text-align:center}
 }
