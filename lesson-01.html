@@ -32,6 +32,7 @@
         <a href="courses.html"><span class="n">🎓</span><span>الكورسات</span></a>
         <a href="my-courses.html"><span class="n">📚</span><span>دروسي</span></a>
         <a href="favorites.html"><span class="n">★</span><span>المفضلة</span></a>
+        <a href="projects.html"><span class="n">🏗️</span><span>المشاريع الكبيرة</span></a>
         <a href="settings.html"><span class="n">⚙️</span><span>الإعدادات</span></a></nav></details>
     <div class="mk-logo"><a href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى"><img src="assets/mock/logo.webp" alt="برمجة في دقيقة by Omar Hani" width="190" height="52"></a><span class="mk-coach"><i>المدرب</i><b>عمر هاني</b></span></div>
     <button class="mk-user user-chip" id="authBtn" type="button"><span class="mk-av"><img src="assets/mock/avatar.png" alt="" width="44" height="44" id="mkAv"></span><span class="mk-ut"><small id="mkHi">أهلاً بك</small><b id="authName">دخول بجوجل</b><em id="mkLevel" hidden></em></span></button>
@@ -52,6 +53,13 @@
   <div id="lesson-body">
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>شرح الدرس</b></div><p class="panel-body">البرمجة ببساطة إنك بتكتب أوامر بلغة الكمبيوتر بيفهمها، وهو بينفّذها بالترتيب: أول سطر، وبعده اللي بعده، لحد آخر سطر. مش سحر ومش عبققرية؛ هي وصفة مكتوبة بدقة. لو الوصفة سليمة ومرتّبة، النتيجة تطلع زي ما انت عايز بالظبط.</p></div>
+  
+  <section class="field-intro" id="fieldIntro">
+    <div class="fi-head"><span class="fi-ic">🐍</span><h2>قبل ما نبدأ: يعني إيه بايثون؟</h2></div>
+    <p>بايثون لغة برمجة بتتكلم بيها مع الكمبيوتر بأوامر واضحة، والكمبيوتر ينفّذها بالترتيب. مش سحر ومش ذكاء خاص: سطر أوامر، وسطر نتيجة.</p>
+    <p>الكورس ده ماشي من أول «اطبع كلمة» لحد ما تبني برنامج بملفات وقواعد بيانات وواجهة. كل مستوى بيبني على اللي قبله، ومفيش مستوى بيتخطّى.</p>
+    <ul><li>إيه اللي البرمجة بتحلّه في الشغل الحقيقي</li><li>إزاي تفكّر قبل ما تكتب كود</li><li>إزاي تختبر الكود وتعرف غلطه بنفسك</li></ul>
+  </section>
   <section class="read">
   <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>إيه اللي بيحصل لما بتكتب كود؟</b></div><div class="lcard-body">    <p>الكمبيوتر ذكي في الحساب والسرعة، وغبي جدًا في الفهم. مش هيفهم «اعمل لي حاجة حلوة» ولا «ظبّط الشغل ده». لازم تقوله بالخطوة: اطبع ده، اجمع الرقمين دول، لو الحاجة دي حصلت اعمل كذا. كل اللي هتتعلمه في الكورس ده هو إزاي تكتب الخطوات دي بلغة اسمها بايثون.</p>
     <p>أي برنامج بيمر بتلات مراحل. الأول بتكتب الكود في ملف، وامتداده في بايثون .py. التاني بايثون بيقرأ الملف سطر سطر ويترجمه لتعليمات يفهمها المعالج. التالت الكمبيوتر بينفّذ التعليمات ويوريك النتيجة على الشاشة، أو يحفظها في ملف، أو يبعتها على النت. انت في الكورس ده هتكتب الكود وتشغّله وتشوف الناتج قدامك في نفس الصفحة.</p>
@@ -266,5 +274,6 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="courses-ui.js?v=3"></script>
 <script src="course-data.js?v=4"></script>
 <script src="coursework.js?v=2"></script>
+<script src="level-band.js?v=1"></script>
 </body>
 </html>

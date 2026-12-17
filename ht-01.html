@@ -32,6 +32,7 @@
         <a href="courses.html"><span class="n">🎓</span><span>الكورسات</span></a>
         <a href="my-courses.html"><span class="n">📚</span><span>دروسي</span></a>
         <a href="favorites.html"><span class="n">★</span><span>المفضلة</span></a>
+        <a href="projects.html"><span class="n">🏗️</span><span>المشاريع الكبيرة</span></a>
         <a href="settings.html"><span class="n">⚙️</span><span>الإعدادات</span></a></nav></details>
     <div class="mk-logo"><a href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى"><img src="assets/mock/logo.webp" alt="برمجة في دقيقة by Omar Hani" width="190" height="52"></a><span class="mk-coach"><i>المدرب</i><b>عمر هاني</b></span></div>
     <button class="mk-user user-chip" id="authBtn" type="button"><span class="mk-av"><img src="assets/mock/avatar.png" alt="" width="44" height="44" id="mkAv"></span><span class="mk-ut"><small id="mkHi">أهلاً بك</small><b id="authName">دخول بجوجل</b><em id="mkLevel" hidden></em></span></button>
@@ -52,6 +53,13 @@
   <div id="lesson-body">
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">يعني إيه HTML؟ وأول صفحة ليك</h1></div><p class="panel-body">HTML هي الهيكل: بتقول للمتصفح إيه العنوان، إيه الفقرة، إيه الصورة. من غيرها المتصفح مش شايف غير نص مسطّح.</p></div>
+  
+  <section class="field-intro" id="fieldIntro">
+    <div class="fi-head"><span class="fi-ic">🌐</span><h2>قبل ما نبدأ: يعني إيه HTML وCSS؟</h2></div>
+    <p>HTML هو هيكل الصفحة: العناصر والكلام والصور. CSS هي الشكل: الألوان والمسافات والترتيب. الاتنين هما أي موقع بتشوفه.</p>
+    <p>الكورس بيبني الصفحة من الصفر: عنوان، نص، صورة، فورم، وبعدها تنسيق كامل يشتغل على الموبايل والكمبيوتر.</p>
+    <ul><li>إزاي الصفحة بتترتب فعليًا</li><li>إزاي تخلي الشكل يظبط على أي شاشة</li><li>إزاي تقرا كود موقع موجود وتعدّله</li></ul>
+  </section>
   <section class="read">
   <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>المتصفح بيعمل إيه بالملف</b></div><div class="lcard-body"><p>أي صفحة ويب بتفتحها، من أول صفحة بحث لحد أضخم موقع، هي في الأصل ملف نصّي فيه وسوم. المتصفح بيقرا الملف، بيبني منه شجرة عناصر اسمها DOM، وبعدين بيرسم الشجرة على الشاشة. يعني اللي بتكتبه هو اللي المتصفح بيفهمه بالظبط، مفيش سحر في النص.</p><p>الرحلة أربع خطوات بتتكرر مع كل صفحة:</p><ul class="body-list">
         <li><b>التحميل:</b> المتصفح بيجيب ملف HTML من السيرفر، ومعاه ملفات CSS وJavaScript لو الصفحة بتستدعيهم.</li>
@@ -219,5 +227,6 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="path-ui.js?v=1"></script>
 <script src="shell.js?v=16"></script>
 <script src="ht-run.js?v=1"></script>
+<script src="level-band.js?v=1"></script>
 </body>
 </html>

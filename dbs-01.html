@@ -33,6 +33,7 @@
         <a href="my-courses.html"><span class="n">📚</span><span>دروسي</span></a>
         <a href="favorites.html"><span class="n">★</span><span>المفضلة</span></a>
         <a href="tools.html"><span class="n">⌘</span><span>أدوات المبرمج</span></a>
+        <a href="projects.html"><span class="n">🏗️</span><span>المشاريع الكبيرة</span></a>
         <a href="settings.html"><span class="n">⚙️</span><span>الإعدادات</span></a></nav></details>
     <div class="mk-logo"><a href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى"><img src="assets/mock/logo.webp" alt="برمجة في دقيقة by Omar Hani" width="190" height="52"></a><span class="mk-coach"><i>المدرب</i><b>عمر هاني</b></span></div>
     <button class="mk-user user-chip" id="authBtn" type="button"><span class="mk-av"><img src="assets/mock/avatar.png" alt="" width="44" height="44" id="mkAv"></span><span class="mk-ut"><small id="mkHi">أهلاً بك</small><b id="authName">دخول بجوجل</b><em id="mkLevel" hidden></em></span></button>
@@ -72,6 +73,13 @@ ol.steps li::marker{color:var(--mk-cy);font-weight:700}
   <div class="tabpanel is-active" data-tab="sharh">
 <div class="nw-lang" id="nwLang"><button type="button" data-lang="ar" class="on">العربية</button><button type="button" data-lang="en">English</button></div>  <div data-l="ar">
     <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">يعني إيه قاعدة بيانات</h1></div><p class="panel-body">قاعدة البيانات مش ملف إكسل كبير. هي نظام بيضمن إن البيانات صح، ومش بتتكرر، وبتلاقيها بسرعة، ومحدش بيغيّرها من غير صلاحية.</p><div class="nw-tools"><b>الأدوات / Tools:</b><span>PostgreSQL </span><span> Supabase </span><span> pgAdmin</span></div></div>
+  
+  <section class="field-intro" id="fieldIntro">
+    <div class="fi-head"><span class="fi-ic">🗃️</span><h2>قبل ما نبدأ: يعني إيه قواعد البيانات؟</h2></div>
+    <p>قاعدة البيانات مكان منظم للبيانات، بتسألها سؤال وتاخد إجابة في لحظة، من غير ما تفتح ملفات وتدوّر بنفسك.</p>
+    <p>الكورس عن الجداول والعلاقات والاستعلامات، وبعدها السرعة، والحماية، والنسخ الاحتياطي.</p>
+    <ul><li>إزاي تصمّم جدول مش هتندم عليه</li><li>إزاي تكتب استعلام سريع</li><li>إزاي تحمي البيانات من الضياع</li></ul>
+  </section>
   <section class="read">
   <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>ليه مش إكسل</b></div><div class="lcard-body">    <p>إكسل بيسمح بصفين لنفس العميل، بتاريخ غلط، وبعمود فاضي. قاعدة البيانات بتسمح بالقيود (constraints) اللي بتمنع ده. وكمان بتخدم آلاف المستخدمين في نفس الوقت.</p>
 </div></section>
@@ -261,5 +269,6 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="path.js?v=1"></script>
 <script src="path-ui.js?v=1"></script>
 <script src="shell.js?v=6"></script>
+<script src="level-band.js?v=1"></script>
 </body>
 </html>

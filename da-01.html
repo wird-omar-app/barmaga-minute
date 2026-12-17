@@ -32,6 +32,7 @@
         <a href="courses.html"><span class="n">🎓</span><span>الكورسات</span></a>
         <a href="my-courses.html"><span class="n">📚</span><span>دروسي</span></a>
         <a href="favorites.html"><span class="n">★</span><span>المفضلة</span></a>
+        <a href="projects.html"><span class="n">🏗️</span><span>المشاريع الكبيرة</span></a>
         <a href="settings.html"><span class="n">⚙️</span><span>الإعدادات</span></a></nav></details>
     <div class="mk-logo"><a href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى"><img src="assets/mock/logo.webp" alt="برمجة في دقيقة by Omar Hani" width="190" height="52"></a><span class="mk-coach"><i>المدرب</i><b>عمر هاني</b></span></div>
     <button class="mk-user user-chip" id="authBtn" type="button"><span class="mk-av"><img src="assets/mock/avatar.png" alt="" width="44" height="44" id="mkAv"></span><span class="mk-ut"><small id="mkHi">أهلاً بك</small><b id="authName">دخول بجوجل</b><em id="mkLevel" hidden></em></span></button>
@@ -52,6 +53,13 @@
   <div id="lesson-body">
   <div class="tabpanel is-active" data-tab="sharh">
     <div class="panel learn"><div class="panel-head"><span>💡</span><h1 class="lesson-h1">يعني إيه تحليل بيانات؟ السؤال قبل الملف</h1></div><p class="panel-body">التحليل مش رسومات حلوة. التحليل إنك تجاوب سؤال بقرار. المستوى ده بيعلّمك تسأل السؤال الصح قبل ما تفتح أي ملف.</p></div>
+  
+  <section class="field-intro" id="fieldIntro">
+    <div class="fi-head"><span class="fi-ic">📊</span><h2>قبل ما نبدأ: يعني إيه تحليل البيانات؟</h2></div>
+    <p>تحليل البيانات مش رسومات حلوة. التحليل إنك تجاوب سؤال بقرار: الرقم ده معناه إيه، وإيه اللي نعمله بسببه.</p>
+    <p>الكورس بيبدأ من السؤال، بعدين الملف، بعدين التنظيف، وبعدين الحساب والرسم، وآخر حاجة الحكاية اللي بتوصلها لصاحب القرار.</p>
+    <ul><li>إزاي تسأل سؤال ينفع يتجاوب من بيانات</li><li>إزاي تعرف إن الرقم اللي طلع صح ومفيد</li><li>إزاي تعرض النتيجة لقرار، مش لصورة</li></ul>
+  </section>
   <section class="read">
   <section class="lcard "><div class="lcard-head"><span class="lc-ic">📖</span><b>السؤال اللي ينفع</b></div><div class="lcard-body"><p>قبل أي كود أو رسم، فيه سؤال. لو السؤال مش واضح، أي رقم هتطلعه هيكون صح حسابيًا ومش مفيد. المستوى ده عن ترتيب الشغل: سؤال ← بيانات ← تنظيف ← حساب ← توصية.</p><p>«المبيعات نزلت ليه؟» مش سؤال تحليلي: واسع، ومفيش رقم يجاوبه. السؤال اللي ينفع بيقول مين، وفين، وإمتى، وقد إيه: «مبيعات فرع المعادي نزلت قد إيه من مارس لأبريل؟ والنزول جاي من قلة عدد الفواتير ولا من قلة قيمة الفاتورة؟»</p><p>ده سؤال ينفّذ، وله إجابة رقمية، وبيترتب عليه فعل مختلف في كل حالة: لو المشكلة في عدد الفواتير، الحل تسويق وزيارات. لو في قيمة الفاتورة، الحل عرض البيع (upsell) والأسعار.</p><h3 class="sub">مثال: نفكّك النزول</h3><p>الإجمالي = عدد الفواتير × متوسط الفاتورة. لما تفكّك النزول على العاملين، بتعرف توصيتك منين:</p></div></section>
   <section class="lcard cc"><div class="lcard-head"><span class="lc-ic">🧪</span><b>مثال عملي</b></div><div class="lcard-body"><pre class="snippet" dir="ltr"><code>march = {&quot;invoices&quot;: 400, &quot;total&quot;: 80000}
@@ -253,5 +261,6 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="courses-ui.js?v=3"></script>
 <script src="da-data.js?v=ff807d14"></script>
 <script src="coursework.js?v=2"></script>
+<script src="level-band.js?v=1"></script>
 </body>
 </html>
