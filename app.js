@@ -286,13 +286,57 @@
     });
   }
 
-  /* ---------- multiple-choice quiz ---------- */
+  /* ---------- multiple-choice quiz ----------
+     قواعد أومر: ٣ محاولات كحد أقصى، الصح أخضر والغلط أحمر، درجة ونسبة،
+     ومفيش تعديل بعد التسليم لحد ما يضغط «محاولة تانية». لو كله صح خلاص. */
   function initQuiz(root) {
     var btn = root.querySelector('.quiz-submit');
     var fb = root.querySelector('.quiz-fb');
     if (!btn || !fb) return;
     var lessonN = +root.getAttribute('data-lesson');
+    var KEY = 'bm_quiz_try_' + lessonN;
+    var KEY_DONE = 'bm_quiz_done_' + lessonN;
+    var MAX = 3;
+    var tries = 0, done = false;
+    try {
+      tries = parseInt(localStorage.getItem(KEY) || '0', 10) || 0;
+      done = localStorage.getItem(KEY_DONE) === '1';
+    } catch (e) {}
+
+    var again = document.createElement('button');
+    again.type = 'button';
+    again.className = 'btn quiz-again';
+    again.textContent = 'محاولة تانية';
+    again.hidden = true;
+    again.addEventListener('click', function () {
+      Array.prototype.forEach.call(root.querySelectorAll('.q'), function (q) {
+        q.classList.remove('ok', 'bad');
+        Array.prototype.forEach.call(q.querySelectorAll('label'), function (l) { l.classList.remove('opt-ok', 'opt-bad'); });
+        Array.prototype.forEach.call(q.querySelectorAll('input[type=radio]'), function (i) { i.checked = false; i.disabled = false; });
+        var why = q.querySelector('.q-why'); if (why) why.hidden = true;
+      });
+      fb.className = 'feedback quiz-fb';
+      fb.textContent = '';
+      again.hidden = true;
+      btn.disabled = false;
+      btn.hidden = false;
+    });
+    btn.parentNode.insertBefore(again, btn.nextSibling);
+
+    function lock() {
+      Array.prototype.forEach.call(root.querySelectorAll('input[type=radio]'), function (i) { i.disabled = true; });
+      btn.disabled = true;
+      btn.hidden = true;
+    }
+
+    if (done) {
+      fb.className = 'feedback quiz-fb show ok';
+      fb.textContent = 'خلصت الكويز ده بنجاح — كل الإجابات صح. مش محتاج تعيده.';
+      lock();
+    }
+
     btn.addEventListener('click', function () {
+      if (done) return;
       var qs = root.querySelectorAll('.q');
       var right = 0, answered = 0;
       Array.prototype.forEach.call(qs, function (q) {
@@ -300,25 +344,46 @@
         var picked = q.querySelector('input[type=radio]:checked');
         var why = q.querySelector('.q-why');
         q.classList.remove('ok', 'bad');
-        if (why) why.hidden = false;
+        Array.prototype.forEach.call(q.querySelectorAll('label'), function (l) { l.classList.remove('opt-ok', 'opt-bad'); });
+        if (why) why.hidden = true;
         if (!picked) { q.classList.add('bad'); return; }
         answered++;
-        if (+picked.value === a) { right++; q.classList.add('ok'); }
-        else q.classList.add('bad');
+        var labels = q.querySelectorAll('label');
+        if (+picked.value === a) {
+          right++;
+          q.classList.add('ok');
+          if (labels[a]) labels[a].classList.add('opt-ok');
+        } else {
+          q.classList.add('bad');
+          if (labels[+picked.value]) labels[+picked.value].classList.add('opt-bad');
+          if (labels[a]) labels[a].classList.add('opt-ok');
+          if (why) why.hidden = false;
+        }
       });
       if (answered < qs.length) {
         fb.className = 'feedback quiz-fb show bad';
         fb.textContent = 'جاوب على كل الأسئلة الأول (' + answered + ' من ' + qs.length + ').';
         return;
       }
+      tries += 1;
+      try { localStorage.setItem(KEY, String(tries)); } catch (e) {}
+      var pct = Math.round(right / qs.length * 100);
+      var score = right + ' من ' + qs.length + ' — ' + pct + '%';
       if (right === qs.length) {
+        done = true;
+        try { localStorage.setItem(KEY_DONE, '1'); } catch (e) {}
         fb.className = 'feedback quiz-fb show ok';
-        fb.textContent = 'تمام! كل الإجابات صح. الدرس خلص واللي بعده اتفتح.';
+        fb.textContent = 'تمام! كل الإجابات صح (' + score + '). الدرس خلص واللي بعده اتفتح.';
+        lock();
         if (window.BM_onQuizPassed) window.BM_onQuizPassed(lessonN);
-      } else {
-        fb.className = 'feedback quiz-fb show bad';
-        fb.textContent = 'عندك ' + right + ' صح من ' + qs.length + '. اقرأ التفسير تحت كل سؤال وجرّب تاني.';
+        return;
       }
+      lock();
+      var left = MAX - tries;
+      fb.className = 'feedback quiz-fb show bad';
+      fb.textContent = 'درجتك ' + score + '. الإجابة الصح بالأخضر والغلط بالأحمر، واقرأ التفسير تحت كل سؤال غلط.' +
+        (left > 0 ? ' فاضل لك ' + left + ' محاولة.' : ' دي كانت آخر محاولة في الكويز.');
+      if (left > 0) again.hidden = false;
     });
   }
 

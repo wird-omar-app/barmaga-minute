@@ -1131,3 +1131,11 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{
 .bd span{font-size:10.5px;line-height:1.3;color:#7a6647;font-weight:600}
 .bd:active img{transform:scale(.94)}
 @media(max-width:360px){.bd-strip{gap:10px 6px}.bd span{font-size:9.5px}}
+
+/* كويز: الصح أخضر والغلط أحمر بعد التسليم، ومفيش تعديل لحد «محاولة تانية» */
+.quiz .q-opts label.opt-ok{border-color:#2E7D4F!important;background:#EAF6EE!important}
+.quiz .q-opts label.opt-ok span{color:#1F5C39!important;font-weight:700}
+.quiz .q-opts label.opt-bad{border-color:#B3261E!important;background:#FDECEA!important}
+.quiz .q-opts label.opt-bad span{color:#8C1D18!important}
+.quiz .q-opts input[disabled]+span{opacity:1}
+.quiz-again{margin-top:10px}
