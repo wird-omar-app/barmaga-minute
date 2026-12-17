@@ -1,0 +1,16 @@
+.gz{margin:16px 0;padding:14px;border:1.5px solid #3B2C1F;border-radius:14px;background:#FFF9EA}
+.gz-q{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;font:600 13.5px/1.5 "Cairo",system-ui,sans-serif;color:#3B2C1F}
+.gz-timer{flex:0 0 auto;min-width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#BE5527;color:#FFF9EA;font:700 15px/1 "Cairo",sans-serif}
+.gz.done .gz-timer{background:#2E7D4F}
+.gz pre{margin:0;padding:12px;border-radius:10px;background:#FBF2DE;border:1px dashed #D8C7A6;overflow-x:auto;direction:ltr;text-align:left;font:13px/1.6 "Courier New",monospace;color:#2b2116}
+.gz-out{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#EFE6D2;border:1px solid #C9B79A;font:600 13px/1.7 "Courier New",monospace;color:#2E7D4F;direction:ltr;text-align:left;white-space:pre-wrap}
+.gz-out[hidden]{display:none}
+.gz-hint{margin:8px 0 0;font:500 11.5px/1.6 "Cairo",sans-serif;color:#8A7561}
+.gz-btn{margin-top:10px;padding:8px 14px;border-radius:10px;border:1.5px solid #BE5527;background:#FFF3E9;color:#BE5527;font:600 12.5px/1.4 "Cairo",sans-serif;cursor:pointer}
+.gz-btn:active{background:#BE5527;color:#FFF9EA}
+@media(max-width:380px){.gz{padding:11px}.gz pre{font-size:12px}}
+/* فيديو المستوى لسه بيتصوّر: صندوق فاتح مقروء */
+.video-note{background:#FFF3E9;border:1.5px dashed #BE5527;border-radius:14px;color:#8A4A22;
+  font:600 13px/1.8 "Cairo",system-ui,sans-serif;padding:16px;text-align:center;margin:0 0 14px}
+/* مفيش فيديو لسه: اخفي بقايا مشغل الفيديو الفاضي */
+.player .video{display:none}
