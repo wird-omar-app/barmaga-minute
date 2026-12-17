@@ -155,6 +155,34 @@ print(&quot;app -&gt; mypkg.report -&gt; mypkg.grades&quot;)</code></pre>
       <ul class="body-list"><li><b>اسم ملف زي وحدة جاهزة</b> (random.py أو json.py) — بيداري على الوحدة الحقيقية وتطلع أخطاء غريبة.</li><li><b>استيراد دائري</b> — ملفين بيستوردوا بعض.</li><li><b>كود بيتنفّذ وقت الاستيراد</b> — طباعة أو قراءة ملف في أعلى الوحدة.</li><li><b>from x import *</b> — بتلوّث الأسماء ومش هتعرف مصدر أي اسم.</li></ul>
       <h3 class="sub">تمارين المستوى</h3>
       <p>١) اعمل ملف <code dir="ltr">calc.py</code> فيه جمع وقسمة آمنة، وملف <code dir="ltr">main.py</code> بيستخدمهم. ٢) ضيف للـmain حماية <code dir="ltr">__main__</code>، وجرّب تستورد calc من ملف تالت وشوف مفيش طباعة. ٣) اقرا ملف JSON واطبعه بـensure_ascii=False.</p>
+      <h3 class="sub">ترتيب الاستيراد: عادة بتفرق</h3>
+      <p>الترتيب المتعارف عليه: وحدات بايثون القياسية، بعدها مكتبات خارجية، بعدها ملفات مشروعك. الفصل بينهم بسطر فاضي بيخليك تعرف بسرعة إيه جاي من بره.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>import json
+import os
+
+import sqlite3
+
+from deep import DEEP
+
+print(len(DEEP) &gt; 0)</code></pre>
+  <p class="gz-out" hidden>True</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">إعادة التحميل والتعديل</h3>
+      <p>بايثون بتحمّل الوحدة مرة واحدة في التشغيل. لو عدّلت الملف وانت شغال في نفس الجلسة، التعديل مش هيظهر إلا لو أعدت التشغيل أو استخدمت importlib.reload. ده مش عيب، ده بيوفر وقت في المشاريع الكبيرة.</p>
+      <h3 class="sub">مسارات الاستيراد</h3>
+      <p>بايثون بتدوّر على الملفات في المجلد الحالي وفي مسارات sys.path. علشان كده لما تشغّل من مجلد مختلف، استيراد ملفاتك بيفشل. الحل: شغّل من جذر المشروع، أو استخدم حزمة بشكل صحيح.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>import sys
+print(len(sys.path) &gt; 0)</code></pre>
+  <p class="gz-out" hidden>True</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
     </section>
   </section>
   </div>

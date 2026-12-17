@@ -180,6 +180,50 @@ print(list(even_only(squares(nums()))))</code></pre>
       <p>لو محتاج ترجع للعناصر أكتر من مرة، أو محتاج طول، أو العناصر قليلة — list أبسط وأسرع. المولد للمرات الواحدة والبيانات الكبيرة. الاختيار مش أخلاقي، هو حسب الاستخدام.</p>
       <h3 class="sub">خطأ شائع في الأنابيب</h3>
       <p>لو كل مرحلة بتعمل list جوه، انت خسرت فايدة المولد وخزّنت كل حاجة في الذاكرة. خلي كل مرحلة <code dir="ltr">yield</code> من غير ما تجمّع، واجمع في الآخر مرة واحدة.</p>
+      <h3 class="sub">المولدات والتعبيرات: فرق صغير في الشكل</h3>
+      <p><code dir="ltr">[x for x in data]</code> list، و<code dir="ltr">(x for x in data)</code> مولد. قوس واحد بيفرق بين تحميل كل حاجة وعدم تحميل أي حاجة.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>a = [x for x in range(3)]
+b = (x for x in range(3))
+print(type(a).__name__, type(b).__name__)</code></pre>
+  <p class="gz-out" hidden>list generator</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">إرسال قيم لمولد</h3>
+      <p>فيه شكل متقدم: المولد بيستقبل قيمة من برة بـsend. مش محتاجه في ٩٩٪ من الشغل، بس اعرف إنه موجود عشان لو شفته في كود حد تفهمه.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>def echo():
+    got = None
+    while True:
+        got = yield got
+
+g = echo()
+next(g)
+print(g.send(&quot;أهلاً&quot;))</code></pre>
+  <p class="gz-out" hidden>أهلاً</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">إزاي تعرف مولد من أول نظرة</h3>
+      <p>لو الدالة فيها <code dir="ltr">yield</code>، فهي مولد — حتى لو مش مكتوب في اسمها. ولما تناديها، مش بتنفّذ أي حاجة: بترجع كائن، والشغل بيبدأ عند أول next.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>def gen():
+    print(&quot;بدأت&quot;)
+    yield 1
+
+g = gen()
+print(&quot;اتعمل&quot;)
+print(next(g))</code></pre>
+  <p class="gz-out" hidden>اتعمل
+بدأت
+1</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
     </section>
   </section>
   </div>

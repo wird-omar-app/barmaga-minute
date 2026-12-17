@@ -172,6 +172,35 @@ print(re.findall(r&quot;&lt;b&gt;.*?&lt;/b&gt;&quot;, text))</code></pre>
 </div>
       <h3 class="sub">نصيحة أخيرة</h3>
       <p>regex أداة قوية ومكلفة في القراءة. لو النمط بقى سطر طويل، قسّمه لأسطر بـ<code dir="ltr">re.VERBOSE</code> أو اكتب دالة عادية. الكود اللي حد تاني يقدر يقراه أهم من الكود القصير.</p>
+      <h3 class="sub">تنضيف نص عربي</h3>
+      <p>النصوص العربية اللي بتيجي من المستخدمين فيها تشكيل ومسافات غريبة وحروف متشابهة. لو بتبحث أو تقارن، نظّف الأول: شيل التشكيل، وحّد المسافات، وشيل المسافات الطرفية.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>import re
+
+t = &quot;  عُمَر   هاني &quot;
+clean = re.sub(r&quot;[\u064B-\u0652]&quot;, &quot;&quot;, t)
+clean = re.sub(r&quot;\s+&quot;, &quot; &quot;, clean).strip()
+print(clean)</code></pre>
+  <p class="gz-out" hidden>عمر هاني</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">اختبار النمط قبل استخدامه</h3>
+      <p>قبل ما تحط نمط في الكود، جرّبه على ٥ حالات في الطرفية: حالة صح، حالة غلط، حالة حدّية، حالة فاضية، وحالة فيها مسافات. خمس دقايق بتمنع نمط بيقبل أي حاجة.</p>
+      <h3 class="sub">من التعبير النمطي للفهم</h3>
+      <p>النمط اللي بتكتبه بيبقى أسهل في القراءة لو سمّيت أجزاءه. مثال: نمط التاريخ مش سطر غامض — هو أربع أرقام، شرطة، شهرين، شرطة، يومين. اكتبه بالشكل ده وبعدها حوّله لكود.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>import re
+
+pattern = r&quot;(?P&lt;year&gt;\d{4})-(?P&lt;month&gt;\d{2})-(?P&lt;day&gt;\d{2})&quot;
+m = re.match(pattern, &quot;2026-12-18&quot;)
+print(m.group(&quot;year&quot;), m.group(&quot;day&quot;))</code></pre>
+  <p class="gz-out" hidden>2026 18</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
     </section>
   </section>
   </div>

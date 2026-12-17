@@ -179,6 +179,34 @@ print(cairo.hour)</code></pre>
 </div>
       <h3 class="sub">تنسيق التاريخ للعرض</h3>
       <p>العرض مش التخزين. خزّن التاريخ كـISO (سنة-شهر-يوم) عشان الترتيب يبقى صح، واعرض للمستخدم بالشكل اللي يفهمه. لو خزّنت «١٨/١٢/٢٠٢٦» هتلاقي نفسك بتعمل محلل نصي لكل حاجة بعدين.</p>
+      <h3 class="sub">التوقيت في التطبيق اللي بيشتغل أوفلاين</h3>
+      <p>التطبيق على الموبايل بيشتغل من غير نت، فالوقت المحلي بيجي من الجهاز. لو المستخدم غيّر ساعة التليفون، الحسابات بتتغير. علشان كده المواعيد الحرجة بتتأكد من السيرفر لما يبقى فيه اتصال.</p>
+      <h3 class="sub">عداد مدة: من الآن لحد وقت معين</h3>
+      <p>لحساب «باقي كام»: اطرح الوقت الحالي من الموعد، وخد الثواني، وقسّم. خد بالك من الإشارة: لو الموعد فات، الفرق سالب — ودي حالة لازم تتعامل معاها بوضوح.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>from datetime import datetime
+
+deadline = datetime(2026, 12, 18, 21, 0)
+now = datetime(2026, 12, 18, 19, 30)
+left = deadline - now
+print(int(left.total_seconds() // 60), &quot;دقيقة&quot;)</code></pre>
+  <p class="gz-out" hidden>90 دقيقة</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">الأسابيع والشهور</h3>
+      <p>الأسابيع سهلة: ٧ أيام ثابتة. الشهور لأ: ٢٨ لـ٣١. لو محتاج «بعد شهر»، لازم تحسب بالسنة والشهر وتظبط اليوم لو الشهر أقصر — مش timedelta(days=30).</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>from datetime import date
+
+d = date(2026, 1, 31)
+print(d.replace(month=2, day=28))</code></pre>
+  <p class="gz-out" hidden>2026-02-28</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
     </section>
   </section>
   </div>

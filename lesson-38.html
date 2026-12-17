@@ -163,6 +163,47 @@ print(&quot;تمام&quot;)</code></pre>
       <p>لو حطيت ٥٠ سطر جوه try، هتخفي أي خطأ منهم كلهم في نفس المكان، ومش هتعرف مصدره. القاعدة: try حوالين السطر اللي متوقع منه الخطأ بس، وبعدين كمّل الشغل العادي برة.</p>
       <h3 class="sub">تمارين المستوى</h3>
       <p>١) اكتب دالة <code dir="ltr">safe_div(a, b)</code> ترجع الناتج، أو None لو المقام صفر. ٢) اكتب دالة بتقرا رقم من المستخدم وتعيد السؤال ٣ مرات بعدها ترفع خطأ. ٣) اكتب دالة <code dir="ltr">parse_row(row)</code> بتحوّل صف CSV لأرقام، وترفض الصف برسالة واضحة لو فيه عمود مش رقم.</p>
+      <h3 class="sub">أخطاء متعددة في نفس المكان</h3>
+      <p>لو مكان واحد ممكن يطلع منه أكتر من نوع خطأ، امسك كل واحد برسالة مختلفة. المستخدم مش محتاج يعرف اسم الخطأ، محتاج يعرف يعمل إيه.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>def load_user(data):
+    try:
+        return {&quot;name&quot;: data[&quot;name&quot;], &quot;age&quot;: int(data[&quot;age&quot;])}
+    except KeyError as e:
+        return &quot;ناقص حقل: &quot; + str(e)
+    except ValueError:
+        return &quot;العمر لازم يكون رقم&quot;
+
+print(load_user({&quot;name&quot;: &quot;عمر&quot;, &quot;age&quot;: &quot;x&quot;}))
+print(load_user({&quot;age&quot;: 30}))</code></pre>
+  <p class="gz-out" hidden>العمر لازم يكون رقم
+ناقص حقل: &#x27;name&#x27;</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">استثناء مخصص</h3>
+      <p>لما يكون عندك قواعد خاصة بشغلك، اعمل نوع خطأ بنفسك. ده بيخلي الكود اللي فوق يمسك أخطاء شغلك بس، مش أي خطأ عام.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>class InsufficientFunds(Exception):
+    pass
+
+def withdraw(balance, amount):
+    if amount &gt; balance:
+        raise InsufficientFunds(&quot;الرصيد مش كفاية&quot;)
+    return balance - amount
+
+try:
+    withdraw(10, 50)
+except InsufficientFunds as e:
+    print(&quot;مرفوض:&quot;, e)</code></pre>
+  <p class="gz-out" hidden>مرفوض: الرصيد مش كفاية</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">متسيبش الخطأ يختفي</h3>
+      <p>لو مسكت خطأ وقررت تكمّل، سجّله على الأقل. الخطأ اللي بيختفي بصمت هو أغلى بق في الشغل، لأنك بتشوف نتيجته بعد أسبوع من غير أي أثر.</p>
     </section>
   </section>
   </div>

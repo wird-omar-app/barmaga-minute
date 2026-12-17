@@ -183,6 +183,49 @@ print(es[0])</code></pre>
       <ul class="body-list"><li><b>نسيان self</b> في تعريف الميثود — TypeError وقت النداء.</li><li><b>list أو dict كخاصية على الكلاس</b> — بتتشارك بين النسخ؛ حطها في __init__.</li><li><b>كلاس لكل حاجة</b> — لو الكلاس مالوش بيانات ولا قواعد، خليه دالة.</li><li><b>تعديل self من برة الكلاس</b> في كل مكان — بيضيّع فايدة القواعد؛ اعمل ميثود.</li></ul>
       <h3 class="sub">تمارين المستوى</h3>
       <p>١) اعمل كلاس <code dir="ltr">Book</code> فيه عنوان وعدد صفحات، وميثود <code dir="ltr">is_long()</code> ترجع True لو أكتر من ٣٠٠. ٢) اعمل كلاس <code dir="ltr">Wallet</code> فيه إيداع وسحب، ويرفض السحب لو الرصيد مش كفاية برسالة عربي. ٣) اعمل كلاس <code dir="ltr">Student</code> فيه درجات، وميثود بترجع المتوسط، و__str__ بتطبع الاسم والمتوسط.</p>
+      <h3 class="sub">الخاصية المحسوبة: ميثود بتحسب مش بتخزن</h3>
+      <p>لو قيمة بتتحسب من غيرها (زي الإجمالي من الكمية والسعر)، متخزنهاش — احسبها في ميثود. كده مستحيل يبقى عندك إجمالي مش مطابق للبيانات.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>class Line:
+    def __init__(self, price, qty):
+        self.price = price
+        self.qty = qty
+
+    def total(self):
+        return self.price * self.qty
+
+l = Line(10, 3)
+print(l.total())</code></pre>
+  <p class="gz-out" hidden>30</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">التحقق في مكان واحد</h3>
+      <p>كل قاعدة (المبلغ أكبر من صفر، الاسم مش فاضي) تتكتب مرة واحدة في الكلاس. لو الكود اللي برة عدّل الخاصية على طول، القاعدة بتتكسر. علشان كده الميثودات هي الباب الرسمي للتعديل.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>class Account:
+    def __init__(self):
+        self.balance = 0
+
+    def deposit(self, amount):
+        if amount &lt;= 0:
+            raise ValueError(&quot;مبلغ غير صالح&quot;)
+        self.balance += amount
+        return self.balance
+
+a = Account()
+try:
+    a.deposit(-5)
+except ValueError as e:
+    print(e)</code></pre>
+  <p class="gz-out" hidden>مبلغ غير صالح</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">الكائن اللي بيتطبع بشكل مفيد</h3>
+      <p><code dir="ltr">__repr__</code> للمبرمج (شكل تقني يقدر يعيد بناء الكائن)، و<code dir="ltr">__str__</code> للمستخدم. لو مش عارف تختار، اكتب __repr__ الأول.</p>
     </section>
   </section>
   </div>

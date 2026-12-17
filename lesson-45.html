@@ -164,6 +164,22 @@ print(&quot;فهرس تمام&quot;)</code></pre>
   <button class="gz-btn" type="button">وريني الناتج</button>
   <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
 </div>
+      <h3 class="sub">نسخة احتياطية: سطر واحد</h3>
+      <p>قاعدة البيانات ملف. يعني النسخة الاحتياطية نسخ ملف — لكن بس لما تكون مقفولة أو باستخدام واجهة النسخ الرسمية، وإلا ممكن تاخد نسخة نصها مش مكتوب.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>import sqlite3, shutil
+
+con = sqlite3.connect(&quot;school.db&quot;)
+con.backup(sqlite3.connect(&quot;school.bak&quot;))
+con.close()
+print(&quot;نسخة جاهزة&quot;)</code></pre>
+  <p class="gz-out" hidden>نسخة جاهزة</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">الاستعلام اللي بيبطّأ كل حاجة</h3>
+      <p><code dir="ltr">SELECT *</code> على جدول كبير جوه حلقة هو أشهر سبب لبرنامج بطيء. اسأل مرة واحدة، وخد اللي محتاجه، ولف على النتيجة في بايثون.</p>
     </section>
   </section>
   </div>

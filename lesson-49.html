@@ -176,6 +176,48 @@ print(report(clean_rows, skipped))</code></pre>
       <ul class="body-list"><li>البيانات مش نظيفة وانت اللي بتنضّفها.</li><li>كل خطوة دالة لوحدها — تقدر تختبرها وتعدّلها.</li><li>التقرير بيقول قرار، مش أرقام بس.</li><li>الصفوف المتخطّاة مذكورة، مش مخبّية.</li></ul>
       <h3 class="sub">تسليم المشروع</h3>
       <p>سلّم ٣ حاجات: الملف اللي شغّلت عليه، الكود مقسّم على دوال، والتقرير النهائي في ٥ سطور. ولو البيانات فيها مشكلة مش عارف تحلّها، اكتبها في التسليم — ده جزء من الشغل المحترف.</p>
+      <h3 class="sub">قرارات لازم تاخدها في التنظيف</h3>
+      <ul class="body-list"><li>الصف اللي فيه سعر ناقص: تتخطاه ولا تحسبه صفر؟ (التخطي أصدق)</li><li>الصف المكرر: تحسبه مرتين ولا مرة؟ (حدد القاعدة واكتبها)</li><li>التاريخ بصيغتين: توحّده ولا ترفضه؟ (وحّده لو تقدر)</li></ul>
+      <h3 class="sub">اكتب القاعدة في التقرير</h3>
+      <p>أي قرار في التنظيف لازم يظهر في التقرير. «تخطّينا ٣ صفوف سعرها ناقص» معلومة مهمة لصاحب القرار، مش تفصيلة تقنية.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>rules = [&quot;تخطّي الصفوف بسعر ناقص&quot;, &quot;حساب الصفوف المكررة مرة واحدة&quot;]
+print(len(rules), &quot;قواعد مطبقة&quot;)</code></pre>
+  <p class="gz-out" hidden>2 قواعد مطبقة</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
+      <h3 class="sub">التحقق بعينك قبل التسليم</h3>
+      <p>خد ٣ صفوف من الملف واحسب إجماليهم بإيدك. قارن مع البرنامج. لو الفرق موجود، فيه صف بيتحسب مرتين أو صف بيتخطى بالغلط — والوقت اللي هتصرفه هنا أرخص بكتير من تقرير غلط.</p>
+      <h3 class="sub">إيه اللي بيتسلّم في المشروع</h3>
+      <p>ثلاث حاجات: الملف اللي شغّلت عليه (أو عيّنة منه)، الكود، والتقرير. لو الكود ملف واحد ٣٠٠ سطر، ده مقبول في المشروع ده — لكن لازم يبقى فيه دوال واضحة مش سطر ورا سطر.</p>
+      <h3 class="sub">أخطاء التسليم</h3>
+      <ul class="body-list"><li>تقرير من غير أرقام محددة.</li><li>كود بيطبع كل خطوة ويغرق الشاشة.</li><li>تجاهل الصفوف الغلط من غير ذكرها.</li><li>توصية عامة زي «حسّن المبيعات» — لازم تكون محددة بالمنتج أو اليوم.</li></ul>
+      <h3 class="sub">لو الملف كبير جداً</h3>
+      <p>لو الملف ١٠٠ ألف صف، متقراهوش كله في list. اقرا سطر سطر، حدّث العدادات، واكتب النتيجة. الكود هيبقى أطول شوية، بس هيشتغل على أي حجم.</p>
+<div class="gz" data-ms="5000">
+  <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+  <pre dir="ltr"><code>def stream_totals(path):
+    from collections import defaultdict
+    by_item = defaultdict(float)
+    with open(path, encoding=&quot;utf-8&quot;) as f:
+        next(f, None)
+        for line in f:
+            parts = line.strip().split(&quot;,&quot;)
+            if len(parts) &lt; 4:
+                continue
+            try:
+                by_item[parts[1]] += int(parts[2]) * float(parts[3])
+            except ValueError:
+                continue
+    return dict(by_item)
+
+print(stream_totals.__name__)</code></pre>
+  <p class="gz-out" hidden>stream_totals</p>
+  <button class="gz-btn" type="button">وريني الناتج</button>
+  <p class="gz-hint">خد ٥ ثواني واقرا الكود في دماغك الأول — القراة دي هي مهارة المبرمج الحقيقية.</p>
+</div>
     </section>
   </section>
   </div>
