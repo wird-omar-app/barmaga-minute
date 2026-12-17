@@ -1139,3 +1139,14 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{
 .quiz .q-opts label.opt-bad span{color:#8C1D18!important}
 .quiz .q-opts input[disabled]+span{opacity:1}
 .quiz-again{margin-top:10px}
+
+/* ==== قفل شاشة الامتحان ==== */
+.ex-lockbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;padding:10px 14px;border-radius:14px;background:#0f172a;color:#fff;font-weight:700;position:sticky;top:0;z-index:5}
+.ex-lockbar .ex-clock{font-variant-numeric:tabular-nums;font-size:1.15rem;letter-spacing:.5px}
+.ex-lockbar .ex-clock.low{color:#fca5a5}
+.ex-lockbar .ex-exits{font-size:.85rem;opacity:.9}
+.ex-warn{display:none;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#fff7ed;border:1px solid #fdba74;color:#9a3412;font-weight:600;font-size:.9rem}
+.ex-warn.show{display:block}
+.ex-warn.bad{background:#fef2f2;border-color:#fca5a5;color:#991b1b}
+.ex-exitline{margin:10px 0 0;font-weight:700;color:#334155}
+#examQuiz .q-t,#examQuiz .q-opts,#examQuiz .ex-code{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}

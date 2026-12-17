@@ -117,7 +117,7 @@
     var fb = $('#examFb');
     var answered = Object.keys(state.picked).length;
     var totalQ = state.items.length || N;
-    if (answered < totalQ) {
+    if (answered < totalQ && !(window.BM_EXAM_LOCK && window.BM_EXAM_LOCK.voided())) {
       fb.className = 'feedback show bad';
       fb.textContent = 'جاوب على كل الأسئلة الأول (' + arNum(answered) + ' من ' + arNum(totalQ) + ').';
       return;
@@ -155,7 +155,7 @@
       state.passed = passed;
       fb.className = 'feedback show ' + (passed ? 'ok' : 'bad');
       fb.innerHTML = 'نتيجتك: <b>' + arNum(right) + ' من ' + arNum(N) + '</b>. ' +
-        (passed ? 'مبروك، نجحت في امتحان بناء الخبرات! 🎉' : 'محتاج ' + arNum(PASS) + ' صح عشان تنجح. المحاولة دي خلصت ومش هتتصحح تاني. تقدر تبدأ محاولة جديدة بعد ساعة، والحد ٣ محاولات في ٢٤ ساعة.');
+        (passed ? 'مبروك، نجحت في امتحان بناء الخبرات! 🎉' : 'محتاج ' + arNum(PASS) + ' صح عشان تنجح. المحاولة دي خلصت ومش هتتصحح تاني. تقدر تبدأ محاولة جديدة لو لسه عندك محاولة.');
       var retry = $('#examRetry');
       if (retry) retry.hidden = false;
       if (btn) { btn.disabled = passed; btn.textContent = 'إرسال الإجابة'; }

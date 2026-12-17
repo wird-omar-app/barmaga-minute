@@ -75,7 +75,7 @@
     out.push('<div class="score-chip"><img src="assets/art/trophy.svg" alt="" width="26" height="26"><span><small>النتيجة الحالية</small><b id="exScore">' + arNum(0) + ' نقطة</b></span></div>');
     out.push('<div class="ex-prog"><div class="ex-prog-row"><span class="ex-count">السؤال <b id="exQn">' + arNum(0) + '</b> / ' + arNum(N) + '</span><span class="ex-hint">أجب على جميع الأسئلة</span></div><div class="ex-bar"><i id="exBar"></i></div></div>');
     out.push('</div>');
-    out.push('<p class="ex-note">' + arNum(N) + ' سؤال. محتاج ' + arNum(PASS) + ' صح عشان تنجح. المحاولة مدتها ساعتين وبعدها بتتقفل، ولو ما نجحتش بتستنى ساعة قبل ما تبدأ تاني، والحد الأقصى ٣ محاولات في ٢٤ ساعة.</p>');
+    out.push('<p class="ex-note">' + arNum(N) + ' سؤال، والإجابات بتتسلّم كلها مرة واحدة. محتاج ' + arNum(PASS) + ' صح عشان تنجح. المحاولة مدتها ' + arNum(40) + ' دقيقة، ولك محاولتين بس. لو خرجت من التطبيق ٣ مرات المحاولة بتتلغي.');
     out.push('<ol class="q-list ex-list">');
     var letters = ['A', 'B', 'C', 'D', 'E', 'F'];
     state.items.forEach(function (it, qi) {
@@ -108,7 +108,7 @@
     var fb = $('#examFb');
     var answered = Object.keys(state.picked).length;
     var totalQ = state.items.length || N;
-    if (answered < totalQ) {
+    if (answered < totalQ && !(window.BM_EXAM_LOCK && window.BM_EXAM_LOCK.voided())) {
       fb.className = 'feedback show bad';
       fb.textContent = 'جاوب على كل الأسئلة الأول (' + arNum(answered) + ' من ' + arNum(totalQ) + ').';
       return;
@@ -153,9 +153,9 @@
     var passed = !!res.passed;
     fb.className = 'feedback show ' + (passed ? 'ok' : 'bad');
     fb.innerHTML = 'نتيجتك: <b>' + arNum(right) + ' من ' + arNum(N) + '</b>. ' +
-      (passed ? 'مبروك، نجحت في امتحان مونتاج الفيديو! 🎉' : 'محتاج ' + arNum(PASS) + ' صح عشان تنجح. المحاولة دي خلصت ومش هتتصحح تاني. تقدر تبدأ محاولة جديدة بعد ساعة، والحد ٣ محاولات في ٢٤ ساعة.');
+      (passed ? 'مبروك، نجحت في امتحان مونتاج الفيديو! 🎉' : 'محتاج ' + arNum(PASS) + ' صح عشان تنجح. المحاولة دي خلصت ومش هتتصحح تاني. تقدر تبدأ محاولة جديدة لو لسه عندك محاولة.');
     var retry = $('#examRetry');
-    if (retry) retry.hidden = false;
+    if (retry) retry.hidden = (state.attempt || 1) >= 2;
     var sub = $('#examSubmit');
     if (sub) { sub.disabled = passed; sub.textContent = 'إرسال الإجابة'; }
     if (passed) {
