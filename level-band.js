@@ -9,11 +9,13 @@
   var total = 50;
   var meta = document.querySelector('.side-meta');
   if (meta) {
-    var t = meta.textContent.match(/[\u0660-\u0669]+|\d+/g);
-    if (t && t.length >= 2) {
-      var num = function (x) { return /[\u0660-\u0669]/.test(x) ? +x.replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); }) : +x; };
-      var tt = num(t[t.length - 1]);
-      if (tt > 5) total = tt;
+    var mm = meta.textContent.match(/\u0645\u0646\s*([\u0660-\u0669]+|\d+)/);
+    if (mm) {
+      var raw = mm[1];
+      var tt = /[\u0660-\u0669]/.test(raw)
+        ? +raw.replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+        : +raw;
+      if (tt >= 5 && tt <= 60) total = tt;
     }
   }
   var frac = idx / total;
