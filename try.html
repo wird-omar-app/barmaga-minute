@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="mock.css?v=20">
 <link rel="stylesheet" href="theme.css?v=4">
 <link rel="canonical" href="https://wird-omar-app.github.io/barmaga-minute/try.html">
-<link rel="stylesheet" href="try.css?v=4">
+<link rel="stylesheet" href="try.css?v=6">
 </head>
 <body data-lesson="0" data-total="35">
 <script>try{if(0)document.documentElement.className+=" locked";}catch(e){}</script>
@@ -44,13 +44,20 @@
   <div class="try-wrap">
     <section class="try-hero">
       <h1>جرّب بنفسك</h1>
-      <p>اكتب أي كود بايثون هنا وشغّله على طول — <b>من غير تسجيل</b> ومن غير ما تنزّل أي حاجة.
+      <p>اختار اللغة اللي عايز تشتغل عليها واكتب الكود على طول — <b>من غير تسجيل</b>. بايثون وجافاسكريبت وHTML وCSS وJSON بيشتغلوا جوه المتصفح، وجافا بتتكتب وتراجع هنا وتتشنّغّل على جهازك.
       ولو الكود فيه غلط، مش هنسيبك مع رسالة إنجليزي: هنقولك الغلط في السطر الكام، وإيه اللي ناقص، <b>ونكتبلك السطر الصح</b> — وتقدر تطبّقه بزرار واحد.</p>
     </section>
 
-    <section class="try-box" aria-label="محرّر الكود">
+    <section class="try-langs" id="tryLangs" aria-label="اختيار المحرّر">
+      <h2>هتشتغل على إيه؟</h2>
+      <p>اختار اللغة الأول — المحرّر بيفتح على طول، ومحتاجش تنزّل أي برنامج تاني.</p>
+      <div class="try-langgrid" id="tryLangGrid"></div>
+    </section>
+
+    <section class="try-box" id="tryBox" aria-label="محرّر الكود" hidden>
       <div class="try-bar">
-        <label class="try-pick"><span>مثال جاهز</span>
+        <div class="try-langnow"><span id="tryLangName">بايثون</span><button type="button" class="try-link try-switch" id="trySwitch">غيّر المحرّر</button></div>
+        <label class="try-pick" id="tryPickWrap"><span>مثال جاهز</span>
           <select id="tryExamples">
             <option value="">اختار مثال…</option>
             <option value="hello">مثال ١: أول طباعة</option>
@@ -80,15 +87,20 @@ print("عدّل السطر ده أو اكتب كودك من الأول")</textar
         <div class="try-outhead"><b>الناتج</b><span id="tryOutNote"></span></div>
         <pre class="try-out" id="tryOut" dir="ltr"></pre>
       </div>
+
+      <div class="try-preview" id="tryPreview" hidden>
+        <div class="try-previewhead"><b>المعاينة</b><span id="tryPreviewNote">الصفحة اللي بتتكتب قدامك</span></div>
+        <iframe id="tryFrame" title="معاينة الكود" sandbox="allow-scripts"></iframe>
+      </div>
     </section>
 
-    <section class="try-chips">
+    <section class="try-chips" id="tryChipsWrap" hidden>
       <h2>جرّب غلطة من دول</h2>
       <p>دوس على أي واحدة: الكود بيتحط في المحرّر، والموقع يقولك الغلط فين، وإيه اللي ناقص، ويقترح الكود الصح.</p>
       <div class="try-chipwrap" id="tryChips"></div>
     </section>
 
-    <p class="try-foot">المحرّك بيشتغل جوه المتصفح، وأول تشغيل بيحمّل حوالي ١ ميجا مرة واحدة وبعدها بيبقى جاهز.
+    <p class="try-foot" id="tryFoot">المحرّك بيشتغل جوه المتصفح، وأول تشغيل بيحمّل حوالي ١ ميجا مرة واحدة وبعدها بيبقى جاهز.
     الكود بيتنفّذ جوه المتصفح. لما يطلع غلط، بنبعت الكود ورسالة الغلط للسيرفر بتاعنا، والسيرفر بيبعته لجوجل (Gemini) اللي بيكتب الشرح — فمتكتبش في المحرّر حاجة شخصية زي اسمك الكامل أو رقمك أو باسورد. إحنا مش بنحفظ الكود ولا بنربطه بحسابك، لكن جوجل في النسخة المجانية ممكن تراجع الكود وتستخدمه لتحسين خدماتها.</p>
   </div>
 </main>
@@ -114,9 +126,10 @@ document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventD
 <script src="path.js?v=1"></script>
 <script src="path-ui.js?v=1"></script>
 <script src="shell.js?v=15"></script>
-<script src="try-prep.js?v=4"></script>
-<script src="try-errors.js?v=4"></script>
-<script src="try.js?v=4"></script>
-<script src="try-ai.js?v=1"></script>
+<script src="try-prep.js?v=5"></script>
+<script src="try-errors.js?v=5"></script>
+<script src="try-langs.js?v=2"></script>
+<script src="try.js?v=6"></script>
+<script src="try-ai.js?v=2"></script>
 </body>
 </html>

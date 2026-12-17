@@ -9,6 +9,19 @@
   var engine = null, seq = 0;
 
   var codeEl, gutterEl, runBtn, clearBtn, statusEl, outEl, outWrap, outNote, errBox, exSel;
+  var LG = window.BM_TRY_LANGS, langId = 'python', store = {};
+
+  var FOOT_PY = 'المحرّك بيشتغل جوه المتصفح، وأول تشغيل بيحمّل حوالي ١ ميجا مرة واحدة وبعدها بيبقى جاهز. ' +
+    'الكود بيتنفّذ جوه المتصفح. لما يطلع غلط، بنبعت الكود ورسالة الغلط للسيرفر بتاعنا، والسيرفر بيبعته لجوجل (Gemini) اللي بيكتب الشرح — ' +
+    'فمتكتبش في المحرّر حاجة شخصية زي اسمك الكامل أو رقمك أو باسورد. إحنا مش بنحفظ الكود ولا بنربطه بحسابك، لكن جوجل في النسخة المجانية ممكن تراجع الكود وتستخدمه لتحسين خدماتها.';
+  var FOOT_LOCAL = 'الكود بيشتغل جوه المتصفح على جهازك. اللغة دي مابتبعتش أي حاجة لأي سيرفر — التنفيذ والمعاينة والفحص كله محلي، ' +
+    'ومافيش أي حاجة بتتسجل ولا بتتربط بحسابك.';
+  var FOOT_SQL = 'الاستعلامات بتتنفّذ فعلاً جوه المتصفح على قاعدة بيانات SQLite حقيقية، وبتفضل موجودة طول ما الصفحة مفتوحة (وفيه زرار يمسحها). ' +
+    'كل حاجة محلية، ومفيش أي بيانات بتتبعت لأي سيرفر. خد بالك: ده SQLite مش PostgreSQL — الأساسيات زي SELECT وJOIN وGROUP BY واحدة، ' +
+    'لكن أوامر زي GRANT وBEGIN وpsql خاصة بـPostgreSQL ومش هتشتغل هنا.';
+  var FOOT_JAVA = 'المحرّر ده للكتابة والمراجعة بس. جافا محتاجة JDK على جهازك، ومابينفعش تتشغّل جوه أي متصفح. ' +
+    'الخطوات مكتوبة فوق في خانة الناتج، والكود اللي بتكتبه هنا مابيتنفّذش ومابيتبعتش لأي مكان.';
+  var boxEl, langGrid, langName, switchBtn, chipsWrap, previewEl, frameEl, previewNote, pickWrap;
 
   /* ---------- تحميل محرّك بايثون مرة واحدة ---------- */
   function addScript(src) {
@@ -165,13 +178,13 @@
 
   function showError(info, code, canForce) {
     var ar = E && E.arNum ? E.arNum : function (n) { return String(n); };
-    var auto = (E && E.autofix) ? E.autofix(code) : null;
+    var auto = (E && E.autofix && langId === 'python') ? E.autofix(code) : null;
     var canAuto = !!(auto && auto.changes.length && auto.code !== code);
     copyTexts = [];
     errBox.hidden = false;
     errBox.innerHTML =
       '<div class="try-err-top">' +
-      '<span class="try-where">السطر ' + ar(info.line || 1) + (info.col ? ' · العمود ' + ar(info.col) : '') + '</span>' +
+      (info.line ? '<span class="try-where">السطر ' + ar(info.line) + (info.col ? ' · العمود ' + ar(info.col) : '') + '</span>' : '') +
       '<b class="try-err-title">' + esc(info.title || 'مشكلة في الكود') + '</b>' +
       '<code class="try-err-type" dir="ltr">' + esc(info.ar || '') + '</code>' +
       '</div>' +
@@ -248,14 +261,220 @@
   }
   function hideError() { errBox.hidden = true; errBox.innerHTML = ''; }
 
-  function setOut(text, kind) {
+  function setOut(text, kind, dir) {
     outWrap.hidden = false;
     outEl.className = 'try-out' + (kind ? ' ' + kind : '');
+    outEl.setAttribute('dir', dir || 'ltr');
     outEl.textContent = text;
+  }
+
+  /* ---------- اختيار اللغة ---------- */
+  function langDef() { return (LG && LG.byId(langId)) || { id: 'python', name: 'بايثون', sample: '' }; }
+  function ar(n) { return (E && E.arNum) ? E.arNum(n) : String(n); }
+
+  /* جدول نتايج SQL */
+  function sqlHTML(sets) {
+    if (!sets || !sets.length) return '<p class="try-sql-empty">الأمر اشتغل، ومفيش صفوف راجعة (زي CREATE أو INSERT).</p>';
+    var h = '';
+    sets.forEach(function (st) {
+      var cols = st.columns || [], vals = st.values || [], i, j;
+      h += '<div class="try-tblwrap"><table class="try-tbl"><thead><tr>';
+      for (i = 0; i < cols.length; i++) h += '<th>' + esc(cols[i]) + '</th>';
+      h += '</tr></thead><tbody>';
+      if (!vals.length) h += '<tr><td colspan="' + cols.length + '"><i>مفيش صفوف</i></td></tr>';
+      for (i = 0; i < vals.length; i++) {
+        h += '<tr>';
+        for (j = 0; j < vals[i].length; j++) {
+          var v = vals[i][j];
+          h += '<td>' + (v === null ? '<i>NULL</i>' : esc(String(v))) + '</td>';
+        }
+        h += '</tr>';
+      }
+      h += '</tbody></table><div class="try-tblfoot">' + ar(cols.length) + ' عمود · ' + ar(vals.length) + ' صف</div></div>';
+    });
+    return h;
+  }
+
+  function setLang(id, keepCode) {
+    if (codeEl && !keepCode && codeEl.value.trim()) store[langId] = codeEl.value;
+    langId = id;
+    window.BM_TRY_LANG = id;
+    var L = langDef();
+    var py = (id === 'python');
+    var pickerSec = document.getElementById('tryLangs');
+    if (pickerSec) pickerSec.hidden = true;
+    if (boxEl) { boxEl.hidden = false; boxEl.setAttribute('data-lang', id); }
+    if (langName) langName.textContent = L.name;
+    if (pickWrap) pickWrap.hidden = !py;
+    if (chipsWrap) chipsWrap.hidden = !py;
+    if (previewEl) { previewEl.hidden = true; }
+    if (frameEl) frameEl.removeAttribute('srcdoc');
+    hideError();
+    outWrap.hidden = true;
+    outEl.textContent = '';
+    outNote.textContent = '';
+    if (runBtn) {
+      runBtn.textContent = id === 'json' ? 'اتحقق ✓' : id === 'java' ? 'راجع الكود' :
+        (id === 'html' || id === 'css') ? 'اعرض ▶' : id === 'sql' ? 'شغّل الاستعلام ▶' : 'شغّل الكود ▶';
+    }
+    var foot = document.getElementById('tryFoot');
+    if (foot) foot.textContent = py ? FOOT_PY : (id === 'java' ? FOOT_JAVA : (id === 'sql' ? FOOT_SQL : FOOT_LOCAL));
+    if (!keepCode) {
+      setCode(store[id] || L.sample || '');
+      try { codeEl.scrollTop = 0; codeEl.setSelectionRange(0, 0); } catch (e) {}
+    }
+    if (statusEl) {
+      statusEl.textContent = id === 'java'
+        ? 'جافا مابتنفّذش جوه المتصفح — اكتب الكود هنا ونراجعه معاك، وتشغّله على جهازك.'
+        : id === 'json'
+          ? 'دوس «اتحقق» ونقولك الـJSON سليم ولا فيه غلط، وفي أي سطر.'
+          : id === 'html' || id === 'css'
+            ? 'دوس «اعرض» والصفحة تترسم تحت المحرّر.'
+            : 'دوس «شغّل الكود» أو Ctrl + Enter.';
+    }
+    if (codeEl) { try { codeEl.focus(); } catch (e) {} }
+    if (boxEl && boxEl.scrollIntoView) {
+      try { boxEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { boxEl.scrollIntoView(); }
+    }
+  }
+
+  /* ---------- لغات تانية ---------- */
+  function jsInfo(r) {
+    var raw = String(r.err || '');
+    var name = (raw.split(':')[0] || '').trim();
+    var line = r.line || 0, col = 0;
+    if (!line) { var m = /<anonymous>:(\d+):(\d+)/.exec(raw); if (m) { line = +m[1]; col = +m[2]; } }
+    var info = { line: line || 1, col: col, ar: raw, title: 'الكود وقف', why: '', hint: '' };
+    if (name === 'ReferenceError') {
+      var v = /(\w+) is not defined/.exec(raw);
+      info.title = 'الاسم ده مش موجود';
+      info.why = v ? 'بتستخدم «' + v[1] + '» والمتصفح ملقاش تعريف ليه. يا إما الاسم مكتوب غلط، يا إما نسيت تعرّفه قبل ما تستخدمه.' : 'فيه اسم مستخدم قبل ما يتعرّف.';
+      info.hint = 'عرّفه الأول: let ' + (v ? v[1] : 'x') + ' = 0; — وخد بالك جافاسكريبت بتفرّق بين الحروف الكبيرة والصغيرة.';
+    } else if (name === 'SyntaxError') {
+      info.title = 'فيه غلط في شكل الكود';
+      info.why = 'جافاسكريبت مش قادرة تفهم السطر ده — غالبًا ناقص قوس أو علامة تنصيص.';
+      info.hint = 'عدّ الأقواس () و{} و[]، واتأكد إن كل قوس ليه قافل وإن كل نص بين علامتي تنصيص.';
+    } else if (name === 'TypeError') {
+      info.title = 'بتستخدم حاجة بطريقة مش بتقبلها';
+      info.why = raw.indexOf('is not a function') > -1
+        ? 'الاسم ده مش دالة — يمكن كتبته غلط، أو القيمة اللي جواه مش دالة.'
+        : 'فيه قيمة فاضية (undefined) وانت بتحاول تقرا منها حاجة.';
+      info.hint = 'اطبع القيمة بـ console.log قبل السطر ده وشوف هي إيه بالظبط.';
+    } else if (name === 'RangeError') {
+      info.title = 'عدد أو رقم أكبر من المسموح';
+      info.why = 'غالبًا لوب بيكرر عدد لا نهائي، أو دالة بتنادي نفسها من غير شرط وقوف.';
+      info.hint = 'اتأكد إن اللوب ليه شرط وقوف، وإن الدالة اللي بتنادي نفسها ليها حالة بتوقفها.';
+    } else {
+      info.why = 'المتصفح وقف عند السطر ده.';
+      info.hint = 'بص على السطر اللي فوقه، غالبًا الغلط بيبدأ من هناك.';
+    }
+    return info;
+  }
+
+  function executeOther() {
+    var code = codeEl.value;
+    var L = langDef();
+    hideError();
+    outWrap.hidden = true;
+    outEl.textContent = '';
+    outNote.textContent = '';
+    if (previewEl) previewEl.hidden = true;
+
+    if (!code.trim()) { statusEl.textContent = 'اكتب كود الأول.'; return; }
+
+    if (L.id === 'java') {
+      statusEl.textContent = 'جافا مابتنفّذش جوه المتصفح.';
+      outWrap.hidden = false;
+      outEl.className = 'try-out empty';
+      outEl.setAttribute('dir', 'rtl');
+      outEl.innerHTML = '<div class="try-java">' +
+        '<p>مفيش تنفيذ لجافا جوه المتصفح — لا هنا ولا في أي موقع.</p>' +
+        '<p>عشان تشغّل الكود ده على جهازك:</p>' +
+        '<ol>' +
+        '<li>نزّل JDK مجاني من <bdi dir="ltr">adoptium.net</bdi></li>' +
+        '<li>احفظ الملف باسم <bdi dir="ltr">Main.java</bdi></li>' +
+        '<li>في الترمنال اكتب <bdi dir="ltr">javac Main.java</bdi></li>' +
+        '<li>وبعد كده اكتب <bdi dir="ltr">java Main</bdi></li>' +
+        '</ol>' +
+        '<p>الكود اللي كتبته هنا فاضل زي ما هو، وتقدر تنسخه في أي وقت.</p></div>';
+      outNote.textContent = 'مراجعة وكتابة بس — التنفيذ على جهازك';
+      return;
+    }
+
+    if (!LG) { statusEl.textContent = 'حصلت مشكلة في تحميل المحرّرات. اعمل تحديث للصفحة.'; return; }
+
+    runBtn.disabled = true;
+    statusEl.textContent = L.id === 'json' ? 'بنتحقق من الـJSON…'
+      : (L.id === 'html' || L.id === 'css') ? 'بنعرض الصفحة…'
+      : (L.id === 'sql' && LG && !LG.sqlReady()) ? 'بيحمّل محرّك SQL أول مرة (حوالي ١٫٢ ميجا)…' : 'بيشتغل…';
+
+    LG.run(L.id, code, function (r) {
+      runBtn.disabled = false;
+      if (r.preview) {
+        if (previewEl) previewEl.hidden = false;
+        if (frameEl) frameEl.srcdoc = r.doc;
+        if (previewNote) previewNote.textContent = L.id === 'css' ? 'التنسيق بيتطبق على صفحة جاهزة' : 'الصفحة اللي كتبتها بتترسم هنا';
+        statusEl.textContent = 'المعاينة تحت المحرّر. عدّل الكود ودوس «اعرض» تاني.';
+        return;
+      }
+      if (r.sql) {
+        if (r.loadFail) { statusEl.textContent = r.err; return; }
+        if (!r.ok) {
+          statusEl.textContent = 'الاستعلام فيه غلط.';
+          showError(r.info, code, false);
+          return;
+        }
+        var rows = 0, n = (r.sets || []).length;
+        (r.sets || []).forEach(function (st) { rows += (st.values || []).length; });
+        outWrap.hidden = false;
+        outEl.className = 'try-out ok sql';
+        outEl.setAttribute('dir', 'ltr');
+        outEl.innerHTML = sqlHTML(r.sets);
+        outNote.innerHTML = '<button type="button" class="try-link" id="tryResetDb">امسح البيانات وابدأ من الأول</button>';
+        var rb = document.getElementById('tryResetDb');
+        if (rb) rb.addEventListener('click', function () {
+          if (LG && LG.resetDb) LG.resetDb();
+          outWrap.hidden = true;
+          statusEl.textContent = 'مسحنا البيانات. ابدأ بـ CREATE TABLE من الأول.';
+        });
+        statusEl.textContent = n
+          ? 'الاستعلام اشتغل — ' + ar(rows) + ' صف في ' + ar(n) + ' نتيجة.'
+          : 'الأمر اشتغل. اكتب SELECT تشوف البيانات.';
+        return;
+      }
+      if (r.ok) {
+        if (r.out) {
+          setOut(r.out, 'ok');
+          statusEl.textContent = L.id === 'json' ? 'الـJSON سليم، وده شكله منسّق.' : 'تمام، الكود اشتغل وطلع الناتج ده.';
+        } else {
+          setOut('(مفيش ناتج)', 'empty');
+          statusEl.textContent = 'الكود اشتغل تمام، بس مفيش ناتج يطلع.';
+          outNote.textContent = L.id === 'js' ? 'لو مستني حاجة تظهر، اكتب console.log(...)' : '';
+        }
+        return;
+      }
+      statusEl.textContent = 'الكود وقف على غلط.';
+      if (r.out) setOut(r.out, '');
+      var info;
+      if (r.timeout) {
+        info = { line: 0, col: 0, title: 'الكود واخد وقت طويل',
+          why: 'شغّلنا الكود وبعد ٥ ثواني لسه ماخلصش، فالمتصفح وقفه. غالبًا فيه لوب (while أو for) مش بيقف، أو دالة بتنادي نفسها من غير شرط وقوف.',
+          hint: 'اتأكد إن اللوب ليه شرط بيوقفّه في الآخر، وإن الدالة اللي بتنادي نفسها ليها حالة بتوقفها.' };
+        showError(info, code, false);
+        return;
+      }
+      if (L.id === 'json') {
+        info = { line: r.line || 1, col: r.col || 0, ar: r.raw || '', title: 'الـJSON فيه غلط', why: r.err, hint: r.hint };
+      } else {
+        info = jsInfo(r);
+      }
+      showError(info, code, false);
+    });
   }
 
   /* ---------- التنفيذ ---------- */
   function execute(force) {
+    if (langId !== 'python') { executeOther(); return; }
     var code = codeEl.value;    hideError();
     outWrap.hidden = true;
     outEl.textContent = '';
@@ -419,8 +638,50 @@
     outNote = document.getElementById('tryOutNote');
     errBox = document.getElementById('tryErr');
     exSel = document.getElementById('tryExamples');
+    boxEl = document.getElementById('tryBox');
+    langGrid = document.getElementById('tryLangGrid');
+    langName = document.getElementById('tryLangName');
+    switchBtn = document.getElementById('trySwitch');
+    chipsWrap = document.getElementById('tryChipsWrap');
+    previewEl = document.getElementById('tryPreview');
+    frameEl = document.getElementById('tryFrame');
+    previewNote = document.getElementById('tryPreviewNote');
+    pickWrap = document.getElementById('tryPickWrap');
 
     bindEditor();
+
+    /* لو ملف اللغات ماحمّلش لأي سبب: نرجّع الصفحة لمحرّر بايثون زي الأول */
+    if (!LG) {
+      var ps = document.getElementById('tryLangs');
+      if (ps) ps.hidden = true;
+      if (boxEl) boxEl.hidden = false;
+      if (chipsWrap) chipsWrap.hidden = false;
+    }
+
+    if (langGrid && LG) {
+      LG.list.forEach(function (L) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'try-langcard';
+        b.setAttribute('data-lang', L.id);
+        b.innerHTML = '<span class="try-langicon">' + LG.esc(L.icon) + '</span>' +
+          '<span class="try-langname">' + LG.esc(L.name) + '</span>' +
+          '<span class="try-langsub">' + LG.esc(L.sub) + '</span>' +
+          '<span class="try-langbadge">' + LG.esc(L.badge) + '</span>' +
+          '<span class="try-langnote">' + LG.esc(L.note) + '</span>';
+        b.addEventListener('click', function () { setLang(L.id, false); });
+        langGrid.appendChild(b);
+      });
+    }
+    if (switchBtn) switchBtn.addEventListener('click', function () {
+      if (boxEl) boxEl.hidden = true;
+      if (previewEl) previewEl.hidden = true;
+      var sec = document.getElementById('tryLangs');
+      if (sec) sec.hidden = false;
+      if (sec && sec.scrollIntoView) {
+        try { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { sec.scrollIntoView(); }
+      }
+    });
     paintGutter();
     runBtn.addEventListener('click', function () { execute(false); });
     clearBtn.addEventListener('click', function () {

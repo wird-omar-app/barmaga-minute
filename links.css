@@ -1,0 +1,29 @@
+/* شوف اللينكات — صفحة لينكات الكورسات والمستويات */
+.pg-links .lk-wrap{padding-bottom:110px}
+.lk-nav{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 14px;margin:6px 0 4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.lk-nav a{flex:0 0 auto;padding:8px 13px;border-radius:999px;border:1.5px solid #3B2C1F;background:#FFF9EA;color:#3B2C1F;
+  font:600 12.5px/1 "Cairo",system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.lk-nav a:active{background:#BE5527;color:#FFF9EA}
+.lk-sec{margin:0 0 18px;padding:14px 14px 6px;border:1.5px solid #3B2C1F;border-radius:16px;background:#FFF9EA}
+.lk-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1px dashed #C9B79A;padding-bottom:8px;margin-bottom:6px}
+.lk-h h3{margin:0;font:400 18px/1.3 "Lalezar","Cairo",sans-serif;color:#3B2C1F}
+.lk-cnt{font:600 11px/1.4 "Cairo",sans-serif;color:#8A7561;text-align:left}
+.lk-list{list-style:none;margin:0;padding:0}
+.lk-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed #E7DCC6}
+.lk-row:last-child{border-bottom:0}
+.lk-n{flex:0 0 30px;height:30px;border-radius:9px;background:#3B2C1F;color:#FFF9EA;display:grid;place-items:center;
+  font:600 13px/1 "Cairo",sans-serif}
+.lk-t{flex:1;min-width:0}
+.lk-t b{display:block;font:600 13.5px/1.5 "Cairo",system-ui,sans-serif;color:#3B2C1F;margin-bottom:6px}
+.lk-links{display:flex;flex-wrap:wrap;gap:6px}
+.lk-l,.lk-tool{display:inline-block;padding:5px 10px;border-radius:8px;text-decoration:none;
+  font:600 11.5px/1.4 "Cairo",sans-serif;border:1px solid #D8C7A6;color:#6B5B3E;background:#FBF2DE}
+.lk-l{border-color:#BE5527;color:#BE5527;background:#FFF3E9}
+.lk-tool{border-color:#3B2C1F;color:#3B2C1F;background:#F4EBD8}
+.lk-ext{border-style:dashed}
+.lk-none{font:500 11px/1.6 "Cairo",sans-serif;color:#A2907A}
+@media(max-width:380px){
+  .lk-sec{padding:12px 11px 4px}
+  .lk-t b{font-size:12.5px}
+  .lk-l,.lk-tool{font-size:11px;padding:4px 8px}
+}

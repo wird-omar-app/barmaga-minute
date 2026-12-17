@@ -105,3 +105,61 @@
   .try-fix-act{gap:6px}
   .try-copy,.try-apply{flex:1 1 auto;text-align:center}
 }
+
+/* اختيار المحرّر */
+.try-langs{margin:0 0 18px;border:1px solid #D8C6A4;background:#FFF9EA;padding:16px}
+.try-langs h2{font-family:"Baloo Bhaijaan 2","Cairo",system-ui,sans-serif;font-size:1.05rem;margin:0 0 6px;color:#3B2C1F}
+.try-langs p{margin:0 0 14px;font-size:.85rem;color:#6B5641;line-height:1.85}
+.try-langgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.try-langcard{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;cursor:pointer;padding:12px 12px 11px;background:#FFFBF1;border:1px solid #D8C6A4;font-family:"Baloo Bhaijaan 2","Cairo",system-ui,sans-serif;transition:border-color .15s ease,background .15s ease}
+.try-langcard:hover,.try-langcard:focus-visible{outline:0;border-color:#BE5527;background:#FFF6E6}
+.try-langicon{font-family:"PlexMon",ui-monospace,monospace;font-size:1rem;color:#BE5527;line-height:1.4}
+.try-langname{font-size:.98rem;font-weight:600;color:#3B2C1F;line-height:1.5}
+.try-langsub{font-size:.7rem;letter-spacing:.1em;color:#A89372;text-transform:uppercase}
+.try-langbadge{margin-top:6px;font-size:.66rem;letter-spacing:.04em;color:#4C6B3C;border:1px solid #B6C9A2;background:#F2F6EA;padding:1px 7px;line-height:1.7}
+.try-langcard[data-lang="java"] .try-langbadge{color:#8A6A2A;border-color:#D8C6A4;background:#FBF2DE}
+.try-langnote{margin-top:6px;font-family:"Cairo",system-ui,sans-serif;font-size:.72rem;line-height:1.8;color:#8A7561}
+
+.try-langnow{display:flex;align-items:center;gap:10px;font-size:.82rem;color:#3B2C1F}
+.try-langnow>span{font-family:"Baloo Bhaijaan 2","Cairo",system-ui,sans-serif;font-weight:600;border:1px solid #CDB994;background:#FFFBF1;padding:4px 10px;line-height:1.6}
+.try-langnow .try-switch{margin-top:0;font-size:.76rem}
+
+/* المعاينة */
+.try-preview{margin-top:12px;border:1px solid #D8C6A4;background:#FFFBF1}
+.try-previewhead{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #D8C6A4;font-size:10px;letter-spacing:.14em;color:#8A7561;text-transform:uppercase}
+.try-previewhead b{color:#6B5641;font-weight:600}
+.try-previewhead span{font-size:.72rem;letter-spacing:0;text-transform:none}
+.try-preview iframe{display:block;width:100%;height:300px;border:0;background:#FFFBF1}
+
+@media(max-width:640px){
+  .try-langgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .try-langcard{padding:10px}
+  .try-langnote{display:none}
+  .try-preview iframe{height:260px}
+}
+
+/* شرح جافا جوه خانة الناتج */
+.try-out .try-java{font-family:"Cairo",system-ui,sans-serif;font-size:.9rem;line-height:1.95;direction:rtl;text-align:right}
+.try-out .try-java p{margin:0 0 10px}
+.try-out .try-java p:last-child{margin:0}
+.try-out .try-java ol{margin:0 0 12px;padding-inline-start:22px}
+.try-out .try-java li{margin:0 0 6px}
+.try-out .try-java bdi{font-family:"PlexMon",ui-monospace,monospace;font-size:.85rem;background:#FBF2DE;border:1px solid #D8C6A4;padding:0 5px}
+
+/* نتايج SQL */
+.try-out.sql{padding:10px 12px;max-height:360px}
+.try-tblwrap{margin:0 0 14px;overflow:auto}
+.try-tblwrap:last-child{margin:0}
+.try-tbl{border-collapse:collapse;font-family:"PlexMon",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem}
+.try-tbl th{background:#FBF2DE;border:1px solid #D8C6A4;padding:6px 10px;text-align:start;color:#3B2C1F;font-weight:600;white-space:nowrap}
+.try-tbl td{border:1px solid #E4D6BC;padding:6px 10px;color:#3B2C1F;white-space:nowrap}
+.try-tbl tbody tr:nth-child(even) td{background:#FFFDF6}
+.try-tbl td i{color:#A89372;font-style:normal}
+.try-tblfoot{margin-top:5px;font-size:.7rem;color:#8A7561}
+.try-sql-empty{margin:0;color:#8A7561;font-size:.85rem}
+.try-outhead .try-link{margin:0;font-size:.72rem;text-transform:none;letter-spacing:0}
+
+/* محرّر أطول للغات اللي الكود فيها أطول */
+.try-box[data-lang="sql"] .try-edit,
+.try-box[data-lang="html"] .try-edit,
+.try-box[data-lang="java"] .try-edit{height:340px}

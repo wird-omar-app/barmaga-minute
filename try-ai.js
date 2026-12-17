@@ -142,6 +142,8 @@
   }
 
   function onErrorShown() {
+    /* الشرح الذكي مظبوط على بايثون بس؛ باقي اللغات ليها شرحها المحلي في try-langs.js */
+    if (window.BM_TRY_LANG && window.BM_TRY_LANG !== 'python') return;
     var box = document.getElementById('tryErr');
     var codeEl = document.getElementById('tryCode');
     if (!box || box.hidden || !codeEl) return;

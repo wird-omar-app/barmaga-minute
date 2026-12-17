@@ -1023,6 +1023,7 @@ def home_page():
     art = 'assets/art/'
     _head = HEAD.format(title=esc(title), desc=esc(desc), base='https://wird-omar-app.github.io/barmaga-minute/', header=site_header(0), lesson=0, total=len(LESSONS), need=0)
     _head = _head.replace('</head>', '<link rel="stylesheet" href="hero-badge.css">\n</head>')
+    _head = _head.replace('</head>', '<link rel="stylesheet" href="app-page.css?v=1">\n</head>')
     parts = [_head]
     parts.append(ld(ld_site()) + '\n')
     parts.append(BANNER)
@@ -1040,6 +1041,21 @@ def home_page():
     <div><img src="''' + art + '''data-chart.svg" alt="" width="26" height="26"><b id="statCourses">''' + num(n_courses) + '''</b><small>كورس متاح</small></div>
     <div><img src="assets/python-logo.svg" alt="" width="26" height="26"><b id="statLessons">''' + num(n_lessons) + '''</b><small>درس ومستوى</small></div>
     <div><img src="''' + art + '''trophy.svg" alt="" width="26" height="26"><b id="statCerts">''' + num(n_certs) + '''</b><small>شهادة</small></div>
+  </section>
+''')
+    parts.append('''  <section class="hh-app" aria-labelledby="hhAppT">
+    <img class="hh-app-shot" src="assets/app/poster-sm.jpg" alt="" width="132" height="132" loading="lazy">
+    <div class="hh-app-tx">
+      <b id="hhAppT">التطبيق على موبايلك — واشتغل من غير نت</b>
+      <small>نفس الكورسات والمحرر والكويزات جوه تطبيق على الموبايل. حمّله مرة واحدة وذاكر في أي وقت.</small>
+    </div>
+    <div class="hh-app-act">
+      <a class="hh-app-btn" href="https://wird-omar-app.github.io/tareeqak/barmaga.apk" download>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>
+        حمّل التطبيق واشتغل بدون نت
+      </a>
+      <a class="hh-app-more" href="app.html">اعرف أكتر عن التطبيق ←</a>
+    </div>
   </section>
 ''')
     parts.append('  <p class="greet" id="greet" hidden></p>\n')

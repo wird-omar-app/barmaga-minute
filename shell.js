@@ -82,6 +82,12 @@
       a.innerHTML = '<span class="n">\u2318</span><span>أدوات المبرمج</span>';
       var st = panel.querySelector('a[href^="settings.html"]');
       if (st) panel.insertBefore(a, st); else panel.appendChild(a);
+      if (!panel.querySelector('a[href^="links.html"]')) {
+        var lk = document.createElement('a');
+        lk.href = 'links.html';
+        lk.innerHTML = '<span class="n">↗</span><span>شوف اللينكات</span>';
+        if (st) panel.insertBefore(lk, st); else panel.appendChild(lk);
+      }
     } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

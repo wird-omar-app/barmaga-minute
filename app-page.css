@@ -1,0 +1,171 @@
+/* =====================================================================
+   app-page.css — صفحة «التطبيق» + شريط التحميل في الرئيسية.
+   بيتحمّل بعد theme.css، فبيورث نفس ورقة «الدفتر»: كريمي، حبر بني،
+   طوبي للزرار، خطوط رفيعة ومتقطّعة. مفيش ظل ولا دايرة (theme.css بيلغيهم).
+   ===================================================================== */
+
+/* ---------- إطار الصفحة: نفس عرض الرئيسية (1040) ---------- */
+main.ap{max-width:1040px!important;margin:0 auto!important;padding:20px 20px 40px!important}
+@media(max-width:560px){main.ap{padding:14px 14px 96px!important}}
+
+/* ---------- عناوين الأقسام ---------- */
+.ap-h{display:flex;align-items:center;gap:10px;margin:24px 0 12px}
+.ap-h b{font-family:"Lalezar","Baloo Bhaijaan 2",system-ui,sans-serif;font-size:13px;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;color:#6B5641;white-space:nowrap}
+.ap-h::after{content:"";flex:1;height:1px;
+  background:repeating-linear-gradient(90deg,#CDB994 0 7px,transparent 7px 14px)}
+.ap-sec{margin:0 0 8px}
+.ap-lede{margin:8px 0 12px;font-size:14.5px;line-height:1.9;color:#6B5641}
+.ap-tiny{margin:8px 0 0;font-size:11.5px;line-height:1.75;color:#8A7561}
+.ap-note{margin:12px 0 0;font-size:12.5px;line-height:1.8;color:#8A7561;
+  border-inline-start:2px solid #D8C6A4;padding-inline-start:10px}
+
+/* ---------- زراير ---------- */
+.ap-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:#BE5527;border:1px solid #BE5527;color:#FFF6E6!important;
+  font-family:inherit;font-size:14.5px;font-weight:700;line-height:1.4;
+  padding:12px 18px;text-decoration:none;cursor:pointer;min-height:44px}
+.ap-btn:hover{background:#9E4520;border-color:#9E4520;color:#FFF6E6!important}
+.ap-btn:active{transform:translateY(1px)}
+.ap-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.ap-btn.ghost{background:transparent;border-color:#CDB994;color:#6B5641!important}
+.ap-btn.ghost:hover{background:#F7EBD4;border-color:#3B2C1F;color:#3B2C1F!important}
+
+/* ---------- الهيرو ---------- */
+.ap-hero{display:grid;grid-template-columns:1.12fr .88fr;gap:26px;align-items:center;
+  border:1px solid #D8C6A4;background:#FFFBF1;padding:24px;margin:4px 0 10px}
+.ap-eyebrow{display:inline-block;font-family:"PlexMon",monospace;font-size:10.5px;letter-spacing:.2em;
+  text-transform:uppercase;color:#BE5527;border:1px solid #D8C6A4;background:#FBEFD9;padding:3px 9px}
+.ap-hero h1{margin:12px 0 10px;font-size:clamp(1.45rem,3.6vw,2.05rem);line-height:1.5}
+.ap-hero .ap-lede{font-size:14.5px;margin:0 0 14px}
+.ap-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.ap-chips span{border:1px solid #D8C6A4;background:#FBEFD9;color:#6B5641;
+  font-size:12px;padding:3px 10px;line-height:1.6}
+.ap-cta{display:flex;flex-wrap:wrap;gap:10px}
+.ap-cta .ap-btn{flex:0 1 auto}
+.ap-poster{margin:0;border:1px solid #CDB994;background:#FBF2DE;padding:8px}
+.ap-poster img{display:block;width:100%;height:auto;border:1px solid #E4D3B2}
+.ap-poster figcaption{font-size:11.5px;color:#8A7561;text-align:center;padding:7px 4px 1px}
+
+/* ---------- الفيديو ---------- */
+.ap-vid{display:grid;grid-template-columns:280px 1fr;gap:26px;align-items:center;
+  max-width:840px;margin:0 auto;
+  border:1px solid #D8C6A4;background:#FFF9EA;padding:18px}
+.ap-phone{width:100%;max-width:270px;margin-inline:auto;border:1px solid #B9A17A;background:#FBF2DE;padding:7px}
+.ap-phone video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#0a1440;object-fit:cover}
+.ap-vid-tx b{display:block;font-family:"Lalezar","Baloo Bhaijaan 2",system-ui,sans-serif;
+  font-size:16px;color:#3B2C1F;margin-bottom:6px}
+.ap-vid-tx p{margin:0 0 12px;font-size:13.5px;line-height:1.85;color:#6B5641}
+.ap-snd{background:transparent;border:1px solid #CDB994;color:#6B5641;font-family:inherit;
+  font-size:12.5px;padding:7px 14px;cursor:pointer;min-height:38px}
+.ap-snd:hover{border-color:#3B2C1F;color:#3B2C1F;background:#F7EBD4}
+.ap-snd[aria-pressed="true"]{background:#FBEFD9;border-color:#BE5527;color:#9E4520}
+
+/* ---------- المميزات ---------- */
+.ap-feats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ap-feat{border:1px solid #D8C6A4;background:#FFF9EA;padding:14px 13px}
+.ap-feat i{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
+  border:1px solid #D8C6A4;background:#FBEFD9;color:#BE5527;margin-bottom:9px}
+.ap-feat i svg{width:19px;height:19px}
+.ap-feat b{display:block;font-family:"Lalezar","Baloo Bhaijaan 2",system-ui,sans-serif;
+  font-size:15px;font-weight:700;color:#3B2C1F;margin-bottom:3px}
+.ap-feat p{margin:0;font-size:12.5px;line-height:1.8;color:#6B5641}
+
+/* ---------- خطوات الأوفلاين ---------- */
+.ap-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ap-step{border:1px dashed #CDB994;background:#FFFBF1;padding:14px}
+.ap-step .n{display:block;font-family:"PlexMon",monospace;font-size:11px;letter-spacing:.18em;color:#BE5527;margin-bottom:6px}
+.ap-step b{display:block;font-size:13.5px;font-weight:700;color:#3B2C1F;margin-bottom:4px}
+.ap-step p{margin:0;font-size:12.5px;line-height:1.8;color:#6B5641}
+
+/* ---------- جدول المقارنة ---------- */
+.ap-cmp-lede{margin-bottom:12px}
+.ap-cmp{width:100%;border-collapse:collapse;background:#FFF9EA;border:1px solid #D8C6A4;
+  font-size:13.5px;line-height:1.75}
+.ap-cmp th,.ap-cmp td{padding:11px 12px;border-bottom:1px dashed #D8C6A4;text-align:start;vertical-align:top}
+.ap-cmp tbody tr:last-child td{border-bottom:0}
+.ap-cmp thead th{background:#FBEFD9;font-family:"Lalezar","Baloo Bhaijaan 2",system-ui,sans-serif;
+  font-size:13px;font-weight:700;letter-spacing:.04em;color:#6B5641;border-bottom:1px solid #CDB994}
+.ap-cmp td.lbl{width:22%;color:#6B5641;font-size:12.5px;font-weight:600}
+.ap-cmp .ap-col-app{background:#F7EBD4;color:#3B2C1F;font-weight:600}
+.ap-cmp thead th.ap-col-app{background:#FBEFD9;color:#9E4520}
+
+/* ---------- نزّل التطبيق ---------- */
+.ap-dl{display:grid;grid-template-columns:1fr 260px;gap:22px;align-items:start;
+  border:1px solid #D8C6A4;background:#FFFBF1;padding:18px}
+.ap-dl-tx>b{display:block;font-family:"Lalezar","Baloo Bhaijaan 2",system-ui,sans-serif;
+  font-size:17px;color:#3B2C1F;margin-bottom:8px}
+.ap-req{margin:0;padding-inline-start:18px;font-size:13px;line-height:1.95;color:#6B5641}
+.ap-req li{margin-bottom:2px}
+.ap-dl-act{display:flex;flex-direction:column;gap:8px}
+.ap-dl-act .ap-tiny{text-align:center}
+
+/* ---------- الإمضاء ---------- */
+.ap-sign{margin:30px 0 6px;border-top:1px dashed #CDB994;padding-top:20px;text-align:center}
+.ap-sign-name{display:block;font-family:Georgia,"Times New Roman",serif;font-style:italic;
+  font-size:31px;line-height:1.25;letter-spacing:.03em;color:#3B2C1F}
+.ap-sign-line{display:block;width:120px;height:10px;margin:2px auto 10px;color:#BE5527}
+.ap-sign-role{display:block;font-size:12.5px;color:#6B5641}
+.ap-sign-tag{display:block;font-size:12px;color:#8A7561;margin-top:4px}
+.ap-sign-cr{display:block;font-family:"PlexMon",monospace;font-size:10.5px;letter-spacing:.14em;
+  color:#B9A17A;margin-top:10px}
+
+/* ---------- شريط التحميل في الصفحة الرئيسية ---------- */
+.hh-app{border:1px solid #D8C6A4;background:#FFFBF1;padding:14px;margin:14px 0;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hh-app-shot{width:66px;height:66px;object-fit:cover;border:1px solid #CDB994;background:#FBF2DE;flex:0 0 auto}
+.hh-app-tx{flex:1 1 240px;min-width:0}
+.hh-app-tx b{display:block;font-family:"Lalezar","Baloo Bhaijaan 2",system-ui,sans-serif;
+  font-size:16px;font-weight:700;color:#3B2C1F;line-height:1.5}
+.hh-app-tx small{display:block;font-size:12.5px;line-height:1.8;color:#6B5641;margin-top:3px}
+.hh-app-act{display:flex;flex-direction:column;gap:6px;align-items:stretch;flex:0 0 auto}
+.hh-app-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  background:#BE5527;border:1px solid #BE5527;color:#FFF6E6!important;text-decoration:none;
+  font-size:13.5px;font-weight:700;padding:11px 16px;min-height:44px;text-align:center}
+.hh-app-btn:hover{background:#9E4520;border-color:#9E4520;color:#FFF6E6!important}
+.hh-app-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round}
+.hh-app-more{font-size:12px;color:#8A7561!important;text-align:center;text-decoration:none}
+.hh-app-more:hover{color:#BE5527!important}
+
+/* ---------- مقاسات ---------- */
+@media(max-width:980px){
+  .ap-feats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:860px){
+  .ap-hero{grid-template-columns:1fr;gap:18px;padding:16px}
+  .ap-poster{max-width:420px;margin-inline:auto}
+  .ap-vid{grid-template-columns:1fr;gap:16px;max-width:none}
+  .ap-vid-tx{text-align:center}
+  .ap-dl{grid-template-columns:1fr}
+  .ap-steps{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .ap-h{margin:20px 0 10px}
+  .ap-h b{font-size:12px}
+  .ap-hero h1{font-size:1.35rem}
+  .ap-cta .ap-btn{width:100%}
+  .ap-feats{grid-template-columns:1fr}
+  .ap-feat{display:grid;grid-template-columns:34px 1fr;gap:0 12px;align-items:start}
+  .ap-feat i{grid-row:1 / span 2;margin-bottom:0}
+  .ap-cmp{border:0;background:transparent}
+  .ap-cmp thead{display:none}
+  .ap-cmp tbody{display:block}
+  .ap-cmp tr{display:block;border:1px solid #D8C6A4;background:#FFF9EA;margin-bottom:10px}
+  .ap-cmp td{display:block;border:0;padding:8px 12px}
+  .ap-cmp tbody tr:last-child td{border-bottom:0}
+  .ap-cmp td.lbl{width:auto;background:#FBEFD9;border-bottom:1px dashed #CDB994;
+    font-size:12.5px;font-weight:700;color:#3B2C1F;padding:7px 12px}
+  .ap-cmp td[data-k]::before{content:attr(data-k);display:block;font-size:10.5px;
+    color:#8A7561;margin-bottom:3px}
+  .ap-cmp td[data-k="التطبيق"]{background:#F7EBD4}
+  .ap-cmp td[data-k="التطبيق"]::before{color:#9E4520}
+  .ap-dl-act .ap-btn{width:100%}
+  .ap-sign-name{font-size:27px}
+  .hh-app{gap:12px;padding:12px}
+  .hh-app-shot{width:58px;height:58px}
+  .hh-app-tx{flex:1 1 170px}
+  .hh-app-act{flex:1 1 100%}
+  .hh-app-btn{width:100%}
+}
