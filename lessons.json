@@ -1,0 +1,255 @@
+{
+ "_note": "لكل مستوى: lessonVideo = فيديو الدرس العميق (فاضي = حلقة القناة)، episodeVideo = حلقة القناة، poster = صورة الغلاف",
+ "levels": {
+  "1": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep1-marked.mp4",
+   "poster": "media/ep1.jpg"
+  },
+  "2": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep2-marked.mp4",
+   "poster": "media/ep2.jpg"
+  },
+  "3": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep3-marked.mp4",
+   "poster": "media/ep3.jpg"
+  },
+  "4": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep4-marked.mp4",
+   "poster": "media/ep4.jpg"
+  },
+  "5": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep5-marked.mp4",
+   "poster": "media/ep5.jpg"
+  },
+  "6": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep6-marked.mp4",
+   "poster": "media/ep6.jpg"
+  },
+  "7": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep7-marked.mp4",
+   "poster": "media/ep7.jpg"
+  },
+  "8": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep8-marked.mp4",
+   "poster": "media/ep8.jpg"
+  },
+  "9": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep9-marked.mp4",
+   "poster": "media/ep9.jpg"
+  },
+  "10": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep10-marked.mp4",
+   "poster": "media/ep10.jpg"
+  },
+  "11": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep11-marked.mp4",
+   "poster": "media/ep11.jpg"
+  },
+  "12": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep12-marked.mp4",
+   "poster": "media/ep12.jpg"
+  },
+  "13": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep13-marked.mp4",
+   "poster": "media/ep13.jpg"
+  },
+  "14": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep14-marked.mp4",
+   "poster": "media/ep14.jpg"
+  },
+  "15": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep15-marked.mp4",
+   "poster": "media/ep15.jpg"
+  },
+  "16": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep16-marked.mp4",
+   "poster": "media/ep16.jpg"
+  },
+  "17": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep17-marked.mp4",
+   "poster": "media/ep17.jpg"
+  },
+  "18": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep18-marked.mp4",
+   "poster": "media/ep18.jpg"
+  },
+  "19": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep19-marked.mp4",
+   "poster": "media/ep19.jpg"
+  },
+  "20": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep20-marked.mp4",
+   "poster": "media/ep20.jpg"
+  },
+  "21": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep21-marked.mp4",
+   "poster": "media/ep21.jpg"
+  },
+  "22": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep22-marked.mp4",
+   "poster": "media/ep22.jpg"
+  },
+  "23": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep23-marked.mp4",
+   "poster": "media/ep23.jpg"
+  },
+  "24": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep24-marked.mp4",
+   "poster": "media/ep24.jpg"
+  },
+  "25": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep25-marked.mp4",
+   "poster": "media/ep25.jpg"
+  },
+  "26": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep26-marked.mp4",
+   "poster": "media/ep26.jpg"
+  },
+  "27": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep27-marked.mp4",
+   "poster": "media/ep27.jpg"
+  },
+  "28": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep28-marked.mp4",
+   "poster": "media/ep28.jpg"
+  },
+  "29": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep29-marked.mp4",
+   "poster": "media/ep29.jpg"
+  },
+  "30": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep30-marked.mp4",
+   "poster": "media/ep30.jpg"
+  },
+  "31": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep31-marked.mp4",
+   "poster": "media/ep31.jpg"
+  },
+  "32": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep32-marked.mp4",
+   "poster": "media/ep32.jpg"
+  },
+  "33": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep33-marked.mp4",
+   "poster": "media/ep33.jpg"
+  },
+  "34": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep34-marked.mp4",
+   "poster": "media/ep34.jpg"
+  },
+  "35": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep35-marked.mp4",
+   "poster": "media/ep35.jpg"
+  },
+  "36": {
+   "lessonVideo": "",
+   "episodeVideo": "media/ep36-marked.mp4",
+   "poster": "media/ep36.jpg"
+  },
+  "37": {
+   "lessonVideo": "",
+   "episodeVideo": "",
+   "poster": ""
+  },
+  "38": {
+   "lessonVideo": "",
+   "episodeVideo": "",
+   "poster": ""
+  },
+  "39": {
+   "lessonVideo": "",
+   "episodeVideo": "",
+   "poster": ""
+  },
+  "40": {
+   "lessonVideo": "",
+   "episodeVideo": "",
+   "poster": ""
+  },
+  "41": {
+   "lessonVideo": "",
+   "episodeVideo": "",
+   "poster": ""
+  },
+  "42": {
+   "lessonVideo": "",
+   "episodeVideo": "",
+   "poster": ""
+  },
+  "43": {
+   "lessonVideo": "",
+   "episodeVideo": "",
+   "poster": ""
+  },
+  "44": {
+   "lessonVideo": "",
+   "episodeVideo": "",
+   "poster": ""
+  },
+  "45": {
+   "lessonVideo": "",
+   "episodeVideo": "",
+   "poster": ""
+  },
+  "46": {
+   "lessonVideo": "",
+   "episodeVideo": "",
+   "poster": ""
+  },
+  "47": {
+   "lessonVideo": "",
+   "episodeVideo": "",
+   "poster": ""
+  },
+  "48": {
+   "lessonVideo": "",
+   "episodeVideo": "",
+   "poster": ""
+  },
+  "49": {
+   "lessonVideo": "",
+   "episodeVideo": "",
+   "poster": ""
+  },
+  "50": {
+   "lessonVideo": "",
+   "episodeVideo": "",
+   "poster": ""
+  }
+ }
+}
