@@ -10,7 +10,7 @@ import hashlib, json, sys, time, urllib.request
 BASE = 'https://wird-omar-app.github.io/barmaga-minute/'
 
 def fetch(path, tries=1, pause=5):
-    url = BASE + path
+    url = path if path.startswith('http') else BASE + path
     last = None
     for i in range(tries):
         try:
@@ -60,7 +60,7 @@ def main():
     for path in changed:
         if path in want:
             e = want[path]
-            data = fetch(path, tries=3, pause=10)
+            data = fetch((e.get('u') or '').strip() or path, tries=3, pause=10)
             h = hashlib.sha256(data).hexdigest()
             ok = (len(data) == e.get('s') and h == e.get('h'))
             print('%s %s: %d بايت · %s' % ('PASS' if ok else 'FAIL', path, len(data), h))

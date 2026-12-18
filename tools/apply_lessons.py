@@ -14,6 +14,20 @@ import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONF = os.path.join(ROOT, 'lessons.json')
+MEDIA_JSON = os.path.join(ROOT, 'media.json')
+
+
+def remote_url(rel):
+    """لو الملف على Release (فيه u في media.json) نستخدم الرابط المطلق."""
+    try:
+        d = json.load(open(MEDIA_JSON, encoding='utf-8'))
+    except Exception:
+        return ''
+    for pk in d.get('packs', []):
+        for f in pk.get('files', []):
+            if f.get('p') == rel:
+                return (f.get('u') or '').strip()
+    return ''
 VID = re.compile(r'<video\b[^>]*>', re.S)
 ALT = re.compile(r'\n?\s*<p class="ep-alt".*?</p>', re.S)
 
@@ -53,6 +67,7 @@ def main():
         episode_v = (row.get('episodeVideo') or '').strip() or attr(tag, 'src')
         poster = (row.get('poster') or '').strip() or attr(tag, 'poster')
         src = lesson_v or episode_v
+        src = remote_url(src) or src
         new = set_attr(tag, 'src', src)
         if poster:
             new = set_attr(new, 'poster', poster)

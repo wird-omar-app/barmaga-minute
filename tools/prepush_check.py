@@ -8,6 +8,9 @@
 """
 import hashlib, json, subprocess, sys
 
+OWNER = 'wird-omar-app'
+REPO = 'barmaga-minute'
+
 def git(*a, **kw):
     return subprocess.run(['git'] + list(a), capture_output=True, text=True, **kw)
 
@@ -58,13 +61,27 @@ def main():
         except Exception:
             prev = {}
     targets = [p for p, e in want.items()
-               if prev.get(p, {}).get('s') != e.get('s') or prev.get(p, {}).get('h') != e.get('h')]
+               if (prev.get(p, {}).get('s') != e.get('s')
+                   or prev.get(p, {}).get('h') != e.get('h')
+                   or (prev.get(p, {}).get('u') or '') != (e.get('u') or ''))]
     for c in changed:                      # وأي ملف media اتغيّر في الكوميت نفسه
         if c in want and c not in targets:
             targets.append(c)
     for path in targets:
         e = want[path]
+        url = (e.get('u') or '').strip()
         h, s = blob_sha(path, rev)
+        if url:
+            # ملف على Release مش في الريبو: نتأكد من شكل الرابط والمدخلات، ونرفض التعارض
+            pat = 'https://github.com/%s/%s/releases/download/' % (OWNER, REPO)
+            if not url.startswith(pat):
+                problems.append('%s: الرابط %s مش على شكل release للريبو' % (path, url))
+            if not e.get('s') or not e.get('h'):
+                problems.append('%s: مدخل على release من غير s/h' % path)
+            if h is not None and (s != e.get('s') or h != e.get('h')):
+                # بلوب موجود ومختلف عن المعلن: تعارض حقيقي
+                problems.append('%s: موجود في الريبو بنسخة مختلفة عن المعلن (u + بلوب متعارض)' % path)
+            continue
         if h is None:
             problems.append('media.json فيه %s بس الملف مش في الكوميت' % path); continue
         if s != e.get('s'):
