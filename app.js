@@ -344,7 +344,7 @@
       if (a) return a.getAttribute('href');
       return 'lesson-' + (n < 10 ? '0' + n : n) + '.html';
     }
-    function showResult(right, total, passed) {
+    function showResult(right, total, passed, pts, note) {
       var box = root.querySelector('.quiz-result');
       if (!box) {
         box = document.createElement('div');
@@ -352,8 +352,17 @@
         root.insertBefore(box, root.querySelector('.q-list'));
       }
       var pct = total ? Math.round(right / total * 100) : 0;
+      var ptsLine = '';
+      if (pts != null && pts > 0) {
+        ptsLine = '<div class="qr-pts">+' + arNum(pts) + (QUIZ_LANG === 'en' ? ' points' : ' نقاط') + '</div>';
+      } else if (passed) {
+        ptsLine = '<div class="qr-note">' + (QUIZ_LANG === 'en'
+          ? 'Your grade was saved — points are awarded the first time only.'
+          : 'الدرجة اتسجلت — النقاط بتتاخد أول مرة بس') + '</div>';
+      }
+      if (note) ptsLine += '<div class="qr-note">' + note + '</div>';
       box.innerHTML = '<div class="qr-row"><span class="qr-score">' + arNum(right) + '/' + arNum(total) + '</span>' +
-        '<span class="qr-pct">' + arNum(pct) + '٪</span></div>' +
+        '<span class="qr-pct">' + arNum(pct) + '٪</span></div>' + ptsLine +
         (passed ? '<a class="btn primary qr-next" href="' + nextLessonHref() + '">ادخل الدرس اللي بعده</a>' : '');
       box.hidden = false;
       if (fb) { fb.className = 'feedback quiz-fb'; fb.textContent = ''; fb.hidden = true; }
@@ -552,7 +561,7 @@
               try { localStorage.setItem(KEY_DONE, '1'); } catch (e) {}
               fb.className = 'feedback quiz-fb show ok';
               try { if (window.BMFX) { window.BMFX.ok(); window.BMFX.anim(fb); } } catch (e) {}
-              showResult(right, total, true);
+              showResult(right, total, true, res && res.points_awarded != null ? +res.points_awarded : null);
               lock();
               if (window.BM_onQuizPassed) window.BM_onQuizPassed(lessonN);
               return;
@@ -560,7 +569,9 @@
             lock();
             fb.className = 'feedback quiz-fb show bad';
             try { if (window.BMFX) { window.BMFX.bad(); window.BMFX.anim(fb); } } catch (e) {}
-            showResult(right, total, false);
+            showResult(right, total, false, null,
+              (server.left == null || server.left > 0) ? '' :
+              (QUIZ_LANG === 'en' ? 'You have used all three attempts on this quiz.' : 'خلصت المحاولات التلاتة في الكويز ده.'));
             if (server.left == null || server.left > 0) again.hidden = false;
             else { server.blocked = true; fb.textContent = T.score(sc, 0) + ' ' + T.serverNo(); }
           })

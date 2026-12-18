@@ -1287,3 +1287,5 @@ img[src$="logo.webp"]{content:url("assets/mock/logo-daftar.svg");object-fit:cont
 .quiz-result .qr-pct{opacity:.85}
 .quiz-result .qr-next{min-width:210px;text-align:center;justify-content:center}
 .quiz-start{display:block;margin:18px auto 8px;min-width:210px;text-align:center;justify-content:center}
+.quiz-result .qr-pts{font:700 15px/1.4 'Cairo',system-ui,sans-serif;color:#1d7a45!important;background:rgba(29,122,69,.1);border-radius:8px;padding:4px 12px}
+.quiz-result .qr-note{font:600 12.5px/1.6 'Cairo',system-ui,sans-serif;color:#6B5641!important;text-align:center;max-width:320px}
