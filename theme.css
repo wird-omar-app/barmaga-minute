@@ -1279,3 +1279,11 @@ body .seal .wm b{color:#E7D6B6!important}
 
 /* header logo: vector الدفتر mark replaces the neon raster, no page edits */
 img[src$="logo.webp"]{content:url("assets/mock/logo-daftar.svg");object-fit:contain}
+
+/* نتيجة الاختبار: مختصرة فوق الأسئلة، والتصحيح جوه السؤال نفسه */
+.quiz-result{margin:14px 0 18px;padding:14px 16px;border-radius:12px;background:rgba(190,85,39,.08);border:1px solid rgba(190,85,39,.25);display:flex;flex-direction:column;gap:10px;align-items:center}
+.quiz-result .qr-row{display:flex;gap:20px;align-items:baseline;font:700 18px/1.2 'Cairo',system-ui,sans-serif;color:#3B2C1F!important}
+.quiz-result .qr-score{font-size:27px}
+.quiz-result .qr-pct{opacity:.85}
+.quiz-result .qr-next{min-width:210px;text-align:center;justify-content:center}
+.quiz-start{display:block;margin:18px auto 8px;min-width:210px;text-align:center;justify-content:center}

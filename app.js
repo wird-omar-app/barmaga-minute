@@ -332,6 +332,51 @@
       done = localStorage.getItem(KEY_DONE) === '1';
     } catch (e) {}
 
+    /* ---------- نتيجة مختصرة فوق الأسئلة + زرار «ابدأ الاختبار» ---------- */
+    function arNum(x) {
+      return String(x).replace(/[0-9]/g, function (d) {
+        return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d];
+      });
+    }
+    function nextLessonHref() {
+      var n = lessonN + 1;
+      var a = document.querySelector('a[data-lesson="' + n + '"], .side-list a[href$="-' + (n < 10 ? '0' + n : n) + '.html"]');
+      if (a) return a.getAttribute('href');
+      return 'lesson-' + (n < 10 ? '0' + n : n) + '.html';
+    }
+    function showResult(right, total, passed) {
+      var box = root.querySelector('.quiz-result');
+      if (!box) {
+        box = document.createElement('div');
+        box.className = 'quiz-result';
+        root.insertBefore(box, root.querySelector('.q-list'));
+      }
+      var pct = total ? Math.round(right / total * 100) : 0;
+      box.innerHTML = '<div class="qr-row"><span class="qr-score">' + arNum(right) + '/' + arNum(total) + '</span>' +
+        '<span class="qr-pct">' + arNum(pct) + '٪</span></div>' +
+        (passed ? '<a class="btn primary qr-next" href="' + nextLessonHref() + '">ادخل الدرس اللي بعده</a>' : '');
+      box.hidden = false;
+      if (fb) { fb.className = 'feedback quiz-fb'; fb.textContent = ''; fb.hidden = true; }
+    }
+
+    var startBtn = document.createElement('button');
+    startBtn.type = 'button';
+    startBtn.className = 'btn primary quiz-start';
+    startBtn.textContent = QUIZ_LANG === 'en' ? 'Start the quiz' : 'ابدأ الاختبار';
+    (function () {
+      var list = root.querySelector('.q-list');
+      if (list && list.parentNode) list.parentNode.insertBefore(startBtn, list);
+      if (list) list.hidden = true;
+      btn.hidden = true;
+    })();
+    startBtn.addEventListener('click', function () {
+      startBtn.hidden = true;
+      var list = root.querySelector('.q-list');
+      if (list) list.hidden = false;
+      btn.hidden = false;
+      startServer();
+    });
+
     var again = document.createElement('button');
     again.type = 'button';
     again.className = 'btn quiz-again';
@@ -504,7 +549,7 @@
               try { localStorage.setItem(KEY_DONE, '1'); } catch (e) {}
               fb.className = 'feedback quiz-fb show ok';
               try { if (window.BMFX) { window.BMFX.ok(); window.BMFX.anim(fb); } } catch (e) {}
-              fb.textContent = T.allright(sc);
+              showResult(right, total, true);
               lock();
               if (window.BM_onQuizPassed) window.BM_onQuizPassed(lessonN);
               return;
@@ -512,7 +557,7 @@
             lock();
             fb.className = 'feedback quiz-fb show bad';
             try { if (window.BMFX) { window.BMFX.bad(); window.BMFX.anim(fb); } } catch (e) {}
-            fb.textContent = T.score(sc, server.left == null ? 0 : server.left);
+            showResult(right, total, false);
             if (server.left == null || server.left > 0) again.hidden = false;
             else { server.blocked = true; fb.textContent = T.score(sc, 0) + ' ' + T.serverNo(); }
           })
@@ -554,7 +599,7 @@
         try { localStorage.setItem(KEY_DONE, '1'); } catch (e) {}
         fb.className = 'feedback quiz-fb show ok';
         try { if (window.BMFX) { window.BMFX.ok(); window.BMFX.anim(fb); } } catch (e) {}
-        fb.textContent = T.allright(score);
+        showResult(right, qs.length, true);
         lock();
         if (window.BM_onQuizPassed) window.BM_onQuizPassed(lessonN);
         return;
