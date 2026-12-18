@@ -111,39 +111,42 @@ print("عدد السطور:", len(lines))</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="31">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="31" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
-      <li class="q" data-a="1">
-        <p class="q-t">إيه الفرق بين "w" و "a" في open؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">Which mode appends to a file without erasing it?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q31-0" value="0"><span>مفيش فرق، الاتنين بيكتبوا</span></label>
-          <label><input type="radio" name="q31-0" value="1"><span>"w" بيمسح المحتوى ويكتب من الأول، و"a" بيضيف في الآخر</span></label>
-          <label><input type="radio" name="q31-0" value="2"><span>"a" بيمسح، و"w" بيضيف</span></label>
+          <label><input type="radio" name="q31-0" value="0"><span>&quot;a&quot;</span></label>
+          <label><input type="radio" name="q31-0" value="1"><span>&quot;w&quot;</span></label>
+          <label><input type="radio" name="q31-0" value="2"><span>&quot;r&quot;</span></label>
+          <label><input type="radio" name="q31-0" value="3"><span>&quot;x&quot;</span></label>
         </div>
-        <p class="q-why" hidden>w بيفتح الملف فاضي ويمسح اللي فيه، a بيحط الجديد في الآخر ويسيب القديم.</p>
-      </li>
-      <li class="q" data-a="1">
-        <p class="q-t">ليه بنستخدم with open؟</p>
-        <div class="q-opts">
-          <label><input type="radio" name="q31-1" value="0"><span>عشان الكود يبقى أقصر بس</span></label>
-          <label><input type="radio" name="q31-1" value="1"><span>عشان تقفل الملف لوحدها حتى لو حصل خطأ</span></label>
-          <label><input type="radio" name="q31-1" value="2"><span>عشان الملف يبقى أسرع</span></label>
-        </div>
-        <p class="q-why" hidden>with بتضمن إن الملف يتقفل في كل الحالات، وده بيمنع ضياع بيانات ومشاكل في النظام.</p>
+        <p class="q-why" hidden>&quot;a&quot; keeps existing content and writes after it.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">قريت سطر من ملف وطلع فيه \n في الآخر. إزاي تشيله؟</p>
+        <p class="q-t">Why open files with encoding=&quot;utf-8&quot;?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q31-2" value="0"><span>line.strip()</span></label>
-          <label><input type="radio" name="q31-2" value="1"><span>line.replace()</span></label>
-          <label><input type="radio" name="q31-2" value="2"><span>line.clean()</span></label>
+          <label><input type="radio" name="q31-1" value="0"><span>So Arabic and other non-Latin text is written and read correctly</span></label>
+          <label><input type="radio" name="q31-1" value="1"><span>It makes files smaller</span></label>
+          <label><input type="radio" name="q31-1" value="2"><span>It is required by Python</span></label>
+          <label><input type="radio" name="q31-1" value="3"><span>It locks the file</span></label>
         </div>
-        <p class="q-why" hidden>strip بتشيل المسافات وأحرف السطر الجديد من الطرفين.</p>
+        <p class="q-why" hidden>Without it the default encoding can corrupt non-ASCII text.</p>
+      </li>
+      <li class="q" data-a="0">
+        <p class="q-t">Why use with open(...) as f:?</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q31-2" value="0"><span>The file is closed automatically, even on errors</span></label>
+          <label><input type="radio" name="q31-2" value="1"><span>It reads faster</span></label>
+          <label><input type="radio" name="q31-2" value="2"><span>It creates the file</span></label>
+          <label><input type="radio" name="q31-2" value="3"><span>It converts to JSON</span></label>
+        </div>
+        <p class="q-why" hidden>The context manager guarantees closing.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>

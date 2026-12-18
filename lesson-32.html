@@ -116,39 +116,42 @@ print(total, skipped)</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="32">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="32" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
-      <li class="q" data-a="1">
-        <p class="q-t">إيه وظيفة csv.DictReader؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">Which call turns a CSV file into dicts per row?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q32-0" value="0"><span>بيحوّل الملف لقاموس واحد</span></label>
-          <label><input type="radio" name="q32-0" value="1"><span>بيقرا كل صف كقاموس مفاتيحه أسماء الأعمدة</span></label>
-          <label><input type="radio" name="q32-0" value="2"><span>بيعدّ الأعمدة بس</span></label>
+          <label><input type="radio" name="q32-0" value="0"><span>csv.DictReader(f)</span></label>
+          <label><input type="radio" name="q32-0" value="1"><span>csv.reader(f)</span></label>
+          <label><input type="radio" name="q32-0" value="2"><span>json.load(f)</span></label>
+          <label><input type="radio" name="q32-0" value="3"><span>f.readlines()</span></label>
         </div>
-        <p class="q-why" hidden>DictReader بياخد أول سطر كأسماء أعمدة، وكل صف بعده قاموس.</p>
+        <p class="q-why" hidden>DictReader uses the header row as keys.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">ليه بنكتب ensure_ascii=False مع dumps؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What does json.loads(text) do?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q32-1" value="0"><span>عشان يبقى أسرع</span></label>
-          <label><input type="radio" name="q32-1" value="1"><span>عشان العربي يظهر زي ما هو بدل رموز \uXXXX</span></label>
-          <label><input type="radio" name="q32-1" value="2"><span>عشان الملف يبقى أصغر</span></label>
+          <label><input type="radio" name="q32-1" value="0"><span>Converts a JSON string into Python objects</span></label>
+          <label><input type="radio" name="q32-1" value="1"><span>Reads a file</span></label>
+          <label><input type="radio" name="q32-1" value="2"><span>Writes a file</span></label>
+          <label><input type="radio" name="q32-1" value="3"><span>Validates a request</span></label>
         </div>
-        <p class="q-why" hidden>من غيرها الحروف العربية بتتحول لرموز، والملف يبقى صعب تقراه.</p>
+        <p class="q-why" hidden>loads works on a string; load works on a file.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">خلية فاضية في CSV عايز تحولها لرقم. إيه الصح؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">Why is json.dumps(data, ensure_ascii=False) better for Arabic?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q32-2" value="0"><span>int(cell) على طول</span></label>
-          <label><input type="radio" name="q32-2" value="1"><span>تتحقق لو فاضية الأول وتتخطاها</span></label>
-          <label><input type="radio" name="q32-2" value="2"><span>تحولها لـ 0 دايمًا</span></label>
+          <label><input type="radio" name="q32-2" value="0"><span>The Arabic text stays readable instead of escaped codes</span></label>
+          <label><input type="radio" name="q32-2" value="1"><span>It runs faster</span></label>
+          <label><input type="radio" name="q32-2" value="2"><span>It compresses the data</span></label>
+          <label><input type="radio" name="q32-2" value="3"><span>It sorts the keys</span></label>
         </div>
-        <p class="q-why" hidden>int("") بترمي ValueError. التحقق الأول هو اللي بيحمي البرنامج.</p>
+        <p class="q-why" hidden>ensure_ascii=False keeps non-ASCII characters as they are.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>

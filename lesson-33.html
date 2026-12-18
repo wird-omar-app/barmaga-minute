@@ -117,39 +117,42 @@ print(report("عمر", [10, 20, 30]))</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="33">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="33" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
-      <li class="q" data-a="1">
-        <p class="q-t">from calc import total معناها إيه؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What is the point of splitting a project into modules?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q33-0" value="0"><span>هات ملف calc كله</span></label>
-          <label><input type="radio" name="q33-0" value="1"><span>هات الدالة total من ملف calc.py</span></label>
-          <label><input type="radio" name="q33-0" value="2"><span>اعمل ملف جديد اسمه calc</span></label>
+          <label><input type="radio" name="q33-0" value="0"><span>Each file has one responsibility and changes stay local</span></label>
+          <label><input type="radio" name="q33-0" value="1"><span>Python requires many files</span></label>
+          <label><input type="radio" name="q33-0" value="2"><span>It runs faster</span></label>
+          <label><input type="radio" name="q33-0" value="3"><span>It avoids functions</span></label>
         </div>
-        <p class="q-why" hidden>الاستيراد بيجيب اسم محدد من ملف، مش الملف كله.</p>
+        <p class="q-why" hidden>Separation keeps the code testable and readable.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">ليه نستخدم بيئة افتراضية venv؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What does a virtual environment (venv) isolate?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q33-1" value="0"><span>عشان الكود يشتغل أسرع</span></label>
-          <label><input type="radio" name="q33-1" value="1"><span>عشان كل مشروع يبقى ليه مكتباته بنسخها من غير تعارض</span></label>
-          <label><input type="radio" name="q33-1" value="2"><span>عشان الملفات تبقى أصغر</span></label>
+          <label><input type="radio" name="q33-1" value="0"><span>The installed packages for one project</span></label>
+          <label><input type="radio" name="q33-1" value="1"><span>The Python language itself</span></label>
+          <label><input type="radio" name="q33-1" value="2"><span>The operating system</span></label>
+          <label><input type="radio" name="q33-1" value="3"><span>The database</span></label>
         </div>
-        <p class="q-why" hidden>العزل بيمنع مشروع جديد يكسر مشروع قديم بسبب نسخة مكتبة مختلفة.</p>
+        <p class="q-why" hidden>venv keeps project dependencies apart.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">ModuleNotFoundError معناها إيه؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What does requirements.txt hold?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q33-2" value="0"><span>الكود فيه غلط في السطر</span></label>
-          <label><input type="radio" name="q33-2" value="1"><span>المكتبة مش متثبتة في البيئة الحالية</span></label>
-          <label><input type="radio" name="q33-2" value="2"><span>الملف اتقفل</span></label>
+          <label><input type="radio" name="q33-2" value="0"><span>The packages the project needs</span></label>
+          <label><input type="radio" name="q33-2" value="1"><span>The source code</span></label>
+          <label><input type="radio" name="q33-2" value="2"><span>The database password</span></label>
+          <label><input type="radio" name="q33-2" value="3"><span>The test results</span></label>
         </div>
-        <p class="q-why" hidden>معناها إن بايثون مش لاقي المكتبة، والحل pip install في البيئة المفعّلة.</p>
+        <p class="q-why" hidden>It lets anyone install the same dependencies.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>

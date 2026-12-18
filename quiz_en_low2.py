@@ -314,3 +314,63 @@ QUIZ_EN_LOW2[30] = [
    ["Practice by extending a project you already built", "Start a new language from zero", "Wait for a job", "Memorise syntax"], 0,
    "Extending working code builds real skill."),
 ]
+
+QUIZ_EN_LOW2[31] = [
+  ("Which mode appends to a file without erasing it?",
+   ["\"a\"", "\"w\"", "\"r\"", "\"x\""], 0,
+   "\"a\" keeps existing content and writes after it."),
+  ("Why open files with encoding=\"utf-8\"?",
+   ["So Arabic and other non-Latin text is written and read correctly", "It makes files smaller", "It is required by Python", "It locks the file"], 0,
+   "Without it the default encoding can corrupt non-ASCII text."),
+  ("Why use with open(...) as f:?",
+   ["The file is closed automatically, even on errors", "It reads faster", "It creates the file", "It converts to JSON"], 0,
+   "The context manager guarantees closing."),
+]
+
+QUIZ_EN_LOW2[32] = [
+  ("Which call turns a CSV file into dicts per row?",
+   ["csv.DictReader(f)", "csv.reader(f)", "json.load(f)", "f.readlines()"], 0,
+   "DictReader uses the header row as keys."),
+  ("What does json.loads(text) do?",
+   ["Converts a JSON string into Python objects", "Reads a file", "Writes a file", "Validates a request"], 0,
+   "loads works on a string; load works on a file."),
+  ("Why is json.dumps(data, ensure_ascii=False) better for Arabic?",
+   ["The Arabic text stays readable instead of escaped codes", "It runs faster", "It compresses the data", "It sorts the keys"], 0,
+   "ensure_ascii=False keeps non-ASCII characters as they are."),
+]
+
+QUIZ_EN_LOW2[33] = [
+  ("What is the point of splitting a project into modules?",
+   ["Each file has one responsibility and changes stay local", "Python requires many files", "It runs faster", "It avoids functions"], 0,
+   "Separation keeps the code testable and readable."),
+  ("What does a virtual environment (venv) isolate?",
+   ["The installed packages for one project", "The Python language itself", "The operating system", "The database"], 0,
+   "venv keeps project dependencies apart."),
+  ("What does requirements.txt hold?",
+   ["The packages the project needs", "The source code", "The database password", "The test results"], 0,
+   "It lets anyone install the same dependencies."),
+]
+
+QUIZ_EN_LOW2[34] = [
+  ("What is the correct order of a data pipeline?",
+   ["Read, clean, compute, report", "Report, read, clean, compute", "Compute, report, read", "Clean, read, report, compute"], 0,
+   "Each step feeds the next."),
+  ("Why count the rows that were skipped?",
+   ["So the report shows how much data was excluded", "To make it slower", "Because CSV requires it", "To avoid functions"], 0,
+   "Skipped rows are a data-quality fact."),
+  ("Why keep each pipeline step in its own function?",
+   ["So it can be tested and replaced without touching the rest", "To use more memory", "Because loops are forbidden", "To print more"], 0,
+   "Isolated steps are easier to verify."),
+]
+
+QUIZ_EN_LOW2[35] = [
+  ("When is a tuple a better choice than a list?",
+   ["When the values must not change", "When you need append", "When you need sorting", "When you need indexing"], 0,
+   "Tuples are immutable."),
+  ("What does [n * 2 for n in nums if n > 2] return?",
+   ["A list of doubled values greater than 2", "Only the values above 2", "A dict", "A tuple"], 0,
+   "The comprehension filters then transforms."),
+  ("What is the difference between a set and a list?",
+   ["A set holds unique values with no order; a list keeps order and duplicates", "A set is faster to print", "A list cannot be sorted", "They are the same"], 0,
+   "Sets are for membership and uniqueness."),
+]

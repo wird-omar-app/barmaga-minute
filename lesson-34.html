@@ -117,39 +117,42 @@ print("اتخطى:", skipped)</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="34">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="34" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
-      <li class="q" data-a="1">
-        <p class="q-t">ليه بنسجّل عدد الصفوف اللي اتخطت؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What is the correct order of a data pipeline?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q34-0" value="0"><span>عشان الكود يبقى أطول</span></label>
-          <label><input type="radio" name="q34-0" value="1"><span>عشان اللي بيقرا التقرير يعرف إن فيه بيانات ناقصة</span></label>
-          <label><input type="radio" name="q34-0" value="2"><span>مش مهمة خالص</span></label>
+          <label><input type="radio" name="q34-0" value="0"><span>Read, clean, compute, report</span></label>
+          <label><input type="radio" name="q34-0" value="1"><span>Report, read, clean, compute</span></label>
+          <label><input type="radio" name="q34-0" value="2"><span>Compute, report, read</span></label>
+          <label><input type="radio" name="q34-0" value="3"><span>Clean, read, report, compute</span></label>
         </div>
-        <p class="q-why" hidden>التقرير لازم يقول الحقيقة كاملة، والصفوف المتخطاة بتأثر على الأرقام.</p>
+        <p class="q-why" hidden>Each step feeds the next.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">إيه أفضل طريقة تجمع إجمالي كل صنف؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">Why count the rows that were skipped?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q34-1" value="0"><span>قائمة أرقام</span></label>
-          <label><input type="radio" name="q34-1" value="1"><span>قاموس بـ totals.get(item, 0) + القيمة</span></label>
-          <label><input type="radio" name="q34-1" value="2"><span>متغير لكل صنف</span></label>
+          <label><input type="radio" name="q34-1" value="0"><span>So the report shows how much data was excluded</span></label>
+          <label><input type="radio" name="q34-1" value="1"><span>To make it slower</span></label>
+          <label><input type="radio" name="q34-1" value="2"><span>Because CSV requires it</span></label>
+          <label><input type="radio" name="q34-1" value="3"><span>To avoid functions</span></label>
         </div>
-        <p class="q-why" hidden>القاموس بيجمع حسب المفتاح من غير ما تعرف الأصناف مقدّمًا.</p>
+        <p class="q-why" hidden>Skipped rows are a data-quality fact.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">أهم علامة إن المشروع ناجح؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">Why keep each pipeline step in its own function?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q34-2" value="0"><span>إن الكود طويل</span></label>
-          <label><input type="radio" name="q34-2" value="1"><span>إنه بيشتغل على بيانات فيها مشاكل ويطلع أرقام صح وواضحة</span></label>
-          <label><input type="radio" name="q34-2" value="2"><span>إنه بيشتغل مرة واحدة بس</span></label>
+          <label><input type="radio" name="q34-2" value="0"><span>So it can be tested and replaced without touching the rest</span></label>
+          <label><input type="radio" name="q34-2" value="1"><span>To use more memory</span></label>
+          <label><input type="radio" name="q34-2" value="2"><span>Because loops are forbidden</span></label>
+          <label><input type="radio" name="q34-2" value="3"><span>To print more</span></label>
         </div>
-        <p class="q-why" hidden>المشروع الحقيقي بيقابل بيانات وسخة، والنجاح إنه يتحملها ويطلع نتيجة صادقة.</p>
+        <p class="q-why" hidden>Isolated steps are easier to verify.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>
