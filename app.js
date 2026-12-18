@@ -366,14 +366,17 @@
     (function () {
       var list = root.querySelector('.q-list');
       if (list && list.parentNode) list.parentNode.insertBefore(startBtn, list);
-      if (list) list.hidden = true;
+      if (list) { list.hidden = true; list.style.display = 'none'; }
       btn.hidden = true;
+      btn.style.display = 'none';
     })();
     startBtn.addEventListener('click', function () {
       startBtn.hidden = true;
+      startBtn.style.display = 'none';
       var list = root.querySelector('.q-list');
-      if (list) list.hidden = false;
+      if (list) { list.hidden = false; list.style.display = ''; }
       btn.hidden = false;
+      btn.style.display = '';
       startServer();
     });
 
