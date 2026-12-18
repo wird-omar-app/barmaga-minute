@@ -301,7 +301,9 @@
           (left > 0 ? ' You have ' + left + ' attempt(s) left.' : ' That was your last attempt on this quiz.');
       },
       serverNo: function () { return 'You have used all three attempts on this quiz.'; },
-      already: function () { return 'This attempt was already submitted.'; }
+      already: function () { return 'This attempt was already submitted.'; },
+      lockedLesson: function () { return 'This level is locked. Finish the previous level first.'; },
+      notEnrolled: function () { return 'This course is for subscribers. Sign in and subscribe to open it.'; }
     } : {
       again: 'محاولة تانية',
       done: 'خلصت الكويز ده بنجاح — كل الإجابات صح. مش محتاج تعيده.',
@@ -312,7 +314,9 @@
           (left > 0 ? ' فاضل لك ' + left + ' محاولة.' : ' دي كانت آخر محاولة في الكويز.');
       },
       serverNo: function () { return 'خلصت محاولاتك التلاتة في الكويز ده.'; },
-      already: function () { return 'المحاولة دي اتسلّمت قبل كده.'; }
+      already: function () { return 'المحاولة دي اتسلّمت قبل كده.'; },
+      lockedLesson: function () { return 'المستوى ده مقفول — خلّص المستوى اللي قبله الأول.'; },
+      notEnrolled: function () { return 'الكورس ده للمشتركين — سجّل دخولك واشترك عشان يفتح.'; }
     };
     var btn = root.querySelector('.quiz-submit');
     var fb = root.querySelector('.quiz-fb');
@@ -356,6 +360,28 @@
       btn.hidden = true;
     }
 
+    /* كود خطأ من السيرفر بياخد رسالته، ومش بيروح للتصحيح المحلي */
+    function serverCode(err) {
+      var msg = '';
+      try { msg = String(err && err.message || err); } catch (e) {}
+      if (msg.indexOf('LESSON_LOCKED') !== -1) return 'LESSON_LOCKED';
+      if (msg.indexOf('NOT_ENROLLED') !== -1) return 'NOT_ENROLLED';
+      if (msg.indexOf('TOO_MANY_ATTEMPTS') !== -1) return 'TOO_MANY_ATTEMPTS';
+      if (msg.indexOf('ALREADY_SUBMITTED') !== -1) return 'ALREADY_SUBMITTED';
+      if (msg.indexOf('ATTEMPT_NOT_FOUND') !== -1) return 'ATTEMPT_NOT_FOUND';
+      return '';
+    }
+
+    function showCode(code) {
+      fb.className = 'feedback quiz-fb show bad';
+      if (code === 'LESSON_LOCKED') fb.textContent = T.lockedLesson();
+      else if (code === 'NOT_ENROLLED') fb.textContent = T.notEnrolled();
+      else if (code === 'TOO_MANY_ATTEMPTS') fb.textContent = T.serverNo();
+      else if (code === 'ALREADY_SUBMITTED' || code === 'ATTEMPT_NOT_FOUND') fb.textContent = T.already();
+      lock();
+      again.hidden = true;
+    }
+
     /* ---- أسئلة السيرفر: بترجع من غير الإجابة الصح، والتصحيح بعد التسليم بس ---- */
     function startServer() {
       if (!window.BM_auth || !window.BM_auth.rpc) return;
@@ -368,15 +394,13 @@
           renderServer(d.questions);
         })
         .catch(function (err) {
-          var msg = '';
-          try { msg = String(err && err.message || err); } catch (e) {}
-          if (msg.indexOf('TOO_MANY_ATTEMPTS') !== -1) {
-            server.blocked = true; lock();
-            fb.className = 'feedback quiz-fb show bad';
-            fb.textContent = T.serverNo();
+          var code = serverCode(err);
+          if (code) {
+            if (code === 'TOO_MANY_ATTEMPTS') server.blocked = true;
+            showCode(code);
             return;
           }
-          /* أي خطأ تاني (نت قطع، مش مسجل، مش مشترك) → التصحيح المحلي عشان الدرس ميقفلش */
+          /* خطأ شبكة أو غير معروف → التصحيح المحلي عشان الدرس ميقفلش في وش الطالب */
         });
     }
 
@@ -493,12 +517,9 @@
             else { server.blocked = true; fb.textContent = T.score(sc, 0) + ' ' + T.serverNo(); }
           })
           .catch(function (err) {
-            var msg = '';
-            try { msg = String(err && err.message || err); } catch (e) {}
+            var code = serverCode(err);
             btn.disabled = false;
-            if (msg.indexOf('ALREADY_SUBMITTED') !== -1) {
-              lock(); fb.className = 'feedback quiz-fb show bad'; fb.textContent = T.already(); return;
-            }
+            if (code) { showCode(code); return; }
             /* السيرفر مش متاح → نصحح محليًا عشان الطالب يكمل */
             localGrade(qs, localRight);
           });
