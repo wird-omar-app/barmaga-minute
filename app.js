@@ -609,9 +609,7 @@
       }
       lock();
       var left = MAX - tries;
-      fb.className = 'feedback quiz-fb show bad';
-      try { if (window.BMFX) { window.BMFX.bad(); window.BMFX.anim(fb); } } catch (e) {}
-      fb.textContent = T.score(score, left);
+      showResult(right, qs.length, false);
       if (left > 0) again.hidden = false;
     }
 
