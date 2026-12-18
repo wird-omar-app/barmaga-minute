@@ -299,7 +299,9 @@
       score: function (sc, left) {
         return 'Your score ' + sc + '. The correct answer is green, your wrong pick is red, and the explanation is under each wrong question.' +
           (left > 0 ? ' You have ' + left + ' attempt(s) left.' : ' That was your last attempt on this quiz.');
-      }
+      },
+      serverNo: function () { return 'You have used all three attempts on this quiz.'; },
+      already: function () { return 'This attempt was already submitted.'; }
     } : {
       again: 'محاولة تانية',
       done: 'خلصت الكويز ده بنجاح — كل الإجابات صح. مش محتاج تعيده.',
@@ -308,7 +310,9 @@
       score: function (sc, left) {
         return 'درجتك ' + sc + '. الإجابة الصح بالأخضر والغلط بالأحمر، واقرأ التفسير تحت كل سؤال غلط.' +
           (left > 0 ? ' فاضل لك ' + left + ' محاولة.' : ' دي كانت آخر محاولة في الكويز.');
-      }
+      },
+      serverNo: function () { return 'خلصت محاولاتك التلاتة في الكويز ده.'; },
+      already: function () { return 'المحاولة دي اتسلّمت قبل كده.'; }
     };
     var btn = root.querySelector('.quiz-submit');
     var fb = root.querySelector('.quiz-fb');
@@ -318,6 +322,7 @@
     var KEY_DONE = 'bm_quiz_done_' + lessonN;
     var MAX = 3;
     var tries = 0, done = false;
+    var server = { attempt: null, items: null, left: null, blocked: false };
     try {
       tries = parseInt(localStorage.getItem(KEY) || '0', 10) || 0;
       done = localStorage.getItem(KEY_DONE) === '1';
@@ -340,6 +345,8 @@
       again.hidden = true;
       btn.disabled = false;
       btn.hidden = false;
+      if (server.blocked) { btn.disabled = true; btn.hidden = true; fb.className = 'feedback quiz-fb show bad'; fb.textContent = T.serverNo(); return; }
+      startServer();
     });
     btn.parentNode.insertBefore(again, btn.nextSibling);
 
@@ -349,17 +356,158 @@
       btn.hidden = true;
     }
 
+    /* ---- أسئلة السيرفر: بترجع من غير الإجابة الصح، والتصحيح بعد التسليم بس ---- */
+    function startServer() {
+      if (!window.BM_auth || !window.BM_auth.rpc) return;
+      server.attempt = null; server.items = null;
+      window.BM_auth.rpc('rpc/bm_quiz_start', { method: 'POST', body: JSON.stringify({ p_lesson: lessonN }) })
+        .then(function (d) {
+          if (!d || !d.questions || !d.questions.length || !d.attempt) return;
+          server.attempt = d.attempt;
+          server.items = d.questions;
+          renderServer(d.questions);
+        })
+        .catch(function (err) {
+          var msg = '';
+          try { msg = String(err && err.message || err); } catch (e) {}
+          if (msg.indexOf('TOO_MANY_ATTEMPTS') !== -1) {
+            server.blocked = true; lock();
+            fb.className = 'feedback quiz-fb show bad';
+            fb.textContent = T.serverNo();
+            return;
+          }
+          /* أي خطأ تاني (نت قطع، مش مسجل، مش مشترك) → التصحيح المحلي عشان الدرس ميقفلش */
+        });
+    }
+
+    function renderServer(items) {
+      var list = root.querySelector('.q-list');
+      if (!list) return;
+      /* نحفظ نص السؤال → (الإجابة الصح، التفسير) من النسخة المحلية قبل الاستبدال،
+         عشان لو السيرفر رجّع نفس الأسئلة نعرض التفسير والإجابة الصح بالأخضر. */
+      var local = {};
+      Array.prototype.forEach.call(root.querySelectorAll('.q'), function (q) {
+        var t = q.querySelector('.q-t');
+        var w = q.querySelector('.q-why');
+        if (t) local[t.textContent.trim()] = { a: q.getAttribute('data-a'), why: w ? w.textContent : '' };
+      });
+      var html = '';
+      items.forEach(function (it, qi) {
+        html += '<li class="q" data-i="' + qi + '" data-qid="' + (it.id != null ? it.id : qi) + '">';
+        html += '<p class="q-t">' + esc(it.q || '') + '</p>';
+        if (it.code) html += '<pre class="snippet" dir="ltr"><code>' + esc(it.code) + '</code></pre>';
+        html += '<div class="q-opts">';
+        (it.opts || []).forEach(function (o, oi) {
+          html += '<label><input type="radio" name="sq' + lessonN + '-' + qi + '" value="' + oi + '"><span>' + esc(o) + '</span></label>';
+        });
+        html += '</div><p class="q-why" hidden></p></li>';
+      });
+      list.innerHTML = html;
+      Array.prototype.forEach.call(list.querySelectorAll('.q'), function (q) {
+        var t = q.querySelector('.q-t');
+        var hit = t ? local[t.textContent.trim()] : null;
+        if (!hit) return;
+        if (hit.a != null) q.setAttribute('data-a', hit.a);
+        var w = q.querySelector('.q-why');
+        if (w && hit.why) w.textContent = hit.why;
+      });
+    }
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function paintLocal(answers, correctIds) {
+      var qs = root.querySelectorAll('.q');
+      Array.prototype.forEach.call(qs, function (q) {
+        var qid = q.getAttribute('data-qid');
+        var li = q.getAttribute('data-i');
+        var picked = q.querySelector('input[type=radio]:checked');
+        var ok = qid != null && correctIds && correctIds.indexOf(+qid) !== -1;
+        q.classList.remove('ok', 'bad');
+        q.classList.add(ok ? 'ok' : 'bad');
+        Array.prototype.forEach.call(q.querySelectorAll('label'), function (l) { l.classList.remove('opt-ok', 'opt-bad'); });
+        if (picked) {
+          var labels = q.querySelectorAll('label');
+          if (labels[+picked.value]) labels[+picked.value].classList.add(ok ? 'opt-ok' : 'opt-bad');
+        }
+      });
+    }
+
     if (done) {
       fb.className = 'feedback quiz-fb show ok';
       try { if (window.BMFX) { window.BMFX.ok(); window.BMFX.anim(fb); } } catch (e) {}
       fb.textContent = T.done;
       lock();
+      return;
     }
 
     btn.addEventListener('click', function () {
       if (done) return;
       var qs = root.querySelectorAll('.q');
-      var right = 0, answered = 0;
+      var answered = 0, answers = {}, localRight = 0;
+      Array.prototype.forEach.call(qs, function (q) {
+        var picked = q.querySelector('input[type=radio]:checked');
+        if (picked) {
+          answered++;
+          var qid = q.getAttribute('data-qid');
+          if (qid != null) answers[String(qid)] = +picked.value;
+          if (+picked.value === +q.getAttribute('data-a')) localRight++;
+        }
+      });
+      if (answered < qs.length) {
+        fb.className = 'feedback quiz-fb show bad';
+        try { if (window.BMFX) { window.BMFX.bad(); window.BMFX.anim(fb); } } catch (e) {}
+        fb.textContent = T.unanswered(answered, qs.length);
+        return;
+      }
+
+      /* ---- تسليم للسيرفر لو المحاولة اتفتحت هناك ---- */
+      if (server.attempt && window.BM_auth && window.BM_auth.rpc) {
+        btn.disabled = true;
+        window.BM_auth.rpc('rpc/bm_quiz_submit', { method: 'POST', body: JSON.stringify({ p_attempt: server.attempt, p_answers: answers }) })
+          .then(function (res) {
+            var right = res && res.score != null ? +res.score : localRight;
+            var total = res && res.total ? +res.total : qs.length;
+            var pct = total ? Math.round(right / total * 100) : 0;
+            var sc = QUIZ_LANG === 'en' ? (right + ' of ' + total + ' — ' + pct + '%') : (right + ' of ' + total + ' — ' + pct + '%');
+            paintLocal(answers, res && res.correct_ids);
+            server.left = res && res.attempts_left != null ? +res.attempts_left : null;
+            if (res && res.passed) {
+              done = true;
+              try { localStorage.setItem(KEY_DONE, '1'); } catch (e) {}
+              fb.className = 'feedback quiz-fb show ok';
+              try { if (window.BMFX) { window.BMFX.ok(); window.BMFX.anim(fb); } } catch (e) {}
+              fb.textContent = T.allright(sc);
+              lock();
+              if (window.BM_onQuizPassed) window.BM_onQuizPassed(lessonN);
+              return;
+            }
+            lock();
+            fb.className = 'feedback quiz-fb show bad';
+            try { if (window.BMFX) { window.BMFX.bad(); window.BMFX.anim(fb); } } catch (e) {}
+            fb.textContent = T.score(sc, server.left == null ? 0 : server.left);
+            if (server.left == null || server.left > 0) again.hidden = false;
+            else { server.blocked = true; fb.textContent = T.score(sc, 0) + ' ' + T.serverNo(); }
+          })
+          .catch(function (err) {
+            var msg = '';
+            try { msg = String(err && err.message || err); } catch (e) {}
+            btn.disabled = false;
+            if (msg.indexOf('ALREADY_SUBMITTED') !== -1) {
+              lock(); fb.className = 'feedback quiz-fb show bad'; fb.textContent = T.already(); return;
+            }
+            /* السيرفر مش متاح → نصحح محليًا عشان الطالب يكمل */
+            localGrade(qs, localRight);
+          });
+        return;
+      }
+      localGrade(qs, localRight);
+    });
+
+    function localGrade(qs, right) {
       Array.prototype.forEach.call(qs, function (q) {
         var a = +q.getAttribute('data-a');
         var picked = q.querySelector('input[type=radio]:checked');
@@ -367,26 +515,15 @@
         q.classList.remove('ok', 'bad');
         Array.prototype.forEach.call(q.querySelectorAll('label'), function (l) { l.classList.remove('opt-ok', 'opt-bad'); });
         if (why) why.hidden = true;
-        if (!picked) { q.classList.add('bad'); return; }
-        answered++;
         var labels = q.querySelectorAll('label');
-        if (+picked.value === a) {
-          right++;
-          q.classList.add('ok');
-          if (labels[a]) labels[a].classList.add('opt-ok');
-        } else {
+        if (+picked.value === a) { q.classList.add('ok'); if (labels[a]) labels[a].classList.add('opt-ok'); }
+        else {
           q.classList.add('bad');
           if (labels[+picked.value]) labels[+picked.value].classList.add('opt-bad');
           if (labels[a]) labels[a].classList.add('opt-ok');
           if (why) why.hidden = false;
         }
       });
-      if (answered < qs.length) {
-        fb.className = 'feedback quiz-fb show bad';
-      try { if (window.BMFX) { window.BMFX.bad(); window.BMFX.anim(fb); } } catch (e) {}
-        fb.textContent = T.unanswered(answered, qs.length);
-        return;
-      }
       tries += 1;
       try { localStorage.setItem(KEY, String(tries)); } catch (e) {}
       var pct = Math.round(right / qs.length * 100);
@@ -395,6 +532,7 @@
         done = true;
         try { localStorage.setItem(KEY_DONE, '1'); } catch (e) {}
         fb.className = 'feedback quiz-fb show ok';
+        try { if (window.BMFX) { window.BMFX.ok(); window.BMFX.anim(fb); } } catch (e) {}
         fb.textContent = T.allright(score);
         lock();
         if (window.BM_onQuizPassed) window.BM_onQuizPassed(lessonN);
@@ -403,9 +541,12 @@
       lock();
       var left = MAX - tries;
       fb.className = 'feedback quiz-fb show bad';
+      try { if (window.BMFX) { window.BMFX.bad(); window.BMFX.anim(fb); } } catch (e) {}
       fb.textContent = T.score(score, left);
       if (left > 0) again.hidden = false;
-    });
+    }
+
+    startServer();
   }
 
   /* ---------- animated background ---------- */
