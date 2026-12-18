@@ -498,6 +498,21 @@
       var n = parseInt(x.lesson, 10) || 0; return n >= r[0] && n <= r[1];
     }).length;
   }
+  /* ---------- مفاتيح بوابة الاشتراك: مكان واحد بس ----------
+     BM_SUB_GATE   = true  → البوابة شغالة زي دلوقتي. false → مفيش بوابة خالص.
+     BM_FREE_LEVELS = 0    → أول N مستوى مفتوح للكل من غير اشتراك (0 = مفيش).
+     السلوك الحالي = gate شغالة و free = 0، يعني مفيش أي تغيير ظاهر. */
+  if (typeof window.BM_SUB_GATE === 'undefined') window.BM_SUB_GATE = true;
+  if (typeof window.BM_FREE_LEVELS === 'undefined') window.BM_FREE_LEVELS = 0;
+
+  /** هل المستوى الحالي مفتوح للكل من غير اشتراك؟ */
+  function subOpen() {
+    if (window.BM_SUB_GATE === false) return true;
+    var n = parseInt((document.body && document.body.getAttribute('data-lesson')) || '0', 10);
+    return n > 0 && n <= (+window.BM_FREE_LEVELS || 0);
+  }
+  window.BM_subOpen = subOpen;
+
   function subscribePanel(course, signedIn) {
     var host = document.getElementById('lesson-body') || document.querySelector('.wrap') || document.body;
     var box = document.getElementById('mkSub');
@@ -612,6 +627,10 @@
         return;
       }
       if (!u) {
+        if (subOpen()) {
+          unlock();
+          return;
+        }
         stripLocked();
         subscribePanel(course, false);
         paintProgressState(lesson - firstOfCourse + 1, parseInt(document.body.getAttribute('data-total') || '0', 10) || 30, 'guest');
@@ -626,7 +645,7 @@
         var list = res[0] || [];
         var own = mine(res[1] || []);
         var enrolled = list.indexOf(course) !== -1 || own.length > 0;
-        if (!enrolled) { stripLocked(); subscribePanel(course, true); return; }
+        if (!enrolled && !subOpen()) { stripLocked(); subscribePanel(course, true); return; }
         /* بوابة بناء الخبرات: دروس الكورسات كلها + امتحاناتها. مفيش شارات ولا انتظار أيام في الشرط */
         if (course === 'exp') {
           rest('rpc/bm_exp_state', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
