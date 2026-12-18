@@ -140,39 +140,42 @@ print(max(nums), min(nums), sum(nums))</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="17">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="17" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
-      <li class="q" data-a="1">
-        <p class="q-t">إيه الفرق بين sorted و sort؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What does sorted(nums) return?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q17-0" value="0"><span>مفيش فرق</span></label>
-          <label><input type="radio" name="q17-0" value="1"><span>sorted بترجع قائمة جديدة، و sort بتعدّل الأصل</span></label>
-          <label><input type="radio" name="q17-0" value="2"><span>sort أسرع دايمًا</span></label>
+          <label><input type="radio" name="q17-0" value="0"><span>A new sorted list, leaving nums unchanged</span></label>
+          <label><input type="radio" name="q17-0" value="1"><span>nums sorted in place</span></label>
+          <label><input type="radio" name="q17-0" value="2"><span>The largest value</span></label>
+          <label><input type="radio" name="q17-0" value="3"><span>A tuple</span></label>
         </div>
-        <p class="q-why" hidden>sorted بترجع نسخة مرتبة، و sort بتغيّر القائمة نفسها وبترجع None.</p>
+        <p class="q-why" hidden>sorted returns a new list; list.sort changes the list itself.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">عايز ترتّب قائمة قواميس حسب حقل score. تستخدم إيه؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What does nums.sort(reverse=True) do?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q17-1" value="0"><span>sorted(data)</span></label>
-          <label><input type="radio" name="q17-1" value="1"><span>sorted(data, key=lambda d: d["score"])</span></label>
-          <label><input type="radio" name="q17-1" value="2"><span>data.sort()</span></label>
+          <label><input type="radio" name="q17-1" value="0"><span>Sorts the list in place, largest first</span></label>
+          <label><input type="radio" name="q17-1" value="1"><span>Returns a reversed copy</span></label>
+          <label><input type="radio" name="q17-1" value="2"><span>Removes duplicates</span></label>
+          <label><input type="radio" name="q17-1" value="3"><span>Sorts a copy</span></label>
         </div>
-        <p class="q-why" hidden>key=lambda بتحدد الحقل اللي الترتيب بيبني عليه.</p>
+        <p class="q-why" hidden>sort works in place and reverse flips the order.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">nums = [3, 1, 2]; x = nums.sort(). x بتبقى إيه؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">Which call finds the position of a value in a list?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q17-2" value="0"><span>[1, 2, 3]</span></label>
-          <label><input type="radio" name="q17-2" value="1"><span>None</span></label>
-          <label><input type="radio" name="q17-2" value="2"><span>خطأ</span></label>
+          <label><input type="radio" name="q17-2" value="0"><span>nums.index(value)</span></label>
+          <label><input type="radio" name="q17-2" value="1"><span>nums.find(value)</span></label>
+          <label><input type="radio" name="q17-2" value="2"><span>nums.search(value)</span></label>
+          <label><input type="radio" name="q17-2" value="3"><span>value in nums</span></label>
         </div>
-        <p class="q-why" hidden>sort بترجع None، وبتعدّل nums نفسها. الصح تستخدم sorted لو محتاج قيمة مرجوعة.</p>
+        <p class="q-why" hidden>index returns the position; `in` only returns True or False.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>

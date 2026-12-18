@@ -158,39 +158,42 @@ print(Dog("ريكس").speak())</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="16">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="16" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
-      <li class="q" data-a="1">
-        <p class="q-t">لو الابن عرّف دالة بنفس اسم دالة الأب، مين اللي بيشتغل؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What does class Child(Parent): mean?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q16-0" value="0"><span>دالة الأب</span></label>
-          <label><input type="radio" name="q16-0" value="1"><span>دالة الابن</span></label>
-          <label><input type="radio" name="q16-0" value="2"><span>الاتنين</span></label>
+          <label><input type="radio" name="q16-0" value="0"><span>Child inherits from Parent</span></label>
+          <label><input type="radio" name="q16-0" value="1"><span>Parent inherits from Child</span></label>
+          <label><input type="radio" name="q16-0" value="2"><span>Child replaces Parent</span></label>
+          <label><input type="radio" name="q16-0" value="3"><span>It copies Parent</span></label>
         </div>
-        <p class="q-why" hidden>تعريف الابن بيغلب تعريف الأب، ولو عايز الأب تنادي super().</p>
+        <p class="q-why" hidden>The class in parentheses is the parent.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">إيه فايدة super().__init__؟</p>
+        <p class="q-t">What is super() used for?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q16-1" value="0"><span>بتنادي تهيئة الأب من غير تكرار الكود</span></label>
-          <label><input type="radio" name="q16-1" value="1"><span>بتعمل نسخة جديدة</span></label>
-          <label><input type="radio" name="q16-1" value="2"><span>بتطبع القيم</span></label>
+          <label><input type="radio" name="q16-1" value="0"><span>Calling the parent class implementation</span></label>
+          <label><input type="radio" name="q16-1" value="1"><span>Creating an instance</span></label>
+          <label><input type="radio" name="q16-1" value="2"><span>Deleting attributes</span></label>
+          <label><input type="radio" name="q16-1" value="3"><span>Importing a module</span></label>
         </div>
-        <p class="q-why" hidden>super() بيوصلك لدوال الأب، فبتكمّل عليها بدل ما تكررها.</p>
+        <p class="q-why" hidden>super() reaches the parent&#x27;s method, usually __init__.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">isinstance(Dog("ريكس"), Animal) بترجع إيه لو Dog بيورّث من Animal؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What does isinstance(x, Account) check?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q16-2" value="0"><span>False</span></label>
-          <label><input type="radio" name="q16-2" value="1"><span>True</span></label>
-          <label><input type="radio" name="q16-2" value="2"><span>خطأ</span></label>
+          <label><input type="radio" name="q16-2" value="0"><span>Whether x is an Account or a subclass of it</span></label>
+          <label><input type="radio" name="q16-2" value="1"><span>Whether x is exactly Account</span></label>
+          <label><input type="radio" name="q16-2" value="2"><span>Whether Account exists</span></label>
+          <label><input type="radio" name="q16-2" value="3"><span>The type of the class name</span></label>
         </div>
-        <p class="q-why" hidden>الابن نوع من الأب، فـ isinstance بترجع True.</p>
+        <p class="q-why" hidden>isinstance also accepts subclasses.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>

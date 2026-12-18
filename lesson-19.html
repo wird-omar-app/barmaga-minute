@@ -140,39 +140,42 @@ print("لقيناها:", found)</code></pre>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="19">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="19" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
-      <li class="q" data-a="1">
-        <p class="q-t">حلقة خارجية بتلف ٣ مرات وداخلية ٤ مرات. البلوك الداخلي بيتنفّذ كام مرة؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What does a nested loop do?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q19-0" value="0"><span>7</span></label>
-          <label><input type="radio" name="q19-0" value="1"><span>12</span></label>
-          <label><input type="radio" name="q19-0" value="2"><span>4</span></label>
+          <label><input type="radio" name="q19-0" value="0"><span>Runs the inner loop fully for every round of the outer loop</span></label>
+          <label><input type="radio" name="q19-0" value="1"><span>Runs two loops in parallel</span></label>
+          <label><input type="radio" name="q19-0" value="2"><span>Skips every other item</span></label>
+          <label><input type="radio" name="q19-0" value="3"><span>Runs once</span></label>
         </div>
-        <p class="q-why" hidden>العدد = حاصل الضرب: 3 × 4 = 12.</p>
+        <p class="q-why" hidden>The inner loop completes for each outer iteration.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">break جوّه حلقة داخلية بتعمل إيه؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">How many times does the inner block run?  for i in range(3):\n    for j in range(2):</p>
         <div class="q-opts">
-          <label><input type="radio" name="q19-1" value="0"><span>بتخرج من الحلقتين</span></label>
-          <label><input type="radio" name="q19-1" value="1"><span>بتخرج من الحلقة الداخلية بس</span></label>
-          <label><input type="radio" name="q19-1" value="2"><span>بتوقف البرنامج</span></label>
+          <label><input type="radio" name="q19-1" value="0"><span>6</span></label>
+          <label><input type="radio" name="q19-1" value="1"><span>5</span></label>
+          <label><input type="radio" name="q19-1" value="2"><span>3</span></label>
+          <label><input type="radio" name="q19-1" value="3"><span>2</span></label>
         </div>
-        <p class="q-why" hidden>break بتخص الحلقة اللي هي جوّاها. للخروج من الاتنين استخدم flag أو return.</p>
+        <p class="q-why" hidden>3 outer rounds times 2 inner rounds.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">إيه فايدة end=" " في print؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">Why can nested loops be slow on big data?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q19-2" value="0"><span>بتطبع مسافة في الأول</span></label>
-          <label><input type="radio" name="q19-2" value="1"><span>بتمنع النزول لسطر جديد</span></label>
-          <label><input type="radio" name="q19-2" value="2"><span>بتطبع سطر جديد</span></label>
+          <label><input type="radio" name="q19-2" value="0"><span>The work multiplies: n times m iterations</span></label>
+          <label><input type="radio" name="q19-2" value="1"><span>Python limits loops to 100 rounds</span></label>
+          <label><input type="radio" name="q19-2" value="2"><span>They use more memory per item</span></label>
+          <label><input type="radio" name="q19-2" value="3"><span>They cannot be broken</span></label>
         </div>
-        <p class="q-why" hidden>end بتحدد اللي بيتطبع في آخر السطر بدل السطر الجديد الافتراضي.</p>
+        <p class="q-why" hidden>Cost grows as the product of both sizes.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>

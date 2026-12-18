@@ -198,39 +198,42 @@ print(f"المطلوب: {subtotal + tax:.2f}")</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="20">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="20" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
-      <li class="q" data-a="1">
-        <p class="q-t">لو سعر الصنف 7.5 وكميته 3، وطبعناه بـ :.2f، السطر بيطلع إيه؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What is the first step in a small invoice project?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q20-0" value="0"><span>22.5</span></label>
-          <label><input type="radio" name="q20-0" value="1"><span>22.50</span></label>
-          <label><input type="radio" name="q20-0" value="2"><span>21.50</span></label>
+          <label><input type="radio" name="q20-0" value="0"><span>Decide the data you need for each line and the total</span></label>
+          <label><input type="radio" name="q20-0" value="1"><span>Write the print statements</span></label>
+          <label><input type="radio" name="q20-0" value="2"><span>Pick colours</span></label>
+          <label><input type="radio" name="q20-0" value="3"><span>Open a database</span></label>
         </div>
-        <p class="q-why" hidden>7.5 × 3 = 22.5، و .2f بتضيف صفر فبيطلع 22.50.</p>
+        <p class="q-why" hidden>The data shape decides everything else.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">إيه اللي بيعمله الكود "-" * 22؟</p>
+        <p class="q-t">How should the total be computed?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q20-1" value="0"><span>بيطبع ٢٢ شرطة</span></label>
-          <label><input type="radio" name="q20-1" value="1"><span>بيطبع شرطة واحدة</span></label>
-          <label><input type="radio" name="q20-1" value="2"><span>بيطلع خطأ</span></label>
+          <label><input type="radio" name="q20-1" value="0"><span>Sum of quantity times price for each line</span></label>
+          <label><input type="radio" name="q20-1" value="1"><span>The last price only</span></label>
+          <label><input type="radio" name="q20-1" value="2"><span>A fixed number</span></label>
+          <label><input type="radio" name="q20-1" value="3"><span>The number of lines</span></label>
         </div>
-        <p class="q-why" hidden>ضرب النص في رقم بيكرر النص العدد ده من المرات، فبيطلع خط فاصل من ٢٢ شرطة.</p>
+        <p class="q-why" hidden>Each line contributes qty * price.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">الإجمالي 100 جنيه والضريبة 14٪. المطلوب كام؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">Why keep the calculation in a function?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q20-2" value="0"><span>100</span></label>
-          <label><input type="radio" name="q20-2" value="1"><span>114</span></label>
-          <label><input type="radio" name="q20-2" value="2"><span>14</span></label>
+          <label><input type="radio" name="q20-2" value="0"><span>So it can be tested and reused instead of copied</span></label>
+          <label><input type="radio" name="q20-2" value="1"><span>To make it slower</span></label>
+          <label><input type="radio" name="q20-2" value="2"><span>Because Python requires it</span></label>
+          <label><input type="radio" name="q20-2" value="3"><span>To hide the numbers</span></label>
         </div>
-        <p class="q-why" hidden>المطلوب = الإجمالي + الضريبة = 100 + 14 = 114.</p>
+        <p class="q-why" hidden>A function keeps one source of truth for the rule.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>

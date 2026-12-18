@@ -133,39 +133,42 @@ True
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="18">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="18" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
-      <li class="q" data-a="1">
-        <p class="q-t">إيه ناتج "a-b-c".count("-")؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What does &quot;  hi  &quot;.strip() return?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q18-0" value="0"><span>1</span></label>
-          <label><input type="radio" name="q18-0" value="1"><span>2</span></label>
-          <label><input type="radio" name="q18-0" value="2"><span>3</span></label>
+          <label><input type="radio" name="q18-0" value="0"><span>hi</span></label>
+          <label><input type="radio" name="q18-0" value="1"><span>  hi  </span></label>
+          <label><input type="radio" name="q18-0" value="2"><span>hi  </span></label>
+          <label><input type="radio" name="q18-0" value="3"><span>an error</span></label>
         </div>
-        <p class="q-why" hidden>الشرطة ظاهرة مرتين في النص، فـ count بترجع 2.</p>
+        <p class="q-why" hidden>strip removes whitespace from both ends.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">قبل int(x) إيه أأمن فحص؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What does input() always return?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q18-1" value="0"><span>len(x) &gt; 0</span></label>
-          <label><input type="radio" name="q18-1" value="1"><span>x.isdigit()</span></label>
-          <label><input type="radio" name="q18-1" value="2"><span>x.startswith("1")</span></label>
+          <label><input type="radio" name="q18-1" value="0"><span>A string</span></label>
+          <label><input type="radio" name="q18-1" value="1"><span>An integer</span></label>
+          <label><input type="radio" name="q18-1" value="2"><span>A float</span></label>
+          <label><input type="radio" name="q18-1" value="3"><span>Whatever you typed, with its type</span></label>
         </div>
-        <p class="q-why" hidden>isdigit بتتأكد إن كل حروف النص أرقام، فـ int مش هيرمي ValueError.</p>
+        <p class="q-why" hidden>input returns text, so numbers need int() or float().</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">s.replace("a", "b") من غير إسناد. إيه اللي بيحصل للنص الأصلي؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">How do you check that a string is all digits?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q18-2" value="0"><span>بيتغيّر</span></label>
-          <label><input type="radio" name="q18-2" value="1"><span>مش بيتغيّر، والنتيجة لازم تتسند لمتغير</span></label>
-          <label><input type="radio" name="q18-2" value="2"><span>بيرجع None</span></label>
+          <label><input type="radio" name="q18-2" value="0"><span>text.isdigit()</span></label>
+          <label><input type="radio" name="q18-2" value="1"><span>text.number()</span></label>
+          <label><input type="radio" name="q18-2" value="2"><span>int(text) == text</span></label>
+          <label><input type="radio" name="q18-2" value="3"><span>text.isint</span></label>
         </div>
-        <p class="q-why" hidden>النصوص في بايثون ثابتة، replace بترجع نص جديد ولازم تسنده.</p>
+        <p class="q-why" hidden>isdigit returns True when every character is a digit.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>

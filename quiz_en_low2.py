@@ -131,3 +131,63 @@ QUIZ_EN_LOW2[15] = [
    ["Inside __init__ as self.items = []", "At class level as items = []", "In a module variable", "In __str__"], 0,
    "A class-level list is shared by all instances."),
 ]
+
+QUIZ_EN_LOW2[16] = [
+  ("What does class Child(Parent): mean?",
+   ["Child inherits from Parent", "Parent inherits from Child", "Child replaces Parent", "It copies Parent"], 0,
+   "The class in parentheses is the parent."),
+  ("What is super() used for?",
+   ["Calling the parent class implementation", "Creating an instance", "Deleting attributes", "Importing a module"], 0,
+   "super() reaches the parent's method, usually __init__."),
+  ("What does isinstance(x, Account) check?",
+   ["Whether x is an Account or a subclass of it", "Whether x is exactly Account", "Whether Account exists", "The type of the class name"], 0,
+   "isinstance also accepts subclasses."),
+]
+
+QUIZ_EN_LOW2[17] = [
+  ("What does sorted(nums) return?",
+   ["A new sorted list, leaving nums unchanged", "nums sorted in place", "The largest value", "A tuple"], 0,
+   "sorted returns a new list; list.sort changes the list itself."),
+  ("What does nums.sort(reverse=True) do?",
+   ["Sorts the list in place, largest first", "Returns a reversed copy", "Removes duplicates", "Sorts a copy"], 0,
+   "sort works in place and reverse flips the order."),
+  ("Which call finds the position of a value in a list?",
+   ["nums.index(value)", "nums.find(value)", "nums.search(value)", "value in nums"], 0,
+   "index returns the position; `in` only returns True or False."),
+]
+
+QUIZ_EN_LOW2[18] = [
+  ("What does \"  hi  \".strip() return?",
+   ["hi", "  hi  ", "hi  ", "an error"], 0,
+   "strip removes whitespace from both ends."),
+  ("What does input() always return?",
+   ["A string", "An integer", "A float", "Whatever you typed, with its type"], 0,
+   "input returns text, so numbers need int() or float()."),
+  ("How do you check that a string is all digits?",
+   ["text.isdigit()", "text.number()", "int(text) == text", "text.isint"], 0,
+   "isdigit returns True when every character is a digit."),
+]
+
+QUIZ_EN_LOW2[19] = [
+  ("What does a nested loop do?",
+   ["Runs the inner loop fully for every round of the outer loop", "Runs two loops in parallel", "Skips every other item", "Runs once"], 0,
+   "The inner loop completes for each outer iteration."),
+  ("How many times does the inner block run?  for i in range(3):\\n    for j in range(2):",
+   ["6", "5", "3", "2"], 0,
+   "3 outer rounds times 2 inner rounds."),
+  ("Why can nested loops be slow on big data?",
+   ["The work multiplies: n times m iterations", "Python limits loops to 100 rounds", "They use more memory per item", "They cannot be broken"], 0,
+   "Cost grows as the product of both sizes."),
+]
+
+QUIZ_EN_LOW2[20] = [
+  ("What is the first step in a small invoice project?",
+   ["Decide the data you need for each line and the total", "Write the print statements", "Pick colours", "Open a database"], 0,
+   "The data shape decides everything else."),
+  ("How should the total be computed?",
+   ["Sum of quantity times price for each line", "The last price only", "A fixed number", "The number of lines"], 0,
+   "Each line contributes qty * price."),
+  ("Why keep the calculation in a function?",
+   ["So it can be tested and reused instead of copied", "To make it slower", "Because Python requires it", "To hide the numbers"], 0,
+   "A function keeps one source of truth for the rule."),
+]
