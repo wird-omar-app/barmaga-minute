@@ -3,6 +3,15 @@
 (function () {
   'use strict';
   var DB = 'bm_media_v1', STORE = 'videos', KEY_NEXT = 'bm_auto_next';
+  var CDN = 'https://barmaga-media.pages.dev/';
+  /* فيديوهات الدروس ١-٨ على GitHub ومفيهاش CORS، فبننزّلها من الـCDN بنفس الاسم */
+  function dlUrl(src) {
+    if (!src) return '';
+    if (/^https?:/i.test(src) && /github\.com|githubusercontent\.com/i.test(src)) {
+      return CDN + src.split('#')[0].split('?')[0].split('/').pop();
+    }
+    return src;
+  }
   var dbp = null;
 
   function openDB() {
@@ -88,18 +97,23 @@
   }
 
   window.BM_download = {
+    boot: function () { waitBoot(); },
     get: get, put: put, del: del, allKeys: allKeys, usedBytes: usedBytes, mb: mb, ar: AR,
     autoNext: function () { try { return localStorage.getItem(KEY_NEXT) === '1'; } catch (e) { return false; } },
     setAutoNext: function (on) { try { localStorage.setItem(KEY_NEXT, on ? '1' : '0'); } catch (e) {} }
   };
 
   /* ---- زر التحميل في صفحة الدرس ---- */
+  /* auth.js بيشيل src من الفيديو لحد ما الطالب يدخل، فبنستنى لحد ما يرجع
+     (أو نلاقيه في data-src) وبعد كده بنركّب الزرار. */
+  function srcOf(v) { return v.getAttribute('src') || v.getAttribute('data-src') || ''; }
   function bootLesson() {
     var n = parseInt((document.body && document.body.getAttribute('data-lesson')) || '0', 10);
     var v = document.querySelector('.video video');
-    if (!n || !v) return;
-    var url = v.getAttribute('src') || '';
-    if (!url) return;
+    if (!n || !v) return false;
+    if (document.querySelector('.dl-box')) return true;
+    var url = dlUrl(srcOf(v));
+    if (!url) return false;
 
     var box = document.createElement('div');
     box.className = 'dl-box';
@@ -156,8 +170,19 @@
         msg.textContent = 'التحميل وقف. جرّب تاني.';
       });
     });
+    return true;
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootLesson);
-  else bootLesson();
+  function waitBoot() {
+    if (bootLesson()) return;
+    var tries = 0;
+    var t = setInterval(function () {
+      tries++;
+      if (bootLesson() || tries > 240) clearInterval(t);
+    }, 500);
+  }
+  window.BM_downloadBoot = waitBoot;
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', waitBoot);
+  else waitBoot();
 })();
