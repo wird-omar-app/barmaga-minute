@@ -39,6 +39,8 @@ def main():
         n = int(key)
         if only and str(n) != str(int(only)):
             continue
+        if row.get('_pending'):
+            print('SKIP lesson-%02d (معلّم _pending: الملفات لسه مش موجودة)' % n); continue
         page = os.path.join(ROOT, 'lesson-%02d.html' % n)
         if not os.path.exists(page):
             print('SKIP %s (مفيش صفحة)' % page); continue

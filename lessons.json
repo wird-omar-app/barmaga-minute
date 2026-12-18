@@ -1,20 +1,23 @@
 {
- "_note": "لكل مستوى: lessonVideo = فيديو الدرس العميق (فاضي = حلقة القناة)، episodeVideo = حلقة القناة، poster = صورة الغلاف",
+ "_note": "lessonVideo فاضي = حلقة القناة. المستويات ١–٣ مجهّزة بالمسار المتوقع للفيديو العميق بس الملفات لسه مش موجودة (_pending) — متعملش apply ولا push قبل ما الملفات تتحط.",
  "levels": {
   "1": {
-   "lessonVideo": "",
+   "lessonVideo": "media/ep01-deep.mp4",
    "episodeVideo": "media/ep1-marked.mp4",
-   "poster": "media/ep1.jpg"
+   "poster": "media/ep1.jpg",
+   "_pending": true
   },
   "2": {
-   "lessonVideo": "",
+   "lessonVideo": "media/ep02-deep.mp4",
    "episodeVideo": "media/ep2-marked.mp4",
-   "poster": "media/ep2.jpg"
+   "poster": "media/ep2.jpg",
+   "_pending": true
   },
   "3": {
-   "lessonVideo": "",
+   "lessonVideo": "media/ep03-deep.mp4",
    "episodeVideo": "media/ep3-marked.mp4",
-   "poster": "media/ep3.jpg"
+   "poster": "media/ep3.jpg",
+   "_pending": true
   },
   "4": {
    "lessonVideo": "",
