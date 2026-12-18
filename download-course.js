@@ -242,6 +242,9 @@
       '.dlc .dlc-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd23f,#ff9d2e)}' +
       '.dlc .dlc-num{font-variant-numeric:tabular-nums}' +
       '.dlc .dlc-warn{color:#ffb4a8;font-size:13px;margin:0 0 10px}' +
+      '#dlcBox h3,#dlcBox p,#dlcBox b,#dlcBox span,#dlcBox a{color:#ffffff}' +
+      '#dlcBox .dlc-warn{color:#ffb4a8}' +
+      '#dlcBox button.go{color:#101418}' +
       '.dlc .dlc-ok{color:#7ff0b3}';
   }
 
