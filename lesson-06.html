@@ -161,39 +161,42 @@ print(fruits)</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="6">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="6" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
       <li class="q" data-a="0">
-        <p class="q-t">عندك fruits = ["تفاح", "موز"]، إزاي تجيب أول عنصر؟</p>
+        <p class="q-t">What does fruits[1] return for fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;]?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q6-0" value="0"><span>fruits[0]</span></label>
-          <label><input type="radio" name="q6-0" value="1"><span>fruits[1]</span></label>
-          <label><input type="radio" name="q6-0" value="2"><span>fruits.first</span></label>
+          <label><input type="radio" name="q6-0" value="0"><span>banana</span></label>
+          <label><input type="radio" name="q6-0" value="1"><span>apple</span></label>
+          <label><input type="radio" name="q6-0" value="2"><span>cherry</span></label>
+          <label><input type="radio" name="q6-0" value="3"><span>an error</span></label>
         </div>
-        <p class="q-why" hidden>العد في بايثون بيبدأ من صفر، فأول عنصر مكانه 0.</p>
+        <p class="q-why" hidden>Indexes start at 0, so index 1 is the second item.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">len(fruits) بترجع إيه؟</p>
+        <p class="q-t">Which call adds an item to the end of a list?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q6-1" value="0"><span>عدد العناصر اللي في القائمة</span></label>
-          <label><input type="radio" name="q6-1" value="1"><span>أول عنصر</span></label>
-          <label><input type="radio" name="q6-1" value="2"><span>آخر عنصر</span></label>
+          <label><input type="radio" name="q6-1" value="0"><span>fruits.append(&quot;date&quot;)</span></label>
+          <label><input type="radio" name="q6-1" value="1"><span>fruits.add(&quot;date&quot;)</span></label>
+          <label><input type="radio" name="q6-1" value="2"><span>fruits + &quot;date&quot;</span></label>
+          <label><input type="radio" name="q6-1" value="3"><span>fruits.push(&quot;date&quot;)</span></label>
         </div>
-        <p class="q-why" hidden>len بترجع طول القائمة، يعني كام عنصر فيها.</p>
+        <p class="q-why" hidden>append adds one item to the end of a list.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">إزاي تضيف عنصر في آخر القائمة؟</p>
+        <p class="q-t">What does len([1, 2, 3]) return?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q6-2" value="0"><span>fruits.append("عنب")</span></label>
-          <label><input type="radio" name="q6-2" value="1"><span>fruits + "عنب"</span></label>
-          <label><input type="radio" name="q6-2" value="2"><span>fruits[2] = "عنب"</span></label>
+          <label><input type="radio" name="q6-2" value="0"><span>3</span></label>
+          <label><input type="radio" name="q6-2" value="1"><span>2</span></label>
+          <label><input type="radio" name="q6-2" value="2"><span>4</span></label>
+          <label><input type="radio" name="q6-2" value="3"><span>1</span></label>
         </div>
-        <p class="q-why" hidden>append بتضيف في آخر القائمة من غير ما تمسح اللي فيها.</p>
+        <p class="q-why" hidden>len returns the number of items.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>

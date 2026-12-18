@@ -140,39 +140,42 @@ print(f"السعر بعد الضريبة {price * 1.14:.2f}")</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="9">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="9" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
       <li class="q" data-a="0">
-        <p class="q-t">إيه اللي ناقص في السطر ده عشان يطبع أهلاً عمر؟  print("أهلاً {name}")</p>
+        <p class="q-t">What does f&quot;Hi {name}&quot; do?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q9-0" value="0"><span>حرف f قبل التنصيص</span></label>
-          <label><input type="radio" name="q9-0" value="1"><span>قوسين زيادة</span></label>
-          <label><input type="radio" name="q9-0" value="2"><span>علامة + قبل المتغير</span></label>
+          <label><input type="radio" name="q9-0" value="0"><span>Inserts the value of name into the string</span></label>
+          <label><input type="radio" name="q9-0" value="1"><span>Prints the literal text {name}</span></label>
+          <label><input type="radio" name="q9-0" value="2"><span>Raises an error</span></label>
+          <label><input type="radio" name="q9-0" value="3"><span>Joins two strings with a space</span></label>
         </div>
-        <p class="q-why" hidden>من غير f بايثون بيتعامل مع {name} كنص عادي ويطبعه زي ما هو.</p>
+        <p class="q-why" hidden>f-strings evaluate the expressions inside the braces.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">إيه اللي هيطبعه السطر ده؟  print(f"{10 / 4:.2f}")</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What does &quot;abc&quot;.upper() return?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q9-1" value="0"><span>2.5</span></label>
-          <label><input type="radio" name="q9-1" value="1"><span>2.50</span></label>
-          <label><input type="radio" name="q9-1" value="2"><span>2</span></label>
+          <label><input type="radio" name="q9-1" value="0"><span>ABC</span></label>
+          <label><input type="radio" name="q9-1" value="1"><span>abc</span></label>
+          <label><input type="radio" name="q9-1" value="2"><span>Abc</span></label>
+          <label><input type="radio" name="q9-1" value="3"><span>an error</span></label>
         </div>
-        <p class="q-why" hidden>:.2f معناه رقمين عشريين بالظبط، فبيضيف صفر في الآخر.</p>
+        <p class="q-why" hidden>upper returns a new uppercase string.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">عايز تشيل المسافات الزيادة من أول النص وآخره. تستخدم إيه؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What does &quot;a,b,c&quot;.split(&quot;,&quot;) return?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q9-2" value="0"><span>split</span></label>
-          <label><input type="radio" name="q9-2" value="1"><span>strip</span></label>
-          <label><input type="radio" name="q9-2" value="2"><span>replace</span></label>
+          <label><input type="radio" name="q9-2" value="0"><span>[&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;]</span></label>
+          <label><input type="radio" name="q9-2" value="1"><span>&#x27;abc&#x27;</span></label>
+          <label><input type="radio" name="q9-2" value="2"><span>(&#x27;a&#x27;,&#x27;b&#x27;,&#x27;c&#x27;)</span></label>
+          <label><input type="radio" name="q9-2" value="3"><span>an error</span></label>
         </div>
-        <p class="q-why" hidden>strip بتشيل المسافات (وأي حرف تحدده) من الطرفين بس، مش من جوّه النص.</p>
+        <p class="q-why" hidden>split cuts the string at the separator and returns a list.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>

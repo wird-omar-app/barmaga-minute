@@ -137,39 +137,42 @@ print(point[0])</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="10">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="10" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
       <li class="q" data-a="0">
-        <p class="q-t">إيه الفرق الأساسي بين التوبل والقائمة؟</p>
+        <p class="q-t">What is the difference between a list and a tuple?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q10-0" value="0"><span>التوبل مش بيتغيّر بعد إنشائه</span></label>
-          <label><input type="radio" name="q10-0" value="1"><span>التوبل بيشيل أرقام بس</span></label>
-          <label><input type="radio" name="q10-0" value="2"><span>مفيش فرق</span></label>
+          <label><input type="radio" name="q10-0" value="0"><span>A tuple cannot be changed after creation</span></label>
+          <label><input type="radio" name="q10-0" value="1"><span>A tuple can hold more items</span></label>
+          <label><input type="radio" name="q10-0" value="2"><span>A list cannot be indexed</span></label>
+          <label><input type="radio" name="q10-0" value="3"><span>There is no difference</span></label>
         </div>
-        <p class="q-why" hidden>التوبل ثابت: مفيش إضافة ولا تعديل ولا حذف. القائمة بتتغيّر.</p>
+        <p class="q-why" hidden>Tuples are immutable; lists can be modified.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">إيه اللي هيطبعه السطر ده؟  print({1, 2, 2, 3})</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What does a set guarantee?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q10-1" value="0"><span>{1, 2, 2, 3}</span></label>
-          <label><input type="radio" name="q10-1" value="1"><span>{1, 2, 3}</span></label>
-          <label><input type="radio" name="q10-1" value="2"><span>خطأ</span></label>
+          <label><input type="radio" name="q10-1" value="0"><span>No duplicate values</span></label>
+          <label><input type="radio" name="q10-1" value="1"><span>Order is preserved</span></label>
+          <label><input type="radio" name="q10-1" value="2"><span>Items are always numbers</span></label>
+          <label><input type="radio" name="q10-1" value="3"><span>Index access</span></label>
         </div>
-        <p class="q-why" hidden>الـ set بيرمي التكرار أوتوماتيك، فالقيمة 2 بتتخزن مرة واحدة.</p>
+        <p class="q-why" hidden>A set keeps unique values only.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">عايز العناصر المشتركة بين مجموعتين. تستخدم إيه؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What does {1, 2, 2, 3} contain?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q10-2" value="0"><span>a | b</span></label>
-          <label><input type="radio" name="q10-2" value="1"><span>a &amp; b</span></label>
-          <label><input type="radio" name="q10-2" value="2"><span>a + b</span></label>
+          <label><input type="radio" name="q10-2" value="0"><span>1, 2 and 3</span></label>
+          <label><input type="radio" name="q10-2" value="1"><span>1, 2, 2 and 3</span></label>
+          <label><input type="radio" name="q10-2" value="2"><span>an error</span></label>
+          <label><input type="radio" name="q10-2" value="3"><span>only 1</span></label>
         </div>
-        <p class="q-why" hidden>&amp; هي التقاطع (المشترك)، و | هي الاتحاد (الكل من غير تكرار).</p>
+        <p class="q-why" hidden>Duplicates collapse in a set.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>

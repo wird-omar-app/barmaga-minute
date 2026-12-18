@@ -162,44 +162,42 @@ greet("سارة")</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="7">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="7" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
-      <li class="q" data-a="1">
-        <p class="q-t">إيه الفرق بين print و return جوّه الدالة؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What is a function for?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q7-0" value="0"><span>مفيش فرق، الاتنين بيطبعوا</span></label>
-          <label><input type="radio" name="q7-0" value="1"><span>print بتوري النتيجة وخلاص، و return بترجّع القيمة تستخدمها</span></label>
-          <label><input type="radio" name="q7-0" value="2"><span>return بتطبع بس على الشاشة</span></label>
+          <label><input type="radio" name="q7-0" value="0"><span>Giving a name to a block of code so you can reuse it</span></label>
+          <label><input type="radio" name="q7-0" value="1"><span>Making the program shorter only</span></label>
+          <label><input type="radio" name="q7-0" value="2"><span>Storing data</span></label>
+          <label><input type="radio" name="q7-0" value="3"><span>Printing text</span></label>
         </div>
-        <p class="q-why" hidden>print بتعرض القيمة وخلاص والدالة بترجع None. return بتدّيك القيمة نفسها تستخدمها في حسابات أو تخزنها.</p>
+        <p class="q-why" hidden>A function packages logic you can call many times with different inputs.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">الكود ده هيطبع إيه؟
-
-def add(a, b):
-    return a + b
-
-print(add(2, 3) * 2)</p>
+        <p class="q-t">What does return do?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q7-1" value="0"><span>10</span></label>
-          <label><input type="radio" name="q7-1" value="1"><span>5</span></label>
-          <label><input type="radio" name="q7-1" value="2"><span>25</span></label>
+          <label><input type="radio" name="q7-1" value="0"><span>Sends a value back to the caller and ends the function</span></label>
+          <label><input type="radio" name="q7-1" value="1"><span>Prints the value</span></label>
+          <label><input type="radio" name="q7-1" value="2"><span>Restarts the function</span></label>
+          <label><input type="radio" name="q7-1" value="3"><span>Declares a variable</span></label>
         </div>
-        <p class="q-why" hidden>add(2, 3) بترجع 5، وبعدين 5 * 2 = 10، لأن return رجّعت رقم مش نص مطبوع.</p>
+        <p class="q-why" hidden>return ends the function and hands a value back.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">نسيت القوسين وكتبت greet بدل greet(). هيحصل إيه؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What does this print?  def f(x):\n    return x * 2\nprint(f(4))</p>
         <div class="q-opts">
-          <label><input type="radio" name="q7-2" value="0"><span>الدالة هتشتغل عادي</span></label>
-          <label><input type="radio" name="q7-2" value="1"><span>بايثون هيقولك إن ده اسم دالة ومش هينفّذها</span></label>
-          <label><input type="radio" name="q7-2" value="2"><span>هيرجع خطأ في السطر اللي فوق</span></label>
+          <label><input type="radio" name="q7-2" value="0"><span>8</span></label>
+          <label><input type="radio" name="q7-2" value="1"><span>4</span></label>
+          <label><input type="radio" name="q7-2" value="2"><span>44</span></label>
+          <label><input type="radio" name="q7-2" value="3"><span>an error</span></label>
         </div>
-        <p class="q-why" hidden>القوسين هما اللي بيعملوا الاستدعاء. من غيرهم بايثون بيشوف الدالة كقيمة وبيطبع وصفها بدل ما ينفّذها.</p>
+        <p class="q-why" hidden>f(4) returns 4 * 2 = 8.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>

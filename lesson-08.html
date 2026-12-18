@@ -155,43 +155,42 @@ print(student.get("phone", "مش متسجل"))</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="8">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="8" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
-      <li class="q" data-a="2">
-        <p class="q-t">إيه اللي بيحصل لو طلبت student["phone"] والمفتاح ده مش موجود؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">How do you read the value stored under the key &quot;name&quot;?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q8-0" value="0"><span>بيرجع None</span></label>
-          <label><input type="radio" name="q8-0" value="1"><span>بيرجع نص فاضي</span></label>
-          <label><input type="radio" name="q8-0" value="2"><span>بيرجع KeyError ويوقف البرنامج</span></label>
+          <label><input type="radio" name="q8-0" value="0"><span>data[&quot;name&quot;]</span></label>
+          <label><input type="radio" name="q8-0" value="1"><span>data.name</span></label>
+          <label><input type="radio" name="q8-0" value="2"><span>data(0)</span></label>
+          <label><input type="radio" name="q8-0" value="3"><span>data-&gt;name</span></label>
         </div>
-        <p class="q-why" hidden>الوصول بـ [ ] على مفتاح مش موجود بيرجع KeyError. الأأمن student.get("phone", "مش متسجل").</p>
+        <p class="q-why" hidden>Square brackets with the key read a dict value.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">الكود ده هيطبع إيه؟
-
-d = {"a": 1}
-d["b"] = 2
-print(d)</p>
+        <p class="q-t">What does data.get(&quot;age&quot;, 0) do when the key is missing?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q8-1" value="0"><span>{'a': 1, 'b': 2}</span></label>
-          <label><input type="radio" name="q8-1" value="1"><span>خطأ لأن المفتاح b جديد</span></label>
-          <label><input type="radio" name="q8-1" value="2"><span>{'b': 2}</span></label>
+          <label><input type="radio" name="q8-1" value="0"><span>Returns 0 instead of raising KeyError</span></label>
+          <label><input type="radio" name="q8-1" value="1"><span>Raises KeyError</span></label>
+          <label><input type="radio" name="q8-1" value="2"><span>Adds the key with value 0</span></label>
+          <label><input type="radio" name="q8-1" value="3"><span>Deletes the key</span></label>
         </div>
-        <p class="q-why" hidden>لو المفتاح مش موجود، الإسناد بيضيفه. لو موجود، بيعدّل قيمته.</p>
+        <p class="q-why" hidden>get returns the default instead of failing.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">إزاي تلف على مفاتيح القاموس وقيمه مع بعض؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">Which structure is best for key to value lookup?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q8-2" value="0"><span>for k in d.items()</span></label>
-          <label><input type="radio" name="q8-2" value="1"><span>for k, v in d.items()</span></label>
-          <label><input type="radio" name="q8-2" value="2"><span>for v in d.values()</span></label>
+          <label><input type="radio" name="q8-2" value="0"><span>dict</span></label>
+          <label><input type="radio" name="q8-2" value="1"><span>list</span></label>
+          <label><input type="radio" name="q8-2" value="2"><span>tuple</span></label>
+          <label><input type="radio" name="q8-2" value="3"><span>set</span></label>
         </div>
-        <p class="q-why" hidden>items() بترجع المفتاح والقيمة في كل لفة، فبنفكّهم بمتغيرين k و v.</p>
+        <p class="q-why" hidden>A dict maps keys to values and looks them up fast.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>
