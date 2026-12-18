@@ -138,39 +138,42 @@ print(total())</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="13">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="13" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
-      <li class="q" data-a="1">
-        <p class="q-t">def f(*nums) — nums جوّه الدالة بتبقى إيه؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What does *args collect?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q13-0" value="0"><span>قائمة</span></label>
-          <label><input type="radio" name="q13-0" value="1"><span>توبل</span></label>
-          <label><input type="radio" name="q13-0" value="2"><span>قاموس</span></label>
+          <label><input type="radio" name="q13-0" value="0"><span>Extra positional arguments as a tuple</span></label>
+          <label><input type="radio" name="q13-0" value="1"><span>Named arguments as a dict</span></label>
+          <label><input type="radio" name="q13-0" value="2"><span>The return value</span></label>
+          <label><input type="radio" name="q13-0" value="3"><span>Nothing</span></label>
         </div>
-        <p class="q-why" hidden>args* بتلم القيم في توبل، و kwargs** بتلمها في قاموس.</p>
+        <p class="q-why" hidden>*args packs extra positional arguments.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">إيه ناتج sorted(["bbb", "a", "cc"], key=len)؟</p>
+        <p class="q-t">What does a lambda let you do?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q13-1" value="0"><span>['a', 'cc', 'bbb']</span></label>
-          <label><input type="radio" name="q13-1" value="1"><span>['bbb', 'cc', 'a']</span></label>
-          <label><input type="radio" name="q13-1" value="2"><span>['a', 'bbb', 'cc']</span></label>
+          <label><input type="radio" name="q13-1" value="0"><span>Write a small anonymous function in one expression</span></label>
+          <label><input type="radio" name="q13-1" value="1"><span>Create a class</span></label>
+          <label><input type="radio" name="q13-1" value="2"><span>Loop faster</span></label>
+          <label><input type="radio" name="q13-1" value="3"><span>Import a module</span></label>
         </div>
-        <p class="q-why" hidden>key=len بيرتّب حسب الطول من الأقصر للأطول.</p>
+        <p class="q-why" hidden>lambda builds a short inline function.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">إمتى تستخدم lambda؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">Why is def f(items=[]) risky?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q13-2" value="0"><span>لمنطق طويل ومعقد</span></label>
-          <label><input type="radio" name="q13-2" value="1"><span>لتعبير قصير بيتمرر لدالة تانية</span></label>
-          <label><input type="radio" name="q13-2" value="2"><span>بدل الحلقات دايمًا</span></label>
+          <label><input type="radio" name="q13-2" value="0"><span>The list is created once and shared across calls</span></label>
+          <label><input type="radio" name="q13-2" value="1"><span>It raises SyntaxError</span></label>
+          <label><input type="radio" name="q13-2" value="2"><span>It copies the list every call</span></label>
+          <label><input type="radio" name="q13-2" value="3"><span>It makes items required</span></label>
         </div>
-        <p class="q-why" hidden>lambda مناسبة للتعبيرات القصيرة اللي بتتمرر كـ key أو callback، مش للمنطق الكبير.</p>
+        <p class="q-why" hidden>Default values are evaluated once at definition time.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>

@@ -137,39 +137,42 @@ print(squares)</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="11">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="11" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
-      <li class="q" data-a="1">
-        <p class="q-t">إيه اللي هيطبعه الكود ده؟  for i, c in enumerate(["a", "b"]): print(i, c)</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What does enumerate(names) give you?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q11-0" value="0"><span>1 a و 2 b</span></label>
-          <label><input type="radio" name="q11-0" value="1"><span>0 a و 1 b</span></label>
-          <label><input type="radio" name="q11-0" value="2"><span>a 0 و b 1</span></label>
+          <label><input type="radio" name="q11-0" value="0"><span>Index and value pairs</span></label>
+          <label><input type="radio" name="q11-0" value="1"><span>Only the values</span></label>
+          <label><input type="radio" name="q11-0" value="2"><span>A sorted list</span></label>
+          <label><input type="radio" name="q11-0" value="3"><span>The length of the list</span></label>
         </div>
-        <p class="q-why" hidden>enumerate بتبدأ من صفر لو مكتبتش start=1.</p>
+        <p class="q-why" hidden>enumerate pairs each item with its position.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">إيه ناتج [x * 2 for x in range(3)]؟</p>
+        <p class="q-t">What does zip(a, b) do?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q11-1" value="0"><span>[0, 2, 4]</span></label>
-          <label><input type="radio" name="q11-1" value="1"><span>[2, 4, 6]</span></label>
-          <label><input type="radio" name="q11-1" value="2"><span>[0, 1, 2]</span></label>
+          <label><input type="radio" name="q11-1" value="0"><span>Pairs items from a and b by position</span></label>
+          <label><input type="radio" name="q11-1" value="1"><span>Joins two strings</span></label>
+          <label><input type="radio" name="q11-1" value="2"><span>Sorts both lists</span></label>
+          <label><input type="radio" name="q11-1" value="3"><span>Multiplies the lists</span></label>
         </div>
-        <p class="q-why" hidden>range(3) بتديك 0 و1 و2، وكل واحد مضروب في 2.</p>
+        <p class="q-why" hidden>zip walks two sequences together.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">عندك قائمتين بطول مختلف. zip هتعمل إيه؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What does [n * 2 for n in nums if n &gt; 2] produce?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q11-2" value="0"><span>هتكمّل الأقصر بقيم فاضية</span></label>
-          <label><input type="radio" name="q11-2" value="1"><span>هتقف عند أقصر قائمة</span></label>
-          <label><input type="radio" name="q11-2" value="2"><span>هترجع خطأ</span></label>
+          <label><input type="radio" name="q11-2" value="0"><span>A list of doubled values greater than 2</span></label>
+          <label><input type="radio" name="q11-2" value="1"><span>Only the values greater than 2</span></label>
+          <label><input type="radio" name="q11-2" value="2"><span>A dict</span></label>
+          <label><input type="radio" name="q11-2" value="3"><span>An error</span></label>
         </div>
-        <p class="q-why" hidden>zip بتقف عند أقصر قائمة، من غير أي خطأ.</p>
+        <p class="q-why" hidden>The comprehension filters first, then applies the expression.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>

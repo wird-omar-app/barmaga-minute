@@ -152,39 +152,42 @@ finally:
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="12">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="12" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
-      <li class="q" data-a="1">
-        <p class="q-t">إيه اللي هيحصل لو حصل خطأ من نوع مش مذكور في except؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">Which block runs only when no error happened?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q12-0" value="0"><span>البرنامج هيكمّل عادي</span></label>
-          <label><input type="radio" name="q12-0" value="1"><span>الخطأ هيطلع والبرنامج هيقف</span></label>
-          <label><input type="radio" name="q12-0" value="2"><span>except هتتعامل معاه تلقائيًا</span></label>
+          <label><input type="radio" name="q12-0" value="0"><span>else</span></label>
+          <label><input type="radio" name="q12-0" value="1"><span>except</span></label>
+          <label><input type="radio" name="q12-0" value="2"><span>finally</span></label>
+          <label><input type="radio" name="q12-0" value="3"><span>raise</span></label>
         </div>
-        <p class="q-why" hidden>except بتتعامل بس مع الأنواع اللي حددتها. أي خطأ تاني بيطلع زي ما هو.</p>
+        <p class="q-why" hidden>else runs after try succeeds.</p>
       </li>
-      <li class="q" data-a="2">
-        <p class="q-t">إمتى بيتنفّذ finally؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What is the risk of except Exception: pass ?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q12-1" value="0"><span>لو مفيش خطأ بس</span></label>
-          <label><input type="radio" name="q12-1" value="1"><span>لو حصل خطأ بس</span></label>
-          <label><input type="radio" name="q12-1" value="2"><span>في كل الحالات</span></label>
+          <label><input type="radio" name="q12-1" value="0"><span>It hides real bugs and lets the program continue with wrong values</span></label>
+          <label><input type="radio" name="q12-1" value="1"><span>It is slower than a specific except</span></label>
+          <label><input type="radio" name="q12-1" value="2"><span>It closes the program</span></label>
+          <label><input type="radio" name="q12-1" value="3"><span>It only works in Python 2</span></label>
         </div>
-        <p class="q-why" hidden>finally بيتنفّذ دايمًا، نجح الكود أو فشل، وعشان كده بيستخدم في التنظيف.</p>
+        <p class="q-why" hidden>Catching everything silently removes the evidence you need.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">ليه except من غير نوع خطر؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What does raise ValueError(&quot;bad&quot;) do?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q12-2" value="0"><span>لأنها بطيئة</span></label>
-          <label><input type="radio" name="q12-2" value="1"><span>لأنها بتخفي كل الأخطاء حتى اللي في كودك</span></label>
-          <label><input type="radio" name="q12-2" value="2"><span>لأنها مش مسموحة في بايثون</span></label>
+          <label><input type="radio" name="q12-2" value="0"><span>Stops the function and reports the error to the caller</span></label>
+          <label><input type="radio" name="q12-2" value="1"><span>Prints the message</span></label>
+          <label><input type="radio" name="q12-2" value="2"><span>Returns the message</span></label>
+          <label><input type="radio" name="q12-2" value="3"><span>Retries the call</span></label>
         </div>
-        <p class="q-why" hidden>except لوحدها بتلتقط أي خطأ، فبتضيع عليك سبب المشكلة الحقيقي.</p>
+        <p class="q-why" hidden>raise signals an error that callers can catch.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>

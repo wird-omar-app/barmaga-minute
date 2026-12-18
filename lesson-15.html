@@ -160,39 +160,42 @@ True</pre>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="15">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="15" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
-      <li class="q" data-a="1">
-        <p class="q-t">إمتى بتشتغل دالة __init__؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What does __init__ do?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q15-0" value="0"><span>لما تناديها بالاسم</span></label>
-          <label><input type="radio" name="q15-0" value="1"><span>أوتوماتيك لما تعمل نسخة من الكلاس</span></label>
-          <label><input type="radio" name="q15-0" value="2"><span>لما تطبع النسخة</span></label>
+          <label><input type="radio" name="q15-0" value="0"><span>Sets up a new instance when it is created</span></label>
+          <label><input type="radio" name="q15-0" value="1"><span>Deletes the instance</span></label>
+          <label><input type="radio" name="q15-0" value="2"><span>Prints the object</span></label>
+          <label><input type="radio" name="q15-0" value="3"><span>Creates a new class</span></label>
         </div>
-        <p class="q-why" hidden>__init__ بتشتغل تلقائي عند إنشاء النسخة، وهي مكان حفظ القيم الأولية.</p>
+        <p class="q-why" hidden>__init__ runs automatically at instance creation.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">ليه كل دالة جوّه الكلاس بتاخد self؟</p>
+        <p class="q-t">What does self refer to?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q15-1" value="0"><span>عشان تعرف تشتغل على النسخة نفسها</span></label>
-          <label><input type="radio" name="q15-1" value="1"><span>عشان بايثون بيطلب كده وبس</span></label>
-          <label><input type="radio" name="q15-1" value="2"><span>عشان تطبع القيم</span></label>
+          <label><input type="radio" name="q15-1" value="0"><span>The instance the method was called on</span></label>
+          <label><input type="radio" name="q15-1" value="1"><span>The class</span></label>
+          <label><input type="radio" name="q15-1" value="2"><span>The parent class</span></label>
+          <label><input type="radio" name="q15-1" value="3"><span>A global variable</span></label>
         </div>
-        <p class="q-why" hidden>self هو مرجع النسخة، ومن غيره الدالة مش عارفة تشتغل على أنهي نسخة.</p>
+        <p class="q-why" hidden>self is the instance passed automatically.</p>
       </li>
-      <li class="q" data-a="2">
-        <p class="q-t">لو طبعت النسخة من غير __str__، هيطلع إيه؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">Where should a per-instance list attribute be created?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q15-2" value="0"><span>كل القيم جوّاها</span></label>
-          <label><input type="radio" name="q15-2" value="1"><span>نص فاضي</span></label>
-          <label><input type="radio" name="q15-2" value="2"><span>عنوان الكائن في الذاكرة</span></label>
+          <label><input type="radio" name="q15-2" value="0"><span>Inside __init__ as self.items = []</span></label>
+          <label><input type="radio" name="q15-2" value="1"><span>At class level as items = []</span></label>
+          <label><input type="radio" name="q15-2" value="2"><span>In a module variable</span></label>
+          <label><input type="radio" name="q15-2" value="3"><span>In __str__</span></label>
         </div>
-        <p class="q-why" hidden>بايثون بيطبع تمثيل افتراضي زي &lt;__main__.Student object at 0x...&gt;، و__str__ بتغيّره.</p>
+        <p class="q-why" hidden>A class-level list is shared by all instances.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>

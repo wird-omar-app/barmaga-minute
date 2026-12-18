@@ -124,39 +124,42 @@ print(math.floor(3.7), math.ceil(3.2))</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="14">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="14" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
-      <li class="q" data-a="1">
-        <p class="q-t">إيه اللي هيطبعه math.floor(3.7)؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">Which line imports only sqrt from math?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q14-0" value="0"><span>4</span></label>
-          <label><input type="radio" name="q14-0" value="1"><span>3</span></label>
-          <label><input type="radio" name="q14-0" value="2"><span>3.7</span></label>
+          <label><input type="radio" name="q14-0" value="0"><span>from math import sqrt</span></label>
+          <label><input type="radio" name="q14-0" value="1"><span>import sqrt</span></label>
+          <label><input type="radio" name="q14-0" value="2"><span>import math.sqrt</span></label>
+          <label><input type="radio" name="q14-0" value="3"><span>using math.sqrt</span></label>
         </div>
-        <p class="q-why" hidden>floor بتنزّل لأقرب صحيح تحت، و ceil بتطلّع فوق.</p>
-      </li>
-      <li class="q" data-a="1">
-        <p class="q-t">ليه random.randint بيرجع رقم مختلف كل مرة؟</p>
-        <div class="q-opts">
-          <label><input type="radio" name="q14-1" value="0"><span>لأنها بتقرأ من الملفات</span></label>
-          <label><input type="radio" name="q14-1" value="1"><span>لأنها عشوائية بطبيعتها، و seed بيثبّتها</span></label>
-          <label><input type="radio" name="q14-1" value="2"><span>لأن فيها خطأ</span></label>
-        </div>
-        <p class="q-why" hidden>العشوائية بتتغيّر كل تشغيل، و seed بقيمة ثابتة بيخلّي النتيجة متكررة.</p>
+        <p class="q-why" hidden>from X import Y brings a single name.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">نسيت import math وكتبت math.sqrt(4). هيحصل إيه؟</p>
+        <p class="q-t">What does random.choice(items) return?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q14-2" value="0"><span>NameError لأن math مش معرّفة</span></label>
-          <label><input type="radio" name="q14-2" value="1"><span>هيشتغل عادي</span></label>
-          <label><input type="radio" name="q14-2" value="2"><span>هيرجع None</span></label>
+          <label><input type="radio" name="q14-1" value="0"><span>One random item from the sequence</span></label>
+          <label><input type="radio" name="q14-1" value="1"><span>A sorted copy</span></label>
+          <label><input type="radio" name="q14-1" value="2"><span>A random number between 0 and 1</span></label>
+          <label><input type="radio" name="q14-1" value="3"><span>The length</span></label>
         </div>
-        <p class="q-why" hidden>من غير import الاسم math مش موجود في البرنامج، فبايثون بيرجع NameError.</p>
+        <p class="q-why" hidden>choice picks one element at random.</p>
+      </li>
+      <li class="q" data-a="0">
+        <p class="q-t">Why avoid naming your file random.py?</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q14-2" value="0"><span>It shadows the standard library module</span></label>
+          <label><input type="radio" name="q14-2" value="1"><span>Python rejects the name</span></label>
+          <label><input type="radio" name="q14-2" value="2"><span>It breaks encoding</span></label>
+          <label><input type="radio" name="q14-2" value="3"><span>It cannot be imported</span></label>
+        </div>
+        <p class="q-why" hidden>Your file would win over the standard module.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>

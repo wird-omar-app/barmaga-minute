@@ -68,3 +68,66 @@ QUIZ_EN_LOW2[10] = [
    ["1, 2 and 3", "1, 2, 2 and 3", "an error", "only 1"], 0,
    "Duplicates collapse in a set."),
 ]
+
+QUIZ_EN_LOW2[11] = [
+  ("What does enumerate(names) give you?",
+   ["Index and value pairs", "Only the values", "A sorted list", "The length of the list"], 0,
+   "enumerate pairs each item with its position."),
+  ("What does zip(a, b) do?",
+   ["Pairs items from a and b by position", "Joins two strings", "Sorts both lists", "Multiplies the lists"], 0,
+   "zip walks two sequences together."),
+  ("What does [n * 2 for n in nums if n > 2] produce?",
+   ["A list of doubled values greater than 2", "Only the values greater than 2", "A dict", "An error"], 0,
+   "The comprehension filters first, then applies the expression."),
+]
+
+QUIZ_EN_LOW2[12] = [
+  ("Which block runs only when no error happened?",
+   ["else", "except", "finally", "raise"], 0,
+   "else runs after try succeeds."),
+  ("What is the risk of except Exception: pass ?",
+   ["It hides real bugs and lets the program continue with wrong values",
+    "It is slower than a specific except",
+    "It closes the program",
+    "It only works in Python 2"], 0,
+   "Catching everything silently removes the evidence you need."),
+  ("What does raise ValueError(\"bad\") do?",
+   ["Stops the function and reports the error to the caller", "Prints the message", "Returns the message", "Retries the call"], 0,
+   "raise signals an error that callers can catch."),
+]
+
+QUIZ_EN_LOW2[13] = [
+  ("What does *args collect?",
+   ["Extra positional arguments as a tuple", "Named arguments as a dict", "The return value", "Nothing"], 0,
+   "*args packs extra positional arguments."),
+  ("What does a lambda let you do?",
+   ["Write a small anonymous function in one expression", "Create a class", "Loop faster", "Import a module"], 0,
+   "lambda builds a short inline function."),
+  ("Why is def f(items=[]) risky?",
+   ["The list is created once and shared across calls", "It raises SyntaxError", "It copies the list every call", "It makes items required"], 0,
+   "Default values are evaluated once at definition time."),
+]
+
+QUIZ_EN_LOW2[14] = [
+  ("Which line imports only sqrt from math?",
+   ["from math import sqrt", "import sqrt", "import math.sqrt", "using math.sqrt"], 0,
+   "from X import Y brings a single name."),
+  ("What does random.choice(items) return?",
+   ["One random item from the sequence", "A sorted copy", "A random number between 0 and 1", "The length"], 0,
+   "choice picks one element at random."),
+  ("Why avoid naming your file random.py?",
+   ["It shadows the standard library module", "Python rejects the name", "It breaks encoding", "It cannot be imported"], 0,
+   "Your file would win over the standard module."),
+]
+
+QUIZ_EN_LOW2[15] = [
+  ("What does __init__ do?",
+   ["Sets up a new instance when it is created", "Deletes the instance", "Prints the object", "Creates a new class"], 0,
+   "__init__ runs automatically at instance creation."),
+  ("What does self refer to?",
+   ["The instance the method was called on", "The class", "The parent class", "A global variable"], 0,
+   "self is the instance passed automatically."),
+  ("Where should a per-instance list attribute be created?",
+   ["Inside __init__ as self.items = []", "At class level as items = []", "In a module variable", "In __str__"], 0,
+   "A class-level list is shared by all instances."),
+]
