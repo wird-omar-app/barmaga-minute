@@ -1,10 +1,10 @@
 {
- "versionCode": 45,
- "versionName": "1.0.45",
+ "versionCode": 46,
+ "versionName": "1.0.46",
  "apk": "barmaga.apk",
  "size": 30127556,
- "sha256": "8b617e47040a744d5fa1deebc999d6761e3c81d1980d1b1bf36593bbe9bb04b9",
+ "sha256": "bcb9054d53a79a9ca154228e29aa606dca73c6332c4678637c2a8954fcd96121",
  "date": "2026-12-18",
  "signing": "permanent key in vault",
- "notes": "revert of 1.0.44: original classes.dex (daba5a44), no smali changes"
+ "notes": "restores app-prepared index.html/lessons.html (offline.js sign-in handoff)"
 }
