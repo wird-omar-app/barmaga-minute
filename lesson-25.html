@@ -160,39 +160,42 @@ print(factorial(3))</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="25">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="25" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
-      <li class="q" data-a="1">
-        <p class="q-t">إيه اللي بيحصل لو نسيت الحالة الأساسية في دالة عودية؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What is recursion?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q25-0" value="0"><span>بترجع صفر</span></label>
-          <label><input type="radio" name="q25-0" value="1"><span>بتفضل تنادي نفسها لحد ما تطلع RecursionError</span></label>
-          <label><input type="radio" name="q25-0" value="2"><span>بايثون تضيفها لوحدها</span></label>
+          <label><input type="radio" name="q25-0" value="0"><span>A function that calls itself on a smaller input</span></label>
+          <label><input type="radio" name="q25-0" value="1"><span>A loop inside a loop</span></label>
+          <label><input type="radio" name="q25-0" value="2"><span>A function with no return</span></label>
+          <label><input type="radio" name="q25-0" value="3"><span>A module import</span></label>
         </div>
-        <p class="q-why" hidden>من غير شرط توقف، النداءات بتتراكم لحد ما توصل لحد العمق، وبعدها RecursionError.</p>
+        <p class="q-why" hidden>Recursion solves a problem by reducing it each call.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">factorial(4) بتساوي كام؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What happens without a base case?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q25-1" value="0"><span>12</span></label>
-          <label><input type="radio" name="q25-1" value="1"><span>24</span></label>
-          <label><input type="radio" name="q25-1" value="2"><span>4</span></label>
+          <label><input type="radio" name="q25-1" value="0"><span>The calls never stop and Python raises RecursionError</span></label>
+          <label><input type="radio" name="q25-1" value="1"><span>It runs faster</span></label>
+          <label><input type="radio" name="q25-1" value="2"><span>It returns 0</span></label>
+          <label><input type="radio" name="q25-1" value="3"><span>Python fixes it automatically</span></label>
         </div>
-        <p class="q-why" hidden>4 × 3 × 2 × 1 = 24.</p>
+        <p class="q-why" hidden>Every recursion needs a stopping condition.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">في مجموع قائمة بالعودية، الحالة الأساسية إيه؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What is the base case of factorial?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q25-2" value="0"><span>قائمة فيها عنصر واحد</span></label>
-          <label><input type="radio" name="q25-2" value="1"><span>قائمة فاضية ترجع صفر</span></label>
-          <label><input type="radio" name="q25-2" value="2"><span>أول عنصر في القائمة</span></label>
+          <label><input type="radio" name="q25-2" value="0"><span>factorial(0) = 1</span></label>
+          <label><input type="radio" name="q25-2" value="1"><span>factorial(n) = n * factorial(n-1)</span></label>
+          <label><input type="radio" name="q25-2" value="2"><span>factorial(1) = 0</span></label>
+          <label><input type="radio" name="q25-2" value="3"><span>There is none</span></label>
         </div>
-        <p class="q-why" hidden>أصغر حالة هي القائمة الفاضية، ومجموعها صفر. منها بتبدأ النتايج ترجع لفوق.</p>
+        <p class="q-why" hidden>The base case ends the chain of calls.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>

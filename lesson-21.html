@@ -178,39 +178,42 @@ for g in guesses:
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="21">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="21" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
       <li class="q" data-a="0">
-        <p class="q-t">إيه اللي بيعمله break جوه حلقة؟</p>
+        <p class="q-t">What does a number-guessing game need on every round?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q21-0" value="0"><span>بتوقف الحلقة فورًا</span></label>
-          <label><input type="radio" name="q21-0" value="1"><span>بتوقف البرنامج كله</span></label>
-          <label><input type="radio" name="q21-0" value="2"><span>بتكمّل للفة اللي بعدها</span></label>
+          <label><input type="radio" name="q21-0" value="0"><span>Read a guess, compare it with the secret, and report higher or lower</span></label>
+          <label><input type="radio" name="q21-0" value="1"><span>Print the secret first</span></label>
+          <label><input type="radio" name="q21-0" value="2"><span>Restart the program</span></label>
+          <label><input type="radio" name="q21-0" value="3"><span>Save to a file</span></label>
         </div>
-        <p class="q-why" hidden>break بتخرج من الحلقة اللي هي جوّاها، والكود بعد الحلقة بيكمّل عادي.</p>
-      </li>
-      <li class="q" data-a="1">
-        <p class="q-t">else بعد for بتشتغل إمتى؟</p>
-        <div class="q-opts">
-          <label><input type="radio" name="q21-1" value="0"><span>دايمًا بعد الحلقة</span></label>
-          <label><input type="radio" name="q21-1" value="1"><span>بس لو الحلقة خلصت من غير break</span></label>
-          <label><input type="radio" name="q21-1" value="2"><span>بس لو فيه break</span></label>
-        </div>
-        <p class="q-why" hidden>else مع for معناها "لو ملقيتش حاجة": بتشتغل بس لو الحلقة كملت لآخرها من غير break.</p>
+        <p class="q-why" hidden>The loop compares and guides the player each round.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">لو نسيت تغيّر قيمة guess جوه while guess != secret، بيحصل إيه؟</p>
+        <p class="q-t">How do you keep the game running until the guess is right?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q21-2" value="0"><span>الحلقة تلف للأبد</span></label>
-          <label><input type="radio" name="q21-2" value="1"><span>الحلقة تشتغل مرة واحدة</span></label>
-          <label><input type="radio" name="q21-2" value="2"><span>بايثون تصلّحها لوحدها</span></label>
+          <label><input type="radio" name="q21-1" value="0"><span>while guess != secret:</span></label>
+          <label><input type="radio" name="q21-1" value="1"><span>for i in range(1):</span></label>
+          <label><input type="radio" name="q21-1" value="2"><span>if guess == secret:</span></label>
+          <label><input type="radio" name="q21-1" value="3"><span>return</span></label>
         </div>
-        <p class="q-why" hidden>الشرط بيفضل صح على طول، فالحلقة ما بتخلصش — ده اسمه infinite loop.</p>
+        <p class="q-why" hidden>A while loop repeats until the condition turns false.</p>
+      </li>
+      <li class="q" data-a="0">
+        <p class="q-t">How do you get a random secret number between 1 and 100?</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q21-2" value="0"><span>random.randint(1, 100)</span></label>
+          <label><input type="radio" name="q21-2" value="1"><span>random.random(100)</span></label>
+          <label><input type="radio" name="q21-2" value="2"><span>rand(100)</span></label>
+          <label><input type="radio" name="q21-2" value="3"><span>int(100)</span></label>
+        </div>
+        <p class="q-why" hidden>randint includes both ends.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>

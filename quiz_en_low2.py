@@ -191,3 +191,66 @@ QUIZ_EN_LOW2[20] = [
    ["So it can be tested and reused instead of copied", "To make it slower", "Because Python requires it", "To hide the numbers"], 0,
    "A function keeps one source of truth for the rule."),
 ]
+
+QUIZ_EN_LOW2[21] = [
+  ("What does a number-guessing game need on every round?",
+   ["Read a guess, compare it with the secret, and report higher or lower",
+    "Print the secret first",
+    "Restart the program",
+    "Save to a file"], 0,
+   "The loop compares and guides the player each round."),
+  ("How do you keep the game running until the guess is right?",
+   ["while guess != secret:", "for i in range(1):", "if guess == secret:", "return"], 0,
+   "A while loop repeats until the condition turns false."),
+  ("How do you get a random secret number between 1 and 100?",
+   ["random.randint(1, 100)", "random.random(100)", "rand(100)", "int(100)"], 0,
+   "randint includes both ends."),
+]
+
+QUIZ_EN_LOW2[22] = [
+  ("What is the first step in solving a word problem?",
+   ["Write down what is given and what must be produced", "Open the editor", "Pick a data type", "Print the answer"], 0,
+   "Inputs and expected output come before code."),
+  ("A taxi fare is 10 plus 3 per km. What is the formula?",
+   ["fare = 10 + 3 * km", "fare = 10 * 3 + km", "fare = 3 + 10 * km", "fare = km / 3"], 0,
+   "The fixed part is added to the per-km part."),
+  ("Why test with a simple case you can compute by hand?",
+   ["It proves the formula before trusting it on real data", "It runs faster", "Python requires it", "To avoid using functions"], 0,
+   "A hand-checked case catches logic errors early."),
+]
+
+QUIZ_EN_LOW2[23] = [
+  ("What data structure fits a task list?",
+   ["A list of dicts, one dict per task", "A single string", "A number", "A set of integers"], 0,
+   "Each task carries a title, a status and maybe a date."),
+  ("How do you mark a task as done?",
+   ["Update its status field and save the list", "Delete it", "Print it", "Create a new list"], 0,
+   "The status field is what the rest of the program reads."),
+  ("Why keep tasks in a file or database?",
+   ["So the list survives after the program closes", "To make the code shorter", "Because lists cannot hold dicts", "To slow it down"], 0,
+   "Memory is lost when the program ends."),
+]
+
+QUIZ_EN_LOW2[24] = [
+  ("What does \",\".join(names) do?",
+   ["Joins the items into one string separated by commas", "Splits the string at commas", "Removes commas", "Sorts the names"], 0,
+   "join is the inverse of split."),
+  ("What does \"a b c\".split() do with no argument?",
+   ["Splits on any whitespace", "Splits on commas", "Returns the string unchanged", "Raises an error"], 0,
+   "Without a separator split uses runs of whitespace."),
+  ("What does text.strip() remove?",
+   ["Spaces at both ends", "All spaces inside", "Newlines only", "The last character"], 0,
+   "strip trims leading and trailing whitespace."),
+]
+
+QUIZ_EN_LOW2[25] = [
+  ("What is recursion?",
+   ["A function that calls itself on a smaller input", "A loop inside a loop", "A function with no return", "A module import"], 0,
+   "Recursion solves a problem by reducing it each call."),
+  ("What happens without a base case?",
+   ["The calls never stop and Python raises RecursionError", "It runs faster", "It returns 0", "Python fixes it automatically"], 0,
+   "Every recursion needs a stopping condition."),
+  ("What is the base case of factorial?",
+   ["factorial(0) = 1", "factorial(n) = n * factorial(n-1)", "factorial(1) = 0", "There is none"], 0,
+   "The base case ends the chain of calls."),
+]

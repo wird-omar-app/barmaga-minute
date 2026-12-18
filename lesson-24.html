@@ -168,39 +168,42 @@ print(year)</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="24">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="24" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
-      <li class="q" data-a="1">
-        <p class="q-t">" ".join([1, 2, 3]) بيعمل إيه؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What does &quot;,&quot;.join(names) do?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q24-0" value="0"><span>بيطبع 1 2 3</span></label>
-          <label><input type="radio" name="q24-0" value="1"><span>TypeError لأن join بتشتغل على النصوص بس</span></label>
-          <label><input type="radio" name="q24-0" value="2"><span>بيحول الأرقام لوحدها</span></label>
+          <label><input type="radio" name="q24-0" value="0"><span>Joins the items into one string separated by commas</span></label>
+          <label><input type="radio" name="q24-0" value="1"><span>Splits the string at commas</span></label>
+          <label><input type="radio" name="q24-0" value="2"><span>Removes commas</span></label>
+          <label><input type="radio" name="q24-0" value="3"><span>Sorts the names</span></label>
         </div>
-        <p class="q-why" hidden>join محتاجة عناصر نصية. لازم تحولها الأول: " ".join(str(x) for x in [1, 2, 3]).</p>
+        <p class="q-why" hidden>join is the inverse of split.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">"  عمر  ".strip() بترجع إيه؟</p>
+        <p class="q-t">What does &quot;a b c&quot;.split() do with no argument?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q24-1" value="0"><span>"عمر"</span></label>
-          <label><input type="radio" name="q24-1" value="1"><span>"  عمر  "</span></label>
-          <label><input type="radio" name="q24-1" value="2"><span>"عمر  "</span></label>
+          <label><input type="radio" name="q24-1" value="0"><span>Splits on any whitespace</span></label>
+          <label><input type="radio" name="q24-1" value="1"><span>Splits on commas</span></label>
+          <label><input type="radio" name="q24-1" value="2"><span>Returns the string unchanged</span></label>
+          <label><input type="radio" name="q24-1" value="3"><span>Raises an error</span></label>
         </div>
-        <p class="q-why" hidden>strip بتشيل المسافات من الطرفين، فبترجع الكلمة لوحدها.</p>
+        <p class="q-why" hidden>Without a separator split uses runs of whitespace.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">بعد "a-b".replace("-", ""), النص الأصلي بقى إيه؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What does text.strip() remove?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q24-2" value="0"><span>اتغير لـ ab</span></label>
-          <label><input type="radio" name="q24-2" value="1"><span>فضل زي ما هو</span></label>
-          <label><input type="radio" name="q24-2" value="2"><span>بقى فاضي</span></label>
+          <label><input type="radio" name="q24-2" value="0"><span>Spaces at both ends</span></label>
+          <label><input type="radio" name="q24-2" value="1"><span>All spaces inside</span></label>
+          <label><input type="radio" name="q24-2" value="2"><span>Newlines only</span></label>
+          <label><input type="radio" name="q24-2" value="3"><span>The last character</span></label>
         </div>
-        <p class="q-why" hidden>replace بترجع نص جديد والنص الأصلي ما بيتغيّرش، لأن النصوص في بايثون غير قابلة للتعديل.</p>
+        <p class="q-why" hidden>strip trims leading and trailing whitespace.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>

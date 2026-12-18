@@ -203,39 +203,42 @@ print(f"خلصت {done} من {len(tasks)}")</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="23">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="23" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
-      <li class="q" data-a="1">
-        <p class="q-t">دالة finish بترجع True أو False. إيه فايدة القيمة دي؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What data structure fits a task list?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q23-0" value="0"><span>مفيش فايدة</span></label>
-          <label><input type="radio" name="q23-0" value="1"><span>بتخلي اللي بينادي الدالة يعرف إذا كانت المهمة اتلقت ولا لأ</span></label>
-          <label><input type="radio" name="q23-0" value="2"><span>بتخلي الدالة أسرع</span></label>
+          <label><input type="radio" name="q23-0" value="0"><span>A list of dicts, one dict per task</span></label>
+          <label><input type="radio" name="q23-0" value="1"><span>A single string</span></label>
+          <label><input type="radio" name="q23-0" value="2"><span>A number</span></label>
+          <label><input type="radio" name="q23-0" value="3"><span>A set of integers</span></label>
         </div>
-        <p class="q-why" hidden>القيمة الراجعة بتخلي الدالة تقول نتيجة الشغل، فتقدر تبني عليها قرار بعد كده.</p>
+        <p class="q-why" hidden>Each task carries a title, a status and maybe a date.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">إيه اللي بيعمله return جوه finish أول ما تلاقي المهمة؟</p>
+        <p class="q-t">How do you mark a task as done?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q23-1" value="0"><span>بتوقف الدالة وترجع القيمة فورًا</span></label>
-          <label><input type="radio" name="q23-1" value="1"><span>بتكمّل الحلقة على الباقي</span></label>
-          <label><input type="radio" name="q23-1" value="2"><span>بتحذف المهمة</span></label>
+          <label><input type="radio" name="q23-1" value="0"><span>Update its status field and save the list</span></label>
+          <label><input type="radio" name="q23-1" value="1"><span>Delete it</span></label>
+          <label><input type="radio" name="q23-1" value="2"><span>Print it</span></label>
+          <label><input type="radio" name="q23-1" value="3"><span>Create a new list</span></label>
         </div>
-        <p class="q-why" hidden>return بتخرج من الدالة على طول، فمش بتكمّل على باقي العناصر — وده اللي بيمنع تعديل مهام تانية بنفس الاسم.</p>
+        <p class="q-why" hidden>The status field is what the rest of the program reads.</p>
       </li>
-      <li class="q" data-a="2">
-        <p class="q-t">task.get("note", "مفيش") بترجع إيه لو المفتاح مش موجود؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">Why keep tasks in a file or database?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q23-2" value="0"><span>KeyError</span></label>
-          <label><input type="radio" name="q23-2" value="1"><span>None</span></label>
-          <label><input type="radio" name="q23-2" value="2"><span>مفيش</span></label>
+          <label><input type="radio" name="q23-2" value="0"><span>So the list survives after the program closes</span></label>
+          <label><input type="radio" name="q23-2" value="1"><span>To make the code shorter</span></label>
+          <label><input type="radio" name="q23-2" value="2"><span>Because lists cannot hold dicts</span></label>
+          <label><input type="radio" name="q23-2" value="3"><span>To slow it down</span></label>
         </div>
-        <p class="q-why" hidden>get بترجع القيمة الافتراضية اللي انت حددتها بدل ما ترفع خطأ.</p>
+        <p class="q-why" hidden>Memory is lost when the program ends.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>

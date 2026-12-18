@@ -163,39 +163,42 @@ print(fare(5, night=True))</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="22">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="22" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
-      <li class="q" data-a="1">
-        <p class="q-t">قبل ما تكتب كود لمسألة جديدة، أحسن أول خطوة إيه؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What is the first step in solving a word problem?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q22-0" value="0"><span>تفتح المحرّر وتكتب on طول</span></label>
-          <label><input type="radio" name="q22-0" value="1"><span>تكتب القواعد والمدخلات والمخرجات بكلامك</span></label>
-          <label><input type="radio" name="q22-0" value="2"><span>تدوّر على مكتبة جاهزة</span></label>
+          <label><input type="radio" name="q22-0" value="0"><span>Write down what is given and what must be produced</span></label>
+          <label><input type="radio" name="q22-0" value="1"><span>Open the editor</span></label>
+          <label><input type="radio" name="q22-0" value="2"><span>Pick a data type</span></label>
+          <label><input type="radio" name="q22-0" value="3"><span>Print the answer</span></label>
         </div>
-        <p class="q-why" hidden>لو القواعد مش واضحة، الكود هيطلع غلط بأي طريقة. اكتبها كلام الأول، بعدين حوّلها لسطور.</p>
+        <p class="q-why" hidden>Inputs and expected output come before code.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">في دالة الأجرة، لو حطينا الحد الأدنى (٢٥) قبل الزيادة الليلية، إيه اللي يحصل؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">A taxi fare is 10 plus 3 per km. What is the formula?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q22-1" value="0"><span>النتيجة نفسها</span></label>
-          <label><input type="radio" name="q22-1" value="1"><span>الزيادة الليلية تتحسب بعد الحد الأدنى فيطلع رقم أكبر من الصح</span></label>
-          <label><input type="radio" name="q22-1" value="2"><span>البرنامج يطلع خطأ</span></label>
+          <label><input type="radio" name="q22-1" value="0"><span>fare = 10 + 3 * km</span></label>
+          <label><input type="radio" name="q22-1" value="1"><span>fare = 10 * 3 + km</span></label>
+          <label><input type="radio" name="q22-1" value="2"><span>fare = 3 + 10 * km</span></label>
+          <label><input type="radio" name="q22-1" value="3"><span>fare = km / 3</span></label>
         </div>
-        <p class="q-why" hidden>ترتيب القواعد بيفرق: الحد الأدنى لازم يكون آخر خطوة، وإلا الزيادة تتحسب على الرقم اللي اتظبط.</p>
+        <p class="q-why" hidden>The fixed part is added to the per-km part.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">ليه بنحوّل الحسبة لدالة بدل ما نكتبها في كل مكان؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">Why test with a simple case you can compute by hand?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q22-2" value="0"><span>عشان الكود يبقى أطول</span></label>
-          <label><input type="radio" name="q22-2" value="1"><span>عشان نعدّلها في مكان واحد وتشتغل في كل الأماكن</span></label>
-          <label><input type="radio" name="q22-2" value="2"><span>لأن بايثون بتمنع التكرار</span></label>
+          <label><input type="radio" name="q22-2" value="0"><span>It proves the formula before trusting it on real data</span></label>
+          <label><input type="radio" name="q22-2" value="1"><span>It runs faster</span></label>
+          <label><input type="radio" name="q22-2" value="2"><span>Python requires it</span></label>
+          <label><input type="radio" name="q22-2" value="3"><span>To avoid using functions</span></label>
         </div>
-        <p class="q-why" hidden>الدالة مكان واحد للحسبة: أي تعديل بيحصل مرة واحدة، ومفيش نسخة قديمة بتفضل في الكود.</p>
+        <p class="q-why" hidden>A hand-checked case catches logic errors early.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>
