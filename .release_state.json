@@ -29,6 +29,16 @@
    "size": 20801744,
    "sha256": "2a8cd8e9f6a689d536ae0ef77a88e11a24f066c6692ea40215c602774b244ca0",
    "asset_id": 900147307
+  },
+  "ep07-deep.mp4": {
+   "size": 19374234,
+   "sha256": "52b5453bb66805d4fdb1fa59a63de203b64958adf66c08c55c71c3088658fa79",
+   "asset_id": 900569120
+  },
+  "ep08-deep.mp4": {
+   "size": 18354536,
+   "sha256": "25c5dc7d439d3bfae51b1908353ff5f658234d8f37256c862030763ae079a3bf",
+   "asset_id": 900569305
   }
  }
 }
