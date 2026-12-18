@@ -1226,3 +1226,12 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{
 .quiz[dir="ltr"] .q-t,.quiz[dir="ltr"] .quiz-intro,.quiz[dir="ltr"] .q-why,.quiz[dir="ltr"] .feedback{text-align:left}
 .quiz[dir="ltr"] .q-opts label{text-align:left}
 .quiz[dir="ltr"] h2{text-align:left}
+
+/* شريط المشاريع الكبيرة في الرئيسية */
+.hh-proj{margin:22px 0 8px}
+.pj-strip{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.pj-strip::-webkit-scrollbar{height:0}
+.pj-mini{flex:0 0 46%;max-width:180px;scroll-snap-align:start;text-decoration:none;background:#fff;border:1px solid #e5edf7;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(15,43,82,.06)}
+.pj-mini-art{display:flex;align-items:center;justify-content:center;height:74px;font-size:1.9rem}
+.pj-mini b{display:block;padding:8px 10px 0;font-size:.86rem;color:#0f2b52}
+.pj-mini i{display:block;padding:2px 10px 10px;font-size:.72rem;color:#6b7f97;font-style:normal}
