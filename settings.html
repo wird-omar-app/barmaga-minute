@@ -50,6 +50,44 @@
 <section class="mk-panel" id="privPanel" hidden><h3>الظهور والخصوصية</h3><div class="field"><label for="lbNick">الاسم المستعار</label><input type="text" id="lbNick" maxlength="20" placeholder="اكتب الاسم اللي تحب يظهر بيه" autocomplete="nickname" spellcheck="false"><p class="fhint" id="lbNickHint" hidden>ده الاسم اللي هيظهر على لوحة الأوائل. لو سيبته فاضي، مش هتظهر عليها.</p><p class="fhint bad" id="lbNickErr" hidden></p></div><label class="mk-row"><input type="checkbox" id="lbOptIn"> <span>اظهر على لوحة الأوائل</span></label><p class="mk-dim">افتراضي إن اسمك مش ظاهر لحد. لو فعّلت الاختيار، بيظهر الاسم المستعار والنقاط وعدد الدروس بس — من غير إيميل ولا موبايل.</p><p class="mk-dim" id="privNote" hidden></p><hr class="mk-hr"><h3>حذف بياناتي</h3><p class="mk-dim">بيمسح تقدمك ونقاطك وواجباتك ومحاولات الامتحانات والشهادات وبيانات ملفك من الموقع نهائي، ومش هيترجع. حساب الدخول بجوجل نفسه بيفضل موجود، ولو دخلت بيه تاني هتبدأ من الأول.</p><button class="mk-btn danger" id="delData" type="button">احذف بياناتي</button><div class="feedback" id="privFeedback" hidden></div></section>
 <button class="mk-out" id="sOut" type="button" hidden>تسجيل الخروج</button>
 </div>
+
+<section class="card" id="dlSettings">
+  <h2>التحميلات (أوفلاين)</h2>
+  <p class="muted" id="dlUsed">بنحسب المساحة…</p>
+  <p class="muted" id="dlCount"></p>
+  <label class="row" style="display:flex;gap:10px;align-items:center;margin:12px 0">
+    <input type="checkbox" id="dlAuto">
+    <span>حمّل الدرس اللي بعده تلقائي لما أخلص درس</span>
+  </label>
+  <button type="button" class="btn" id="dlClear">امسح التحميلات</button>
+  <p class="muted" id="dlMsg" style="margin-top:8px"></p>
+</section>
+<script src="download.js?v=1"></script>
+<script>
+(function(){
+  if (!window.BM_download) return;
+  var D = window.BM_download;
+  function paint(){
+    Promise.all([D.usedBytes(), D.allKeys()]).then(function(r){
+      var b = r[0], k = r[1];
+      document.getElementById('dlUsed').textContent = 'مساحة مستخدمة: ' + D.ar(D.mb(b)) + ' ميجا';
+      document.getElementById('dlCount').textContent = 'عدد الدروس المحمّلة: ' + D.ar(k.length);
+    });
+  }
+  var auto = document.getElementById('dlAuto');
+  auto.checked = D.autoNext();
+  auto.addEventListener('change', function(){ D.setAutoNext(auto.checked); });
+  document.getElementById('dlClear').addEventListener('click', function(){
+    D.allKeys().then(function(keys){
+      return Promise.all(keys.map(function(k){ return D.del(k); }));
+    }).then(function(){
+      document.getElementById('dlMsg').textContent = 'اتمسحت.';
+      paint();
+    });
+  });
+  paint();
+})();
+</script>
 </main>
 <script>/* حماية المحتوى: منع النسخ والقص والقائمة اليمين، ما عدا الكود والمحرر */
 (function(){var ok=function(t){return !!(t&&t.closest&&t.closest('pre,code,textarea,.code,.editor,.ht-editor,input,[contenteditable="true"]'));};
