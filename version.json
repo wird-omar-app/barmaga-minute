@@ -3,7 +3,7 @@
  "versionName": "1.0.39",
  "apk": "barmaga.apk",
  "size": 30123394,
- "sha256": "68da5651a2741025845602f65c8539a70a433a54c055e2e2eea6443d4213a0ef",
+ "sha256": "30decc4e6a09a9e508b656e83476492f834b1ff17c6335e40dc9f03fd6745e11",
  "date": "2026-12-18",
- "signing": "new key (old keystore lost)"
+ "signing": "permanent key in vault"
 }
