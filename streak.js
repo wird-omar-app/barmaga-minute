@@ -36,7 +36,7 @@
     var flame = '<svg class="fl" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">' +
       '<path d="M12 2c1.6 3.2.4 4.7-.8 6.1-1.4 1.6-2.9 3.1-2.9 5.6A5.7 5.7 0 0 0 14 19.4a3.2 3.2 0 0 1 .3-4.6c.5 1 1.3 1.6 2.3 2a4 4 0 0 0 .6-2c0-3-2-4.6-3.4-6.4C12.6 6.9 12 5 12 2z" ' +
       'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
-    a.innerHTML = flame + '<span><small>سلسلتك</small><b>' + AR(n) + ' أيام ورا بعض</b></span>';
+    a.innerHTML = flame + '<b>' + AR(n) + ' أيام ورا بعض</b>';
     var pts = host.querySelector('.mk-pts');
     if (pts && pts.parentNode === host) host.insertBefore(a, pts);
     else host.appendChild(a);
@@ -45,14 +45,13 @@
   function style() {
     var s = document.createElement('style');
     s.textContent = '' +
-      '.mk-streak{display:flex;align-items:center;gap:7px;padding:6px 10px;border-radius:14px;' +
+      '.mk-streak{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:12px;' +
       'background:rgba(190,85,39,.10);border:1px solid rgba(190,85,39,.25);text-decoration:none;' +
-      'color:inherit;flex-shrink:0}' +
+      'color:#BE5527;flex-shrink:0;align-self:center;max-height:34px;line-height:1}' +
       '.mk-streak .fl{font-size:16px;line-height:1}' +
-      '.mk-streak small{display:block;font-size:9px;color:#8a7460}' +
-      '.mk-streak b{display:block;font-size:11.5px;color:#BE5527;white-space:nowrap}' +
+      '.mk-streak b{display:block;font-size:11px;color:#BE5527;white-space:nowrap;line-height:1.4}' +
       '.mk-streak .fl{color:#BE5527}' +
-      '@media(max-width:420px){.mk-streak small{display:none}.mk-streak b{font-size:11px}}';
+      '@media(max-width:360px){.mk-streak b{font-size:10px}}';
     document.head.appendChild(s);
   }
 
