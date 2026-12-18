@@ -1,8 +1,9 @@
 {
  "versionCode": 39,
- "versionName": "1.0.38",
+ "versionName": "1.0.39",
  "apk": "barmaga.apk",
- "size": 30123319,
- "sha256": "6e72a2a6f990b0e5e7a74fa57faaaa7275162c6fa9292fe823e297afc3a046da",
- "date": "2026-12-18"
+ "size": 30123394,
+ "sha256": "68da5651a2741025845602f65c8539a70a433a54c055e2e2eea6443d4213a0ef",
+ "date": "2026-12-18",
+ "signing": "new key (old keystore lost)"
 }
