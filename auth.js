@@ -383,8 +383,9 @@
       if (why && !why.row && (why.vid || why.hw)) {
         var missing = [];
         if (why.vid) missing.push('الفيديو لآخره');
+        if (why.read) missing.push('الشرح (دوس «فهمت» في آخر تبويب الشرح)');
         if (why.hw) missing.push('حلّ الواجب');
-        msg = '<p>المستوى ده بيفتح لما تخلّص المستوى اللي فات كامل: ' + missing.join(' و') + '. اتفرج على الفيديو من الأول لآخره وحلّ الواجب، وبعدها المستوى ده يفتح لوحده.</p>' +
+        msg = '<p>المستوى ده بيفتح لما تخلّص المستوى اللي فات كامل: ' + missing.join(' و') + '. وبعدها المستوى ده يفتح لوحده.</p>' +
           '<p class="dl-note">لو كنت خلّصت المستوى ده قبل كده ومش فاتح، اضغط تحديث للصفحة.</p>';
       } else {
         msg = '<p>\u0627\u0644\u062f\u0631\u0633 \u062f\u0647 \u0628\u064a\u0641\u062a\u062d \u0628\u0639\u062f \u0645\u0627 \u062a\u062e\u0644\u0651\u0635 \u0627\u0644\u062f\u0631\u0633 ' + arNum(prev) + ' \u0627\u0644\u0623\u0648\u0644. \u0627\u0644\u0643\u0648\u0631\u0633 \u0628\u0627\u0644\u062a\u0631\u062a\u064a\u0628\u060c \u062f\u0631\u0633 \u0648\u0631\u0627 \u062f\u0631\u0633.</p>';
@@ -715,7 +716,11 @@
           var noRow = done.indexOf(prev) === -1;
           var noVid = hasVideo(prev) && !mk.video;
           var noHw = hasHw(course) && !mk.hw;
-          if (noRow || noVid || noHw) { lockForOrder(prev, { row: noRow, vid: noVid, hw: noHw }); return; }
+          var noRead = !mk.read;
+          if (noRow || noVid || noHw || noRead) {
+            lockForOrder(prev, { row: noRow, vid: noVid, hw: noHw, read: noRead });
+            return;
+          }
         }
         unlock();
         markProgress(own, lesson);
