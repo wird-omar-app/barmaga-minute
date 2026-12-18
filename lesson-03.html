@@ -147,39 +147,42 @@ print("عمر" + " هاني")</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="3">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="3" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
       <li class="q" data-a="0">
-        <p class="q-t">إيه ناتج 25 * 3؟</p>
+        <p class="q-t">What is the result of 7 // 2 ?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q3-0" value="0"><span>75</span></label>
-          <label><input type="radio" name="q3-0" value="1"><span>28</span></label>
-          <label><input type="radio" name="q3-0" value="2"><span>253</span></label>
+          <label><input type="radio" name="q3-0" value="0"><span>3</span></label>
+          <label><input type="radio" name="q3-0" value="1"><span>3.5</span></label>
+          <label><input type="radio" name="q3-0" value="2"><span>4</span></label>
+          <label><input type="radio" name="q3-0" value="3"><span>1</span></label>
         </div>
-        <p class="q-why" hidden>النجمة * معناها ضرب في بايثون، و25 × 3 = 75.</p>
+        <p class="q-why" hidden>// is floor division, so it drops the remainder.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">إيه ناتج "برمج" + " في دقيقة"؟</p>
+        <p class="q-t">What does &quot;ab&quot; * 2 produce?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q3-1" value="0"><span>برمج في دقيقة</span></label>
-          <label><input type="radio" name="q3-1" value="1"><span>خطأ لأن مفيش جمع نصوص</span></label>
-          <label><input type="radio" name="q3-1" value="2"><span>0</span></label>
+          <label><input type="radio" name="q3-1" value="0"><span>abab</span></label>
+          <label><input type="radio" name="q3-1" value="1"><span>ab ab</span></label>
+          <label><input type="radio" name="q3-1" value="2"><span>an error</span></label>
+          <label><input type="radio" name="q3-1" value="3"><span>ab2</span></label>
         </div>
-        <p class="q-why" hidden>علامة + بين نصين بتلزقهم في بعض (concatenation)، مش بتجمع أرقام.</p>
+        <p class="q-why" hidden>Multiplying a string by an integer repeats it.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">إيه ناتج 7 / 2 في بايثون؟</p>
+        <p class="q-t">What does 10 % 3 return?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q3-2" value="0"><span>3.5</span></label>
+          <label><input type="radio" name="q3-2" value="0"><span>1</span></label>
           <label><input type="radio" name="q3-2" value="1"><span>3</span></label>
-          <label><input type="radio" name="q3-2" value="2"><span>4</span></label>
+          <label><input type="radio" name="q3-2" value="2"><span>0.33</span></label>
+          <label><input type="radio" name="q3-2" value="3"><span>3.1</span></label>
         </div>
-        <p class="q-why" hidden>القسمة العادية / بترجع رقم عشري. لو عايز الجزء الصحيح بس تستخدم //.</p>
+        <p class="q-why" hidden>% returns the remainder of the division.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>

@@ -157,39 +157,42 @@ print("انطلق")</code></pre>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="5">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="5" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
       <li class="q" data-a="0">
-        <p class="q-t">range(3) بتلف كام مرة؟</p>
+        <p class="q-t">How many times does this loop run?  for i in range(3):</p>
         <div class="q-opts">
-          <label><input type="radio" name="q5-0" value="0"><span>٣ مرات (0 و1 و2)</span></label>
-          <label><input type="radio" name="q5-0" value="1"><span>٣ مرات (1 و2 و3)</span></label>
-          <label><input type="radio" name="q5-0" value="2"><span>مرة واحدة</span></label>
+          <label><input type="radio" name="q5-0" value="0"><span>3</span></label>
+          <label><input type="radio" name="q5-0" value="1"><span>2</span></label>
+          <label><input type="radio" name="q5-0" value="2"><span>4</span></label>
+          <label><input type="radio" name="q5-0" value="3"><span>forever</span></label>
         </div>
-        <p class="q-why" hidden>range(3) بتبدأ من صفر وتقف قبل 3، يعني 0 و1 و2.</p>
+        <p class="q-why" hidden>range(3) gives 0, 1, 2, so three iterations.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">إيه اللي هيطبعه الكود ده؟  for i in range(1, 4): print(i)</p>
+        <p class="q-t">What is the difference between for and while?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q5-1" value="0"><span>1 و2 و3 كل واحد في سطر</span></label>
-          <label><input type="radio" name="q5-1" value="1"><span>1 و2 و3 و4</span></label>
-          <label><input type="radio" name="q5-1" value="2"><span>0 و1 و2 و3</span></label>
+          <label><input type="radio" name="q5-1" value="0"><span>for repeats over a known sequence, while repeats until a condition turns false</span></label>
+          <label><input type="radio" name="q5-1" value="1"><span>for is faster than while</span></label>
+          <label><input type="radio" name="q5-1" value="2"><span>while cannot use break</span></label>
+          <label><input type="radio" name="q5-1" value="3"><span>They are identical</span></label>
         </div>
-        <p class="q-why" hidden>range(1, 4) بتبدأ من 1 وتقف قبل 4، فبتلف على 1 و2 و3.</p>
+        <p class="q-why" hidden>for iterates a sequence; while checks a condition each round.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">إيه الفرق بين for و while؟</p>
+        <p class="q-t">What does break do inside a loop?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q5-2" value="0"><span>for بتلف عدد معروف، while بتفضل تلف طول ما الشرط صح</span></label>
-          <label><input type="radio" name="q5-2" value="1"><span>مفيش فرق خالص</span></label>
-          <label><input type="radio" name="q5-2" value="2"><span>while أسرع من for دايمًا</span></label>
+          <label><input type="radio" name="q5-2" value="0"><span>Stops the loop immediately</span></label>
+          <label><input type="radio" name="q5-2" value="1"><span>Skips the current round only</span></label>
+          <label><input type="radio" name="q5-2" value="2"><span>Restarts the loop</span></label>
+          <label><input type="radio" name="q5-2" value="3"><span>Pauses for one second</span></label>
         </div>
-        <p class="q-why" hidden>for مناسبة لما تعرف عدد اللفات، وwhile لما اللف يوقف على شرط.</p>
+        <p class="q-why" hidden>break exits the loop; continue skips to the next round.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>

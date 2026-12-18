@@ -143,39 +143,39 @@ print(7 + 5)</code></pre>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="1">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="1" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
       <li class="q" data-a="0">
-        <p class="q-t">إيه اللي السطر ده هيطبعه؟  print("أهلاً")</p>
+        <p class="q-t">What does this line print?  print(&quot;hello&quot;)</p>
         <div class="q-opts">
-          <label><input type="radio" name="q1-0" value="0"><span>أهلاً</span></label>
-          <label><input type="radio" name="q1-0" value="1"><span>كلمة print</span></label>
-          <label><input type="radio" name="q1-0" value="2"><span>مفيش حاجة، الكود ناقص</span></label>
+          <label><input type="radio" name="q1-0" value="0"><span>hello</span></label>
+          <label><input type="radio" name="q1-0" value="1"><span>the word print</span></label>
+          <label><input type="radio" name="q1-0" value="2"><span>nothing, the code is incomplete</span></label>
         </div>
-        <p class="q-why" hidden>print بياخد اللي بين القوسين ويطبعه. النص بين تنصيص، فبيطلع أهلاً من غير علامات التنصيص.</p>
+        <p class="q-why" hidden>print writes whatever is inside the parentheses. The quotes mark text, so they are not printed.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">لو كتبت print(أهلاً) من غير علامات تنصيص، إيه اللي يحصل؟</p>
+        <p class="q-t">What happens if you write print(hello) with no quotes?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q1-1" value="0"><span>بايثون هيعتبره اسم متغير مش موجود وهيدي غلط</span></label>
-          <label><input type="radio" name="q1-1" value="1"><span>هيطبع أهلاً عادي</span></label>
-          <label><input type="radio" name="q1-1" value="2"><span>هيطبع علامات تنصيص حوالين الكلمة</span></label>
+          <label><input type="radio" name="q1-1" value="0"><span>Python looks for a variable named hello and raises NameError</span></label>
+          <label><input type="radio" name="q1-1" value="1"><span>It prints hello normally</span></label>
+          <label><input type="radio" name="q1-1" value="2"><span>It prints the quotes as well</span></label>
         </div>
-        <p class="q-why" hidden>من غير تنصيص، بايثون بيدوّر على حاجة اسمها أهلاً. مش هيلاقيها، فهيدي NameError.</p>
+        <p class="q-why" hidden>Without quotes Python treats hello as a name it must look up, and it does not exist.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">إيه وظيفة علامات التنصيص في print("عمر")؟</p>
+        <p class="q-t">What is the job of the quotes in print(&quot;Omar&quot;)?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q1-2" value="0"><span>بتقول لبايثون إن اللي جوّاها نص، مش كود</span></label>
-          <label><input type="radio" name="q1-2" value="1"><span>بتزود مسافة قبل الكلمة</span></label>
-          <label><input type="radio" name="q1-2" value="2"><span>بتخلي الكود يشتغل أسرع</span></label>
+          <label><input type="radio" name="q1-2" value="0"><span>They tell Python the content is text, not code</span></label>
+          <label><input type="radio" name="q1-2" value="1"><span>They add a space</span></label>
+          <label><input type="radio" name="q1-2" value="2"><span>They make the code run faster</span></label>
         </div>
-        <p class="q-why" hidden>التنصيص هو اللي بيفرّق بين نص وبين اسم متغير أو أمر. من غيره بايثون بيحاول ينفّذ الكلمة.</p>
+        <p class="q-why" hidden>Quotes are what separate a string from a variable name or command.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>

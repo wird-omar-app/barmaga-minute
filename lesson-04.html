@@ -156,39 +156,42 @@ else:
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="4">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="4" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
       <li class="q" data-a="0">
-        <p class="q-t">لو x = 10، إيه اللي هيطبعه الكود ده؟  if x &gt; 5: print("كبير")</p>
+        <p class="q-t">When does the code inside an if block run?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q4-0" value="0"><span>كبير</span></label>
-          <label><input type="radio" name="q4-0" value="1"><span>مفيش حاجة</span></label>
-          <label><input type="radio" name="q4-0" value="2"><span>غلط في الكود</span></label>
+          <label><input type="radio" name="q4-0" value="0"><span>Only when the condition is True</span></label>
+          <label><input type="radio" name="q4-0" value="1"><span>Always</span></label>
+          <label><input type="radio" name="q4-0" value="2"><span>Only when the condition is False</span></label>
+          <label><input type="radio" name="q4-0" value="3"><span>Only once per file</span></label>
         </div>
-        <p class="q-why" hidden>10 أكبر من 5، فالشرط صح، واللي جوه الـ if بيتنفّذ.</p>
+        <p class="q-why" hidden>if runs its block when the condition evaluates to True.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">إيه معنى elif؟</p>
+        <p class="q-t">What does this print?  x = 5\nif x &gt; 3:\n    print(&quot;big&quot;)</p>
         <div class="q-opts">
-          <label><input type="radio" name="q4-1" value="0"><span>شرط تاني بيتجرب لو اللي قبله طلع غلط</span></label>
-          <label><input type="radio" name="q4-1" value="1"><span>حلقة بتلف عدد مرات</span></label>
-          <label><input type="radio" name="q4-1" value="2"><span>دالة بتعيد استخدام كود</span></label>
+          <label><input type="radio" name="q4-1" value="0"><span>big</span></label>
+          <label><input type="radio" name="q4-1" value="1"><span>nothing</span></label>
+          <label><input type="radio" name="q4-1" value="2"><span>an error</span></label>
+          <label><input type="radio" name="q4-1" value="3"><span>5</span></label>
         </div>
-        <p class="q-why" hidden>elif اختصار else if: بتسلسل شروط، وبيتجرب واحد ورا التاني لحد ما واحد يطلع صح.</p>
+        <p class="q-why" hidden>5 &gt; 3 is True, so the block runs.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">المسافة البادئة (الإزاحة) قبل السطر اللي جوه if، إيه دورها؟</p>
+        <p class="q-t">Which operator checks equality?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q4-2" value="0"><span>بتحدد إن السطر ده جوه الشرط</span></label>
-          <label><input type="radio" name="q4-2" value="1"><span>للتنظيم والشكل بس</span></label>
-          <label><input type="radio" name="q4-2" value="2"><span>بتخلي الكود يشتغل أسرع</span></label>
+          <label><input type="radio" name="q4-2" value="0"><span>==</span></label>
+          <label><input type="radio" name="q4-2" value="1"><span>=</span></label>
+          <label><input type="radio" name="q4-2" value="2"><span>=&gt;</span></label>
+          <label><input type="radio" name="q4-2" value="3"><span>equals</span></label>
         </div>
-        <p class="q-why" hidden>بايثون بتعرف الكود اللي جوه الشرط من الإزاحة. من غيرها هيدي IndentationError.</p>
+        <p class="q-why" hidden>= assigns; == compares.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>

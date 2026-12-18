@@ -148,39 +148,41 @@ print(age)</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="2">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="2" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
       <li class="q" data-a="0">
-        <p class="q-t">السطر ده بيعمل إيه؟  name = "عمر"</p>
+        <p class="q-t">What does this line do?  name = &quot;Omar&quot;</p>
         <div class="q-opts">
-          <label><input type="radio" name="q2-0" value="0"><span>بيخزّن النص «عمر» في متغير اسمه name</span></label>
-          <label><input type="radio" name="q2-0" value="1"><span>بيقارن name بالكلمة عمر</span></label>
-          <label><input type="radio" name="q2-0" value="2"><span>بيطبع كلمة عمر على الشاشة</span></label>
+          <label><input type="radio" name="q2-0" value="0"><span>Stores the text &quot;Omar&quot; in a variable called name</span></label>
+          <label><input type="radio" name="q2-0" value="1"><span>Compares name with the word Omar</span></label>
+          <label><input type="radio" name="q2-0" value="2"><span>Prints Omar on the screen</span></label>
         </div>
-        <p class="q-why" hidden>علامة = في بايثون معناها «خزّن في»، مش «يساوي». السطر بيحط القيمة جوه المتغير.</p>
+        <p class="q-why" hidden>A single = assigns a value; comparison uses ==.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">القيمة 15 نوعها إيه؟</p>
+        <p class="q-t">Which value is an integer?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q2-1" value="0"><span>int (رقم صحيح)</span></label>
-          <label><input type="radio" name="q2-1" value="1"><span>str (نص)</span></label>
-          <label><input type="radio" name="q2-1" value="2"><span>float (رقم عشري)</span></label>
+          <label><input type="radio" name="q2-1" value="0"><span>42</span></label>
+          <label><input type="radio" name="q2-1" value="1"><span>&quot;42&quot;</span></label>
+          <label><input type="radio" name="q2-1" value="2"><span>4.2</span></label>
+          <label><input type="radio" name="q2-1" value="3"><span>True</span></label>
         </div>
-        <p class="q-why" hidden>15 من غير تنصيص ومن غير فاصلة عشرية، فبايثون بيعتبرها رقم صحيح int.</p>
+        <p class="q-why" hidden>42 has no quotes and no decimal point, so it is an int.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">عندك متغير اسمه age، عايز تطبع قيمته. إيه الصح؟</p>
+        <p class="q-t">What is the type of x after x = &quot;5&quot;?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q2-2" value="0"><span>print(age)</span></label>
-          <label><input type="radio" name="q2-2" value="1"><span>print("age")</span></label>
-          <label><input type="radio" name="q2-2" value="2"><span>print = age</span></label>
+          <label><input type="radio" name="q2-2" value="0"><span>str</span></label>
+          <label><input type="radio" name="q2-2" value="1"><span>int</span></label>
+          <label><input type="radio" name="q2-2" value="2"><span>float</span></label>
+          <label><input type="radio" name="q2-2" value="3"><span>bool</span></label>
         </div>
-        <p class="q-why" hidden>print(age) بيطبع القيمة اللي جوه المتغير. print("age") هيطبع الكلمة نفسها لأنها بين تنصيص.</p>
+        <p class="q-why" hidden>Anything inside quotes is a string, even when it looks like a number.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>
