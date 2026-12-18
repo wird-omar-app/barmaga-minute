@@ -28,6 +28,12 @@
       });
     });
   }
+  /* لينك المشروع جاي من الطالب، فبنقبل http/https بس. أي سكيم تاني (javascript: وغيره)
+     بيتشال قبل ما يتحط في href. نفس القيد موجود في الداتابيز (bm_sub_link_http_chk). */
+  function safeUrl(u) {
+    var s = String(u == null ? '' : u).trim();
+    return /^https?:\/\//i.test(s) ? s : '';
+  }
   function fmt(t) {
     try { var d = new Date(t); return ar(d.getFullYear()) + '/' + ar(d.getMonth() + 1) + '/' + ar(d.getDate()); }
     catch (e) { return ''; }
@@ -43,8 +49,8 @@
     el.innerHTML =
       '<b style="display:block;margin-bottom:6px">محاولة ' + ar(row.attempt) + ' — ' + state + '</b>' +
       '<small style="opacity:.7">' + fmt(row.created_at) + ' · الطالب <span dir="ltr">' + esc(String(row.user_id).slice(0, 8)) + '</span></small>' +
-      (row.link ? '<div style="margin-top:8px">لينك المشروع: <a href="' + esc(row.link) + '" target="_blank" rel="noopener" dir="ltr">' + esc(row.link) + '</a></div>' : '<div style="margin-top:8px;opacity:.7">مفيش لينك</div>') +
-      (row.recording_url ? '<div>فيديو: <a href="' + esc(row.recording_url) + '" target="_blank" rel="noopener" dir="ltr">' + esc(row.recording_url) + '</a></div>' : '') +
+      (safeUrl(row.link) ? '<div style="margin-top:8px">لينك المشروع: <a href="' + esc(safeUrl(row.link)) + '" target="_blank" rel="noopener noreferrer" dir="ltr">' + esc(row.link) + '</a></div>' : '<div style="margin-top:8px;opacity:.7">مفيش لينك</div>') +
+      (safeUrl(row.recording_url) ? '<div>فيديو: <a href="' + esc(safeUrl(row.recording_url)) + '" target="_blank" rel="noopener noreferrer" dir="ltr">' + esc(row.recording_url) + '</a></div>' : '') +
       (row.note ? '<div style="margin-top:8px;line-height:1.9;white-space:pre-wrap">' + esc(row.note) + '</div>' : '') +
       (row.feedback ? '<div style="margin-top:8px;opacity:.85">تعليقك السابق: ' + esc(row.feedback) + '</div>' : '') +
       (row.verdict === 'passed' ? '' :
