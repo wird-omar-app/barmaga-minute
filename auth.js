@@ -309,15 +309,24 @@
      بيتنقل مع الحساب على أي جهاز. القراءة من الجدول، والكتابة بس عن طريق
      دالتين على السيرفر (مفيش insert/update من المتصفح). */
   var MARKS = { rows: {}, ok: false };
+  function applyMarks(rows) {
+    var m = {};
+    (rows || []).forEach(function (r) {
+      m[parseInt(r.lesson, 10)] = { v: !!r.video_done, h: !!r.hw_done, r: !!r.read_done };
+    });
+    MARKS.rows = m;
+    MARKS.ok = true;
+    try { document.dispatchEvent(new CustomEvent('bm-marks-loaded')); } catch (e) {}
+    return m;
+  }
   function loadMarks() {
-    return rest('bm_lesson_marks?select=lesson,video_done,hw_done,read_done').then(function (rows) {
-      var m = {};
-      (rows || []).forEach(function (r) { m[parseInt(r.lesson, 10)] = { v: !!r.video_done, h: !!r.hw_done }; });
-      MARKS.rows = m;
-      MARKS.ok = true;
-      try { document.dispatchEvent(new CustomEvent('bm-marks-loaded')); } catch (e) {}
-      return m;
-    }, function () { MARKS.ok = false; return {}; });
+    /* read_done بييجي من الهجرة الجديدة. لو العمود لسه مش موجود، السيرفر بيرفض
+       الطلب كله — فبنجرّب من غيره عشان الصفحة ما تقفش. */
+    return rest('bm_lesson_marks?select=lesson,video_done,hw_done,read_done').then(applyMarks, function () {
+      return rest('bm_lesson_marks?select=lesson,video_done,hw_done').then(applyMarks, function () {
+        MARKS.ok = false; return {};
+      });
+    });
   }
   function markRemote(fn, n, key) {
     return rest('rpc/' + fn, {
@@ -345,7 +354,7 @@
   }
   function marksOf(n) {
     var r = MARKS.rows[parseInt(n, 10)] || {};
-    return { video: !!r.v, hw: !!r.h };
+    return { video: !!r.v, hw: !!r.h, read: !!r.r };
   }
   /* الواجهة اللي video-gate.js وcoursework.js بيستخدموها */
   window.BM_marks = {
@@ -353,7 +362,8 @@
     get: marksOf,
     reload: loadMarks,
     markVideo: function (n) { return markRemote('bm_mark_video', n, 'v'); },
-    markHw: function (n) { return markRemote('bm_mark_hw', n, 'h'); }
+    markHw: function (n) { return markRemote('bm_mark_hw', n, 'h'); },
+    markRead: function (n) { return markRemote('bm_mark_read', n, 'r'); }
   };
   function hasVideo(n) {
     var L = window.BM_VIDEO_LEVELS || [];

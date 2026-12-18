@@ -54,10 +54,28 @@ def main():
             print('media.json: لسه مش مطابق بعد %ds' % wait); served = None; break
         time.sleep(15)
 
+    # المدخلات اللي اتغيّر حجمها/هاشها/رابطها في المانيفست لازم تتحقق كمان،
+    # حتى لو مسار الملف نفسه مش من ضمن الملفات المتغيّرة في الكوميت.
+    prev = {}
+    pv = subprocess.run(['git', 'show', rev + '^:media.json'], capture_output=True, text=True)
+    if pv.returncode == 0:
+        try:
+            for pk in json.loads(pv.stdout).get('packs', []):
+                for f in pk.get('files', []):
+                    prev[f['p']] = f
+        except Exception:
+            prev = {}
+    targets = [c for c in changed if c in want]
+    for pth, e in want.items():
+        o = prev.get(pth, {})
+        if (o.get('s') != e.get('s') or o.get('h') != e.get('h')
+                or (o.get('u') or '') != (e.get('u') or '')) and pth not in targets:
+            targets.append(pth)
+
     bad = []
     if served is None:
         bad.append('media.json')
-    for path in changed:
+    for path in targets:
         if path in want:
             e = want[path]
             data = fetch((e.get('u') or '').strip() or path, tries=3, pause=10)

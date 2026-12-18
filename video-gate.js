@@ -109,3 +109,44 @@ window.BM_VIDEO_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
   if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(boot, 0);
   else document.addEventListener('DOMContentLoaded', boot);
 })();
+
+/* ---------- «فهمت» في آخر تبويب الشرح ----------
+   بيتسجل على السيرفر بـbm_mark_read، وبيقى شرط فتح المستوى اللي بعده.
+   BM_READ_GATE = true يتفعّل لما عمود read_done يبقى موجود في الداتابيز. */
+(function () {
+  'use strict';
+  function boot() {
+    var n = parseInt((document.body && document.body.getAttribute('data-lesson')) || '0', 10);
+    var panel = document.querySelector('.tabpanel[data-tab="sharh"]');
+    if (!n || !panel || panel.querySelector('.read-done-btn')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn primary read-done-btn';
+    btn.style.cssText = 'margin:20px auto 6px;display:block;min-width:200px';
+    function done() { return !!(window.BM_marks && window.BM_marks.get(n).read); }
+    function paint() {
+      var d = done();
+      btn.textContent = d ? 'فهمت \u2705' : 'فهمت';
+      btn.disabled = d;
+      btn.setAttribute('aria-pressed', d ? 'true' : 'false');
+    }
+    btn.addEventListener('click', function () {
+      btn.disabled = true;
+      btn.textContent = '...';
+      var p = window.BM_marks ? window.BM_marks.markRead(n) : Promise.resolve({ ok: false });
+      p.then(function (r) {
+        if (r && r.ok) { paint(); return; }
+        btn.disabled = false;
+        btn.textContent = 'فهمت';
+        if (window.BM_auth && window.BM_auth.toast) {
+          window.BM_auth.toast('مش قادرين نسجّل إنك قريت الشرح دلوقتي. جرّب تاني.');
+        }
+      });
+    });
+    panel.appendChild(btn);
+    paint();
+    document.addEventListener('bm-marks-loaded', paint);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
