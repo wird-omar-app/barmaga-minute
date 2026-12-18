@@ -190,39 +190,42 @@ for r in sorted(report, key=lambda r: r["avg"], reverse=True):
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="28">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="28" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
-      <li class="q" data-a="1">
-        <p class="q-t">max(report, key=lambda r: r["avg"]) بترجع إيه؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What should the grades report show at minimum?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q28-0" value="0"><span>أعلى قيمة للـ avg</span></label>
-          <label><input type="radio" name="q28-0" value="1"><span>القاموس كله بتاع الطالب صاحب أعلى متوسط</span></label>
-          <label><input type="radio" name="q28-0" value="2"><span>اسم الطالب</span></label>
+          <label><input type="radio" name="q28-0" value="0"><span>Each student&#x27;s average and the class average</span></label>
+          <label><input type="radio" name="q28-0" value="1"><span>Only the names</span></label>
+          <label><input type="radio" name="q28-0" value="2"><span>Only the highest grade</span></label>
+          <label><input type="radio" name="q28-0" value="3"><span>The raw file</span></label>
         </div>
-        <p class="q-why" hidden>max مع key بترجع العنصر نفسه مش القيمة، فبترجع القاموس، وبعدها توصل للاسم بـ ["name"].</p>
+        <p class="q-why" hidden>A report answers who is where and how the class is doing.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">لو قائمة درجات فاضية، average بترجع إيه؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">How do you compute a student&#x27;s average?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q28-1" value="0"><span>صفر</span></label>
-          <label><input type="radio" name="q28-1" value="1"><span>خطأ ZeroDivisionError</span></label>
-          <label><input type="radio" name="q28-1" value="2"><span>None</span></label>
+          <label><input type="radio" name="q28-1" value="0"><span>Sum the grades and divide by their count</span></label>
+          <label><input type="radio" name="q28-1" value="1"><span>Take the last grade</span></label>
+          <label><input type="radio" name="q28-1" value="2"><span>Count the grades</span></label>
+          <label><input type="radio" name="q28-1" value="3"><span>Sort the grades</span></label>
         </div>
-        <p class="q-why" hidden>القسمة على len = 0 بترفع ZeroDivisionError، وده من الحالات الطرفية اللي لازم تفحصها.</p>
+        <p class="q-why" hidden>Average is total divided by how many.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">ليه بنبني قائمة report منفصلة بدل ما نعدّل students؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What should happen with an empty grade list?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q28-2" value="0"><span>عشان نوفر ذاكرة</span></label>
-          <label><input type="radio" name="q28-2" value="1"><span>عشان نحافظ على البيانات الأصلية ونفصل الحساب عن العرض</span></label>
-          <label><input type="radio" name="q28-2" value="2"><span>لأن بايثون بتمنع التعديل</span></label>
+          <label><input type="radio" name="q28-2" value="0"><span>Return a clear message or None instead of dividing by zero</span></label>
+          <label><input type="radio" name="q28-2" value="1"><span>Crash</span></label>
+          <label><input type="radio" name="q28-2" value="2"><span>Return 0 silently</span></label>
+          <label><input type="radio" name="q28-2" value="3"><span>Ignore the student</span></label>
         </div>
-        <p class="q-why" hidden>الفصل بين البيانات الأصلية والتقرير المحسوب بيخلي الكود أسهل في التصحيح والتعديل.</p>
+        <p class="q-why" hidden>Dividing by zero raises ZeroDivisionError.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>

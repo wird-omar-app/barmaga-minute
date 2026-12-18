@@ -254,3 +254,63 @@ QUIZ_EN_LOW2[25] = [
    ["factorial(0) = 1", "factorial(n) = n * factorial(n-1)", "factorial(1) = 0", "There is none"], 0,
    "The base case ends the chain of calls."),
 ]
+
+QUIZ_EN_LOW2[26] = [
+  ("What does sorted(words, key=len) do?",
+   ["Sorts the words by their length", "Sorts alphabetically", "Removes short words", "Counts the words"], 0,
+   "key picks the value used for comparison."),
+  ("What is a lambda useful for here?",
+   ["Passing a small comparison rule to sort", "Creating a class", "Importing a module", "Opening a file"], 0,
+   "A lambda is a short inline function for the key."),
+  ("What does sorted(rows, key=lambda r: r[\"price\"], reverse=True) return?",
+   ["Rows ordered from the highest price", "Rows ordered from the lowest price", "Only the prices", "An error"], 0,
+   "reverse=True flips the order to descending."),
+]
+
+QUIZ_EN_LOW2[27] = [
+  ("Where should the rule \"no withdrawal above the balance\" live?",
+   ["Inside the account class method", "In every place that calls withdraw", "In the print statement", "In a global variable"], 0,
+   "One place for the rule means it cannot be skipped."),
+  ("What does a method that raises ValueError on a bad amount protect?",
+   ["The object's state from invalid data", "The speed of the program", "The output format", "The import order"], 0,
+   "Validation keeps invalid values out of the object."),
+  ("Why keep balance private to the object?",
+   ["So changes go through the methods that enforce the rules", "To save memory", "Because Python forbids public attributes", "To print it faster"], 0,
+   "Direct edits from outside would bypass the rules."),
+]
+
+QUIZ_EN_LOW2[28] = [
+  ("What should the grades report show at minimum?",
+   ["Each student's average and the class average", "Only the names", "Only the highest grade", "The raw file"], 0,
+   "A report answers who is where and how the class is doing."),
+  ("How do you compute a student's average?",
+   ["Sum the grades and divide by their count", "Take the last grade", "Count the grades", "Sort the grades"], 0,
+   "Average is total divided by how many."),
+  ("What should happen with an empty grade list?",
+   ["Return a clear message or None instead of dividing by zero", "Crash", "Return 0 silently", "Ignore the student"], 0,
+   "Dividing by zero raises ZeroDivisionError."),
+]
+
+QUIZ_EN_LOW2[29] = [
+  ("What makes code easy to read?",
+   ["Clear names, small functions, and one job per block", "Short variable names like a, b, c", "Long comments everywhere", "Fewer lines at any cost"], 0,
+   "Readability is about names and structure."),
+  ("Why avoid repeating the same number in many places?",
+   ["Changing the rule later means editing every copy and missing one", "It uses more memory", "Python forbids it", "It slows imports"], 0,
+   "One named constant is a single source of truth."),
+  ("What is a good sign that a function does too much?",
+   ["Its name needs the word \"and\" to describe it", "It has a return value", "It takes arguments", "It has comments"], 0,
+   "One job per function keeps it testable."),
+]
+
+QUIZ_EN_LOW2[30] = [
+  ("What is the core of an inventory system?",
+   ["Items with quantity, and operations that add and remove safely", "A pretty report", "A login screen", "A database server"], 0,
+   "Stock movements and their rules are the heart of it."),
+  ("What must happen before removing stock?",
+   ["Check that enough quantity exists", "Print the item", "Sort the list", "Create a backup file"], 0,
+   "Removing more than available would corrupt the numbers."),
+  ("What is the next step after this course?",
+   ["Practice by extending a project you already built", "Start a new language from zero", "Wait for a job", "Memorise syntax"], 0,
+   "Extending working code builds real skill."),
+]

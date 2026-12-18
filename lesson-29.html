@@ -167,39 +167,42 @@ print(average([5]))</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="29">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="29" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
-      <li class="q" data-a="2">
-        <p class="q-t">إيه أحسن اسم لمتغير فيه عدد الطلاب؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What makes code easy to read?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q29-0" value="0"><span>x</span></label>
-          <label><input type="radio" name="q29-0" value="1"><span>n</span></label>
-          <label><input type="radio" name="q29-0" value="2"><span>student_count</span></label>
+          <label><input type="radio" name="q29-0" value="0"><span>Clear names, small functions, and one job per block</span></label>
+          <label><input type="radio" name="q29-0" value="1"><span>Short variable names like a, b, c</span></label>
+          <label><input type="radio" name="q29-0" value="2"><span>Long comments everywhere</span></label>
+          <label><input type="radio" name="q29-0" value="3"><span>Fewer lines at any cost</span></label>
         </div>
-        <p class="q-why" hidden>الاسم الواضح بيغني عن تعليق، وبيخلي الكود يتقرأ بسرعة.</p>
+        <p class="q-why" hidden>Readability is about names and structure.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">لو نفس الحسبة مكتوبة في ٥ أماكن، المشكلة إيه؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">Why avoid repeating the same number in many places?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q29-1" value="0"><span>الكود بيبقى أطول بس</span></label>
-          <label><input type="radio" name="q29-1" value="1"><span>أي تعديل لازم يتعمل في ٥ أماكن، وواحد هيتنسى</span></label>
-          <label><input type="radio" name="q29-1" value="2"><span>مفيش مشكلة</span></label>
+          <label><input type="radio" name="q29-1" value="0"><span>Changing the rule later means editing every copy and missing one</span></label>
+          <label><input type="radio" name="q29-1" value="1"><span>It uses more memory</span></label>
+          <label><input type="radio" name="q29-1" value="2"><span>Python forbids it</span></label>
+          <label><input type="radio" name="q29-1" value="3"><span>It slows imports</span></label>
         </div>
-        <p class="q-why" hidden>التكرار بيخلي التعديل خطر: نسخة واحدة تفضل قديمة وبتدي نتيجة غلط.</p>
+        <p class="q-why" hidden>One named constant is a single source of truth.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">التعليق المفيد بيشرح إيه؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What is a good sign that a function does too much?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q29-2" value="0"><span>الكود بيعمل إيه</span></label>
-          <label><input type="radio" name="q29-2" value="1"><span>ليه الحسبة كده أو مصدر القاعدة</span></label>
-          <label><input type="radio" name="q29-2" value="2"><span>اسم اللي كتب الكود</span></label>
+          <label><input type="radio" name="q29-2" value="0"><span>Its name needs the word &quot;and&quot; to describe it</span></label>
+          <label><input type="radio" name="q29-2" value="1"><span>It has a return value</span></label>
+          <label><input type="radio" name="q29-2" value="2"><span>It takes arguments</span></label>
+          <label><input type="radio" name="q29-2" value="3"><span>It has comments</span></label>
         </div>
-        <p class="q-why" hidden>الكود نفسه بيوضح "إيه". القيمة الحقيقية للتعليق إنه يقول "ليه" و"منين".</p>
+        <p class="q-why" hidden>One job per function keeps it testable.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>

@@ -170,39 +170,42 @@ print("الأول:", top[0]["name"])</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="26">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="26" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
-      <li class="q" data-a="1">
-        <p class="q-t">sorted(students, key=lambda s: s["score"]) بترتب على إيه؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What does sorted(words, key=len) do?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q26-0" value="0"><span>أسماء الطلاب</span></label>
-          <label><input type="radio" name="q26-0" value="1"><span>قيمة score لكل قاموس</span></label>
-          <label><input type="radio" name="q26-0" value="2"><span>عدد مفاتيح القاموس</span></label>
+          <label><input type="radio" name="q26-0" value="0"><span>Sorts the words by their length</span></label>
+          <label><input type="radio" name="q26-0" value="1"><span>Sorts alphabetically</span></label>
+          <label><input type="radio" name="q26-0" value="2"><span>Removes short words</span></label>
+          <label><input type="radio" name="q26-0" value="3"><span>Counts the words</span></label>
         </div>
-        <p class="q-why" hidden>الـ key بترجع score، فبايثون بتقارن القيم دي وترتب عليها.</p>
-      </li>
-      <li class="q" data-a="1">
-        <p class="q-t">ناتج x.sort() إيه؟</p>
-        <div class="q-opts">
-          <label><input type="radio" name="q26-1" value="0"><span>قائمة جديدة مرتبة</span></label>
-          <label><input type="radio" name="q26-1" value="1"><span>None، لأنها بترتب في مكانها</span></label>
-          <label><input type="radio" name="q26-1" value="2"><span>القائمة الأصلية</span></label>
-        </div>
-        <p class="q-why" hidden>sort بترتب في مكانها وبترجع None. عشان كده بنستخدم sorted لو محتاجين قائمة جديدة.</p>
+        <p class="q-why" hidden>key picks the value used for comparison.</p>
       </li>
       <li class="q" data-a="0">
-        <p class="q-t">عايز ترتيب تنازلي. تعمل إيه؟</p>
+        <p class="q-t">What is a lambda useful for here?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q26-2" value="0"><span>تمرر reverse=True لـ sorted</span></label>
-          <label><input type="radio" name="q26-2" value="1"><span>تستخدم sorted بعدين [::-1] على القواميس</span></label>
-          <label><input type="radio" name="q26-2" value="2"><span>تكتب key=-1</span></label>
+          <label><input type="radio" name="q26-1" value="0"><span>Passing a small comparison rule to sort</span></label>
+          <label><input type="radio" name="q26-1" value="1"><span>Creating a class</span></label>
+          <label><input type="radio" name="q26-1" value="2"><span>Importing a module</span></label>
+          <label><input type="radio" name="q26-1" value="3"><span>Opening a file</span></label>
         </div>
-        <p class="q-why" hidden>reverse=True هي الطريقة المباشرة، وبتحافظ على ثبات الترتيب بين القيم المتساوية.</p>
+        <p class="q-why" hidden>A lambda is a short inline function for the key.</p>
+      </li>
+      <li class="q" data-a="0">
+        <p class="q-t">What does sorted(rows, key=lambda r: r[&quot;price&quot;], reverse=True) return?</p>
+        <div class="q-opts">
+          <label><input type="radio" name="q26-2" value="0"><span>Rows ordered from the highest price</span></label>
+          <label><input type="radio" name="q26-2" value="1"><span>Rows ordered from the lowest price</span></label>
+          <label><input type="radio" name="q26-2" value="2"><span>Only the prices</span></label>
+          <label><input type="radio" name="q26-2" value="3"><span>An error</span></label>
+        </div>
+        <p class="q-why" hidden>reverse=True flips the order to descending.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>

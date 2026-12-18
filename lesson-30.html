@@ -181,39 +181,42 @@ print(stock)</textarea>
     <div class="feedback" aria-live="polite"></div>
     <div class="hint" aria-live="polite"></div>
   </section>
-  <section class="quiz" data-lesson="30">
-    <h2>كويز الدرس</h2>
-    <p class="quiz-intro">٣ سؤال اختيار من متعدد. لو غلطت، اقرأ التفسير وجرّب تاني.</p>
+  <section class="quiz" data-lesson="30" data-lang="en" dir="ltr">
+    <h2>Level quiz</h2>
+    <p class="quiz-intro">Three multiple-choice questions. Nothing is graded while you answer: after you submit, correct answers turn green, wrong ones red, and you get a score and percentage. You have three attempts.</p>
     <ol class="q-list">
-      <li class="q" data-a="1">
-        <p class="q-t">ليه بنفحص الكمية قبل ما ننقصها؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What is the core of an inventory system?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q30-0" value="0"><span>عشان السرعة</span></label>
-          <label><input type="radio" name="q30-0" value="1"><span>عشان ما نطلعش بكمية سالبة أو بيع مش ممكن</span></label>
-          <label><input type="radio" name="q30-0" value="2"><span>مش لازم، بايثون بتمنعها</span></label>
+          <label><input type="radio" name="q30-0" value="0"><span>Items with quantity, and operations that add and remove safely</span></label>
+          <label><input type="radio" name="q30-0" value="1"><span>A pretty report</span></label>
+          <label><input type="radio" name="q30-0" value="2"><span>A login screen</span></label>
+          <label><input type="radio" name="q30-0" value="3"><span>A database server</span></label>
         </div>
-        <p class="q-why" hidden>الفحص قبل التعديل هو اللي بيمنع حالة غلط تتحفظ في البيانات. بايثون مش هتمنعك من كمية سالبة.</p>
+        <p class="q-why" hidden>Stock movements and their rules are the heart of it.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">sell(stock, "ممحاة", 1) بترجع إيه لو الصنف مش في القاموس؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What must happen before removing stock?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q30-1" value="0"><span>KeyError</span></label>
-          <label><input type="radio" name="q30-1" value="1"><span>"الصنف مش موجود"</span></label>
-          <label><input type="radio" name="q30-1" value="2"><span>صفر</span></label>
+          <label><input type="radio" name="q30-1" value="0"><span>Check that enough quantity exists</span></label>
+          <label><input type="radio" name="q30-1" value="1"><span>Print the item</span></label>
+          <label><input type="radio" name="q30-1" value="2"><span>Sort the list</span></label>
+          <label><input type="radio" name="q30-1" value="3"><span>Create a backup file</span></label>
         </div>
-        <p class="q-why" hidden>فحص item not in stock قبل أي وصول للقاموس بيمنع KeyError ويرجع رسالة واضحة.</p>
+        <p class="q-why" hidden>Removing more than available would corrupt the numbers.</p>
       </li>
-      <li class="q" data-a="1">
-        <p class="q-t">لو عايز المخزون يفضل موجود بعد ما البرنامج يقفل، تعمل إيه؟</p>
+      <li class="q" data-a="0">
+        <p class="q-t">What is the next step after this course?</p>
         <div class="q-opts">
-          <label><input type="radio" name="q30-2" value="0"><span>مفيش طريقة</span></label>
-          <label><input type="radio" name="q30-2" value="1"><span>تحفظه في ملف (زي JSON) أو قاعدة بيانات وتقراه في البداية</span></label>
-          <label><input type="radio" name="q30-2" value="2"><span>تخليه في متغير عام</span></label>
+          <label><input type="radio" name="q30-2" value="0"><span>Practice by extending a project you already built</span></label>
+          <label><input type="radio" name="q30-2" value="1"><span>Start a new language from zero</span></label>
+          <label><input type="radio" name="q30-2" value="2"><span>Wait for a job</span></label>
+          <label><input type="radio" name="q30-2" value="3"><span>Memorise syntax</span></label>
         </div>
-        <p class="q-why" hidden>المتغيرات بتضيع لما البرنامج يقفل. الحفظ بيحتاج ملف أو قاعدة بيانات.</p>
+        <p class="q-why" hidden>Extending working code builds real skill.</p>
       </li>
     </ol>
-    <div class="row"><button class="btn primary quiz-submit" type="button">صحّح الكويز</button></div>
+    <div class="row"><button class="btn primary quiz-submit" type="button">Submit answers</button></div>
     <div class="feedback quiz-fb" aria-live="polite"></div>
   </section>
   </div>
