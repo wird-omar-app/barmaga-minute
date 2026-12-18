@@ -128,7 +128,9 @@
     var msg = document.createElement('span');
     msg.className = 'dl-msg';
     box.appendChild(btn); box.appendChild(bar); box.appendChild(msg);
-    v.parentNode.insertBefore(box, v.nextSibling);
+    /* .video قصّاصة (overflow:hidden) — الزرار بيتحط بعدها جوه .player عشان يبان */
+    var holder = v.parentNode, outer = holder.parentNode || holder;
+    outer.insertBefore(box, holder.nextSibling);
 
     function paintIdle() {
       btn.hidden = false; bar.hidden = true; fill.style.width = '0%'; msg.textContent = '';
