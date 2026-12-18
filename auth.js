@@ -209,7 +209,11 @@
           throw new Error('rpc-empty');
         });
       });
-    }).catch(function (e) { return { saved: false, error: String((e && e.message) || e) }; });
+    }).catch(function (e) {
+      var msg = String((e && e.message) || e);
+      console.error('[bm] حفظ التقدّم فشل:', msg);
+      return { saved: false, error: msg };
+    });
   }
   function leaderboard() {
     /* الاسم الأول + النقاط بس، واللي مش عامل opt-in مش بيظهر. */
@@ -306,7 +310,7 @@
      دالتين على السيرفر (مفيش insert/update من المتصفح). */
   var MARKS = { rows: {}, ok: false };
   function loadMarks() {
-    return rest('bm_lesson_marks?select=lesson,video_done,hw_done').then(function (rows) {
+    return rest('bm_lesson_marks?select=lesson,video_done,hw_done,read_done').then(function (rows) {
       var m = {};
       (rows || []).forEach(function (r) { m[parseInt(r.lesson, 10)] = { v: !!r.video_done, h: !!r.hw_done }; });
       MARKS.rows = m;
@@ -321,13 +325,23 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ p_lesson: n })
     }).then(function (d) {
-      if (!d || !d.ok) return { ok: false, error: (d && d.error) || 'rpc' };
+      if (!d || !d.ok) {
+        var why = (d && d.error) || 'rpc';
+        console.error('[bm] ' + fn + ' رفض السيرفر: ' + why + ' (الدرس ' + n + ')');
+        if (why === 'enroll') toast('محتاج تشترك في الكورس الأول عشان نتسجل تقدمك.');
+        else if (why === 'locked') toast('خلّص المستوى اللي قبله الأول.');
+        return { ok: false, error: why };
+      }
       var r = MARKS.rows[n] || { v: false, h: false };
       r[key] = true;
       MARKS.rows[n] = r;
       try { document.dispatchEvent(new CustomEvent('bm-marks-loaded')); } catch (e) {}
       return { ok: true };
-    }, function (e) { return { ok: false, error: String((e && e.message) || e) }; });
+    }, function (e) {
+      var msg = String((e && e.message) || e);
+      console.error('[bm] ' + fn + ' فشل:', msg);
+      return { ok: false, error: msg };
+    });
   }
   function marksOf(n) {
     var r = MARKS.rows[parseInt(n, 10)] || {};
@@ -483,12 +497,32 @@
   function enrollIn(course) {
     return authUser().then(function (u) {
       if (!u) return { ok: false, needSignIn: true };
-      return rest('bm_enrollments?on_conflict=user_id,course', {
+      /* الاشتراك بقى دالة على السيرفر بترجّع خطأ واضح.
+         لو الدالة لسه ما اتنشرتش (404/PGRST202) بنرجع للطريقة القديمة مؤقتًا
+         عشان الزرار ما يبقاش ميت في الفترة بين الرفع والنشر. */
+      return rest('rpc/bm_enroll', {
         method: 'POST',
-        headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
-        body: JSON.stringify([{ user_id: u.id, course: dbCourse(course) }])
-      }).then(function () { return { ok: true }; }, function (e) {
-        return { ok: false, error: String((e && e.message) || e) };
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_course: dbCourse(course) })
+      }).then(function (d) {
+        if (d && d.ok) return { ok: true, already: !!d.already };
+        var err = (d && d.error) || 'server_error';
+        console.error('[bm] bm_enroll فشل:', err, d);
+        return { ok: false, error: err };
+      }, function (e) {
+        var msg = String((e && e.message) || e);
+        var missing = /PGRST202|404|not find the function|does not exist/i.test(msg);
+        console.warn('[bm] bm_enroll مش متاح (' + msg + ') — بنجرّب الطريقة القديمة');
+        if (!missing) return { ok: false, error: msg };
+        return rest('bm_enrollments?on_conflict=user_id,course', {
+          method: 'POST',
+          headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+          body: JSON.stringify([{ user_id: u.id, course: dbCourse(course) }])
+        }).then(function () { return { ok: true, legacy: true }; }, function (e2) {
+          var m2 = String((e2 && e2.message) || e2);
+          console.error('[bm] الاشتراك فشل (الطريقة القديمة كمان):', m2);
+          return { ok: false, error: m2 };
+        });
       });
     });
   }
