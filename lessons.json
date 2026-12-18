@@ -4,20 +4,17 @@
   "1": {
    "lessonVideo": "media/ep01-deep.mp4",
    "episodeVideo": "media/ep1-marked.mp4",
-   "poster": "media/ep1.jpg",
-   "_pending": true
+   "poster": "media/ep1.jpg"
   },
   "2": {
    "lessonVideo": "media/ep02-deep.mp4",
    "episodeVideo": "media/ep2-marked.mp4",
-   "poster": "media/ep2.jpg",
-   "_pending": true
+   "poster": "media/ep2.jpg"
   },
   "3": {
    "lessonVideo": "media/ep03-deep.mp4",
    "episodeVideo": "media/ep3-marked.mp4",
-   "poster": "media/ep3.jpg",
-   "_pending": true
+   "poster": "media/ep3.jpg"
   },
   "4": {
    "lessonVideo": "",
