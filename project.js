@@ -46,6 +46,11 @@
     if (box) box.hidden = true;
   }
 
+  /* لينك المشروع جاي من الطالب: http/https بس، وأي سكيم تاني بيتشال. */
+  function safeUrl(u) {
+    var s = String(u == null ? '' : u).trim();
+    return /^https?:\/\//i.test(s) ? s : '';
+  }
   function fmtDate(t) {
     try {
       var d = new Date(t);
@@ -63,7 +68,7 @@
              : 'مستلم، مستني المراجعة';
       return '<div class="pj-item"><b>محاولة ' + ar(r.attempt) + ' — ' + st + '</b>' +
         '<small>' + fmtDate(r.created_at) + '</small>' +
-        (r.link ? '<div><a href="' + esc(r.link) + '" target="_blank" rel="noopener" dir="ltr">' + esc(r.link) + '</a></div>' : '') +
+        (safeUrl(r.link) ? '<div><a href="' + esc(safeUrl(r.link)) + '" target="_blank" rel="noopener noreferrer" dir="ltr">' + esc(r.link) + '</a></div>' : '') +
         (r.feedback ? '<div class="pj-dim">تعليق المدرب: ' + esc(r.feedback) + '</div>' : '') +
         '</div>';
     }).join('');
