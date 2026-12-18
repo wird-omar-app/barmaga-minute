@@ -1,9 +1,9 @@
 {
- "versionCode": 40,
- "versionName": "1.0.40",
+ "versionCode": 41,
+ "versionName": "1.0.41",
  "apk": "barmaga.apk",
- "size": 30123394,
- "sha256": "38f7badb88242c4cad800a6d9ad8e1eb8db344131618e97f0e930233139ea4d3",
+ "size": 30127490,
+ "sha256": "3edc389f4c92b332855de7dfc55fac6830339339c0c6d6ff8883710606c67c33",
  "date": "2026-12-18",
  "signing": "permanent key in vault"
 }

@@ -84,3 +84,49 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', btn);
   else btn();
 })();
+
+/* ===== حركة واجهة خفيفة: شريط بيلزق، نقاط بتعدّ، تأكيد لمس ===== */
+(function () {
+  'use strict';
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  if (reduce) return;
+
+  function stuck() {
+    var h = document.querySelector('.mk-top');
+    if (!h) return;
+    if (window.scrollY > 8) h.classList.add('bm-stuck'); else h.classList.remove('bm-stuck');
+  }
+  window.addEventListener('scroll', stuck, { passive: true });
+  document.addEventListener('DOMContentLoaded', stuck);
+  setTimeout(stuck, 600);
+
+  /* النقاط بتعدّ بدل ما تقفز */
+  function countUp(el, to) {
+    var from = parseInt(String(el.textContent).replace(/[^0-9]/g, ''), 10);
+    if (isNaN(from) || from === to || to - from > 5000) { return false; }
+    var t0 = performance.now(), dur = 420;
+    function step(t) {
+      var k = Math.min(1, (t - t0) / dur);
+      var v = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+      el.textContent = String(v).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+    return true;
+  }
+  function watchPoints() {
+    var el = document.getElementById('mkPts');
+    if (!el) return;
+    var mo = new MutationObserver(function () {
+      var txt = el.textContent || '';
+      var n = parseInt(txt.replace(/[^0-9]/g, ''), 10);
+      if (isNaN(n)) return;
+      if (el.getAttribute('data-bm-n') === String(n)) return;
+      el.setAttribute('data-bm-n', String(n));
+      countUp(el, n);
+    });
+    mo.observe(el, { childList: true, characterData: true, subtree: true });
+  }
+  document.addEventListener('DOMContentLoaded', watchPoints);
+})();

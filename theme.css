@@ -1297,3 +1297,29 @@ img[src$="logo.webp"]{content:url("assets/mock/logo-daftar.svg");object-fit:cont
 .dl-box .dl-bar i{display:block;height:100%;width:0;background:#BE5527;transition:width .2s}
 .dl-box .dl-msg{font:600 12.5px/1.5 'Cairo',system-ui,sans-serif;color:#6B5641!important}
 .dl-box .dl-msg.ok{color:#1d7a45!important}
+
+/* ===== حركة خفيفة للمنصة (٢٠٢٦-١٢-١٨): مش بتقل الصفحة، كلها transform/opacity ===== */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: bmOut .16s ease both; }
+::view-transition-new(root) { animation: bmIn .22s ease both; }
+@keyframes bmOut { to { opacity: 0; transform: translateY(-4px); } }
+@keyframes bmIn { from { opacity: 0; transform: translateY(6px); } }
+
+.btn, a.btn, button.btn, .lgo, .mk-app, .mk-pts, .user-chip {
+  transition: transform .13s ease, box-shadow .16s ease, background-color .16s ease, color .16s ease;
+  will-change: transform;
+}
+.btn:active, a.btn:active, button.btn:active, .lgo:active, .mk-app:active { transform: scale(.965); }
+@media (hover: hover) {
+  .btn:hover, a.btn:hover, button.btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(107,86,65,.18); }
+}
+.mk-top { transition: box-shadow .18s ease, background-color .18s ease; }
+.mk-top.bm-stuck { box-shadow: 0 8px 22px rgba(107,86,65,.16); backdrop-filter: saturate(1.1) blur(6px); }
+.lessons-list > li { transition: transform .16s ease; }
+@media (hover: hover) { .lessons-list > li:hover { transform: translateX(-3px); } }
+.mk-pts b { transition: color .2s ease; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .btn, a.btn, button.btn, .lgo, .mk-app, .lessons-list > li { transition: none; }
+  .btn:active, a.btn:active, button.btn:active, .lgo:active { transform: none; }
+}
