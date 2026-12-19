@@ -162,15 +162,15 @@
       (last.t ? last.t : 'الدرس ' + AR(last.n)) + '</b><em>الدرس ' + AR(last.n) + ' · من حيث ما وقفت</em></span>';
     hero.parentNode.insertBefore(a, hero.nextSibling);
     var st = document.createElement('style');
-    st.textContent = '.bm-resume{display:flex;align-items:center;gap:12px;margin:14px 0;padding:14px 16px;' +
-      'border-radius:18px;background:linear-gradient(135deg,#BE5527,#a8451d);color:#fff;text-decoration:none;' +
-      'box-shadow:0 10px 24px rgba(190,85,39,.28);transition:transform .14s ease}' +
-      '.bm-resume:active{transform:scale(.98)}' +
-      '.bm-resume .ic{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;' +
-      'align-items:center;justify-content:center;font-size:14px;flex-shrink:0}' +
-      '.bm-resume small{display:block;font-size:11px;opacity:.85}' +
-      '.bm-resume b{display:block;font-size:15px;margin-top:2px}' +
-      '.bm-resume em{display:block;font-size:11.5px;opacity:.85;font-style:normal;margin-top:3px}';
+    st.textContent = '#bmResume{display:flex;align-items:center;gap:12px;margin:14px 0;padding:14px 16px;' +
+      'border-radius:18px;background:linear-gradient(135deg,#BE5527,#a8451d)!important;color:#fff!important;' +
+      'text-decoration:none!important;box-shadow:0 10px 24px rgba(190,85,39,.28);transition:transform .14s ease}' +
+      '#bmResume:active{transform:scale(.98)}' +
+      '#bmResume .ic{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;' +
+      'align-items:center;justify-content:center;font-size:14px;flex-shrink:0;color:#fff}' +
+      '#bmResume small{display:block;font-size:11px;opacity:.85;color:#fff!important}' +
+      '#bmResume b{display:block;font-size:15px;margin-top:2px;color:#fff!important}' +
+      '#bmResume em{display:block;font-size:11.5px;opacity:.85;font-style:normal;margin-top:3px;color:#fff!important}';
     document.head.appendChild(st);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { save(); card(); });
