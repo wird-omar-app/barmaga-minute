@@ -1,0 +1,10 @@
+{
+ "versionCode": 48,
+ "versionName": "1.0.48",
+ "apk": "barmaga-1.0.48.apk",
+ "size": 30131710,
+ "sha256": "cc7a02f0a57779a958798d0e2d6d2d94c540908c342ffd4813b06135252aa71c",
+ "date": "2026-12-19",
+ "staged": true,
+ "notes": "daily reminder 8pm + reminder settings screen (launcher entry). resources.arsc and classes.dex byte-identical to 1.0.46; only AndroidManifest.xml changed and classes2.dex added."
+}

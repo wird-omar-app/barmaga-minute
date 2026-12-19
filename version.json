@@ -1,10 +1,10 @@
 {
- "versionCode": 47,
- "versionName": "1.0.47",
+ "versionCode": 46,
+ "versionName": "1.0.46",
  "apk": "barmaga.apk",
- "size": 30131710,
- "sha256": "f6e443622f4731e41782d4e173363a6f9728df0499426b415790f31b3aa76cd6",
- "date": "2026-12-19",
+ "size": 30127556,
+ "sha256": "bcb9054d53a79a9ca154228e29aa606dca73c6332c4678637c2a8954fcd96121",
+ "date": "2026-12-18",
  "signing": "permanent key in vault",
- "notes": "daily reminder 8pm: new classes2.dex + manifest entries only; resources.arsc and classes.dex untouched"
+ "notes": "restores app-prepared index.html/lessons.html (offline.js sign-in handoff)"
 }
