@@ -130,3 +130,49 @@
   }
   document.addEventListener('DOMContentLoaded', watchPoints);
 })();
+
+/* ===== «كمّل من هنا»: بنفتكر آخر درس فتحه الطالب ===== */
+(function () {
+  'use strict';
+  var K = 'bm_last_lesson';
+  function save() {
+    var n = parseInt((document.body && document.body.getAttribute('data-lesson')) || '0', 10);
+    if (!n) return;
+    var h1 = document.querySelector('.lesson-h1');
+    var title = h1 ? h1.textContent.trim() : '';
+    try {
+      localStorage.setItem(K, JSON.stringify({ n: n, t: title, at: Date.now(),
+        href: 'lesson-' + (n < 10 ? '0' + n : n) + '.html' }));
+    } catch (e) {}
+  }
+  function AR(x) { return String(x).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  function card() {
+    if (!document.querySelector('.hh-hero')) return;      /* الرئيسية بس */
+    if (document.getElementById('bmResume')) return;
+    var last = null;
+    try { last = JSON.parse(localStorage.getItem(K) || 'null'); } catch (e) {}
+    if (!last || !last.n || !last.href) return;
+    if (Date.now() - (last.at || 0) > 30 * 86400000) return;
+    var hero = document.querySelector('.hh-hero');
+    var a = document.createElement('a');
+    a.id = 'bmResume';
+    a.className = 'bm-resume';
+    a.href = last.href;
+    a.innerHTML = '<span class="ic" aria-hidden="true">▶</span><span class="tx"><small>كمّل من هنا</small><b>' +
+      (last.t ? last.t : 'الدرس ' + AR(last.n)) + '</b><em>الدرس ' + AR(last.n) + ' · من حيث ما وقفت</em></span>';
+    hero.parentNode.insertBefore(a, hero.nextSibling);
+    var st = document.createElement('style');
+    st.textContent = '.bm-resume{display:flex;align-items:center;gap:12px;margin:14px 0;padding:14px 16px;' +
+      'border-radius:18px;background:linear-gradient(135deg,#BE5527,#a8451d);color:#fff;text-decoration:none;' +
+      'box-shadow:0 10px 24px rgba(190,85,39,.28);transition:transform .14s ease}' +
+      '.bm-resume:active{transform:scale(.98)}' +
+      '.bm-resume .ic{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;' +
+      'align-items:center;justify-content:center;font-size:14px;flex-shrink:0}' +
+      '.bm-resume small{display:block;font-size:11px;opacity:.85}' +
+      '.bm-resume b{display:block;font-size:15px;margin-top:2px}' +
+      '.bm-resume em{display:block;font-size:11.5px;opacity:.85;font-style:normal;margin-top:3px}';
+    document.head.appendChild(st);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { save(); card(); });
+  else { save(); card(); }
+})();
