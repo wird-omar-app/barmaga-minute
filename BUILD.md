@@ -133,3 +133,20 @@ as they are.
 
 Do not re-point pages at `raw.githubusercontent.com` URLs to work around a bad deploy. Raw serves
 `text/plain`, so the CSS would not apply, and the site would then depend on a second host.
+
+## تحميل الكورس كله (download-course.js)
+
+- كارت «حمّل الكورس كله» في صفحة الكورس. عدد الدروس من `a[data-lesson]` في الصفحة نفسها،
+  والحجم من `media.json` (مقاس وهاش كل فيديو). درس جديد من غير سطر في `media.json` بياخد
+  حجم تقريبي والكارت بيقول «تقريبي».
+- الملف بيتحمّل من الصفحة: `<script src="download-course.js?v=2"></script>` قبل `</body>`.
+  الصفحات المشمولة: `lessons.html` (بايثون) و`data.html` و`html.html` و`security.html`
+  و`video.html` و`art.html` و`ai.html` و`mob.html` و`cld.html` و`gam.html` و`dbs.html`
+  و`adv.html`. `montage.html` مش مشمول: كل فيديوهاته في صفحة واحدة ومفيش دروس منفصلة.
+- التحميل بيكتب في نفس مخزن `download.js` (IndexedDB `bm_media_v1`) بمفتاح رقم الدرس،
+  فحالة «محمّل ✓» في صفحة الدرس وصفحة الإعدادات بتشتغل لوحدها من غير أي ربط زيادة.
+- CSP كل صفحة فيها فيديو لازم يكون فيها `media-src 'self' blob: https:` وإلا المتصفح
+  بيرفض يشغّل الفيديو من الملف المحلي (blob:) ويرجّع خطأ في الفيديو.
+- `download.js` بيحطّ الملف المحلي في `src` وفي `data-src` مع بعض، عشان لو الصفحة رجّعت
+  الفيديو من `data-src` بعد الدخول يفضل بيشغّل من الملف مش من النت.
+- أي تغيير في `download-course.js` أو `download.js` = زوّد `?v=` بتاعه في الصفحات.

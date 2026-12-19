@@ -1,22 +1,25 @@
-/* تحميل الكورس كله — درسين في نفس الوقت بالكتير، بيكمّل لو التطبيق اتصغّر،
-   وبيقف لو المساحة خلصت ويقول محتاج كام ميجا.
-   بيستخدم نفس مخزن download.js عشان الدرس يبقى «محمّل ✓» ويلعب من الملف المحلي. */
+/* تحميل الكورس كله — درسين في نفس الوقت بالكتير، بيكمّل بعد ما الشاشة تقفل
+   أو التطبيق يتصغّر، وبيقف لو المساحة خلصت ويقول محتاج كام ميجا.
+   بيستخدم نفس مخزن download.js عشان الدرس يبقى «محمّل ✓» ويلعب من الملف المحلي.
+
+   الأرقام حقيقية: عدد الدروس من صفحة الكورس، والحجم من media.json
+   (نفس الملف اللي التطبيق بيستخدمه: مقاس وهاش كل فيديو). */
 (function () {
   'use strict';
+  if (window.BM_course) return;                   /* محمّل خلاص */
 
   var CONC = 2;                                   /* ٢ في نفس الوقت: مش بيسخّن التليفون */
-  var DB = 'bm_media_v1', STORE = 'videos', SKEY = 'bm_dl_course';
-  var DEFAULT_BYTES = 19 * 1048576;               /* لو الحجم مش معروف */
-  var CDN = 'https://barmaga-media.pages.dev/';   /* نفس الفيديوهات، video/mp4 + CORS */
+  var DB = 'bm_media_v1', STORE = 'videos';
+  var SKEY = 'bm_dlc_v1';                         /* حالة التحميل لكل كورس */
+  var MKEY = 'bm_dlc_sizes_v1';                   /* مقاسات الفيديوهات (من media.json) */
+  var CDN = 'https://barmaga-media.pages.dev/';   /* فيديوهات GitHub، نفس الملفات + CORS */
 
-  /* أحجام الفيديوهات بالبايت — مقاسة من السيرفر نفسه */
-  var SIZES = {
-    1: 16942159, 2: 16870411, 3: 12826498, 4: 19415791, 5: 18530768, 6: 20801744,
-    7: 19374234, 8: 18354536, 9: 2614669, 10: 2253746, 11: 2295712, 12: 2350629,
-    13: 2381228, 14: 2507063, 15: 2261314, 16: 2116086, 17: 2580596, 18: 2430626,
-    19: 2270178, 20: 2419625, 21: 2257374, 22: 2443470, 23: 2296158, 24: 2374806,
-    25: 2160324, 26: 2469101, 27: 2341983, 28: 2493057, 29: 2232720, 30: 2279258,
-    31: 2473709, 32: 2546785, 33: 2542487, 34: 2531295, 35: 2614398, 36: 15477146
+  /* صفحة الكورس ← اسم الكورس في media.json */
+  var PAGES = {
+    'lessons.html': 'python', 'data.html': 'data', 'html.html': 'htmlcss',
+    'security.html': 'security', 'video.html': 'video', 'art.html': 'art',
+    'ai.html': 'ai', 'mob.html': 'mob', 'cld.html': 'cld', 'gam.html': 'gam',
+    'dbs.html': 'dbs', 'adv.html': 'adv'
   };
 
   /* ---------- مخزن الفيديو (نفس مخزن download.js) ---------- */
@@ -57,7 +60,10 @@
 
   /* ---------- أدوات ---------- */
   function AR(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
-  function mb(b) { var m = b / 1048576; return AR(m >= 100 ? Math.round(m) : Math.round(m * 10) / 10); }
+  function mb(b) {
+    var m = (b || 0) / 1048576;
+    return AR(m >= 100 ? Math.round(m) : Math.round(m * 10) / 10);
+  }
   function signedIn() {
     var chip = document.querySelector('#authBtn');
     if (chip && chip.classList.contains('me')) return true;
@@ -75,16 +81,29 @@
       return Math.max(0, (e.quota || 0) - (e.usage || 0));
     }, function () { return -1; });
   }
-
-  /* ---------- الحالة ---------- */
-  function loadState() {
-    try { return JSON.parse(localStorage.getItem(SKEY) || 'null'); } catch (e) { return null; }
+  function pageName() {
+    var p = (location.pathname || '').split('/').pop();
+    return p || 'lessons.html';
   }
-  function saveState(s) { try { localStorage.setItem(SKEY, JSON.stringify(s)); } catch (e) {} }
-  function clearState() { try { localStorage.removeItem(SKEY); } catch (e) {} }
+  function courseId() {
+    var b = document.body && document.body.getAttribute('data-course');
+    if (b) return b === 'html' ? 'htmlcss' : b;
+    return PAGES[pageName()] || '';
+  }
 
-  var state = loadState();
+  /* ---------- الحالة (لكل كورس لوحده) ---------- */
+  function allState() {
+    try { return JSON.parse(localStorage.getItem(SKEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveState(s) {
+    var a = allState();
+    if (s) a[courseId()] = s; else delete a[courseId()];
+    try { localStorage.setItem(SKEY, JSON.stringify(a)); } catch (e) {}
+  }
+  var state = allState()[courseId()] || null;
+
   var queue = [], active = 0, cur = {}, plan = null, box = null, busyPlan = false;
+  var ctrls = {}, aborted = {};                   /* عشان «وقّف» يقطع اللي بينزل فعلًا */
 
   /* ---------- قايمة الدروس من الصفحة ---------- */
   function lessonLinks() {
@@ -94,50 +113,80 @@
       var n = parseInt(as[i].getAttribute('data-lesson'), 10);
       if (!n || seen[n]) continue;
       seen[n] = 1;
-      out.push({ n: n, href: as[i].getAttribute('href') || ('lesson-' + (n < 10 ? '0' + n : n) + '.html') });
+      out.push({ n: n, href: as[i].getAttribute('href') || '' });
     }
     out.sort(function (a, b) { return a.n - b.n; });
-    return out;
+    return out.filter(function (x) { return /\.html$/i.test(x.href); });
   }
 
-  /* الفيديو بيتحوّل لرابط ينفع ننزّله: نفس الأصل زي ما هو، وغير كده من الـCDN */
+  /* الحجم من media.json: اسم الملف ← مقاسه. مقاس واحد لكل الفيديوهات. */
+  function sizes() {
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(MKEY) || 'null'); } catch (e) {}
+    if (raw) return Promise.resolve(raw);
+    return fetch('media.json', { cache: 'force-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      var map = {};
+      (j.packs || []).forEach(function (p) {
+        (p.files || []).forEach(function (f) {
+          var b = String(f.p || '').split('/').pop();
+          if (b) map[b] = f.s;
+        });
+      });
+      try { localStorage.setItem(MKEY, JSON.stringify(map)); } catch (e) {}
+      return map;
+    }, function () { return {}; });
+  }
+
   function dlUrl(src) {
     if (!src) return '';
     if (/^https?:/i.test(src)) {
       if (/github\.com|githubusercontent\.com/i.test(src)) {
-        var base = src.split('#')[0].split('?')[0].split('/').pop();
-        return CDN + base;
+        return CDN + src.split('#')[0].split('?')[0].split('/').pop();
       }
       return src;
     }
     return src;
   }
 
+  /* قايمة الدروس: رابط الفيديو + حجمه، من صفحات الدروس نفسها */
   function planCourse() {
     var links = lessonLinks();
-    var total = 0;
-    return Promise.all(links.map(function (l) {
-      return fetch(l.href, { cache: 'force-cache' }).then(function (r) { return r.text(); }).then(function (html) {
-        var doc = new DOMParser().parseFromString(html, 'text/html');
-        var v = doc.querySelector('video');
-        var src = v ? (v.getAttribute('src') || '') : '';
-        if (!src) return null;
-        var b = SIZES[l.n] || DEFAULT_BYTES;
-        total += b;
-        return { n: l.n, url: dlUrl(src), bytes: b };
-      }).catch(function () { return null; });
-    })).then(function (rows) {
-      return { items: rows.filter(Boolean), total: total };
+    var sz = {};
+    return sizes().then(function (m) {
+      sz = m || {};
+      return Promise.all(links.map(function (l) {
+        return fetch(l.href, { cache: 'force-cache' }).then(function (r) { return r.text(); }).then(function (html) {
+          var doc = new DOMParser().parseFromString(html, 'text/html');
+          var v = doc.querySelector('video');
+          var src = v ? (v.getAttribute('src') || v.getAttribute('data-src') || '') : '';
+          if (!src) return null;
+          var base = src.split('#')[0].split('?')[0].split('/').pop();
+          return { n: l.n, href: l.href, url: dlUrl(src), bytes: sz[base] || 0 };
+        }).catch(function () { return null; });
+      }));
+    }).then(function (rows) {
+      var items = rows.filter(Boolean);
+      var total = items.reduce(function (s, it) { return s + (it.bytes || 0); }, 0);
+      var unknown = items.filter(function (it) { return !it.bytes; }).length;
+      return { items: items, total: total, unknown: unknown };
     });
   }
 
   /* ---------- التنزيل ---------- */
   function download(item) {
-    cur[item.n] = { got: 0, total: item.bytes };
-    return fetch(item.url, { mode: 'cors', cache: 'no-store' }).then(function (r) {
+    cur[item.n] = { got: 0, total: item.bytes || 0 };
+    var opt = { mode: 'cors', cache: 'no-store' };
+    try {
+      ctrls[item.n] = new AbortController();
+      opt.signal = ctrls[item.n].signal;
+    } catch (e) {}
+    return fetch(item.url, opt).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       var len = +(r.headers.get('content-length') || 0);
-      if (len) { cur[item.n].total = len; }
+      if (len) cur[item.n].total = len;
       if (!r.body || !r.body.getReader) return r.blob();
       var reader = r.body.getReader(), chunks = [], got = 0;
       return (function pump() {
@@ -145,12 +194,15 @@
           if (s.done) return new Blob(chunks, { type: 'video/mp4' });
           chunks.push(s.value); got += s.value.length;
           cur[item.n].got = got;
-          paint();
+          updateNow();                      /* بنحدّث الأرقام بس، مش بنعيد رسم الكارت */
           return pump();
         });
       })();
     }).then(function (blob) {
       if (!blob || !blob.size) throw new Error('empty');
+      /* الملف لازم يكون بنفس المقاس اللي في media.json، وإلا يبقى ناقص */
+      var want = item.bytes || 0;
+      if (want && Math.abs(blob.size - want) > 0) throw new Error('size ' + blob.size + ' != ' + want);
       return put(item.n, { blob: blob, size: blob.size, url: item.url, at: Date.now() })
         .then(function () { return blob.size; });
     });
@@ -167,17 +219,19 @@
   function finishIfDone() {
     if (!state || !state.running) return;
     if (active > 0 || queue.length) return;
-    state.running = false; state.paused = false; state.finished = true;
+    state.running = false; state.paused = false;
+    state.finished = !(state.failed || []).length;
     saveState(state); paint();
   }
 
   function pump() {
-    if (!state || !state.running || state.paused || state.stopped) return;
+    if (!state || !state.running || state.paused) return;
     while (active < CONC && queue.length) {
       (function (item) {
         active++;
         download(item).then(function (size) {
           active--;
+          delete ctrls[item.n];
           state.done.push(item.n);
           state.bytes = (state.bytes || 0) + size;
           delete cur[item.n];
@@ -185,7 +239,13 @@
         }).catch(function (err) {
           active--;
           delete cur[item.n];
-          if (err && (err.name === 'QuotaExceededError' || /quota/i.test(String(err.message || '')))) {
+          delete ctrls[item.n];
+          if (aborted[item.n]) {                  /* وقّفناه بإيدينا: مش فشل */
+            delete aborted[item.n];
+            paint(); return;
+          }
+          var msg = String((err && err.message) || err);
+          if (err && (err.name === 'QuotaExceededError' || /quota/i.test(msg))) {
             stopForSpace();
             return;
           }
@@ -201,89 +261,109 @@
     var done = (state && state.done) || [];
     var failed = (state && state.failed) || [];
     return plan.items.reduce(function (s, it) {
-      return (done.indexOf(it.n) < 0 && failed.indexOf(it.n) < 0) ? s + it.bytes : s;
+      return (done.indexOf(it.n) < 0 && failed.indexOf(it.n) < 0) ? s + (it.bytes || 0) : s;
     }, 0);
   }
 
   function spaceMsg() {
     var need = remainingBytes();
-    if (plan && need > 0) return 'المساحة خلصت — محتاج ' + mb(need) + ' ميجا كمان عشان تكمّل.';
+    if (need > 0) return 'المساحة خلصت — محتاج ' + mb(need) + ' ميجا كمان عشان تكمّل.';
     return 'المساحة خلصت على تليفونك — فضّي شوية مساحة وبعدها اضغط «كمّل».';
   }
 
   function stopForSpace() {
     state.running = false; state.paused = true; state.storage = true;
+    abortAll();
     saveState(state); paint();
+  }
+
+  /* «وقّف مؤقتًا» بيقطع اللي بينزل فعلًا، مش بس بيمنع اللي بعده */
+  function abortAll() {
+    for (var k in ctrls) {
+      if (!ctrls.hasOwnProperty(k)) continue;
+      aborted[k] = 1;
+      try { ctrls[k].abort(); } catch (e) {}
+    }
+    queue = [];
   }
 
   function startRun(items) {
     state = state || {};
-    state.running = true; state.paused = false; state.stopped = false; state.storage = false; state.finished = false;
+    state.running = true; state.paused = false; state.storage = false; state.finished = false;
     state.done = state.done || []; state.failed = state.failed || [];
-    state.total = (plan && plan.items.length) || items.length; state.at = Date.now();
+    state.total = (plan && plan.items.length) || items.length;
+    state.bytes = state.bytes || 0;
+    state.at = Date.now();
     saveState(state);
     queue = items.slice();
     paint(); pump();
   }
 
-  /* ---------- الواجهة ---------- */
+  /* ---------- الواجهة (ورق الدفتر: كريمي + حبر بنّي + طوبي) ---------- */
   function css() {
     return '' +
-      '.dlc{background:#0f172a;border:1px solid #24304a;border-radius:16px;padding:14px;margin:14px 0;color:#e7ecf5;' +
-      'font-family:inherit;text-align:start}' +
-      '.dlc h3{margin:0 0 6px;font-size:15px}' +
-      '.dlc p{margin:0 0 10px;font-size:13px;color:#9fb0c9;line-height:1.7}' +
+      '.dlc{background:#FFF9EA;border:1px solid #D8C6A4;padding:14px;margin:14px 0;color:#3B2C1F;' +
+      'font-family:inherit;text-align:start;border-radius:0}' +
+      '.dlc h3{margin:0 0 6px;font-size:17px;font-weight:700;color:#3B2C1F}' +
+      '.dlc p{margin:0 0 10px;font-size:14px;color:#6B5641;line-height:1.85}' +
+      '.dlc b,.dlc span{color:#3B2C1F}' +
       '.dlc .dlc-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}' +
-      '.dlc button{border:0;border-radius:12px;padding:11px 16px;font-size:14px;font-weight:800;font-family:inherit;' +
-      'background:#1b2740;color:#e7ecf5;cursor:pointer}' +
-      '.dlc button.go{background:#ffd23f;color:#101418}' +
-      '.dlc button:disabled{opacity:.5}' +
-      '.dlc .dlc-bar{height:8px;border-radius:99px;background:#1a2436;overflow:hidden;margin:10px 0 6px}' +
-      '.dlc .dlc-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd23f,#ff9d2e)}' +
+      '.dlc button{border:1px solid #CDB994;border-radius:0;padding:11px 16px;font-size:14px;font-weight:700;' +
+      'font-family:inherit;background:#FFFBF1;color:#3B2C1F;cursor:pointer}' +
+      '.dlc button.go{background:#BE5527;border-color:#BE5527;color:#FBF2DE}' +
+      '.dlc button:disabled{opacity:.55}' +
+      '.dlc .dlc-bar{height:9px;border:1px solid #CDB994;background:#F7EBD4;overflow:hidden;margin:10px 0 6px}' +
+      '.dlc .dlc-bar i{display:block;height:100%;width:0;background:#BE5527}' +
       '.dlc .dlc-num{font-variant-numeric:tabular-nums}' +
-      '.dlc .dlc-warn{color:#ffb4a8;font-size:13px;margin:0 0 10px}' +
-      '#dlcBox h3,#dlcBox p,#dlcBox b,#dlcBox span,#dlcBox a{color:#ffffff}' +
-      '#dlcBox .dlc-warn{color:#ffb4a8}' +
-      '#dlcBox button.go{color:#101418}' +
-      '.dlc .dlc-ok{color:#7ff0b3}';
+      '.dlc .dlc-warn{color:#A33A2A;font-size:13px;margin:0 0 10px}' +
+      '.dlc .dlc-ok{color:#6C7845}' +
+      '.dlc a.dlc-link{background:#BE5527;color:#FBF2DE;padding:11px 16px;font-weight:700;text-decoration:none;' +
+      'display:inline-block;border:1px solid #BE5527}';
+  }
+
+  function host() {
+    var main = document.querySelector('main');
+    if (!main) return document.body;
+    return main;
   }
 
   function mount() {
-    if (box) return box;
-    var st = document.createElement('style');
-    st.textContent = css();
-    document.head.appendChild(st);
+    if (box && box.parentNode) return box;
+    if (!document.getElementById('dlcCss')) {
+      var st = document.createElement('style');
+      st.id = 'dlcCss';
+      st.textContent = css();
+      document.head.appendChild(st);
+    }
     box = document.createElement('div');
     box.className = 'dlc';
     box.id = 'dlcBox';
-    var host = document.querySelector('.lp-head');
-    if (host && host.parentNode) host.parentNode.insertBefore(box, host.nextSibling);
-    else {
-      var w = document.querySelector('.page') || document.body;
-      w.insertBefore(box, w.firstChild);
-    }
+    var main = host();
+    var lede = main.querySelector('.lede');
+    var wrap = main.querySelector('.lesson-wrap');
+    if (lede && lede.parentNode) lede.parentNode.insertBefore(box, lede.nextSibling);
+    else if (wrap && wrap.parentNode) wrap.parentNode.insertBefore(box, wrap);
+    else main.insertBefore(box, main.firstChild ? main.firstChild.nextSibling : null);
     return box;
   }
 
   function paint() {
     var b = mount();
-    var total = (plan && plan.items.length) || (state && state.total) || lessonLinks().length;
+    var links = lessonLinks();
+    var total = (plan && plan.items.length) || (state && state.total) || links.length;
     var done = (state && state.done) || [];
     var failed = (state && state.failed) || [];
-    var running = state && state.running && !state.paused;
-    var paused = state && state.running && state.paused;
+    var running = !!(state && state.running && !state.paused);
     var html = '';
 
     if (!state || !state.running) {
-      var n = lessonLinks().length;
-      if (state && state.finished && !state.storage) {
-        var dn = (state.done || []).length;
-        var by = (state.bytes || 0);
+      if (state && state.finished) {
         b.innerHTML = '<h3>الكورس كله على تليفونك ✓</h3>' +
-          '<p class="dlc-num">' + AR(dn) + ' درس · حوالي ' + mb(by) + ' ميجا · بيشتغلوا من غير نت.</p>' +
-          '<div class="dlc-row"><a class="dlc-link" href="lesson-01.html" style="background:#ffd23f;color:#101418;' +
-          'border-radius:12px;padding:11px 16px;font-weight:800;text-decoration:none">افتح الدرس الأول</a></div>' +
-          ((state.failed || []).length ? '<p class="warn num">' + AR(state.failed.length) + ' درس ماحملش — اضغط «حمّل الكورس كله» تاني عشان يعيدهم.</p>' : '');
+          '<p class="dlc-num">' + AR(done.length) + ' درس · حوالي ' + mb(state.bytes) +
+          ' ميجا · بيشتغلوا من غير نت.</p>' +
+          '<div class="dlc-row"><a class="dlc-link" href="' + (links[0] ? links[0].href : '#') + '">افتح أول درس</a>' +
+          '<button id="dlcAgain">حمّل تاني من الأول</button></div>';
+        bind('dlcAgain', function () { state = null; saveState(null); plan = null; paint(); });
         return;
       }
       if (!signedIn()) {
@@ -291,53 +371,69 @@
           '<p>الفيديوهات بتتفتح بعد الدخول — ادخل بجوجل الأول وبعدها تقدر تنزّل الكورس كله وتشغّله من غير نت.</p>';
         return;
       }
+      /* نصّ التحميل: نكمّل الباقي مش نبدأ من الأول */
+      if (done.length && done.length < total) {
+        html = '<h3>تحميل الكورس</h3>' +
+          '<p class="dlc-num">' + AR(done.length) + ' من ' + AR(total) + ' متحمّلين' +
+          (failed.length ? ' · ' + AR(failed.length) + ' فشل' : '') + '.</p>' +
+          '<div class="dlc-row"><button class="go" id="dlcStart">كمّل الباقي</button>' +
+          '<button id="dlcReset">ابدأ من الأول</button></div>';
+        if (state && state.storage) html += '<p class="dlc-warn">' + spaceMsg() + '</p>';
+        b.innerHTML = html;
+        bind('dlcStart', onStart);
+        bind('dlcReset', function () { state = null; saveState(null); plan = null; paint(); });
+        return;
+      }
       html = '<h3>حمّل الكورس كله على تليفونك</h3>' +
         '<p>يتحمّل مرة واحدة ويشتغل من غير نت بعد كده.</p>' +
         '<div class="dlc-row"><button class="go" id="dlcStart">حمّل الكورس كله</button>' +
-        '<span class="dlc-num" id="dlcInfo">' + AR(n) + ' درس</span></div>';
-      if (state && state.storage) {
-        html += '<p class="dlc-warn">' + spaceMsg() + '</p>';
-      }
+        '<span class="dlc-num" id="dlcInfo">' + AR(links.length) + ' درس</span></div>';
+      if (state && state.storage) html += '<p class="dlc-warn">' + spaceMsg() + '</p>';
       b.innerHTML = html;
-      var sb = b.querySelector('#dlcStart');
-      if (sb) sb.addEventListener('click', onStart);
+      bind('dlcStart', onStart);
       return;
     }
 
     var pct = total ? Math.round(done.length / total * 100) : 0;
-    var line = running ? 'بننزّل…' : 'واقف';
-    if (paused) line = 'واقف — كمّل وقت ما تحب';
+    var line = running ? 'بننزّل…' : 'واقف — كمّل وقت ما تحب';
     html = '<h3>' + (running ? 'بنحمّل الكورس' : 'تحميل الكورس') + '</h3>' +
       '<div class="dlc-row"><b class="dlc-num" id="dlcCount">' + AR(done.length) + ' من ' + AR(total) + '</b>' +
-      '<span class="dlc-num" style="color:#9fb0c9" id="dlcPct">' + AR(pct) + '٪</span></div>' +
+      '<span class="dlc-num" id="dlcPct">' + AR(pct) + '٪</span></div>' +
       '<div class="dlc-bar"><i id="dlcFill" style="width:' + pct + '%"></i></div>' +
       '<p class="dlc-num" id="dlcNow">' + line + '</p>' +
-      '<div class="dlc-row">' +
-      '<button id="dlcToggle">' + (running ? 'وقّف مؤقتًا' : 'كمّل') + '</button>' +
-      (failed.length ? '<span class="dlc-num" style="color:#ffb4a8">' + AR(failed.length) + ' درس فشل</span>' : '') +
-      '</div>';
-    if (state.storage) {
-      html += '<p class="dlc-warn">' + spaceMsg() + '</p>';
-    }
+      '<div class="dlc-row"><button id="dlcToggle">' + (running ? 'وقّف مؤقتًا' : 'كمّل') + '</button>' +
+      (failed.length ? '<span class="dlc-num dlc-warn">' + AR(failed.length) + ' درس فشل</span>' : '') + '</div>';
+    if (state.storage) html += '<p class="dlc-warn">' + spaceMsg() + '</p>';
     b.innerHTML = html;
-    var t = b.querySelector('#dlcToggle');
-    if (t) t.addEventListener('click', function () {
-      state.paused = !state.paused; saveState(state); paint();
-      if (!state.paused) pump();
+    bind('dlcToggle', function () {
+      state.paused = !state.paused;
+      if (state.paused) abortAll();
+      if (state.storage && !state.paused) state.storage = false;
+      saveState(state); paint();
+      if (!state.paused) { if (!queue.length) queue = pending(); pump(); }
     });
     updateNow();
+  }
+
+  function bind(id, fn) {
+    var el = box && box.querySelector('#' + id);
+    if (el) el.addEventListener('click', fn);
   }
 
   function updateNow() {
     var now = document.getElementById('dlcNow');
     if (!now || !state || !state.running) return;
     var keys = Object.keys(cur);
-    if (!keys.length) return;
+    if (!keys.length) { now.textContent = state.paused ? 'واقف — كمّل وقت ما تحب' : 'بنجهّز الدرس اللي بعده…'; return; }
     var k = keys[0], c = cur[k];
-    now.textContent = 'بننزّل الدرس ' + AR(k) + ' · ' + mb(c.got) + ' من ' + mb(c.total) + ' ميجا';
+    var pos = 1;
+    if (plan) {
+      for (var i = 0; i < plan.items.length; i++) if (String(plan.items[i].n) === String(k)) { pos = i + 1; break; }
+    }
+    now.textContent = 'بننزّل الدرس ' + AR(pos) + ' · ' + mb(c.got) + ' من ' + mb(c.total) + ' ميجا';
     var total = state.total || 1, done = (state.done || []).length;
     var frac = c.total ? c.got / c.total : 0;
-    var pct = Math.min(100, Math.round(((done + frac * keys.length) / total) * 100));
+    var pct = Math.min(99, Math.round(((done + frac * keys.length) / total) * 100));
     var fill = document.getElementById('dlcFill');
     if (fill) fill.style.width = pct + '%';
   }
@@ -356,7 +452,6 @@
         b.innerHTML = '<h3>مفيش فيديوهات للتحميل</h3><p>الدروس دي لسه من غير فيديو.</p>';
         return;
       }
-      /* اللي متحمّل خلاص مبيتحمّلش تاني */
       Promise.all(p.items.map(function (it) {
         return has(it.n).then(function (y) { return y ? it.n : null; });
       })).then(function (rows) {
@@ -366,70 +461,84 @@
         state.failed = [];
         state.total = p.items.length;
         var left = p.items.filter(function (it) { return done.indexOf(it.n) < 0; });
-        var leftBytes = left.reduce(function (s, it) { return s + it.bytes; }, 0);
-        confirmCard(p.items.length, left.length, leftBytes, left);
+        var leftBytes = left.reduce(function (s, it) { return s + (it.bytes || 0); }, 0);
+        confirmCard(p.items.length, done.length, left.length, leftBytes, left, p.unknown);
       });
     }, function () {
       busyPlan = false;
-      b.innerHTML = '<h3>مش عارف أجهّز القايمة</h3><p>جرّب تاني.</p>';
+      b.innerHTML = '<h3>مش عارف أجهّز القايمة</h3><p>اتأكد إنك على النت وجرّب تاني.</p>';
     });
   }
 
-  function confirmCard(total, left, leftBytes, leftItems) {
+  function confirmCard(total, doneCount, left, leftBytes, leftItems, unknown) {
     var b = mount();
     var cell = cellular();
     var html = '<h3>تحميل الكورس كله</h3>' +
-      '<p class="dlc-num">' + AR(total) + ' درس · حوالي ' + mb(leftBytes) + ' ميجا · هيتحمّلوا على تليفونك.' +
+      '<p class="dlc-num">' + AR(total) + ' درس · حوالي ' + mb(leftBytes) + ' ميجا' +
+      (unknown ? ' (تقريبي)' : '') + ' · هيتحمّلوا على تليفونك.' +
       (left < total ? ' (' + AR(left) + ' فاضل، ' + AR(total - left) + ' متحمّل خلاص)' : '') + '</p>';
     if (cell) {
       html += '<p class="dlc-warn">انت على بيانات الموبايل — التحميل ده ممكن ياخد حوالي ' + mb(leftBytes) +
         ' ميجا من رصيدك. الأفضل تستنى واي فاي.</p>';
     }
+    html += '<p>سيب الصفحة دي مفتوحة، أو اقفل الشاشة — التحميل بيكمّل لوحده، ولو خرجت منه بيكمّل لما ترجع.</p>';
     html += '<div class="dlc-row"><button class="go" id="dlcGo">أيوه، نزّلهم</button>' +
       '<button id="dlcNo">لأ</button></div>';
     b.innerHTML = html;
     storageLeft().then(function (free) {
-      if (free >= 0 && free < leftBytes) {
+      if (free >= 0 && free < leftBytes && box) {
         var w = document.createElement('p');
-        w.className = 'warn';
+        w.className = 'dlc-warn';
         w.textContent = 'المساحة على التليفون ' + mb(free) + ' ميجا بس — ناقص ' + mb(leftBytes - free) + ' ميجا.';
-        b.insertBefore(w, b.querySelector('.row'));
+        var row = box.querySelector('.dlc-row');
+        if (row) box.insertBefore(w, row);
       }
     });
-    b.querySelector('#dlcGo').addEventListener('click', function () { startRun(leftItems); });
-    b.querySelector('#dlcNo').addEventListener('click', function () {
-      state = state && state.running ? state : null;
-      paint();
-    });
+    bind('dlcGo', function () { startRun(leftItems); });
+    bind('dlcNo', function () { state = null; saveState(null); paint(); });
   }
 
   /* ---------- الإقلاع ---------- */
+  function isCoursePage() {
+    var b = document.body;
+    if (!b || b.getAttribute('data-lesson') !== '0') return false;   /* صفحة درس، مش كورس */
+    return !!courseId();
+  }
+
   function boot() {
-    if (!document.querySelector('a[data-lesson]')) return;   /* مش صفحة كورس */
+    if (!isCoursePage()) return;
     mount();
     paint();
-    /* لو كان بينزّل واتقفل، بيكمّل لوحده */
+    /* كان بينزّل واتقفل / اتقفلت الشاشة: بيكمّل لوحده */
     if (state && state.running && !state.paused && !state.storage) {
       planCourse().then(function (p) {
         plan = p;
         queue = pending();
         if (queue.length) pump();
-        else { state.running = false; state.finished = true; saveState(state); paint(); }
-      });
+        else { state.running = false; state.finished = !(state.failed || []).length; saveState(state); paint(); }
+      }, function () { /* من غير نت: بيفضل واقف لحد ما يرجع */ });
     }
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) paint(); });
   }
 
   window.BM_course = {
     start: function () { onStart(); },
-    pause: function () { if (state) { state.paused = true; saveState(state); paint(); } },
-    resume: function () { if (state) { state.paused = false; saveState(state); paint(); pump(); } },
-    reset: function () { clearState(); state = null; plan = null; queue = []; paint(); },
+    pause: function () { if (state) { state.paused = true; abortAll(); saveState(state); paint(); } },
+    resume: function () {
+      if (!state) return;
+      state.paused = false; saveState(state); paint();
+      if (!queue.length) queue = pending();
+      pump();
+    },
+    reset: function () { state = null; saveState(null); plan = null; queue = []; paint(); },
     status: function () {
       return {
+        course: courseId(),
         running: !!(state && state.running), paused: !!(state && state.paused),
         done: (state && state.done) || [], failed: (state && state.failed) || [],
-        total: (state && state.total) || 0, active: active, queued: queue.length,
-        cur: cur
+        total: (state && state.total) || 0, bytes: (state && state.bytes) || 0,
+        active: active, queued: queue.length, cur: cur,
+        plan: plan ? { items: plan.items.length, total: plan.total, unknown: plan.unknown } : null
       };
     },
     plan: function () { return planCourse(); },

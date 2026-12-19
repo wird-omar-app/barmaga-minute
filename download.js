@@ -106,6 +106,20 @@
   /* ---- زر التحميل في صفحة الدرس ---- */
   /* auth.js بيشيل src من الفيديو لحد ما الطالب يدخل، فبنستنى لحد ما يرجع
      (أو نلاقيه في data-src) وبعد كده بنركّب الزرار. */
+  /* الملف المحلي هو المصدر: بنحطّه في src وفي data-src كمان، عشان لو الصفحة
+     رجّعت الفيديو من data-src بعد الدخول، تفضل بتشغّل من الملف مش من النت. */
+  var lastURL = null;
+  function playLocal(v, rec) {
+    try {
+      if (lastURL) URL.revokeObjectURL(lastURL);
+      lastURL = URL.createObjectURL(rec.blob);
+      v.setAttribute('data-src', lastURL);
+      v.setAttribute('src', lastURL);
+      v.style.visibility = '';
+      try { v.load(); } catch (e) {}
+    } catch (e) {}
+  }
+
   function srcOf(v) { return v.getAttribute('src') || v.getAttribute('data-src') || ''; }
   function bootLesson() {
     var n = parseInt((document.body && document.body.getAttribute('data-lesson')) || '0', 10);
@@ -145,7 +159,7 @@
     get(n).then(function (rec) {
       if (rec && rec.blob) {
         paintDone(rec.size);
-        try { v.src = URL.createObjectURL(rec.blob); } catch (e) {}
+        playLocal(v, rec);
       } else paintIdle();
     }, paintIdle);
 
@@ -162,7 +176,7 @@
         return get(n);
       }).then(function (rec) {
         paintDone(rec.size);
-        try { v.src = URL.createObjectURL(rec.blob); } catch (e) {}
+        playLocal(v, rec);
         if (window.BM_download.autoNext()) {
           var nx = document.querySelector('a.next-lesson, nav a[href*="lesson-"]');
           if (nx) { /* التحميل التلقائي للدرس اللي بعده بيحصل من صفحته */ }
