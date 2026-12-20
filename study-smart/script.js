@@ -64,7 +64,7 @@ var free = [];
 var plans = [];
 var chosen = 0;
 var studentName = "";
-var myClass = classes[0];
+var myClass = classes[3];
 var studyTimer = null;
 var studyLeft = 0;
 var studyOn = false;
@@ -113,6 +113,14 @@ function readNum(t) {
   return Number(t);
 }
 
+// بيكتب الساعات بالشكل الصح: ساعة / ساعتين / 3 ساعات
+function hoursText(h) {
+  if (h === 1) return "ساعة";
+  if (h === 2) return "ساعتين";
+  if (h === Math.floor(h) && h >= 3 && h <= 10) return h + " ساعات";
+  return round1(h) + " ساعة";
+}
+
 function round1(n) {
   return Math.round(n * 10) / 10;
 }
@@ -158,7 +166,7 @@ function dist(prio, units) {
   return out;
 }
 
-// بيعمل كل الميعاد الفاضية في الأسبوع
+// بيعمل كل المواعيد الفاضية في الأسبوع
 function buildSlots(len) {
   var out = [];
   for (var d = 0; d < 7; d++) {
@@ -350,12 +358,12 @@ function showForm(msg) {
   h = h + '</select></div></div>';
 
   h = h + '<h2 style="margin-top:18px">٢) وقتك الفاضي في الأسبوع</h2>';
-  h = h + '<p class="note">اكتب في كل يوم انت فاضي من امتى لامتى. اليوم اللي مش فاضي فيه سيبه فاضي.</p>';
+  h = h + '<p class="note">اكتب في كل يوم إنت فاضي من إمتى لإمتى. اليوم اللي مش فاضي فيه سيبه فاضي.</p>';
   for (var d = 0; d < 7; d++) {
     h = h + '<div class="day-row">';
     h = h + '<span class="day-name">' + days[d] + '</span>';
-    h = h + '<input type="time" id="from' + d + '" value="' + free[d].from + '">';
-    h = h + '<input type="time" id="to' + d + '" value="' + free[d].to + '">';
+    h = h + '<div class="tf"><span class="lbl">من</span><input type="time" id="from' + d + '" value="' + free[d].from + '"></div>';
+    h = h + '<div class="tf"><span class="lbl">إلى</span><input type="time" id="to' + d + '" value="' + free[d].to + '"></div>';
     h = h + '</div>';
   }
   h = h + '<p class="note" id="hours-note"></p>';
@@ -374,7 +382,7 @@ function showForm(msg) {
     var hasCur = curriculum[myClass] && curriculum[myClass][String(grades[j].name || "").trim()];
     h = h + '<label style="margin-top:8px">دروسك في المادة دي (سطر لكل درس)</label>';
     if (!curriculum[myClass]) {
-      h = h + '<p class="note">منهج الصف ده هيضاف بعدين. اكتب دروسك انت.</p>';
+      h = h + '<p class="note">منهج الصف ده هيضاف بعدين. اكتب دروسك إنت.</p>';
     }
     h = h + '<textarea id="l' + j + '" rows="3" placeholder="مثال: المعادلة الخطية">' + grades[j].lessons + '</textarea>';
     h = h + '<button type="button" class="mini" onclick="fillOne(' + j + ')">املأ من المنهج</button>';
@@ -445,8 +453,8 @@ function checkForm() {
     var a = toMin(free[i].from);
     var b = toMin(free[i].to);
     if (free[i].from === "" && free[i].to === "") continue;
-    if (a < 0 || b < 0) return "وقت " + days[i] + " ناقص.";
-    if (b <= a) return "وقت " + days[i] + " لازم يكون النهاية بعد البداية.";
+    if (a < 0 || b < 0) return "وقت يوم " + days[i] + " ناقص.";
+    if (b <= a) return "وقت يوم " + days[i] + " لازم تكون النهاية بعد البداية.";
     anyDay = true;
   }
   if (!anyDay) return "اكتب وقت فاضي في يوم واحد على الأقل.";
@@ -489,14 +497,14 @@ function go() {
 }
 
 function showPlans() {
-  var h = '<div class="card"><h2>تلات جداول</h2><p>كل جدول بيوزع وقتك بطريقة مختلفة. اختار اللي يناسبك.</p>';
-  h = h + '<p class="note">مجموع وقتك المتاح: ' + round1(freeHours()) + ' ساعة في الأسبوع.</p></div>';
+  var h = '<div class="card"><h2>ثلاثة جداول</h2><p>كل جدول بيوزع وقتك بطريقة مختلفة. اختار اللي يناسبك.</p>';
+  h = h + '<p class="note">مجموع وقتك المتاح: ' + hoursText(freeHours()) + ' في الأسبوع.</p></div>';
 
   for (var i = 0; i < plans.length; i++) {
     var p = plans[i];
     h = h + '<div class="card"><h2>' + (i + 1) + ') ' + p.title + '</h2>';
     h = h + '<p class="note">' + p.note + '</p>';
-    h = h + '<p>المذاكرة: <strong>' + p.total + '</strong> دقيقة، وكل جلسة <strong>' + p.len + '</strong> دقيقة.</p>';
+    h = h + '<p>المذاكرة: <strong>' + hoursText(p.total / 60) + '</strong> في الأسبوع، وكل جلسة <strong>' + p.len + '</strong> دقيقة.</p>';
     h = h + '<div class="scroll"><table><tr><th>المادة</th><th class="num">الوقت</th><th class="num">جلسات</th></tr>';
     for (var j = 0; j < p.rows.length; j++) {
       h = h + '<tr><td>' + p.rows[j].name + '</td><td class="num">' + p.rows[j].min +
@@ -521,7 +529,7 @@ function showConfirm() {
   var h = '<div class="card"><h2>متأكد من الجدول ده؟</h2>';
   h = h + '<p>اخترت: <strong>' + p.title + '</strong></p>';
   h = h + '<p class="note">' + p.note + '</p>';
-  h = h + '<p>هتذاكر ' + p.total + ' دقيقة في الأسبوع، وكل جلسة ' + p.len + ' دقيقة.</p>';
+  h = h + '<p>هتذاكر ' + hoursText(p.total / 60) + ' في الأسبوع، وكل جلسة ' + p.len + ' دقيقة.</p>';
   h = h + '<div class="actions"><button class="btn" onclick="okPlan()">أيوه، اعتمد</button>';
   h = h + '<button class="btn ghost" onclick="showPlans()">رجوع</button></div></div>';
   document.getElementById("app").innerHTML = h;
@@ -578,8 +586,8 @@ function showSchedule() {
 
   h = h + '<div class="card"><h2>الملخص</h2>';
   h = h + '<p><strong>' + p.title + '</strong></p>';
-  h = h + '<p>أضعف مادة: ' + weak.name + ' (' + round1(weak.pct) + '%) · ' + weak.min + ' دقيقة في الأسبوع.</p>';
-  h = h + '<p>إجمالي المذاكرة: ' + round1(p.total / 60) + ' ساعة في الأسبوع، على ' + p.len + ' دقيقة للجلسة.</p>';
+  h = h + '<p>أضعف مادة: ' + weak.name + ' (' + round1(weak.pct) + '%) · ' + hoursText(weak.min / 60) + ' في الأسبوع.</p>';
+  h = h + '<p>إجمالي المذاكرة: ' + hoursText(p.total / 60) + ' في الأسبوع، بجلسة ' + p.len + ' دقيقة.</p>';
   h = h + '</div>';
 
   h = h + '<div class="card"><h2>الأسبوع</h2><div class="days">';
@@ -590,7 +598,7 @@ function showSchedule() {
       if (p.sessions[i].day === d) dayList.push(p.sessions[i]);
     }
     if (dayList.length === 0) {
-      h = h + '<p class="note">مفيش مذاكرة النهاردة</p>';
+      h = h + '<p class="note">مفيش مذاكرة في اليوم ده</p>';
     } else {
       h = h + '<ul>';
       for (i = 0; i < dayList.length; i++) {
@@ -601,7 +609,10 @@ function showSchedule() {
       }
       h = h + '</ul>';
     }
-    h = h + '<p class="mins">إجمالي اليوم: ' + round1(p.mins[d] / 60) + ' ساعة</p></div>';
+    if (p.mins[d] > 0) {
+      h = h + '<p class="mins">إجمالي اليوم: ' + hoursText(p.mins[d] / 60) + '</p>';
+    }
+    h = h + '</div>';
   }
   h = h + '</div></div>';
 
@@ -618,7 +629,7 @@ function showSchedule() {
   h = h + '</table></div></div>';
 
   h = h + '<div class="card">' + explainText() + '</div>';
-  h = h + '<div class="actions"><button class="btn ghost" onclick="showPlans()">الجداول التانية</button>';
+  h = h + '<div class="actions"><button class="btn ghost" onclick="showPlans()">الجداول الأخرى</button>';
   h = h + '<button class="btn ghost" onclick="showForm()">تعديل الأرقام</button>';
   h = h + '<button class="btn" onclick="window.print()">طباعة</button></div>';
 
@@ -629,7 +640,7 @@ function explainText() {
   return '<details><summary>إزاي البرنامج حسب؟</summary>' +
     '<p>نسبة المادة = (درجتك ÷ النهاية) × 100، والفجوة = 100 − النسبة، ' +
     'والوزن = حصص المادة ÷ مجموع الحصص، والأولوية = الفجوة × الوزن.</p>' +
-    '<p>البرنامج بيعمل جلسات في كل وقت انت فاضي فيه، وبعدين بيوزع الجلسات على المواد ' +
+    '<p>البرنامج بيعمل جلسات في كل وقت إنت فاضي فيه، وبعدين بيوزع الجلسات على المواد ' +
     'بنسبة الأولوية. وكل مادة بتاخد جلسة على الأقل.</p>' +
     '<p>ودروسك بتتوزع على جلسات المادة بالترتيب اللي كتبتها بيه.</p>' +
     '<p>ملحوظة: البرنامج مش بيستخدم ذكاء اصطناعي متدرب. دي معادلات واضحة.</p></details>';
@@ -685,7 +696,7 @@ function showStudy(index, no) {
   if (lesson) h = h + '<p><strong>' + lesson + '</strong></p>';
   h = h + '<p class="note">' + when + ' · الجلسة ' + no + ' من ' + r.count + ' · ' + p.len + ' دقيقة</p>';
   h = h + '<p class="timer" id="tmr">' + p.len + ':00</p>';
-  h = h + '<p class="note" id="st">اضغط ابدأ عشان العداد يشتغل.</p>';
+  h = h + '<p class="note" id="st">اضغط «ابدأ» عشان العداد يشتغل.</p>';
   h = h + '<div class="actions"><button class="btn" id="go1" onclick="startTimer()">ابدأ</button>';
   h = h + '<button class="btn ghost" id="early" style="display:none" onclick="endEarly()">خلصت بدري</button>';
   h = h + '<button class="btn ghost" id="back" style="display:none" onclick="showSchedule()">رجوع للجدول</button>';
@@ -804,7 +815,7 @@ function askNotify() {
   Notification.requestPermission();
 }
 
-// كل شوية بنبص هل ميعاد جلسة جانا
+// كل شوية بنبص لو ميعاد جلسة جانا
 setInterval(function () {
   if (plans.length === 0) return;
   var p = plans[chosen];
