@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-bm="2026-12-09q">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' https://wird-omar-app.github.io https://barmaga-media.pages.dev https://github.com https://release-assets.githubusercontent.com blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://accounts.google.com/gsi/client; connect-src 'self' https://barmaga-media.pages.dev https://qvsyozhqpjgipdcqisux.supabase.co wss://qvsyozhqpjgipdcqisux.supabase.co https://accounts.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://accounts.google.com https://qvsyozhqpjgipdcqisux.supabase.co; base-uri 'self'; form-action 'self' https://accounts.google.com; object-src 'none'">
+<link rel="canonical" href="https://wird-omar-app.github.io/barmaga-minute/lesson-58.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برمجة في دقيقة — الدرس ٥٨: الرجوع لنسخة سليمة بعد النشر</title>
+<meta name="description" content="درس ٥٨ في بايثون بالمصري: الرجوع لنسخة سليمة بعد النشر — شرح مكتوب، تدريبات، وتتبّع أخطاء.">
+<meta name="theme-color" content="#070b1f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="برمجة في دقيقة — الدرس ٥٨: الرجوع لنسخة سليمة بعد النشر">
+<meta property="og:description" content="درس ٥٨ في بايثون بالمصري: الرجوع لنسخة سليمة بعد النشر — شرح مكتوب، تدريبات، وتتبّع أخطاء.">
+<meta property="og:image" content="https://wird-omar-app.github.io/barmaga-minute/logo.jpg">
+<meta property="og:site_name" content="برمجة في دقيقة">
+<meta name="author" content="OMAR HANI">
+<meta name="copyright" content="جميع الحقوق محفوظة — عمر هاني — ٢٠٢٦">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css?v=57">
+<link rel="stylesheet" href="guess.css?v=1">
+<link rel="stylesheet" href="mock.css?v=20">
+<link rel="stylesheet" href="theme.css?v=4">
+</head>
+<body data-lesson="58" data-total="59">
+<script>try{if(1)document.documentElement.className+=" locked";}catch(e){}</script>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+<header class="mk-top">
+  <div class="mk-in">
+    <a class="back" href="lessons.html" aria-label="كل الدروس">&#8592;</a>
+    <details class="drawer mk-menu"><summary class="burger" aria-label="القائمة">☰</summary><nav class="drawer-panel">        <a href="index.html"><span class="n">🏠</span><span>الرئيسية</span></a>
+        <a href="courses.html"><span class="n">🎓</span><span>الكورسات</span></a>
+        <a href="my-courses.html"><span class="n">📚</span><span>دروسي</span></a>
+        <a href="favorites.html"><span class="n">★</span><span>المفضلة</span></a>
+        <a href="projects.html"><span class="n">🏗️</span><span>المشاريع الكبيرة</span></a>
+        <a href="settings.html"><span class="n">⚙️</span><span>الإعدادات</span></a></nav></details>
+    <div class="mk-logo"><a href="index.html" aria-label="برمجة في دقيقة — الصفحة الأولى"><img src="assets/mock/logo.webp" alt="برمجة في دقيقة by Omar Hani" width="190" height="52"></a><span class="mk-coach"><i>المدرب</i><b>عمر هاني</b></span></div>
+    <button class="mk-user user-chip" id="authBtn" type="button"><span class="mk-av"><img src="assets/mock/avatar.png" alt="" width="44" height="44" id="mkAv"></span><span class="mk-ut"><small id="mkHi">أهلاً بك</small><b id="authName">دخول بجوجل</b><em id="mkLevel" hidden></em></span></button>
+    <a class="mk-app" href="barmaga.apk" download aria-label="حمّل برنامج برمجة في دقيقة على الموبايل" title="حمّل البرنامج على الموبايل"><span class="mk-app-ic" aria-hidden="true">⬇</span><span class="mk-app-tx">حمّل البرنامج</span></a>
+    <a class="mk-pts" href="profile.html" aria-label="النقاط الحالية"><img src="assets/mock/trophy.webp" alt="" width="30" height="32"><span><small>النقاط الحالية</small><b id="mkPts">—</b></span></a>
+  </div>
+</header>
+<main>
+  <div class="lsn-row"><div class="lr-prog"><small>التقدم</small><span class="lr-bar"><i id="ccFill"></i></span><b id="ccPct">0%</b></div><div class="lr-mid"><button class="mk-fav lsn-fav" type="button" data-fav="lesson-58.html" data-kind="lesson" data-title="بايثون من الصفر - الرجوع لنسخة سليمة بعد النشر" aria-label="المفضلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button><b>بايثون من الصفر</b><span>الرجوع لنسخة سليمة بعد النشر</span></div><div class="lr-cnt"><small>الدرس</small><b id="ccCount"><i>58</i> / <em>٥٩</em></b></div></div>
+  <div class="crumb"><a class="bc" href="courses.html"><span class="bc-home">🏠</span><span>الكورسات</span><span class="bc-sep">‹</span><span>بايثون من الصفر</span><span class="bc-sep">‹</span><span class="bc-cur">الدرس ٥٨</span></a><span class="pill done" id="donePill" hidden></span></div>
+  <div class="lesson-wrap">
+  <div class="lesson-main">
+  <div id="gate" class="gate" hidden><p>الدرس ده محتاج تسجيل دخول بجوجل، عشان نتقدمك ونقاطك تتحفظ في حسابك. الدخول بأي حساب جوجل، ومجاني. الفيديو والشرح والمحرّرين والتحميل بيفتحوا بعد الدخول.</p><button class="btn g" id="gateSignIn" type="button">دخول بجوجل</button><a class="gate-priv" href="privacy.html">إيه اللي بنحفظه؟</a></div>
+  <div class="player"><div class="video-note">الفيديو مش متاح هنا دلوقتي. تقدر تبدأ بالشرح والمثال والواجب والكويز.</div><div class="player-cap"><h1 class="lesson-h1">الرجوع لنسخة سليمة بعد النشر</h1><p class="lesson-lede">قبل النشر، سجّل رقم النسخة السليمة اللي شغالة. لو الفحص السريع بعد النشر فشل، رجّع نفس النسخة السليمة من النسخ المحفوظة، وبعدها اعمل فحص سريع تاني عشان تتأكد إن الخدمة رجعت تشتغل.</p></div></div>
+
+  <div class="tabs" id="lessonTabs" hidden><button class="tab" type="button" data-tab="code"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 7 3.500 12l5 5M15.500 7l5 5-5 5M13.500 5l-3 14" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><span>الكود</span></button><button class="tab is-active" type="button" data-tab="sharh"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4.3 8.7 4.2 12 6c3.3-1.8 6.5-1.7 9-.5V19c-2.500-1.200-5.700-1.100-9 .7-3.300-1.800-6.500-1.900-9-.7z"/></svg><span>شرح الدرس</span></button><button class="tab" type="button" data-tab="quiz"><span class="ti q" aria-hidden="true">?</span><span>اختبار الفهم</span></button></div>
+  <div id="lesson-body">
+  <div class="tabpanel is-active" data-tab="sharh">
+    <div class="panel learn panel-phone"><div class="panel-head"><span>💡</span><b>شرح الدرس</b></div><p class="panel-body">قبل النشر، سجّل رقم النسخة السليمة اللي شغالة. لو الفحص السريع بعد النشر فشل، رجّع نفس النسخة السليمة من النسخ المحفوظة، وبعدها اعمل فحص سريع تاني عشان تتأكد إن الخدمة رجعت تشتغل.</p></div>
+    <section class="read">
+      <h3 class="sub">مثال عملي</h3>
+      <p>الرجوع محتاج نسخة سابقة محفوظة وسليمة. ما تختارش نسخة عشوائي لو مش عارف رقمها.</p>
+      <div class="gz" data-ms="5000">
+        <p class="gz-q"><span>خمّن الناتج قبل ما يطلع</span><span class="gz-timer">5</span></p>
+        <pre dir="ltr"><code>def choose_version(current, previous, smoke_ok):
+    if smoke_ok:
+        return current
+    if not previous:
+        raise ValueError(&#x27;no previous version&#x27;)
+    return previous
+
+print(choose_version(&#x27;v2&#x27;, &#x27;v1&#x27;, True))</code></pre>
+        <p class="gz-out" hidden>v2</p><button class="gz-btn" type="button">وريني الناتج</button>
+      </div>
+    </section>
+  </div>
+  <div class="tabpanel" data-tab="code">
+  <section class="editor" data-lesson="58">
+    <div class="card-head"><span>جرّب بنفسك</span><span>بايثون</span></div>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="محرّر كود بايثون">def choose_version(current, previous, smoke_ok):
+    if smoke_ok:
+        return current
+    if not previous:
+        raise ValueError(&#x27;no previous version&#x27;)
+    return previous
+
+print(choose_version(&#x27;v2&#x27;, &#x27;v1&#x27;, True))</textarea>
+    <div class="row"><button class="btn primary run" type="button">شغّل</button><button class="btn reset ghost" type="button">رجّع المثال</button></div>
+    <div class="status" aria-live="polite"></div>
+    <div class="out-label">الناتج</div>
+    <pre class="out" dir="ltr" aria-live="polite">v2</pre>
+  </section>
+  </div>
+  <div class="tabpanel" data-tab="quiz">
+    <div class="panel-head quiz-head"><span>🏆</span><b>اختبر نفسك</b></div>
+  <section class="quiz" data-lesson="58" data-lang="ar">
+    <h2>كويز الدرس</h2>
+    <p class="quiz-intro">جاوب على التلات أسئلة وبعدها سلّم. عندك تلات محاولات.</p>
+    <ol class="q-list">
+      <li class="q" data-a="1"><p class="q-t">إيه اللي تسجّله قبل النشر؟</p><div class="q-opts">
+        <label><input type="radio" name="q58-0" value="0"><span>عدد سطور الكود</span></label>
+        <label><input type="radio" name="q58-0" value="1"><span>رقم النسخة الشغالة والسليمة</span></label>
+        <label><input type="radio" name="q58-0" value="2"><span>وقت تشغيل المحرّر فقط</span></label>
+      </div><p class="q-why" hidden>رقم النسخة يحدد إيه اللي هترجّعه.</p></li>
+      <li class="q" data-a="2"><p class="q-t">بعد ما ترجع النسخة القديمة، تعمل إيه؟</p><div class="q-opts">
+        <label><input type="radio" name="q58-1" value="0"><span>تفترض إنها شغالة وتوقف</span></label>
+        <label><input type="radio" name="q58-1" value="1"><span>تمسح كل النسخ</span></label>
+        <label><input type="radio" name="q58-1" value="2"><span>تعمل فحص سريع تاني</span></label>
+      </div><p class="q-why" hidden>لازم تتأكد إن الخدمة رجعت فعلًا.</p></li>
+      <li class="q" data-a="0"><p class="q-t">لو الفحص نجح والنسخة الحالية v2، نرجّع إيه؟</p><div class="q-opts">
+        <label><input type="radio" name="q58-2" value="0"><span>v2</span></label>
+        <label><input type="radio" name="q58-2" value="1"><span>v1 دايمًا</span></label>
+        <label><input type="radio" name="q58-2" value="2"><span>نسخة عشوائية</span></label>
+      </div><p class="q-why" hidden>ما بنعملش رجوع بعد فحص ناجح.</p></li>
+    </ol>
+    <div class="row"><button class="btn primary quiz-submit" type="button">سلّم الإجابات</button></div>
+    <div class="feedback quiz-fb" aria-live="polite"></div>
+  </section>
+  </div>
+  </div>
+  <nav class="pager mk-pager"><a class="next" href="lesson-59.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14l8-7zm8 0v14l8-7z"/></svg><span>الدرس اللي بعده: بيئة تجريبية قبل النشر النهائي</span></a><button class="restart" type="button" data-restart><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6.500 12 11V8a5 5 0 1 1-5 5H5a7 7 0 1 0 7-8z"/></svg><span>إعادة الدرس</span></button></nav>
+<p class="mk-prev"><a href="lesson-57.html">‹ الدرس اللي فات: النشر بعد نجاح الاختبارات</a></p>
+  </div>
+  <aside class="side" id="side">
+    <div class="side-card">
+      <div class="side-head"><div class="sh-tx"><b>محتوى الكورس</b><small>بايثون من الصفر</small></div><img class="sh-logo" src="assets/python-logo.svg" alt="" width="34" height="34"></div>
+      <div class="side-meta"><span id="sideCount">الدرس ٥٨ من ٥٩</span><span class="side-pct" id="sidePct">٠٪</span></div>
+      <div class="side-bar"><span id="sideFill"></span></div>
+      <nav class="side-list">        <a href="lesson-01.html" data-lesson="1" class=""><span class="sl"></span><span class="sn">١</span><span class="st">يعني إيه برمجة وأول برنامج</span></a>
+        <a href="lesson-02.html" data-lesson="2" class=""><span class="sl"></span><span class="sn">٢</span><span class="st">المتغيرات</span></a>
+        <a href="lesson-03.html" data-lesson="3" class=""><span class="sl"></span><span class="sn">٣</span><span class="st">الحساب والنصوص</span></a>
+        <a href="lesson-04.html" data-lesson="4" class=""><span class="sl"></span><span class="sn">٤</span><span class="st">الشروط <bdi dir="ltr">if</bdi></span></a>
+        <a href="lesson-05.html" data-lesson="5" class=""><span class="sl"></span><span class="sn">٥</span><span class="st">الحلقات</span></a>
+        <a href="lesson-06.html" data-lesson="6" class=""><span class="sl"></span><span class="sn">٦</span><span class="st">القوائم</span></a>
+        <a href="lesson-07.html" data-lesson="7" class=""><span class="sl"></span><span class="sn">٧</span><span class="st">الدوال</span></a>
+        <a href="lesson-08.html" data-lesson="8" class=""><span class="sl"></span><span class="sn">٨</span><span class="st">القواميس</span></a>
+        <a href="lesson-09.html" data-lesson="9" class=""><span class="sl"></span><span class="sn">٩</span><span class="st">النصوص</span></a>
+        <a href="lesson-10.html" data-lesson="10" class=""><span class="sl"></span><span class="sn">١٠</span><span class="st">التوبل والمجموعات</span></a>
+        <a href="lesson-11.html" data-lesson="11" class=""><span class="sl"></span><span class="sn">١١</span><span class="st"><bdi dir="ltr">enumerate</bdi> و <bdi dir="ltr">zip</bdi></span></a>
+        <a href="lesson-12.html" data-lesson="12" class=""><span class="sl"></span><span class="sn">١٢</span><span class="st">معالجة الأخطاء</span></a>
+        <a href="lesson-13.html" data-lesson="13" class=""><span class="sl"></span><span class="sn">١٣</span><span class="st"><bdi dir="ltr">args</bdi> و <bdi dir="ltr">kwargs</bdi></span></a>
+        <a href="lesson-14.html" data-lesson="14" class=""><span class="sl"></span><span class="sn">١٤</span><span class="st">المكتبات</span></a>
+        <a href="lesson-15.html" data-lesson="15" class=""><span class="sl"></span><span class="sn">١٥</span><span class="st">الكلاسات</span></a>
+        <a href="lesson-16.html" data-lesson="16" class=""><span class="sl"></span><span class="sn">١٦</span><span class="st">الوراثة</span></a>
+        <a href="lesson-17.html" data-lesson="17" class=""><span class="sl"></span><span class="sn">١٧</span><span class="st">الترتيب والبحث</span></a>
+        <a href="lesson-18.html" data-lesson="18" class=""><span class="sl"></span><span class="sn">١٨</span><span class="st">أدوات النصوص</span></a>
+        <a href="lesson-19.html" data-lesson="19" class=""><span class="sl"></span><span class="sn">١٩</span><span class="st">الحلقات المتداخلة</span></a>
+        <a href="lesson-20.html" data-lesson="20" class=""><span class="sl"></span><span class="sn">٢٠</span><span class="st">مشروع صغير: فاتورة</span></a>
+        <a href="lesson-21.html" data-lesson="21" class=""><span class="sl"></span><span class="sn">٢١</span><span class="st">مشروع تاني: لعبة تخمين الرقم</span></a>
+        <a href="lesson-22.html" data-lesson="22" class=""><span class="sl"></span><span class="sn">٢٢</span><span class="st">ازاي تحل مسألة: مثال أجرة تاكسي</span></a>
+        <a href="lesson-23.html" data-lesson="23" class=""><span class="sl"></span><span class="sn">٢٣</span><span class="st">مشروع تالت: إدارة مهام</span></a>
+        <a href="lesson-24.html" data-lesson="24" class=""><span class="sl"></span><span class="sn">٢٤</span><span class="st">النصوص المتقدمة: <bdi dir="ltr">split</bdi> و <bdi dir="ltr">join</bdi> و <bdi dir="ltr">strip</bdi></span></a>
+        <a href="lesson-25.html" data-lesson="25" class=""><span class="sl"></span><span class="sn">٢٥</span><span class="st">العودية: دالة بتنادي نفسها</span></a>
+        <a href="lesson-26.html" data-lesson="26" class=""><span class="sl"></span><span class="sn">٢٦</span><span class="st">الترتيب المتقدم: <bdi dir="ltr">key</bdi> و <bdi dir="ltr">lambda</bdi></span></a>
+        <a href="lesson-27.html" data-lesson="27" class=""><span class="sl"></span><span class="sn">٢٧</span><span class="st">كلاس عملي: حساب بنكي</span></a>
+        <a href="lesson-28.html" data-lesson="28" class=""><span class="sl"></span><span class="sn">٢٨</span><span class="st">مشروع رابع: تقرير درجات</span></a>
+        <a href="lesson-29.html" data-lesson="29" class=""><span class="sl"></span><span class="sn">٢٩</span><span class="st">كود نضيف: عادات بتفرق</span></a>
+        <a href="lesson-30.html" data-lesson="30" class=""><span class="sl"></span><span class="sn">٣٠</span><span class="st">المشروع الأخير: نظام مخزون + خطواتك الجاية</span></a>
+        <a href="lesson-31.html" data-lesson="31" class=""><span class="sl"></span><span class="sn">٣١</span><span class="st">الملفات: قراءة وكتابة</span></a>
+        <a href="lesson-32.html" data-lesson="32" class=""><span class="sl"></span><span class="sn">٣٢</span><span class="st"><bdi dir="ltr">CSV</bdi> و <bdi dir="ltr">JSON</bdi>: بيانات حقيقية</span></a>
+        <a href="lesson-33.html" data-lesson="33" class=""><span class="sl"></span><span class="sn">٣٣</span><span class="st">تنظيم المشروع: ملفات و <bdi dir="ltr">pip</bdi> و <bdi dir="ltr">venv</bdi></span></a>
+        <a href="lesson-34.html" data-lesson="34" class=""><span class="sl"></span><span class="sn">٣٤</span><span class="st">المشروع المتوسط: خط معالجة بيانات</span></a>
+        <a href="lesson-35.html" data-lesson="35" class=""><span class="sl"></span><span class="sn">٣٥</span><span class="st">الأنواع الأربعة وlist comprehension</span></a>
+        <a href="lesson-36.html" data-lesson="36" class=""><span class="sl"></span><span class="sn">٣٦</span><span class="st">الدوال المتقدمة: <bdi dir="ltr">args</bdi> و<bdi dir="ltr">kwargs</bdi></span></a>
+        <a href="lesson-37.html" data-lesson="37" class=""><span class="sl"></span><span class="sn">٣٧</span><span class="st">الملفات: قراءة وكتابة</span></a>
+        <a href="lesson-38.html" data-lesson="38" class=""><span class="sl"></span><span class="sn">٣٨</span><span class="st">الاستثناءات: <bdi dir="ltr">try</bdi> و<bdi dir="ltr">except</bdi></span></a>
+        <a href="lesson-39.html" data-lesson="39" class=""><span class="sl"></span><span class="sn">٣٩</span><span class="st">الوحدات والحزم</span></a>
+        <a href="lesson-40.html" data-lesson="40" class=""><span class="sl"></span><span class="sn">٤٠</span><span class="st">الكلاسات والكائنات</span></a>
+        <a href="lesson-41.html" data-lesson="41" class=""><span class="sl"></span><span class="sn">٤١</span><span class="st">الوراثة وإعادة الاستخدام</span></a>
+        <a href="lesson-42.html" data-lesson="42" class=""><span class="sl"></span><span class="sn">٤٢</span><span class="st"><bdi dir="ltr">generators</bdi> و<bdi dir="ltr">yield</bdi></span></a>
+        <a href="lesson-43.html" data-lesson="43" class=""><span class="sl"></span><span class="sn">٤٣</span><span class="st">الديكوريتورز</span></a>
+        <a href="lesson-44.html" data-lesson="44" class=""><span class="sl"></span><span class="sn">٤٤</span><span class="st"><bdi dir="ltr">JSON</bdi> و<bdi dir="ltr">APIs</bdi></span></a>
+        <a href="lesson-45.html" data-lesson="45" class=""><span class="sl"></span><span class="sn">٤٥</span><span class="st">قواعد البيانات بـ<bdi dir="ltr">SQLite</bdi></span></a>
+        <a href="lesson-46.html" data-lesson="46" class=""><span class="sl"></span><span class="sn">٤٦</span><span class="st">الاختبارات و<bdi dir="ltr">assert</bdi></span></a>
+        <a href="lesson-47.html" data-lesson="47" class=""><span class="sl"></span><span class="sn">٤٧</span><span class="st"><bdi dir="ltr">regex</bdi>: البحث عن نمط</span></a>
+        <a href="lesson-48.html" data-lesson="48" class=""><span class="sl"></span><span class="sn">٤٨</span><span class="st">التواريخ وحساب المدة</span></a>
+        <a href="lesson-49.html" data-lesson="49" class=""><span class="sl"></span><span class="sn">٤٩</span><span class="st">مشروع: تحليل مبيعات</span></a>
+        <a href="lesson-50.html" data-lesson="50" class=""><span class="sl"></span><span class="sn">٥٠</span><span class="st">مشروع: التقرير النهائي</span></a>
+        <a href="lesson-51.html" data-lesson="51" class=""><span class="sl"></span><span class="sn">٥١</span><span class="st">الأنواع المختلطة في بايثون</span></a>
+        <a href="lesson-52.html" data-lesson="52" class=""><span class="sl"></span><span class="sn">٥٢</span><span class="st">التحقق من المدخلات في بايثون</span></a>
+        <a href="lesson-53.html" data-lesson="53" class=""><span class="sl"></span><span class="sn">٥٣</span><span class="st">دالة واحدة للتحقق من الطلب</span></a>
+        <a href="lesson-54.html" data-lesson="54" class=""><span class="sl"></span><span class="sn">٥٤</span><span class="st">أول اختبار يكشف الغلط</span></a>
+        <a href="lesson-55.html" data-lesson="55" class=""><span class="sl"></span><span class="sn">٥٥</span><span class="st">تشغيل كل الاختبارات بأمر واحد</span></a>
+        <a href="lesson-56.html" data-lesson="56" class=""><span class="sl"></span><span class="sn">٥٦</span><span class="st">تشغيل الاختبارات تلقائيًا على GitHub</span></a>
+        <a href="lesson-57.html" data-lesson="57" class=""><span class="sl"></span><span class="sn">٥٧</span><span class="st">النشر بعد نجاح الاختبارات</span></a>
+        <a href="lesson-58.html" data-lesson="58" class="on"><span class="sl play">▶</span><span class="sn">٥٨</span><span class="st">الرجوع لنسخة سليمة بعد النشر</span></a>
+        <a href="lesson-59.html" data-lesson="59" class=""><span class="sl"></span><span class="sn">٥٩</span><span class="st">بيئة تجريبية قبل النشر النهائي</span></a>
+      </nav>
+    </div>
+  </aside>
+  </div>
+  <section class="contact">
+    <h2>تواصل معنا</h2>
+    <p>سؤال في درس؟ ابعت إيميل، وهنرد عليك.</p>
+    <div class="links">
+      <a href="mailto:omarhani.python@gmail.com">✉️ omarhani.python@gmail.com</a>
+    </div>
+  </section>
+</main>
+<script>/* حماية المحتوى: منع النسخ والقص والقائمة اليمين، ما عدا الكود والمحرر */
+(function(){var ok=function(t){return !!(t&&t.closest&&t.closest('pre,code,textarea,.code,.editor,.ht-editor,input,[contenteditable="true"]'));};
+["copy","cut"].forEach(function(ev){document.addEventListener(ev,function(e){if(!ok(e.target)){e.preventDefault();}},true);});
+document.addEventListener("contextmenu",function(e){if(!ok(e.target)){e.preventDefault();}},true);})();</script>
+<footer class="sig"><div class="sig-in"><span class="sig-name">OMAR HANI</span><span class="sig-tag">تعلم .. طور نفسك .. حقق أحلامك</span><span class="sig-bars"><i></i><i></i><i></i></span></div><div class="sig-links"><a href="privacy.html">سياسة الخصوصية</a><a href="rights.html">حقوق المحتوى والشروط</a><span class="sig-cr">جميع الحقوق محفوظة — عمر هاني — ٢٠٢٦</span></div></footer>
+</div>
+<nav class="mk-tabs" aria-label="التنقل الرئيسي"><div class="mk-tabs-in">
+<a href="index.html" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 11h2.5v9h5v-6h3v6h5v-9H21z"/></svg><span>الرئيسية</span></a>
+<a href="courses.html" data-tab="courses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 8.5l11 5.5 9-4.5V15h2V8.5zM5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.5z"/></svg><span>الكورسات</span></a>
+<a href="my-courses.html" data-tab="lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm6 4v8l6-4z"/></svg><span>دروسي</span></a>
+<a href="favorites.html" data-tab="favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg><span>المفضلة</span></a>
+<a href="settings.html" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.400 13a7.500 7.500 0 0 0 0-2l2.100-1.600-2-3.500-2.500 1a7.600 7.600 0 0 0-1.700-1L15 3.200h-4l-.4 2.700a7.600 7.600 0 0 0-1.700 1l-2.500-1-2 3.500L6.600 11a7.500 7.500 0 0 0 0 2l-2.100 1.600 2 3.500 2.500-1c.5.400 1.100.7 1.700 1l.4 2.700h4l.4-2.700c.6-.3 1.200-.6 1.700-1l2.500 1 2-3.500zM13 15.500a3.500 3.500 0 1 1 0-7 3.500 3.500 0 0 1 0 7z" transform="translate(-1 0)"/></svg><span>الإعدادات</span></a>
+</div></nav>
+<script src="config.js?v=3"></script>
+<script src="hints.js?v=4"></script>
+<script src="video-gate.js?v=10"></script>
+<script src="auth.js?v=49"></script>
+<script src="checks.js?v=5"></script>
+<script src="app.js?v=20"></script>
+<script src="path.js?v=1"></script>
+<script src="path-ui.js?v=1"></script>
+<script src="shell.js?v=16"></script>
+<script src="courses-ui.js?v=3"></script>
+<script src="course-data.js?v=5"></script>
+<script src="course-data-51-59.js?v=1"></script>
+<script src="coursework.js?v=2"></script>
+<script src="level-band.js?v=1"></script>
+<script src="guess.js?v=2"></script>
+<script src="fx.js?v=2"></script>
+</body>
+</html>

@@ -386,8 +386,9 @@
       }
       html = '<h3>حمّل الكورس كله على تليفونك</h3>' +
         '<p>يتحمّل مرة واحدة ويشتغل من غير نت بعد كده.</p>' +
-        '<div class="dlc-row"><button class="go" id="dlcStart">حمّل الكورس كله</button>' +
-        '<span class="dlc-num" id="dlcInfo">' + AR(links.length) + ' درس</span></div>';
+        '<div class="dlc-row"><button class="go" id="dlcStart">حمّل الكورس كله</button></div>' +
+        /* عدد الدروس اللي فيها فيديو مبيتعرفش غير بعد ما نجيب صفحاتها، فبنقول كده بدل رقم غلط */
+        '<p class="dlc-num">بيحسب عدد الدروس وحجمها الأول، وبعدها بيسألك قبل ما يبدأ.</p>';
       if (state && state.storage) html += '<p class="dlc-warn">' + spaceMsg() + '</p>';
       b.innerHTML = html;
       bind('dlcStart', onStart);

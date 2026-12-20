@@ -339,6 +339,7 @@
       });
     }
     function nextLessonHref() {
+      if (root.getAttribute('data-next-href') === 'exam.html') return 'exam.html';
       var n = lessonN + 1;
       var a = document.querySelector('a[data-lesson="' + n + '"], .side-list a[href$="-' + (n < 10 ? '0' + n : n) + '.html"]');
       if (a) return a.getAttribute('href');
