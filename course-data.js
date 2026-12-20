@@ -2446,4 +2446,215 @@ window.BM_EXTRA = {
 "why": "comprehension بتنضّف وتشيل الفاضي، و set بيشيل التكرار، و sorted بيرجّع ترتيب ثابت، و join بتجمعهم في سطر."
 }
 }
+,
+"36": {
+"hw": {
+"prompt": "اكتب دالة summary(*nums, **labels) تطبع مجموع الأرقام في سطر، وبعده مفاتيح labels مرتبة أبجديًا مفصولة بمسافة. ناديها بالشكل: summary(3, 4, 5, city=\"Cairo\", level=\"beginner\")",
+"starter": "def summary(*nums, **labels):\n    # اكتب الحل هنا\n    pass\n\nsummary(3, 4, 5, city=\"Cairo\", level=\"beginner\")\n",
+"tests": [
+{
+"expect": "12\ncity level",
+"why": "الناتج لازم يطلع بالظبط كده: نفس السطور ونفس الترتيب."
+}
+],
+"solution": "def summary(*nums, **labels):\n    print(sum(nums))\n    print(\" \".join(sorted(labels)))\n\nsummary(3, 4, 5, city=\"Cairo\", level=\"beginner\")",
+"why": "nums بتلم أي عدد من القيم الموضعية، وlabels بتلم أي عدد من القيم المسماة في قاموس، فالدالة بتشتغل مع أي عدد من الوسائط من غير ما تغيّر توقيعها."
+}
+},
+"37": {
+"hw": {
+"prompt": "عندك محتوى ملف في قائمة سطور (زي ما بتقراه بـreadlines). اطبع عدد السطور اللي فيها كلام فعلًا (من غير الفاضية)، وبعده أول سطر فيه كلمة «خطأ» أو كلمة «مفيش» لو مفيش.",
+"starter": "lines = [\"بداية التقرير\", \"\", \"خطأ: الملف ناقص\", \"سطر عادي\", \"   \"]\n# اكتب الحل هنا\n",
+"tests": [
+{
+"expect": "3\nخطأ: الملف ناقص",
+"why": "الناتج لازم يطلع بالظبط كده: نفس السطور ونفس الترتيب."
+}
+],
+"solution": "lines = [\"بداية التقرير\", \"\", \"خطأ: الملف ناقص\", \"سطر عادي\", \"   \"]\nreal = [l.strip() for l in lines if l.strip()]\nprint(len(real))\nbad = \"مفيش\"\nfor l in real:\n    if \"خطأ\" in l:\n        bad = l\n        break\nprint(bad)",
+"why": "strip() بتشيل المسافات وتخلي السطر الفاضي فاضي فعلًا، والبريك بعد أول نتيجة بيمنع اللف على الباقي من غير داعي — نفس اللي بيحصل لما تقرا ملف سطر سطر وتقف عند أول مشكلة."
+}
+},
+"38": {
+"hw": {
+"prompt": "اكتب دالة to_int(x) ترجّع الرقم لو النص رقم، وترجّع None لو مش رقم (من غير ما البرنامج يقف). بعدها اطبع مجموع الأرقام الصح، وبعده عدد القيم اللي مش أرقام.",
+"starter": "values = [\"12\", \"abc\", \"7\", \"3.5\", \"\"]\n\ndef to_int(x):\n    # اكتب الحل هنا\n    pass\n\n# اطبع المجموع وعدد اللي مش أرقام\n",
+"tests": [
+{
+"expect": "19\n3",
+"why": "الناتج لازم يطلع بالظبط كده: نفس السطور ونفس الترتيب."
+}
+],
+"solution": "values = [\"12\", \"abc\", \"7\", \"3.5\", \"\"]\n\ndef to_int(x):\n    try:\n        return int(x)\n    except ValueError:\n        return None\n\ngood = [to_int(v) for v in values]\nnums = [g for g in good if g is not None]\nprint(sum(nums))\nprint(len(good) - len(nums))",
+"why": "int() بترمي ValueError على أي نص مش رقم، وexcept بتمسك الغلط ده بس وترجّع None، فالحلقة بتكمّل بدل ما البرنامج يقف في وش المستخدم."
+}
+},
+"39": {
+"hw": {
+"prompt": "عندك قايمة سطور. اكتب دالتين: clean(line) بتشيل المسافات الزايدة، وcount_words(lines) بتستدعي clean وترجّع عدد الكلمات في كل السطور. اطبع العدد النهائي.",
+"starter": "lines = [\"  بايثون سهلة  \", \"بس محتاجة تدريب\"]\n\ndef clean(line):\n    pass\n\ndef count_words(lines):\n    pass\n\nprint(count_words(lines))\n",
+"tests": [
+{
+"expect": "5",
+"why": "الناتج لازم يطلع بالظبط كده: نفس السطور ونفس الترتيب."
+}
+],
+"solution": "lines = [\"  بايثون سهلة  \", \"بس محتاجة تدريب\"]\n\ndef clean(line):\n    return line.strip()\n\ndef count_words(lines):\n    total = 0\n    for line in lines:\n        total = total + len(clean(line).split())\n    return total\n\nprint(count_words(lines))",
+"why": "نفس فكرة الوحدات: كل دالة مسؤولة عن خطوة واحدة، والدالة الكبيرة بتستدعي الصغيرة. لو غيّرت طريقة التنظيف بعدين، بتتغيّر في مكان واحد بس."
+}
+},
+"40": {
+"hw": {
+"prompt": "اعمل كلاس Meter فيه قيمة value بتبدأ من صفر، ودالة add(x) بتزوّد، ودالة reset() بترجّعها صفر. زوّد 5 وبعدها 7 واطبع value، وبعدين اعمل reset واطبع value تاني.",
+"starter": "class Meter:\n    def __init__(self):\n        # اكتب الحل هنا\n        pass\n\nm = Meter()\n# زوّد واطبع\n",
+"tests": [
+{
+"expect": "12\n0",
+"why": "الناتج لازم يطلع بالظبط كده: نفس السطور ونفس الترتيب."
+}
+],
+"solution": "class Meter:\n    def __init__(self):\n        self.value = 0\n\n    def add(self, x):\n        self.value = self.value + x\n\n    def reset(self):\n        self.value = 0\n\nm = Meter()\nm.add(5)\nm.add(7)\nprint(m.value)\nm.reset()\nprint(m.value)",
+"why": "الكلاس بيلمّ البيانات والدوال اللي بتشتغل عليها في مكان واحد، وself.value هي الحالة اللي بتفضل مع الكائن بين النداءات."
+}
+},
+"41": {
+"hw": {
+"prompt": "اعمل كلاس Animal فيه دالة sound() بترجّع نص عام، وكلاس Dog وCat بيورّثوا منه وبيغيّروا sound. اطبع صوت الكلب والقطة بالشكل: «كلب: هو هو» و«قطة: مياو».",
+"starter": "class Animal:\n    def sound(self):\n        return \"صوت\"\n\nclass Dog(Animal):\n    pass\n\nclass Cat(Animal):\n    pass\n\n# اطبع الصوتين\n",
+"tests": [
+{
+"expect": "كلب: هو هو\nقطة: مياو",
+"why": "الناتج لازم يطلع بالظبط كده: نفس السطور ونفس الترتيب."
+}
+],
+"solution": "class Animal:\n    def sound(self):\n        return \"صوت\"\n\nclass Dog(Animal):\n    def sound(self):\n        return \"هو هو\"\n\nclass Cat(Animal):\n    def sound(self):\n        return \"مياو\"\n\nprint(\"كلب: \" + Dog().sound())\nprint(\"قطة: \" + Cat().sound())",
+"why": "الوراثة بتورّث كل حاجة مشتركة، وكل كلاس بيغيّر اللي يخصه بس. لو ضفت نوع جديد، بتكتب الجديد بس ومش بتلمس القديم."
+}
+},
+"42": {
+"hw": {
+"prompt": "اكتب generator اسمه squares(n) بيرجّع مربعات الأرقام من 1 لـn واحدة واحدة، وبعدين اطبع قايمة بمربعات 1 لـ5.",
+"starter": "def squares(n):\n    # استخدم yield\n    pass\n\nprint(list(squares(5)))\n",
+"tests": [
+{
+"expect": "[1, 4, 9, 16, 25]",
+"why": "الناتج لازم يطلع بالظبط كده: نفس السطور ونفس الترتيب."
+}
+],
+"solution": "def squares(n):\n    for i in range(1, n + 1):\n        yield i * i\n\nprint(list(squares(5)))",
+"why": "yield بيرجّع قيمة ويسيب الدالة واقفة مكانها، فالقيم بتتحسب واحدة واحدة وقت الحاجة بدل ما تتحط كلها في الذاكرة."
+}
+},
+"43": {
+"hw": {
+"prompt": "اعمل decorator اسمه logged بيطبع «قبل» قبل ما الدالة تشتغل و«بعد» بعدها، وطبّقه على دالة add(a, b) بترجّع المجموع، وبعدين اطبع ناتج add(3, 4) بـprint(\"النتيجة\", ...).",
+"starter": "def logged(fn):\n    def wrapper(a, b):\n        # اكتب الحل هنا\n        pass\n    return wrapper\n\n@logged\ndef add(a, b):\n    return a + b\n\nprint(\"النتيجة\", add(3, 4))\n",
+"tests": [
+{
+"expect": "قبل\nبعد\nالنتيجة 7",
+"why": "الناتج لازم يطلع بالظبط كده: نفس السطور ونفس الترتيب."
+}
+],
+"solution": "def logged(fn):\n    def wrapper(a, b):\n        print(\"قبل\")\n        r = fn(a, b)\n        print(\"بعد\")\n        return r\n    return wrapper\n\n@logged\ndef add(a, b):\n    return a + b\n\nprint(\"النتيجة\", add(3, 4))",
+"why": "الديكوريتور بياخد الدالة الأصلية ويرجّع دالة جديدة بتلفّها، فبتضيف سلوك من غير ما تلمس كود الدالة نفسها."
+}
+},
+"44": {
+"hw": {
+"prompt": "عندك نص JSON بسيط. استخرج منه اسم المستخدم والمستوى من غير مكتبة json (بالـsplit والتنظيف)، واطبع الاسم في سطر والمستوى في سطر.",
+"starter": "raw = '{\"user\": \"omar\", \"level\": 3}'\n# اكتب الحل هنا\n",
+"tests": [
+{
+"expect": "omar\n3",
+"why": "الناتج لازم يطلع بالظبط كده: نفس السطور ونفس الترتيب."
+}
+],
+"solution": "raw = '{\"user\": \"omar\", \"level\": 3}'\nparts = raw.strip(\"{}\").split(\",\")\ninfo = {}\nfor p in parts:\n    k, v = p.split(\":\")\n    info[k.strip().strip('\"')] = v.strip().strip('\"')\nprint(info[\"user\"])\nprint(info[\"level\"])",
+"why": "الـJSON مجرد نص بقواعد ثابتة: أقواس ومفتاح وقيمة. لو فهمت الشكل ده، تقدر تقرا الردود من أي API وتفهم منين جاية كل قيمة."
+}
+},
+"45": {
+"hw": {
+"prompt": "عندك صفوف (id, name) في قايمة. اطبع الأسماء مرتبة بالـid — نفس اللي بيعمله SELECT name FROM t ORDER BY id.",
+"starter": "rows = [(3, \"سارة\"), (1, \"عمر\"), (2, \"هدى\")]\n# اكتب الحل هنا\n",
+"tests": [
+{
+"expect": "عمر\nهدى\nسارة",
+"why": "الناتج لازم يطلع بالظبط كده: نفس السطور ونفس الترتيب."
+}
+],
+"solution": "rows = [(3, \"سارة\"), (1, \"عمر\"), (2, \"هدى\")]\nfor r in sorted(rows):\n    print(r[1])",
+"why": "قواعد البيانات بتخزّن صفوف ومفاتيح؛ الترتيب والاختيار مجرد خطوة على الصفوف. لو عرفت تعملها في بايثون، هتفهم الـSQL أسرع."
+}
+},
+"46": {
+"hw": {
+"prompt": "اكتب دالة avg(nums) بترجّع المتوسط، واختبرها بـassert على حالتين (قايمة عادية وقايمة فاضية بترجّع 0). اطبع «كل الاختبارات عدّت» في الآخر.",
+"starter": "def avg(nums):\n    # اكتب الحل هنا\n    pass\n\n# اكتب الاختبارات هنا\nprint(\"كل الاختبارات عدّت\")\n",
+"tests": [
+{
+"expect": "كل الاختبارات عدّت",
+"why": "الناتج لازم يطلع بالظبط كده: نفس السطور ونفس الترتيب."
+}
+],
+"solution": "def avg(nums):\n    if not nums:\n        return 0\n    return sum(nums) / len(nums)\n\nassert avg([2, 4, 6]) == 4\nassert avg([]) == 0\nprint(\"كل الاختبارات عدّت\")",
+"why": "الـassert بيفشل فورًا لو التوقع غلط، فبتكتشف الغلط وإنت بتكتب مش بعد ما المستخدم يشوفه."
+}
+},
+"47": {
+"hw": {
+"prompt": "عندك سطور فيها إيميلات مبعوتة في نص. استخرج كل إيميل (كلمة فيها @ ونقطة بعدها) واطبعهم في سطر واحد مفصولين بمسافة، من غير مكتبة re.",
+"starter": "lines = [\"كلمني على omar@barmaga.dev\", \"والتاني huda.python@gmail.com\"]\n# اكتب الحل هنا\n",
+"tests": [
+{
+"expect": "omar@barmaga.dev huda.python@gmail.com",
+"why": "الناتج لازم يطلع بالظبط كده: نفس السطور ونفس الترتيب."
+}
+],
+"solution": "lines = [\"كلمني على omar@barmaga.dev\", \"والتاني huda.python@gmail.com\"]\nfound = []\nfor line in lines:\n    for word in line.split():\n        if \"@\" in word and \".\" in word.split(\"@\")[1]:\n            found.append(word)\nprint(\" \".join(found))",
+"why": "البحث عن نمط هو نفس الفكرة سواء بمكتبة re أو يدوي: دور على علامة @، وبعدها اتأكد إن فيه نقطة في الجزء اللي بعدها."
+}
+},
+"48": {
+"hw": {
+"prompt": "عندك تاريخين مكتوبين نص بالشكل YYYY-MM-DD. احسب الفرق بينهم بالأيام من غير مكتبات (حوّل كل تاريخ لعدد أيام من بداية سنته). اطبع الفرق.",
+"starter": "a = \"2026-12-01\"\nb = \"2026-12-20\"\n# اكتب الحل هنا\n",
+"tests": [
+{
+"expect": "19",
+"why": "الناتج لازم يطلع بالظبط كده: نفس السطور ونفس الترتيب."
+}
+],
+"solution": "a = \"2026-12-01\"\nb = \"2026-12-20\"\n\ndef day_of_year(s):\n    y, m, d = [int(p) for p in s.split(\"-\")]\n    days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]\n    return sum(days[:m - 1]) + d\n\nprint(day_of_year(b) - day_of_year(a))",
+"why": "التاريخ مجرد رقم يوم في السنة: بتحوّل الشهر لعدد أيام وتجمع. لو عرفت ده، مش هتحتاج مكتبة عشان تحسب مدة بسيطة."
+}
+},
+"49": {
+"hw": {
+"prompt": "عندك صفوف مبيعات (صنف، كمية، سعر). اطبع إجمالي الإيراد في سطر، وبعده الصنف الأعلى إيراد في سطر لوحده.",
+"starter": "rows = [(\"قلم\", 10, 5), (\"كراسة\", 4, 20), (\"مسطرة\", 6, 7)]\n# اكتب الحل هنا\n",
+"tests": [
+{
+"expect": "172\nكراسة",
+"why": "الناتج لازم يطلع بالظبط كده: نفس السطور ونفس الترتيب."
+}
+],
+"solution": "rows = [(\"قلم\", 10, 5), (\"كراسة\", 4, 20), (\"مسطرة\", 6, 7)]\ntotals = {}\ntotal = 0\nfor name, qty, price in rows:\n    v = qty * price\n    total = total + v\n    totals[name] = totals.get(name, 0) + v\nbest = max(totals, key=lambda k: totals[k])\nprint(total)\nprint(best)",
+"why": "التقرير بيتبني على تجميع واحد: بتحسب لكل صنف وبتحسب الإجمالي في نفس اللفة، وبعدها تختار الأعلى من القاموس."
+}
+},
+"50": {
+"hw": {
+"prompt": "اكتب تقرير نهائي من صفوف (صنف، إيراد): اطبعه مرتّب بالإيراد من الأعلى، كل صنف في سطر بالشكل «الصنف: الإيراد»، وبعده سطر «الإجمالي: X».",
+"starter": "rows = [(\"قلم\", 50), (\"كراسة\", 80), (\"مسطرة\", 42)]\n# اكتب الحل هنا\n",
+"tests": [
+{
+"expect": "كراسة: 80\nقلم: 50\nمسطرة: 42\nالإجمالي: 172",
+"why": "الناتج لازم يطلع بالظبط كده: نفس السطور ونفس الترتيب."
+}
+],
+"solution": "rows = [(\"قلم\", 50), (\"كراسة\", 80), (\"مسطرة\", 42)]\ntotal = 0\nfor name, amount in sorted(rows, key=lambda r: r[1], reverse=True):\n    print(name + \": \" + str(amount))\n    total = total + amount\nprint(\"الإجمالي: \" + str(total))",
+"why": "الكود المنظم بيطلع تقرير مقروء: ترتيب واضح، سطر لكل صنف، وإجمالي في الآخر — وده اللي بيفرق بين سكربت وبرنامج حد يقدر يستخدمه."
+}
+}
 };
