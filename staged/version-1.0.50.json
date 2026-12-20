@@ -1,0 +1,10 @@
+{
+ "versionCode": 50,
+ "versionName": "1.0.50",
+ "apk": "barmaga-1.0.50.apk",
+ "size": 33268566,
+ "sha256": "c16b3f05cc27476a30db67177d7f2b96f1977874beb044a0d92c747427270b03",
+ "date": "2026-12-20",
+ "staged": true,
+ "notes": "sign-in routed to the native flow (no Google Identity Services inside the WebView), lessons 51-59 + real homework 36-59, search index and sitemap to 59. classes.dex, resources.arsc and res/ unchanged from 1.0.48; same package app.barmaga.min and same signing key."
+}
