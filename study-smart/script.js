@@ -115,10 +115,30 @@ function readNum(t) {
 
 // بيكتب الساعات بالشكل الصح: ساعة / ساعتين / 3 ساعات
 function hoursText(h) {
-  if (h === 1) return "ساعة";
-  if (h === 2) return "ساعتين";
-  if (h === Math.floor(h) && h >= 3 && h <= 10) return h + " ساعات";
-  return round1(h) + " ساعة";
+  return minsText(Math.round(h * 60));
+}
+
+// بيكتب عدد الجلسات بالشكل الصح
+function sessText(n) {
+  if (n === 1) return "جلسة واحدة";
+  if (n === 2) return "جلستين";
+  if (n >= 3 && n <= 10) return n + " جلسات";
+  return n + " جلسة";
+}
+
+// بيكتب المدة بالدقايق أو الساعات
+function minsText(m) {
+  if (m < 60) return m + " دقيقة";
+  var hh = Math.floor(m / 60);
+  var mm = m % 60;
+  var base;
+  if (hh === 1) base = "ساعة";
+  else if (hh === 2) base = "ساعتين";
+  else if (hh <= 10) base = hh + " ساعات";
+  else base = hh + " ساعة";
+  if (mm === 0) return base;
+  if (mm === 30) return base + " ونص";
+  return base + " و" + mm + " دقيقة";
 }
 
 function round1(n) {
@@ -328,108 +348,214 @@ function addLessons(plan, list) {
 }
 
 // بيملا الدروس من منهج الصف المختار
-function fillFromCurriculum(force) {
-  var list = curriculum[myClass];
-  if (!list) return;
-  for (var i = 0; i < grades.length; i++) {
-    var name = String(grades[i].name || "").trim();
-    if (!list[name]) continue;
-    var box = document.getElementById("l" + i);
-    if (!box) continue;
-    if (!force && box.value.trim() !== "") continue;
-    box.value = list[name].join("\n");
-    grades[i].lessons = box.value;
+
+// شريط الخطوات
+function stepBar(n) {
+  var h = '<div class="steps">';
+  for (var i = 1; i <= 3; i++) {
+    h += '<i class="' + (i <= n ? "on" : "") + '"></i>';
   }
+  h += '</div><div class="step-label">خطوة ' + n + ' من 3</div>';
+  return h;
 }
 
-function showForm(msg) {
-  var h = "";
+function bottomBar(html) {
+  return '<div class="bottom"><div class="inner">' + html + '</div></div>';
+}
+
+// بيعد سطور الدروس
+function countLines(text) {
+  var lines = String(text || "").split("\n");
+  var n = 0;
+  for (var i = 0; i < lines.length; i++) {
+    if (lines[i].trim() !== "") n++;
+  }
+  if (n === 0) return "فاضية";
+  return String(n);
+}
+
+// خطوة ١: الاسم والصف
+function showStep1(msg) {
+  var h = stepBar(1);
   if (msg) h = h + '<div class="err">' + msg + '</div>';
-  h = h + '<form class="card" id="f1">';
-  h = h + '<h2>١) بياناتك</h2>';
-  h = h + '<div class="two">';
-  h = h + '<div><label>اسمك (لو تحب)</label><input id="student" value="' + studentName + '"></div>';
-  h = h + '<div><label>الصف</label><select id="myclass">';
+  h = h + '<div class="card"><h2>إنت مين؟</h2>';
+  h = h + '<div class="field"><label>اسمك (لو تحب)</label><input id="student" value="' + studentName + '"></div>';
+  h = h + '<div class="field"><label>الصف</label><select id="myclass">';
   for (var i = 0; i < classes.length; i++) {
     h = h + '<option';
     if (classes[i] === myClass) h = h + ' selected';
     h = h + '>' + classes[i] + '</option>';
   }
   h = h + '</select></div></div>';
+  h = h + bottomBar('<button class="btn" onclick="next1()">التالي</button>');
+  document.getElementById("app").innerHTML = h;
+}
 
-  h = h + '<h2 style="margin-top:18px">٢) وقتك الفاضي في الأسبوع</h2>';
-  h = h + '<p class="note">اكتب في كل يوم إنت فاضي من إمتى لإمتى. اليوم اللي مش فاضي فيه سيبه فاضي.</p>';
-  for (var d = 0; d < 7; d++) {
-    h = h + '<div class="day-row">';
-    h = h + '<span class="day-name">' + days[d] + '</span>';
-    h = h + '<div class="tf"><span class="lbl">من</span><input type="time" id="from' + d + '" value="' + free[d].from + '"></div>';
-    h = h + '<div class="tf"><span class="lbl">إلى</span><input type="time" id="to' + d + '" value="' + free[d].to + '"></div>';
+function next1() {
+  studentName = document.getElementById("student").value;
+  myClass = document.getElementById("myclass").value;
+  fillFromCurriculum(true);
+  showStep2();
+  window.scrollTo(0, 0);
+}
+
+// خطوة ٢: أيام الأسبوع
+function dayCard(d) {
+  var on = free[d].from !== "" && free[d].to !== "";
+  var h = '<div class="daycard' + (on ? " on" : "") + '">';
+  h = h + '<button class="dayhead" onclick="toggleDay(' + d + ')">';
+  h = h + '<span class="dname">' + days[d] + '</span>';
+
+  var state = "مش فاضي";
+  if (on) {
+    var mins = toMin(free[d].to) - toMin(free[d].from);
+    state = mins > 0 ? minsText(mins) : "راجع الوقت";
+  }
+  h = h + '<span class="dstate">' + state + '</span>';
+  h = h + '<span class="dot"></span></button>';
+
+  if (on) {
+    h = h + '<div class="daybody">';
+    h = h + '<div class="chips">';
+    var presets = [["4م - 7م", "16:00", "19:00"], ["5م - 8م", "17:00", "20:00"],
+                   ["6م - 9م", "18:00", "21:00"], ["10ص - 1م", "10:00", "13:00"]];
+    for (var i = 0; i < presets.length; i++) {
+      var cls = (free[d].from === presets[i][1] && free[d].to === presets[i][2]) ? "chip on" : "chip";
+      h = h + '<button class="' + cls + '" onclick="setRange(' + d + ',\'' + presets[i][1] + '\',\'' + presets[i][2] + '\')">' + presets[i][0] + '</button>';
+    }
+    h = h + '</div>';
+    h = h + '<div class="times">';
+    h = h + '<div><span>من</span><input type="time" value="' + free[d].from + '" onchange="setTime(' + d + ',\'from\',this.value)"></div>';
+    h = h + '<div><span>إلى</span><input type="time" value="' + free[d].to + '" onchange="setTime(' + d + ',\'to\',this.value)"></div>';
+    h = h + '</div>';
+    if (mins > 0) {
+      h = h + '<p class="note" style="margin:10px 0 0">من ' + timeText(toMin(free[d].from)) +
+              ' لحد ' + timeText(toMin(free[d].to)) + ' · ' + minsText(mins) + '</p>';
+    }
     h = h + '</div>';
   }
-  h = h + '<p class="note" id="hours-note"></p>';
+  h = h + '</div>';
+  return h;
+}
 
-  h = h + '<h2 style="margin-top:18px">٣) درجاتك ودروسك</h2>';
-  h = h + '<p class="note">لو مش بتدرس مادة سيب سطرها فاضي. والدروس اكتبها سطر لكل درس.</p>';
+function showStep2() {
+  var h = stepBar(2);
+  h = h + '<div class="card"><h2>وقتك الفاضي</h2>';
+  h = h + '<p class="note">دوس على اليوم اللي إنت فاضي فيه، واختار الوقت. اليوم اللي مش فاضي فيه سيبه مقفول.</p></div>';
+  for (var d = 0; d < 7; d++) {
+    h = h + dayCard(d);
+  }
+  h = h + bottomBar('<button class="btn ghost" onclick="showStep1()">رجوع</button>' +
+                    '<button class="btn" onclick="next2()">التالي</button>');
+  document.getElementById("app").innerHTML = h;
+}
 
-  for (var j = 0; j < grades.length; j++) {
-    h = h + '<div class="sub-card">';
-    h = h + '<input id="n' + j + '" value="' + grades[j].name + '" placeholder="اسم المادة">';
+function toggleDay(d) {
+  if (free[d].from !== "" && free[d].to !== "") {
+    free[d].from = "";
+    free[d].to = "";
+  } else {
+    free[d].from = "16:00";
+    free[d].to = "19:00";
+  }
+  showStep2();
+}
+
+function setRange(d, from, to) {
+  free[d].from = from;
+  free[d].to = to;
+  showStep2();
+}
+
+function setTime(d, which, value) {
+  free[d][which] = value;
+  showStep2();
+}
+
+function next2() {
+  var total = 0;
+  for (var d = 0; d < 7; d++) {
+    var a = toMin(free[d].from);
+    var b = toMin(free[d].to);
+    if (free[d].from === "" && free[d].to === "") continue;
+    if (a < 0 || b < 0) {
+      showStep2();
+      alert("وقت يوم " + days[d] + " ناقص.");
+      return;
+    }
+    if (b <= a) {
+      showStep2();
+      alert("وقت يوم " + days[d] + " لازم تكون النهاية بعد البداية.");
+      return;
+    }
+    total = total + (b - a);
+  }
+  if (total === 0) {
+    showStep2();
+    alert("اختار وقت فاضي في يوم واحد على الأقل.");
+    return;
+  }
+  showStep3();
+  window.scrollTo(0, 0);
+}
+
+// خطوة ٣: الدرجات والدروس
+function showStep3(msg) {
+  var h = stepBar(3);
+  if (msg) h = h + '<div class="err">' + msg + '</div>';
+  h = h + '<div class="card"><h2>درجاتك ودروسك</h2>';
+  h = h + '<p class="note">اكتب درجتك والنهاية العظمى، وعدد حصص المادة في الأسبوع. ' +
+          'لو مش بتدرس مادة سيب سطرها فاضي.</p></div>';
+
+  for (var i = 0; i < grades.length; i++) {
+    var name = String(grades[i].name || "").trim();
+    var hasBook = curriculum[myClass] && curriculum[myClass][name];
+    h = h + '<div class="subcard">';
+    h = h + '<input id="n' + i + '" value="' + grades[i].name + '" placeholder="اسم المادة" aria-label="اسم المادة">';
     h = h + '<div class="three">';
-    h = h + '<div><label>درجتك</label><input id="m' + j + '" inputmode="decimal" value="' + grades[j].mark + '"></div>';
-    h = h + '<div><label>النهاية</label><input id="x' + j + '" inputmode="decimal" value="' + grades[j].max + '"></div>';
-    h = h + '<div><label>الحصص</label><input id="p' + j + '" inputmode="decimal" value="' + grades[j].per + '"></div>';
+    h = h + '<div><span>درجتك</span><input id="m' + i + '" inputmode="decimal" value="' + grades[i].mark + '"></div>';
+    h = h + '<div><span>النهاية</span><input id="x' + i + '" inputmode="decimal" value="' + grades[i].max + '"></div>';
+    h = h + '<div><span>الحصص</span><input id="p' + i + '" inputmode="decimal" value="' + grades[i].per + '"></div>';
     h = h + '</div>';
-    var hasCur = curriculum[myClass] && curriculum[myClass][String(grades[j].name || "").trim()];
-    h = h + '<label style="margin-top:8px">دروسك في المادة دي (سطر لكل درس)</label>';
+    h = h + '<details class="les"><summary>الدروس <span class="cnt">' +
+            countLines(grades[i].lessons) + '</span></summary>';
+    h = h + '<textarea id="l' + i + '" rows="4" placeholder="سطر لكل درس">' + grades[i].lessons + '</textarea>';
     if (!curriculum[myClass]) {
       h = h + '<p class="note">منهج الصف ده هيضاف بعدين. اكتب دروسك إنت.</p>';
+    } else if (hasBook) {
+      h = h + '<button type="button" class="mini" onclick="fillOne(' + i + ')">املأ من المنهج</button>';
     }
-    h = h + '<textarea id="l' + j + '" rows="3" placeholder="مثال: المعادلة الخطية">' + grades[j].lessons + '</textarea>';
-    h = h + '<button type="button" class="mini" onclick="fillOne(' + j + ')">املأ من المنهج</button>';
-    h = h + '</div>';
+    h = h + '</details></div>';
   }
 
-  h = h + '<div class="actions"><button class="btn" type="submit">اعمل الجدول</button>';
-  h = h + '<span class="note">الحساب على جهازك بس.</span></div>';
-  h = h + '</form>';
-
+  h = h + bottomBar('<button class="btn ghost" onclick="showStep2()">رجوع</button>' +
+                    '<button class="btn" onclick="finish()">اعمل الجدول</button>');
   document.getElementById("app").innerHTML = h;
-  document.getElementById("f1").onsubmit = function (e) {
-    e.preventDefault();
-    saveForm();
-    go();
-  };
-  document.getElementById("myclass").onchange = function () {
-    saveForm();
-    fillFromCurriculum(false);
-  };
-  for (d = 0; d < 7; d++) {
-    document.getElementById("from" + d).oninput = saveForm;
-    document.getElementById("to" + d).oninput = saveForm;
+}
+// بيملا الدروس من منهج الصف المختار
+function fillFromCurriculum(force) {
+  var book = curriculum[myClass];
+  if (!book) return;
+  for (var i = 0; i < grades.length; i++) {
+    var name = String(grades[i].name || "").trim();
+    if (!book[name]) continue;
+    if (!force && String(grades[i].lessons || "").trim() !== "") continue;
+    grades[i].lessons = book[name].join("\n");
   }
-  saveForm();
-  fillFromCurriculum(false);
 }
 
 function fillOne(i) {
-  var list = curriculum[myClass];
-  if (!list) return;
+  var book = curriculum[myClass];
+  if (!book) return;
   var name = String(grades[i].name || "").trim();
-  if (!list[name]) return;
+  if (!book[name]) return;
   var box = document.getElementById("l" + i);
-  box.value = list[name].join("\n");
+  box.value = book[name].join("\n");
   grades[i].lessons = box.value;
 }
 
 function saveForm() {
-  var i;
-  if (document.getElementById("student")) studentName = document.getElementById("student").value;
-  if (document.getElementById("myclass")) myClass = document.getElementById("myclass").value;
-  for (i = 0; i < 7; i++) {
-    if (document.getElementById("from" + i)) free[i].from = document.getElementById("from" + i).value;
-    if (document.getElementById("to" + i)) free[i].to = document.getElementById("to" + i).value;
-  }
-  for (i = 0; i < grades.length; i++) {
+  for (var i = 0; i < grades.length; i++) {
     if (!document.getElementById("n" + i)) continue;
     grades[i].name = document.getElementById("n" + i).value;
     grades[i].mark = document.getElementById("m" + i).value;
@@ -437,30 +563,12 @@ function saveForm() {
     grades[i].per = document.getElementById("p" + i).value;
     grades[i].lessons = document.getElementById("l" + i).value;
   }
-  var note = document.getElementById("hours-note");
-  if (note) {
-    var hh = freeHours();
-    if (hh > 0) note.textContent = "مجموع الوقت المتاح: " + round1(hh) + " ساعة في الأسبوع.";
-    else note.textContent = "لسه مفيش وقت متاح. اكتب الأوقات فوق.";
-  }
 }
 
-// بيتأكد من الأرقام ويرجع المواد أو رسالة خطأ
+// بيتأكد من الأرقام. بيرجع المواد أو رسالة خطأ
 function checkForm() {
-  var i;
-  var anyDay = false;
-  for (i = 0; i < 7; i++) {
-    var a = toMin(free[i].from);
-    var b = toMin(free[i].to);
-    if (free[i].from === "" && free[i].to === "") continue;
-    if (a < 0 || b < 0) return "وقت يوم " + days[i] + " ناقص.";
-    if (b <= a) return "وقت يوم " + days[i] + " لازم تكون النهاية بعد البداية.";
-    anyDay = true;
-  }
-  if (!anyDay) return "اكتب وقت فاضي في يوم واحد على الأقل.";
-
   var list = [];
-  for (i = 0; i < grades.length; i++) {
+  for (var i = 0; i < grades.length; i++) {
     var g = grades[i];
     var name = String(g.name || "").trim();
     var m = String(g.mark || "").trim();
@@ -479,15 +587,15 @@ function checkForm() {
 
     list.push({ name: name, mark: mm, max: xx, per: pp, lessons: g.lessons });
   }
-
   if (list.length === 0) return "اكتب مادة واحدة على الأقل.";
   return list;
 }
 
-function go() {
+function finish() {
+  saveForm();
   var list = checkForm();
   if (typeof list === "string") {
-    showForm(list);
+    showStep3(list);
     window.scrollTo(0, 0);
     return;
   }
@@ -496,42 +604,66 @@ function go() {
   window.scrollTo(0, 0);
 }
 
+// شاشة الجداول التلاتة
 function showPlans() {
-  var h = '<div class="card"><h2>ثلاثة جداول</h2><p>كل جدول بيوزع وقتك بطريقة مختلفة. اختار اللي يناسبك.</p>';
-  h = h + '<p class="note">مجموع وقتك المتاح: ' + hoursText(freeHours()) + ' في الأسبوع.</p></div>';
+  var i, j;
+  var h = stepBar(3);
+  h = h + '<div class="card"><h2>اختار جدولك</h2>';
+  h = h + '<p class="note">مجموع وقتك المتاح: ' + hoursText(freeHours()) + ' في الأسبوع. ' +
+          'التلات جداول بيستخدموا نفس الوقت، والفرق في توزيع الوقت على المواد.</p></div>';
 
-  for (var i = 0; i < plans.length; i++) {
+  for (i = 0; i < plans.length; i++) {
     var p = plans[i];
-    h = h + '<div class="card"><h2>' + (i + 1) + ') ' + p.title + '</h2>';
+    h = h + '<div class="card plan' + (i === chosen ? " on" : "") + '" onclick="pick(' + i + ')">';
+    h = h + '<div class="planhead"><h2>' + p.title + '</h2><span class="pick"></span></div>';
     h = h + '<p class="note">' + p.note + '</p>';
-    h = h + '<p>المذاكرة: <strong>' + hoursText(p.total / 60) + '</strong> في الأسبوع، وكل جلسة <strong>' + p.len + '</strong> دقيقة.</p>';
-    h = h + '<div class="scroll"><table><tr><th>المادة</th><th class="num">الوقت</th><th class="num">جلسات</th></tr>';
-    for (var j = 0; j < p.rows.length; j++) {
-      h = h + '<tr><td>' + p.rows[j].name + '</td><td class="num">' + p.rows[j].min +
-              '</td><td class="num">' + p.rows[j].count + '</td></tr>';
+    h = h + '<div class="summary">';
+    h = h + '<div><b>' + hoursText(p.total / 60) + '</b>في الأسبوع</div>';
+    h = h + '<div><b>' + sessText(p.sessions.length) + '</b>عدد الجلسات</div>';
+    h = h + '<div><b>' + p.len + ' دقيقة</b>طول الجلسة</div>';
+    h = h + '</div>';
+    h = h + '<div class="split">';
+    for (j = 0; j < p.rows.length; j++) {
+      h = h + '<div><b>' + p.rows[j].name + '</b><span>' + sessText(p.rows[j].count) + '</span></div>';
     }
-    h = h + '</table></div>';
-    h = h + '<div class="actions"><button class="btn" onclick="pick(' + i + ')">اختار الجدول ده</button></div></div>';
+    h = h + '</div></div>';
   }
 
-  h = h + '<div class="actions"><button class="btn ghost" onclick="showForm()">تعديل الأرقام</button></div>';
+  h = h + bottomBar('<button class="btn ghost" onclick="showStep3()">رجوع</button>' +
+                    '<button class="btn" onclick="pickNext()">التالي</button>');
   document.getElementById("app").innerHTML = h;
 }
 
 function pick(i) {
+  var y = window.scrollY;
   chosen = i;
+  showPlans();
+  window.scrollTo(0, y);
+}
+
+function pickNext() {
   showConfirm();
   window.scrollTo(0, 0);
 }
 
 function showConfirm() {
   var p = plans[chosen];
-  var h = '<div class="card"><h2>متأكد من الجدول ده؟</h2>';
-  h = h + '<p>اخترت: <strong>' + p.title + '</strong></p>';
+  var h = stepBar(3);
+  h = h + '<div class="card"><h2>متأكد من الجدول ده؟</h2>';
+  h = h + '<p><b>' + p.title + '</b></p>';
   h = h + '<p class="note">' + p.note + '</p>';
-  h = h + '<p>هتذاكر ' + hoursText(p.total / 60) + ' في الأسبوع، وكل جلسة ' + p.len + ' دقيقة.</p>';
-  h = h + '<div class="actions"><button class="btn" onclick="okPlan()">أيوه، اعتمد</button>';
-  h = h + '<button class="btn ghost" onclick="showPlans()">رجوع</button></div></div>';
+  h = h + '<div class="summary">';
+  h = h + '<div><b>' + hoursText(p.total / 60) + '</b>في الأسبوع</div>';
+  h = h + '<div><b>' + sessText(p.sessions.length) + '</b>عدد الجلسات</div>';
+  h = h + '<div><b>' + p.len + ' دقيقة</b>طول الجلسة</div>';
+  h = h + '</div>';
+  h = h + '<div class="split">';
+  for (var i = 0; i < p.rows.length; i++) {
+    h = h + '<div><b>' + p.rows[i].name + '</b><span>' + sessText(p.rows[i].count) + '</span></div>';
+  }
+  h = h + '</div></div>';
+  h = h + bottomBar('<button class="btn ghost" onclick="showPlans()">رجوع</button>' +
+                    '<button class="btn" onclick="okPlan()">أيوه، اعتمد</button>');
   document.getElementById("app").innerHTML = h;
 }
 
@@ -540,7 +672,7 @@ function okPlan() {
   window.scrollTo(0, 0);
 }
 
-// نص العد التنازلي لأقرب جلسة
+// نص العد التنازلي
 function countdownText(nx, p) {
   if (!nx) return "مفيش جلسة جاية.";
   var now = new Date();
@@ -550,114 +682,31 @@ function countdownText(nx, p) {
 
   var today = now.toDateString();
   var tomorrow = new Date(now.getTime() + 86400000).toDateString();
-  var whenDay = nx.when.toDateString();
+  var day = nx.when.toDateString();
 
-  if (whenDay !== today) {
-    if (whenDay === tomorrow) return "بكرة الساعة " + timeText(nx.min) + " — " + name;
-    return days[nx.day] + " الساعة " + timeText(nx.min) + " — " + name;
+  if (day !== today) {
+    if (day === tomorrow) return "بكرة الساعة " + timeText(nx.min);
+    return days[nx.day] + " الساعة " + timeText(nx.min);
   }
 
   var hh = Math.floor(diff / 60);
   var mm = diff % 60;
-  if (hh > 0 && mm > 0) return "باقي " + hh + " ساعة و" + mm + " دقيقة على مذاكرة " + name;
-  if (hh > 0) return "باقي " + hh + " ساعة على مذاكرة " + name;
-  return "باقي " + mm + " دقيقة على مذاكرة " + name;
+  if (hh > 0 && mm > 0) return "باقي " + hh + " ساعة و" + mm + " دقيقة";
+  if (hh > 0) return "باقي " + hh + " ساعة";
+  return "باقي " + mm + " دقيقة";
 }
 
-function showSchedule() {
-  var p = plans[chosen];
-  var h = "";
-  var nx = nextSession(p);
-
-  h = h + '<div class="next-box"><div id="cd">' + countdownText(nx, p) + '</div>';
-  if (nx) {
-    h = h + '<p class="note">' + days[nx.day] + ' ' + timeText(nx.min) + ' · ' + p.rows[nx.index].name +
-            (nx.lesson ? ' · ' + nx.lesson : '') + '</p>';
-    if (nx.when.getTime() - new Date().getTime() <= 0) {
-      h = h + '<div class="actions"><button class="btn" onclick="showStudy(' + nx.index + ',' + nx.no + ')">ابدأ</button></div>';
-    }
-  }
-  h = h + '<div class="actions"><button class="mini" onclick="askNotify()">فعّل التنبيهات</button></div></div>';
-
-  var weak = p.rows[0];
-  for (var i = 0; i < p.rows.length; i++) {
-    if (p.rows[i].prio > weak.prio) weak = p.rows[i];
-  }
-
-  h = h + '<div class="card"><h2>الملخص</h2>';
-  h = h + '<p><strong>' + p.title + '</strong></p>';
-  h = h + '<p>أضعف مادة: ' + weak.name + ' (' + round1(weak.pct) + '%) · ' + hoursText(weak.min / 60) + ' في الأسبوع.</p>';
-  h = h + '<p>إجمالي المذاكرة: ' + hoursText(p.total / 60) + ' في الأسبوع، بجلسة ' + p.len + ' دقيقة.</p>';
-  h = h + '</div>';
-
-  h = h + '<div class="card"><h2>الأسبوع</h2><div class="days">';
-  for (var d = 0; d < 7; d++) {
-    h = h + '<div class="day"><h3>' + days[d] + '</h3>';
-    var dayList = [];
-    for (i = 0; i < p.sessions.length; i++) {
-      if (p.sessions[i].day === d) dayList.push(p.sessions[i]);
-    }
-    if (dayList.length === 0) {
-      h = h + '<p class="note">مفيش مذاكرة في اليوم ده</p>';
-    } else {
-      h = h + '<ul>';
-      for (i = 0; i < dayList.length; i++) {
-        var s = dayList[i];
-        h = h + '<li><span class="t">' + timeText(s.min) + '</span> ' + p.rows[s.index].name;
-        if (s.lesson) h = h + ' · ' + s.lesson;
-        h = h + ' <button class="mini" onclick="showStudy(' + s.index + ',' + s.no + ')">ابدأ</button></li>';
-      }
-      h = h + '</ul>';
-    }
-    if (p.mins[d] > 0) {
-      h = h + '<p class="mins">إجمالي اليوم: ' + hoursText(p.mins[d] / 60) + '</p>';
-    }
-    h = h + '</div>';
-  }
-  h = h + '</div></div>';
-
-  h = h + '<div class="card"><h2>المواد</h2><div class="scroll"><table>';
-  h = h + '<tr><th>المادة</th><th class="num">درجتك</th><th class="num">النسبة</th><th class="num">الوقت</th></tr>';
-  var order = [];
-  for (i = 0; i < p.rows.length; i++) order.push(i);
-  order.sort(function (a, b) { return p.rows[b].prio - p.rows[a].prio; });
-  for (i = 0; i < order.length; i++) {
-    var r = p.rows[order[i]];
-    h = h + '<tr><td>' + r.name + '</td><td class="num">' + r.mark + ' من ' + r.max +
-            '</td><td class="num">' + round1(r.pct) + '%</td><td class="num">' + r.min + ' دقيقة</td></tr>';
-  }
-  h = h + '</table></div></div>';
-
-  h = h + '<div class="card">' + explainText() + '</div>';
-  h = h + '<div class="actions"><button class="btn ghost" onclick="showPlans()">الجداول الأخرى</button>';
-  h = h + '<button class="btn ghost" onclick="showForm()">تعديل الأرقام</button>';
-  h = h + '<button class="btn" onclick="window.print()">طباعة</button></div>';
-
-  document.getElementById("app").innerHTML = h;
-}
-
-function explainText() {
-  return '<details><summary>إزاي البرنامج حسب؟</summary>' +
-    '<p>نسبة المادة = (درجتك ÷ النهاية) × 100، والفجوة = 100 − النسبة، ' +
-    'والوزن = حصص المادة ÷ مجموع الحصص، والأولوية = الفجوة × الوزن.</p>' +
-    '<p>البرنامج بيعمل جلسات في كل وقت إنت فاضي فيه، وبعدين بيوزع الجلسات على المواد ' +
-    'بنسبة الأولوية. وكل مادة بتاخد جلسة على الأقل.</p>' +
-    '<p>ودروسك بتتوزع على جلسات المادة بالترتيب اللي كتبتها بيه.</p>' +
-    '<p>ملحوظة: البرنامج مش بيستخدم ذكاء اصطناعي متدرب. دي معادلات واضحة.</p></details>';
-}
-
-// أقرب جلسة من دلوقتي
+// أقرب جلسة
 function nextSession(p) {
   if (!p || p.sessions.length === 0) return null;
   var now = new Date();
-  var today = now.getDay();
-  var best = null;
+  var today = (now.getDay() + 1) % 7;
   for (var add = 0; add < 8; add++) {
     var d = new Date(now.getTime() + add * 86400000);
+    var best = null;
     for (var i = 0; i < p.sessions.length; i++) {
       var s = p.sessions[i];
-      var jsDay = (today + add) % 7;
-      if (s.day !== jsDay) continue;
+      if (s.day !== (today + add) % 7) continue;
       var when = new Date(d.getFullYear(), d.getMonth(), d.getDate(),
                           Math.floor(s.min / 60), s.min % 60, 0);
       if (when.getTime() <= now.getTime()) continue;
@@ -670,16 +719,95 @@ function nextSession(p) {
   return null;
 }
 
+function explainText() {
+  return '<details><summary>إزاي البرنامج حسب؟</summary>' +
+    '<p>نسبة المادة = (درجتك ÷ النهاية) × 100، والفجوة = 100 − النسبة، ' +
+    'والوزن = حصص المادة ÷ مجموع الحصص، والأولوية = الفجوة × الوزن.</p>' +
+    '<p>البرنامج بيعمل جلسات في كل وقت إنت فاضي فيه، وبيوزعها على المواد بنسبة الأولوية، ' +
+    'وكل مادة بتاخد جلسة على الأقل.</p>' +
+    '<p>ودروسك بتتوزع على جلسات المادة بالترتيب اللي كتبتها بيه.</p>' +
+    '<p>ملحوظة: البرنامج مش بيستخدم ذكاء اصطناعي متدرب. دي معادلات واضحة.</p></details>';
+}
+
+// شاشة الجدول
+function showSchedule() {
+  var p = plans[chosen];
+  var nx = nextSession(p);
+  var d, i;
+
+  var h = '<div class="nextbox"><div class="big2" id="cd">' + countdownText(nx, p) + '</div>';
+  if (nx) {
+    h = h + '<p class="line note">' + p.rows[nx.index].name + ' · ' + minsText(p.len) +
+            (nx.lesson ? ' · ' + nx.lesson : '') + '</p>';
+  }
+  h = h + '</div>';
+
+  var weak = p.rows[0];
+  for (i = 0; i < p.rows.length; i++) {
+    if (p.rows[i].prio > weak.prio) weak = p.rows[i];
+  }
+
+  h = h + '<div class="card"><div class="summary">';
+  h = h + '<div><b>' + weak.name + '</b>أضعف مادة (' + round1(weak.pct) + '%)</div>';
+  h = h + '<div><b>' + hoursText(p.total / 60) + '</b>مذاكرة في الأسبوع</div>';
+  h = h + '<div><b>' + sessText(p.sessions.length) + '</b>عدد الجلسات</div>';
+  h = h + '</div></div>';
+
+  h = h + '<div class="card"><h2>نقاط الضعف</h2>';
+  var sorted = [];
+  for (i = 0; i < p.rows.length; i++) sorted.push(p.rows[i]);
+  sorted.sort(function (a, b) { return b.prio - a.prio; });
+  for (i = 0; i < sorted.length; i++) {
+    h = h + '<div class="bar"><span class="bn">' + sorted[i].name + '</span>' +
+            '<span class="bt"><i style="width:' + Math.round(sorted[i].pct) + '%"></i></span>' +
+            '<b>' + round1(sorted[i].pct) + '%</b></div>';
+  }
+  h = h + '<p class="note" style="margin:10px 0 0">النسبة دي هي درجتك من النهاية. ' +
+          'البرنامج بيدي وقت أكتر للمادة اللي نسبتها أقل.</p></div>';
+
+  h = h + '<div class="card"><h2>الجدول</h2><table><tbody>';
+  for (d = 0; d < 7; d++) {
+    var list = [];
+    for (i = 0; i < p.sessions.length; i++) {
+      if (p.sessions[i].day === d) list.push(p.sessions[i]);
+    }
+    h = h + '<tr class="dayrow"><td colspan="3">' + days[d] +
+            '<small>' + (list.length ? hoursText(p.mins[d] / 60) : "مفيش مذاكرة") + '</small></td></tr>';
+    for (i = 0; i < list.length; i++) {
+      var s = list[i];
+      h = h + '<tr>';
+      h = h + '<td class="when">' + timeText(s.min) + '<br><small class="note">' + p.len + ' دقيقة</small></td>';
+      h = h + '<td class="lesson"><span class="sname">' + p.rows[s.index].name + '</span>';
+      if (s.lesson) h = h + '<span class="lname">' + s.lesson + '</span>';
+      h = h + '</td>';
+      h = h + '<td class="act"><button class="mini" onclick="showStudy(' + s.index + ',' + s.no + ')">ابدأ</button></td>';
+      h = h + '</tr>';
+    }
+  }
+  h = h + '</tbody></table></div>';
+
+  h = h + '<div class="card">' + explainText() + '</div>';
+
+  var startBtn = "";
+  if (nx) {
+    startBtn = '<button class="btn" onclick="showStudy(' + nx.index + ',' + nx.no + ')">ابدأ أقرب جلسة</button>';
+  } else {
+    startBtn = '<button class="btn" onclick="showPlans()">الجداول الأخرى</button>';
+  }
+  h = h + bottomBar('<button class="btn ghost" onclick="window.print()">طباعة</button>' + startBtn);
+  document.getElementById("app").innerHTML = h;
+}
+
+// وضع المذاكرة
 function showStudy(index, no) {
   var p = plans[chosen];
   var r = p.rows[index];
   var lesson = "";
   var when = "";
   for (var i = 0; i < p.sessions.length; i++) {
-    var s = p.sessions[i];
-    if (s.index === index && s.no === no) {
-      lesson = s.lesson || "";
-      when = days[s.day] + " " + timeText(s.min);
+    if (p.sessions[i].index === index && p.sessions[i].no === no) {
+      lesson = p.sessions[i].lesson || "";
+      when = days[p.sessions[i].day] + " " + timeText(p.sessions[i].min);
     }
   }
   studyIndex = index;
@@ -692,23 +820,24 @@ function showStudy(index, no) {
   }
 
   var h = '<div class="card"><h2>وضع المذاكرة</h2>';
-  h = h + '<p class="big">' + r.name + '</p>';
-  if (lesson) h = h + '<p><strong>' + lesson + '</strong></p>';
+  h = h + '<p style="font-family:\'Noto Kufi Arabic\',sans-serif;font-size:26px;margin:0 0 6px">' + r.name + '</p>';
+  if (lesson) h = h + '<p><b>' + lesson + '</b></p>';
   h = h + '<p class="note">' + when + ' · الجلسة ' + no + ' من ' + r.count + ' · ' + p.len + ' دقيقة</p>';
   h = h + '<p class="timer" id="tmr">' + p.len + ':00</p>';
   h = h + '<p class="note" id="st">اضغط «ابدأ» عشان العداد يشتغل.</p>';
-  h = h + '<div class="actions"><button class="btn" id="go1" onclick="startTimer()">ابدأ</button>';
-  h = h + '<button class="btn ghost" id="early" style="display:none" onclick="endEarly()">خلصت بدري</button>';
-  h = h + '<button class="btn ghost" id="back" style="display:none" onclick="showSchedule()">رجوع للجدول</button>';
-  if (no < r.count) {
-    h = h + '<button class="btn" id="next" style="display:none" onclick="showStudy(' + index + ',' + (no + 1) + ')">الجلسة اللي بعدها</button>';
-  }
-  h = h + '</div>';
   h = h + '<p class="note">ملحوظة: البرنامج مش بيقفل شاشة الموبايل ولا بيمنع فتح تطبيقات تانية. ' +
           'هو بيفتح شاشة كاملة، وبيحاول يخلي الشاشة منورة، وبيبعت تنبيه في ميعاد الجلسة لو البرنامج مفتوح.</p>';
   h = h + '</div>';
   h = h + '<div class="warnbox" id="warn">الجلسة لسه ما خلصتش. ' +
           '<button class="btn" onclick="backTo()">رجوع</button></div>';
+
+  var bar = '<button class="btn ghost" onclick="showSchedule()">رجوع</button>';
+  bar = bar + '<button class="btn" id="go1" onclick="startTimer()">ابدأ</button>';
+  bar = bar + '<button class="btn" id="early" style="display:none" onclick="endEarly()">خلصت بدري</button>';
+  if (no < r.count) {
+    bar = bar + '<button class="btn" id="next" style="display:none" onclick="showStudy(' + index + ',' + (no + 1) + ')">الجلسة التالية</button>';
+  }
+  h = h + bottomBar(bar);
 
   document.getElementById("app").innerHTML = h;
 }
@@ -751,12 +880,11 @@ function stopSession() {
   if (t) t.textContent = "خلصت";
   var st = document.getElementById("st");
   if (st) {
-    if (left > 0) st.textContent = "خلصت الجلسة. فاضلك " + left + " جلسة في " + p.rows[studyIndex].name + ".";
+    if (left > 0) st.textContent = "خلصت الجلسة. فاضلك " + sessText(left) + " في " + p.rows[studyIndex].name + ".";
     else st.textContent = "خلصت الجلسة. دي كانت آخر جلسة في " + p.rows[studyIndex].name + ".";
   }
   if (document.getElementById("go1")) document.getElementById("go1").style.display = "none";
   if (document.getElementById("early")) document.getElementById("early").style.display = "none";
-  if (document.getElementById("back")) document.getElementById("back").style.display = "inline-block";
   if (document.getElementById("next") && left > 0) document.getElementById("next").style.display = "inline-block";
   if (document.getElementById("warn")) document.getElementById("warn").style.display = "none";
   if (document.fullscreenElement) document.exitFullscreen();
@@ -838,4 +966,4 @@ setInterval(function () {
   }
 }, 20000);
 
-showForm();
+showStep1();
